@@ -1,0 +1,81 @@
+{
+  "games": [
+    {
+      "id": "never-give-up",
+      "title": "Never Give Up",
+      "description": "A challenging platformer game developed by Nepali indie game developer Massive Monster, featuring precise controls and punishing difficulty.",
+      "developer": "Massive Monster",
+      "publisher": "Massive Monster",
+      "category": "made-in-nepal",
+      "platforms": ["PC", "Steam"],
+      "releaseDate": "2020",
+      "genre": ["Platformer", "Indie"],
+      "website": "https://store.steampowered.com/app/1227570/Never_Give_Up/",
+      "steamUrl": "https://store.steampowered.com/app/1227570/Never_Give_Up/",
+      "imageUrl": "/images/never-give-up.jpg",
+      "tags": ["challenging", "platformer", "indie"],
+      "status": "released"
+    },
+    {
+      "id": "karnali-heroes",
+      "title": "Karnali Heroes",
+      "description": "An action-adventure game set in the beautiful Karnali region of Nepal, featuring local folklore and stunning mountain landscapes.",
+      "developer": "Nepali Game Studio",
+      "publisher": "Nepali Game Studio",
+      "category": "made-in-nepal",
+      "platforms": ["PC", "Mobile"],
+      "releaseDate": "2023",
+      "genre": ["Action", "Adventure"],
+      "website": "https://example.com/karnali-heroes",
+      "imageUrl": "/images/karnali-heroes.jpg",
+      "tags": ["adventure", "nepal", "folklore"],
+      "status": "released"
+    },
+    {
+      "id": "far-cry-4",
+      "title": "Far Cry 4",
+      "description": "An open-world first-person shooter set in the fictional Himalayan country of Kyrat, heavily inspired by Nepal's culture and landscape.",
+      "developer": "Ubisoft Montreal",
+      "publisher": "Ubisoft",
+      "category": "about-nepal",
+      "platforms": ["PC", "PlayStation", "Xbox"],
+      "releaseDate": "2014",
+      "genre": ["Action", "FPS", "Open World"],
+      "website": "https://www.ubisoft.com/en-us/game/far-cry/far-cry-4",
+      "imageUrl": "/images/far-cry-4.jpg",
+      "tags": ["open-world", "fps", "himalayan", "nepal-inspired"],
+      "status": "released"
+    },
+    {
+      "id": "everest-vr",
+      "title": "Everest VR",
+      "description": "A virtual reality experience that takes players on a journey to the summit of Mount Everest, featuring real locations and authentic climbing experience.",
+      "developer": "Sólfar Studios",
+      "publisher": "Sólfar Studios",
+      "category": "about-nepal",
+      "platforms": ["VR", "Steam VR"],
+      "releaseDate": "2016",
+      "genre": ["Simulation", "VR", "Adventure"],
+      "website": "https://store.steampowered.com/app/384750/EVEREST_VR/",
+      "steamUrl": "https://store.steampowered.com/app/384750/EVEREST_VR/",
+      "imageUrl": "/images/everest-vr.jpg",
+      "tags": ["vr", "everest", "simulation", "climbing"],
+      "status": "released"
+    },
+    {
+      "id": "ludo-nepal",
+      "title": "Ludo Nepal",
+      "description": "A digital version of the classic board game Ludo, developed by Nepali developers with local themes and multiplayer support.",
+      "developer": "Nepal Games",
+      "publisher": "Nepal Games",
+      "category": "made-in-nepal",
+      "platforms": ["Android", "iOS"],
+      "releaseDate": "2022",
+      "genre": ["Board Game", "Casual"],
+      "website": "https://play.google.com/store/apps/details?id=com.nepalgames.ludo",
+      "imageUrl": "/images/ludo-nepal.jpg",
+      "tags": ["board-game", "casual", "multiplayer"],
+      "status": "released"
+    }
+  ]
+}
