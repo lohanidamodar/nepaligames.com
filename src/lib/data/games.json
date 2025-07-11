@@ -164,7 +164,7 @@
       "notes": "One of Yarsa Games' most popular titles. Does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=io.cardgame.callbreak"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.callbreakmultiplayer"
       }
     },
     {
@@ -230,7 +230,7 @@
       "notes": "Features global multiplayer, friend play, global leaderboards, and Adventure Mode. Does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.snakesandladders"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.snakenladder"
       }
     },
     {
@@ -275,7 +275,7 @@
       "notes": "Offers three game modes, customizable tiles, and a global leaderboard. Does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.dominoes"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.dominoes"
       }
     },
     {
@@ -298,7 +298,7 @@
       "notes": "Customizable cards. Intended for 18+ audience, does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.dhumbal"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.cardgame"
       }
     },
     {
@@ -321,7 +321,7 @@
       "notes": "Intended for 18+ audience, does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.marriage"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.marriage"
       }
     },
     {
@@ -344,7 +344,7 @@
       "notes": "Play against bots. Intended for 18+ audience, does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.indianrummy"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.indianrummy"
       }
     },
     {
@@ -367,7 +367,7 @@
       "notes": "Features global matchmaking, play with friends, and a worldwide leaderboard. Intended for 18+ audience, does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.rummy"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.rummy"
       }
     },
     {
@@ -391,7 +391,7 @@
       "notes": "Offers Classic, Spider, Pyramid, and Free Cell modes. Does not collect or share user data.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.solitaire"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.solitaire"
       }
     },
     {
@@ -414,7 +414,7 @@
       "notes": "Addictive gameplay.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.blockpuzzle"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.blockpuzzle"
       }
     },
     {
@@ -437,7 +437,7 @@
       "notes": "Provides an ultimate driving experience.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.realdriving"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.carstuntgame"
       }
     },
     {
@@ -460,7 +460,7 @@
       "notes": "Intended for 18+ audience, does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.ginrummy"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.ginrummy"
       }
     },
     {
@@ -483,7 +483,7 @@
       "notes": "Intended for 18+ audience, does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.hearts"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.hearts"
       }
     },
     {
@@ -1231,7 +1231,7 @@
       }
     },
     {
-      "game_title": "Overwatch 2",
+      "id": "overwatch-2",
       "developer": "Blizzard Entertainment",
       "publisher": "Blizzard Entertainment",
       "release_date": "Oct 2022",
