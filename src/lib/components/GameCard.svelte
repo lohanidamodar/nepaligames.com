@@ -4,13 +4,15 @@
 	export let game: Game;
 
 	const categoryLabels = {
-		'made-in-nepal': 'Made in Nepal',
-		'about-nepal': 'About Nepal'
+		'made by nepali individual': 'Made by Nepali Individual',
+		'made by nepali company': 'Made by Nepali Company',
+		'content about nepal': 'Content About Nepal'
 	};
 
 	const categoryColors = {
-		'made-in-nepal': 'bg-nepal-red text-white',
-		'about-nepal': 'bg-nepal-blue text-white'
+		'made by nepali individual': 'bg-nepal-red text-white',
+		'made by nepali company': 'bg-nepal-blue text-white',
+		'content about nepal': 'bg-yellow-400 text-black'
 	};
 </script>
 
@@ -29,10 +31,12 @@
 		<div class="absolute bottom-5 left-5 w-12 h-12 bg-purple-300/30 rounded-full"></div>
 
 		<div class="relative z-10 text-center">
-			<div class="text-6xl mb-2 group-hover:scale-110 transition-transform duration-500 will-change-transform">🎮</div>
 			<div
-				class="text-sm text-gray-600 font-medium bg-white/80 px-3 py-1 rounded-full"
+				class="text-6xl mb-2 group-hover:scale-110 transition-transform duration-500 will-change-transform"
 			>
+				🎮
+			</div>
+			<div class="text-sm text-gray-600 font-medium bg-white/80 px-3 py-1 rounded-full">
 				Image Coming Soon
 			</div>
 		</div>
@@ -44,12 +48,12 @@
 					game.category
 				]}"
 			>
-				{#if game.category === 'made-in-nepal'}
+				{#if game.category?.includes('nepali')}
 					<span>🇳🇵</span>
 				{:else}
 					<span>🏔️</span>
 				{/if}
-				{categoryLabels[game.category]}
+				{categoryLabels[game.category] || game.category}
 			</span>
 		</div>
 
@@ -58,7 +62,7 @@
 			<span
 				class="bg-white/90 text-gray-700 text-xs font-semibold px-2 py-1 rounded-full shadow-lg"
 			>
-				{game.releaseDate}
+				{game.release_date}
 			</span>
 		</div>
 	</div>
@@ -68,13 +72,17 @@
 		<h3
 			class="text-xl font-bold text-gray-900 mb-2 group-hover:text-nepal-red transition-colors duration-300"
 		>
-			{game.title}
+			{game.game_title}
 		</h3>
 
-		<!-- Developer -->
+		<!-- Developer / Company -->
 		<p class="text-sm text-gray-600 mb-3 flex items-center gap-1">
 			<span class="text-nepal-blue">👨‍💻</span>
-			by {game.developer}
+			{#if game.developer}
+				by {game.developer}
+			{:else if game.company_name}
+				by {game.company_name}
+			{/if}
 		</p>
 
 		<!-- Description -->
@@ -82,18 +90,17 @@
 
 		<!-- Genres -->
 		<div class="flex flex-wrap gap-1 mb-4">
-			{#each game.genre as genre}
+			{#each game.genres ?? [] as genre}
 				<span
 					class="inline-block px-2 py-1 text-xs bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 rounded-md font-medium"
+					>{genre}</span
 				>
-					{genre}
-				</span>
 			{/each}
 		</div>
 
 		<!-- Platforms -->
 		<div class="flex flex-wrap gap-1 mb-6">
-			{#each game.platforms as platform}
+			{#each game.platforms ?? [] as platform}
 				<span
 					class="inline-flex items-center gap-1 px-2 py-1 text-xs bg-gradient-to-r from-blue-100 to-cyan-100 text-blue-700 rounded-md font-medium"
 				>
@@ -121,20 +128,9 @@
 
 		<!-- Links -->
 		<div class="flex gap-2">
-			<a
-				href={game.website}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="group/btn flex-1 bg-gradient-to-r from-nepal-red to-red-600 text-white text-center py-3 px-4 rounded-xl text-sm font-bold hover:from-red-600 hover:to-red-700 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
-			>
-				<span class="flex items-center justify-center gap-2">
-					<span class="group-hover/btn:rotate-12 transition-transform duration-300">🌐</span>
-					Visit Website
-				</span>
-			</a>
-			{#if game.steamUrl}
+			{#if game.links?.steam}
 				<a
-					href={game.steamUrl}
+					href={game.links.steam}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="group/steam bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-4 rounded-xl text-sm font-bold hover:from-blue-700 hover:to-blue-800 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
@@ -145,6 +141,37 @@
 					</span>
 				</a>
 			{/if}
+			{#if game.links?.google_play}
+				{#if game.links.google_play !== undefined && game.links.google_play !== ''}
+					<a
+						href={game.links.google_play}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="group/btn flex-1 bg-gradient-to-r from-green-500 to-green-700 text-white text-center py-3 px-4 rounded-xl text-sm font-bold hover:from-green-600 hover:to-green-800 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
+					>
+						<span class="flex items-center justify-center gap-2">
+							<span class="group-hover/btn:rotate-12 transition-transform duration-300">📱</span>
+							Google Play
+						</span>
+					</a>
+				{/if}
+			{/if}
+			{#if game.links?.['itch.io']}
+				{#if game.links['itch.io'] !== undefined && game.links['itch.io'] !== ''}
+					<a
+						href={game.links['itch.io']}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="group/btn flex-1 bg-gradient-to-r from-purple-500 to-purple-700 text-white text-center py-3 px-4 rounded-xl text-sm font-bold hover:from-purple-600 hover:to-purple-800 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
+					>
+						<span class="flex items-center justify-center gap-2">
+							<span class="group-hover/btn:rotate-12 transition-transform duration-300">🕹️</span>
+							Itch.io
+						</span>
+					</a>
+				{/if}
+			{/if}
+			<!-- Add more links as needed -->
 		</div>
 	</div>
 </div>
