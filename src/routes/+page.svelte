@@ -1,65 +1,134 @@
 <script lang="ts">
 	import GameCard from '$lib/components/GameCard.svelte';
 	import type { PageData } from './$types';
-	
+
 	export let data: PageData;
 </script>
 
 <svelte:head>
 	<title>Nepali Games - Discover Gaming from Nepal</title>
-	<meta name="description" content="Discover games made in Nepal, by Nepali developers, or featuring Nepal as a setting. Explore the growing gaming culture of Nepal." />
+	<meta
+		name="description"
+		content="Discover games made in Nepal, by Nepali developers, or featuring Nepal as a setting. Explore the growing gaming culture of Nepal."
+	/>
 </svelte:head>
 
 <!-- Hero Section -->
-<section class="text-center mb-12">
-	<h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-		Welcome to <span class="text-nepal-red">Nepali Games</span>
-	</h1>
-	<p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-		Discover and celebrate games made in Nepal, by Nepali developers, or featuring Nepal as a setting. 
-		Explore the growing gaming culture of Nepal 🇳🇵
-	</p>
-	
-	<!-- Quick Stats -->
-	<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-2xl mx-auto mb-8">
-		<div class="bg-white p-6 rounded-lg shadow-md">
-			<div class="text-3xl font-bold text-nepal-red mb-2">
-				{data.games.filter(g => g.category === 'made-in-nepal').length}
+<section
+	class="relative overflow-hidden bg-gradient-to-br from-nepal-blue via-purple-700 to-nepal-red text-white text-center py-20 mb-16 rounded-2xl shadow-2xl"
+>
+	<!-- Simple background decoration -->
+	<div class="absolute inset-0 opacity-10">
+		<div class="absolute top-10 left-10 w-32 h-32 bg-white rounded-full"></div>
+		<div class="absolute bottom-10 right-10 w-24 h-24 bg-yellow-300 rounded-full"></div>
+		<div class="absolute top-1/3 right-1/4 w-16 h-16 bg-blue-300 rounded-full"></div>
+	</div>
+
+	<!-- Mountain Silhouette -->
+	<div
+		class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-black/20 to-transparent"
+	></div>
+
+	<div class="relative z-10">
+		<div class="flex justify-center mb-6">
+			<div class="bg-white/10 backdrop-blur-sm rounded-full p-4">
+				<div class="text-6xl">🏔️</div>
 			</div>
-			<div class="text-gray-600">Made in Nepal</div>
 		</div>
-		<div class="bg-white p-6 rounded-lg shadow-md">
-			<div class="text-3xl font-bold text-nepal-blue mb-2">
-				{data.games.filter(g => g.category === 'about-nepal').length}
+
+		<h1
+			class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent"
+		>
+			Welcome to <span class="text-yellow-300">Nepali Games</span>
+		</h1>
+
+		<p class="text-xl md:text-2xl max-w-4xl mx-auto mb-10 text-blue-100 leading-relaxed">
+			Discover and celebrate games made in Nepal, by Nepali developers, or featuring Nepal as a
+			setting. Explore the growing gaming culture of Nepal 🇳🇵
+		</p>
+
+		<!-- Quick Stats -->
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+			<div
+				class="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+			>
+				<div class="flex items-center justify-center mb-4">
+					<div class="bg-nepal-red/20 p-3 rounded-full">
+						<div class="text-2xl">🎮</div>
+					</div>
+				</div>
+				<div class="text-4xl font-bold text-yellow-300 mb-3">
+					{data.games.filter((g) => g.category === 'made-in-nepal').length}
+				</div>
+				<div class="text-blue-100 font-medium">Made in Nepal</div>
 			</div>
-			<div class="text-gray-600">About Nepal</div>
-		</div>
-		<div class="bg-white p-6 rounded-lg shadow-md">
-			<div class="text-3xl font-bold text-green-600 mb-2">{data.games.length}</div>
-			<div class="text-gray-600">Total Games</div>
+
+			<div
+				class="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+			>
+				<div class="flex items-center justify-center mb-4">
+					<div class="bg-nepal-blue/20 p-3 rounded-full">
+						<div class="text-2xl">🏔️</div>
+					</div>
+				</div>
+				<div class="text-4xl font-bold text-yellow-300 mb-3">
+					{data.games.filter((g) => g.category === 'about-nepal').length}
+				</div>
+				<div class="text-blue-100 font-medium">About Nepal</div>
+			</div>
+
+			<div
+				class="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+			>
+				<div class="flex items-center justify-center mb-4">
+					<div class="bg-green-600/20 p-3 rounded-full">
+						<div class="text-2xl">🎯</div>
+					</div>
+				</div>
+				<div class="text-4xl font-bold text-yellow-300 mb-3">{data.games.length}</div>
+				<div class="text-blue-100 font-medium">Total Games</div>
+			</div>
 		</div>
 	</div>
 </section>
 
 <!-- Featured Games Section -->
-<section class="mb-12">
-	<h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Featured Games</h2>
-	
+<section class="mb-16">
+	<div class="text-center mb-12">
+		<h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Featured Games</h2>
+		<div class="w-24 h-1 bg-gradient-to-r from-nepal-red to-nepal-blue mx-auto rounded-full"></div>
+	</div>
+
 	<!-- Filter Buttons -->
-	<div class="flex flex-wrap justify-center gap-4 mb-8">
-		<button class="px-6 py-2 bg-gray-800 text-white rounded-full font-medium hover:bg-gray-700 transition-colors duration-200">
-			All Games
+	<div class="flex flex-wrap justify-center gap-4 mb-12">
+		<button
+			class="group px-8 py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white rounded-full font-medium hover:from-gray-700 hover:to-gray-800 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+		>
+			<span class="flex items-center gap-2">
+				<span class="text-lg">🎮</span>
+				All Games
+			</span>
 		</button>
-		<button class="px-6 py-2 bg-nepal-red text-white rounded-full font-medium hover:bg-red-700 transition-colors duration-200">
-			Made in Nepal
+		<button
+			class="group px-8 py-3 bg-gradient-to-r from-nepal-red to-red-600 text-white rounded-full font-medium hover:from-red-600 hover:to-red-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+		>
+			<span class="flex items-center gap-2">
+				<span class="text-lg">🇳🇵</span>
+				Made in Nepal
+			</span>
 		</button>
-		<button class="px-6 py-2 bg-nepal-blue text-white rounded-full font-medium hover:bg-blue-700 transition-colors duration-200">
-			About Nepal
+		<button
+			class="group px-8 py-3 bg-gradient-to-r from-nepal-blue to-blue-600 text-white rounded-full font-medium hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+		>
+			<span class="flex items-center gap-2">
+				<span class="text-lg">🏔️</span>
+				About Nepal
+			</span>
 		</button>
 	</div>
-	
+
 	<!-- Games Grid -->
-	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+	<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
 		{#each data.games as game (game.id)}
 			<GameCard {game} />
 		{/each}
@@ -67,17 +136,54 @@
 </section>
 
 <!-- Call to Action -->
-<section class="text-center bg-gradient-to-r from-nepal-red to-nepal-blue text-white py-12 px-6 rounded-lg">
-	<h2 class="text-3xl font-bold mb-4">Know a Game We're Missing?</h2>
-	<p class="text-xl mb-6 opacity-90">
-		Help us build the most comprehensive database of Nepali games!
-	</p>
-	<a 
-		href="https://github.com/lohanidamodar/nepaligames.com" 
-		target="_blank" 
-		rel="noopener noreferrer"
-		class="inline-block bg-white text-nepal-red font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors duration-200"
-	>
-		Contribute on GitHub
-	</a>
+<section
+	class="relative overflow-hidden bg-gradient-to-r from-nepal-red via-purple-600 to-nepal-blue text-white py-16 px-8 rounded-2xl shadow-2xl"
+>
+	<!-- Simple background decoration -->
+	<div class="absolute inset-0 opacity-10">
+		<div class="absolute top-5 right-10 w-20 h-20 bg-yellow-300 rounded-full"></div>
+		<div class="absolute bottom-5 left-10 w-16 h-16 bg-white rounded-full"></div>
+		<div class="absolute top-1/2 left-1/3 w-12 h-12 bg-blue-300 rounded-full"></div>
+	</div>
+
+	<div class="relative z-10 text-center max-w-4xl mx-auto">
+		<div class="flex justify-center mb-6">
+			<div class="bg-white/10 backdrop-blur-sm rounded-full p-4">
+				<div class="text-4xl">💎</div>
+			</div>
+		</div>
+
+		<h2
+			class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-white to-yellow-200 bg-clip-text text-transparent"
+		>
+			Know a Game We're Missing?
+		</h2>
+
+		<p class="text-xl md:text-2xl mb-8 text-blue-100 leading-relaxed">
+			Help us build the most comprehensive database of Nepali games!
+		</p>
+
+		<a
+			href="https://github.com/lohanidamodar/nepaligames.com"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="group inline-flex items-center gap-3 bg-white text-nepal-red font-bold py-4 px-8 rounded-xl hover:bg-yellow-50 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl"
+		>
+			<span class="text-2xl group-hover:rotate-12 transition-transform duration-300">🚀</span>
+			<span class="text-lg">Contribute on GitHub</span>
+			<svg
+				class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M17 8l4 4m0 0l-4 4m4-4H3"
+				/>
+			</svg>
+		</a>
+	</div>
 </section>
