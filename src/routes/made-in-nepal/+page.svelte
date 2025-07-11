@@ -1,13 +1,16 @@
 <script lang="ts">
 	import GameCard from '$lib/components/GameCard.svelte';
 	import type { PageData } from './$types';
-	
+
 	export let data: PageData;
 </script>
 
 <svelte:head>
 	<title>Made in Nepal - Nepali Games</title>
-	<meta name="description" content="Games developed in Nepal or by Nepali developers. Discover the growing game development scene in Nepal." />
+	<meta
+		name="description"
+		content="Games developed in Nepal or by Nepali developers. Discover the growing game development scene in Nepal."
+	/>
 </svelte:head>
 
 <!-- Hero Section -->
@@ -16,10 +19,10 @@
 		Games <span class="text-nepal-red">Made in Nepal</span>
 	</h1>
 	<p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-		Celebrating games developed in Nepal or by talented Nepali developers. 
-		These games showcase the creativity and skill of Nepal's growing game development community.
+		Celebrating games developed in Nepal or by talented Nepali developers. These games showcase the
+		creativity and skill of Nepal's growing game development community.
 	</p>
-	
+
 	<!-- Stats -->
 	<div class="bg-white p-6 rounded-lg shadow-md max-w-sm mx-auto mb-8">
 		<div class="text-3xl font-bold text-nepal-red mb-2">{data.games.length}</div>
@@ -39,9 +42,9 @@
 		<div class="text-center py-12">
 			<div class="text-gray-500 text-xl mb-4">No games found in this category yet.</div>
 			<p class="text-gray-600">Know of a game that should be listed here?</p>
-			<a 
-				href="https://github.com/lohanidamodar/nepaligames.com" 
-				target="_blank" 
+			<a
+				href="https://github.com/lohanidamodar/nepaligames.com"
+				target="_blank"
 				rel="noopener noreferrer"
 				class="inline-block mt-4 bg-nepal-red text-white font-bold py-2 px-6 rounded-lg hover:bg-red-700 transition-colors duration-200"
 			>
