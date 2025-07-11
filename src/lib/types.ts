@@ -1,18 +1,21 @@
 export interface Game {
 	id: string;
-	title: string;
-	description: string;
-	developer: string;
-	publisher: string;
-	category: 'made-in-nepal' | 'about-nepal';
-	platforms: string[];
-	releaseDate: string;
-	genre: string[];
-	website: string;
-	steamUrl?: string;
-	imageUrl: string;
-	tags: string[];
-	status: 'released' | 'upcoming' | 'early-access';
+	game_title: string;
+	company_name?: string;
+	developer?: string;
+	publisher?: string;
+	release_date?: string;
+	platforms?: string[];
+	genres?: string[];
+	description?: string;
+	key_nepali_content_theme?: string;
+	specific_nepali_content_setting?: string;
+	notes?: string;
+	category?: string;
+	downloads_rating?: string;
+	links?: {
+		[key: string]: string;
+	};
 }
 
 export interface GameData {

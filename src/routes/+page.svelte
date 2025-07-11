@@ -1,8 +1,21 @@
 <script lang="ts">
 	import GameCard from '$lib/components/GameCard.svelte';
 	import type { PageData } from './$types';
+	import { onMount } from 'svelte';
 
 	export let data: PageData;
+
+	let featuredGames = [];
+	let loading = true;
+
+	async function fetchFeaturedGames() {
+		const res = await fetch('/api/games?page=1&pageSize=6');
+		const data = await res.json();
+		featuredGames = data.games;
+		loading = false;
+	}
+
+	onMount(fetchFeaturedGames);
 </script>
 
 <svelte:head>
@@ -129,9 +142,17 @@
 
 	<!-- Games Grid -->
 	<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-		{#each data.games as game (game.id)}
+		{#each featuredGames as game (game.id)}
 			<GameCard {game} />
 		{/each}
+	</div>
+	<div class="text-center mt-8">
+		<a
+			href="/games"
+			class="px-6 py-2 bg-nepal-blue text-white rounded-lg font-semibold hover:bg-blue-700 transition"
+		>
+			View All Games
+		</a>
 	</div>
 </section>
 

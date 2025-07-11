@@ -1,67 +1,103 @@
 {
-	"games": [
+  "games": [
     {
+      "id": "gauley",
       "game_title": "Gauley",
       "developer": "Ashim Shakya",
       "publisher": "Ashim Shakya",
       "release_date": "Mar 23, 2025 (Early Access)",
-      "platforms": ["PC (Windows)"],
-      "genres": ["RPG", "Adventure", "Simulation"],
+      "platforms": [
+        "PC (Windows)"
+      ],
+      "genres": [
+        "RPG",
+        "Adventure",
+        "Simulation"
+      ],
       "description": "An ambitious solo-developed open-world RPG that simulates the lifestyle, diverse culture, and traditions of Nepal in a satirical manner, exploring the vibrant magic of the country.",
       "key_nepali_content_theme": "Simulates lifestyle, diverse culture and tradition of Nepal in a satirical manner; explores the vibrant magic of Nepal.",
       "notes": "Solo venture, aims to put Nepali/South Asian art and game development on international radar, uses Unreal Engine 5.",
       "category": "made by nepali individual, content about nepal",
       "links": {
-        "steam": "https://store.steampowered.com/app/2785530/Gauley/",
         "itch.io": "https://ashimshakya.itch.io/gauley"
       }
     },
     {
+      "id": "didi",
       "game_title": "DIDI",
       "developer": "Ashim Shakya",
       "publisher": "Ashim Shakya",
       "release_date": "Apr 20, 2024",
-      "platforms": ["PC (Windows)", "Android"],
-      "genres": ["Action-Adventure", "Survival Horror"],
+      "platforms": [
+        "PC (Windows)",
+        "Android"
+      ],
+      "genres": [
+        "Action-Adventure",
+        "Survival Horror"
+      ],
       "description": "A survival horror game set in a realistic Nepali environment, featuring a major player in traditional attire navigating through durbar squares, chautaris, and villages of vintage Nepal.",
       "key_nepali_content_theme": "Realistic Nepali setting, major player in traditional attire, travels through durbar squares, chautaris, villages of vintage Nepal; NPCs exchange greetings in local dialects.",
       "notes": "Solo developer project.",
       "category": "made by nepali individual, content about nepal",
-      "links": {}
+      "links": {
+        "itch.io": "https://ashimshakya.itch.io/didi"
+      }
     },
     {
+      "id": "flight",
       "game_title": "Flight",
       "developer": "Ashim Shakya",
       "publisher": "Ashim Shakya",
       "release_date": "Aug 20, 2023",
-      "platforms": ["PC (Windows)", "Android"],
-      "genres": ["Adventure", "Meditative"],
+      "platforms": [
+        "PC (Windows)",
+        "Android"
+      ],
+      "genres": [
+        "Adventure",
+        "Meditative"
+      ],
       "description": "A meditative flying adventure game set in the beautiful valleys and mountains of Nepal, specifically Kathmandu, where players can transform between a monk and a raven.",
       "key_nepali_content_theme": "Meditative flying adventure in beautiful valleys and mountains of Nepal, specifically Kathmandu; transform between monk and raven.",
       "notes": "Features dynamic time of day and weather; solo developer project.",
       "category": "made by nepali individual, content about nepal",
-      "links": {}
+      "links": {
+        "itch.io": "https://ashimshakya.itch.io/flight"
+      }
     },
     {
+      "id": "gopu",
       "game_title": "Gopu",
       "developer": "Ashim Shakya",
       "publisher": "Ashim Shakya",
       "release_date": "Early Access (In development)",
-      "platforms": ["PC (Windows)"],
-      "genres": ["Adventure"],
+      "platforms": [
+        "PC (Windows)"
+      ],
+      "genres": [
+        "Adventure"
+      ],
       "description": "An open-world adventure game developed by a solo Nepali artist.",
       "key_nepali_content_theme": "Open-world adventure game by a solo Nepali artist.",
       "notes": "Continuously updated for funding members.",
       "category": "made by nepali individual",
-      "links": {}
+      "links": {
+        "itch.io": "https://ashimshakya.itch.io/gopu"
+      }
     },
     {
+      "id": "stupid-joe",
       "game_title": "Stupid Joe",
       "developer": "Ashim Shakya",
       "publisher": "Ashim Shakya",
       "release_date": "N/A",
-      "platforms": ["Android"],
-      "genres": ["Casual"],
+      "platforms": [
+        "Android"
+      ],
+      "genres": [
+        "Casual"
+      ],
       "description": "A game developed by Nepali individual developer Ashim Shakya.",
       "key_nepali_content_theme": "Not specified in research material.",
       "notes": "Developed by Ashim Shakya.",
@@ -69,12 +105,17 @@
       "links": {}
     },
     {
+      "id": "urban-legends-survival",
       "game_title": "Urban Legends - Survival",
       "developer": "Ashim Shakya",
       "publisher": "Ashim Shakya",
       "release_date": "N/A",
-      "platforms": ["Android"],
-      "genres": ["Survival"],
+      "platforms": [
+        "Android"
+      ],
+      "genres": [
+        "Survival"
+      ],
       "description": "A survival game developed by Nepali individual developer Ashim Shakya.",
       "key_nepali_content_theme": "Not specified in research material.",
       "notes": "Developed by Ashim Shakya.",
@@ -82,12 +123,19 @@
       "links": {}
     },
     {
+      "id": "ludo-neo-classic",
       "game_title": "Ludo Neo-Classic",
       "developer": "Jeevan Shrestha (Neoclassic Tech)",
       "publisher": "Neoclassic Tech",
       "release_date": "2016",
-      "platforms": ["Android", "iOS", "Windows"],
-      "genres": ["Board Game"],
+      "platforms": [
+        "Android",
+        "iOS",
+        "Windows"
+      ],
+      "genres": [
+        "Board Game"
+      ],
       "description": "A digital version of the classic Ludo board game with Nepali rules and design. It’s one of the first popular Nepali-made mobile games.",
       "key_nepali_content_theme": "Digital version of Ludo with Nepali rules and design.",
       "notes": "One of the first popular Nepali-made mobile games.",
@@ -97,12 +145,19 @@
       }
     },
     {
+      "id": "call-break-multiplayer",
       "company_name": "Yarsa Games",
       "game_title": "Call Break Multiplayer",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A digital adaptation of a popular traditional card game in South Asia, including Nepal.",
       "downloads_rating": "100M+ downloads, 4.3 stars",
       "key_nepali_content_theme": "Digital adaptation of a popular traditional card game in South Asia, including Nepal.",
@@ -113,12 +168,19 @@
       }
     },
     {
+      "id": "ludo",
       "company_name": "Yarsa Games",
       "game_title": "Ludo",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Board Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Board Game",
+        "Casual"
+      ],
       "description": "A digital adaptation of the traditional board game Ludo, supporting offline play with bots and local multiplayer.",
       "downloads_rating": "100M+ downloads, 4.3 stars",
       "key_nepali_content_theme": "Digital adaptation of the traditional board game Ludo.",
@@ -129,27 +191,17 @@
       }
     },
     {
-      "company_name": "Yarsa Games",
-      "game_title": "Callbreak, Ludo & 29 Card Game",
-      "publisher": "Yarsa Games",
-      "release_date": "2019",
-      "platforms": ["Android", "iOS"],
-      "genres": ["Card/Board game collection"],
-      "description": "A collection of popular Nepali and Indian card/board games – including Callbreak, Ludo, Rummy (Dhumbal), 29, Kitti – all in one app. Developed by a Pokhara-based studio.",
-      "key_nepali_content_theme": "Collection of popular Nepali and Indian card/board games.",
-      "notes": "Developed by a Pokhara-based studio.",
-      "category": "made by nepali company",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.cardgame"
-      }
-    },
-    {
+      "id": "callbreak-ludo-29-card-game",
       "company_name": "Yarsa Games",
       "game_title": "Driving School 2019 (Nepal Driving License Test)",
       "publisher": "Yarsa Games",
       "release_date": "2019",
-      "platforms": ["Android"],
-      "genres": ["Driving simulation"],
+      "platforms": [
+        "Android"
+      ],
+      "genres": [
+        "Driving simulation"
+      ],
       "description": "A driving and parking simulator designed to help players prepare for Nepal’s driving license test. Features multiple vehicles and written quiz modes to learn road signs and rules.",
       "key_nepali_content_theme": "Designed to help users prepare for Nepal’s driving license test, includes Nepali road signs and rules.",
       "notes": "Features multiple vehicles and written quiz modes to learn road signs and rules.",
@@ -159,28 +211,41 @@
       }
     },
     {
+      "id": "snakes-and-ladders",
       "company_name": "Yarsa Games",
       "game_title": "Snakes and Ladders",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Board Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Board Game",
+        "Casual"
+      ],
       "description": "A digital adaptation of the traditional board game Snakes and Ladders, featuring global multiplayer and adventure mode.",
       "downloads_rating": "1M+ downloads, 4.2 stars",
       "key_nepali_content_theme": "Digital adaptation of the traditional board game Snakes and Ladders.",
       "notes": "Features global multiplayer, friend play, global leaderboards, and Adventure Mode. Does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.snakesandladders"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.snakenladder"
       }
     },
     {
+      "id": "driving-school",
       "company_name": "Yarsa Games",
       "game_title": "Driving School",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Simulation"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Simulation"
+      ],
       "description": "A simulation game designed to help users learn driving and obtain a license, with international mock exams and 3D gameplay.",
       "downloads_rating": "5M+ downloads, 4.5 stars",
       "key_nepali_content_theme": "Designed to help users learn driving and obtain a license, with international mock exams.",
@@ -191,12 +256,19 @@
       }
     },
     {
+      "id": "dominoes",
       "company_name": "Yarsa Games",
       "game_title": "Dominoes",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Board Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Board Game",
+        "Casual"
+      ],
       "description": "A digital adaptation of the traditional game Dominoes, offering three game modes and customizable tiles.",
       "downloads_rating": "100K+ downloads, 4.4 stars",
       "key_nepali_content_theme": "Digital adaptation of the traditional game Dominoes.",
@@ -207,28 +279,42 @@
       }
     },
     {
+      "id": "dhumbal",
       "company_name": "Yarsa Games",
       "game_title": "Dhumbal",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A digital adaptation of a popular card game in South Asia, offering customizable cards.",
       "downloads_rating": "40K+ downloads, 4.2 stars",
       "key_nepali_content_theme": "Digital adaptation of a popular card game in South Asia.",
       "notes": "Customizable cards. Intended for 18+ audience, does not facilitate real money gambling.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.yarsa.dhumbal"
+        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.cardgame"
       }
     },
     {
+      "id": "marriage",
       "company_name": "Yarsa Games",
       "game_title": "Marriage",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan.",
       "downloads_rating": "1M+ downloads, 4.5 stars",
       "key_nepali_content_theme": "Digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan.",
@@ -239,12 +325,19 @@
       }
     },
     {
+      "id": "indian-rummy",
       "company_name": "Yarsa Games",
       "game_title": "Indian Rummy",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A digital adaptation of the classic Indian Rummy game, allowing play against bots.",
       "downloads_rating": "7M+ downloads, 4.4 stars",
       "key_nepali_content_theme": "Digital adaptation of the classic Indian Rummy game.",
@@ -255,12 +348,19 @@
       }
     },
     {
+      "id": "rummy",
       "company_name": "Yarsa Games",
       "game_title": "Rummy",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A multiplayer Rummy game featuring global matchmaking and leaderboards.",
       "downloads_rating": "1M+ downloads, 4.2 stars",
       "key_nepali_content_theme": "Multiplayer Rummy game.",
@@ -271,12 +371,20 @@
       }
     },
     {
+      "id": "solitaire",
       "company_name": "Yarsa Games",
       "game_title": "Solitaire",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Puzzle", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Puzzle",
+        "Casual"
+      ],
       "description": "A classic card game offering various modes like Classic, Spider, Pyramid, and Free Cell.",
       "downloads_rating": "100K+ downloads, 4.6 stars",
       "key_nepali_content_theme": "Classic card game for relaxation and mental challenge.",
@@ -287,12 +395,19 @@
       }
     },
     {
+      "id": "block-match",
       "company_name": "Yarsa Games",
       "game_title": "Block Match",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Puzzle", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Puzzle",
+        "Casual"
+      ],
       "description": "A new, free, and offline casual puzzle game with addictive gameplay.",
       "downloads_rating": "100K+ downloads, 3.2 stars",
       "key_nepali_content_theme": "New, free, and offline casual puzzle game.",
@@ -303,12 +418,19 @@
       }
     },
     {
+      "id": "real-city-driving-simulator",
       "company_name": "Yarsa Games",
       "game_title": "Real City Driving Simulator",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Simulation", "Driving"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Simulation",
+        "Driving"
+      ],
       "description": "An open-world 3D car simulation game providing an ultimate driving experience.",
       "downloads_rating": "1M+ downloads, 5 stars",
       "key_nepali_content_theme": "Open-world 3D car simulation.",
@@ -319,12 +441,19 @@
       }
     },
     {
+      "id": "gin-rummy",
       "company_name": "Yarsa Games",
       "game_title": "Gin Rummy",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "An offline Gin Rummy card game.",
       "downloads_rating": "1K+ downloads, 5 stars",
       "key_nepali_content_theme": "Offline Gin Rummy card game.",
@@ -335,12 +464,19 @@
       }
     },
     {
+      "id": "hearts",
       "company_name": "Yarsa Games",
       "game_title": "Hearts",
       "publisher": "Yarsa Games",
       "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A beloved card game combining fun and strategy.",
       "downloads_rating": "1K+ downloads, 5 stars",
       "key_nepali_content_theme": "Beloved card game combining fun and strategy.",
@@ -351,12 +487,18 @@
       }
     },
     {
+      "id": "baghchal-tigers-and-goats",
       "company_name": "TechnoGuff",
       "game_title": "BaghChal – Tigers and Goats",
       "publisher": "TechnoGuff",
       "release_date": "2014",
-      "platforms": ["Android"],
-      "genres": ["Board Game", "Strategy"],
+      "platforms": [
+        "Android"
+      ],
+      "genres": [
+        "Board Game",
+        "Strategy"
+      ],
       "description": "Mobile adaptation of the traditional Nepali strategy board game Bagh Chal. Allows one-player (AI) or two-player modes and even online matches, bringing the goats-vs-tigers game to digital form.",
       "key_nepali_content_theme": "Digital adaptation of the traditional Nepali strategy board game Bagh Chal.",
       "notes": "One of the earliest digital adaptations of Bagh Chal.",
@@ -366,12 +508,18 @@
       }
     },
     {
+      "id": "gorkhali-helicopter-combat",
       "company_name": "Apps Sathi (Nabin Raj Acharya)",
       "game_title": "Gorkhali Helicopter Combat",
       "publisher": "Apps Sathi",
       "release_date": "2015",
-      "platforms": ["Android"],
-      "genres": ["Action", "Shooter"],
+      "platforms": [
+        "Android"
+      ],
+      "genres": [
+        "Action",
+        "Shooter"
+      ],
       "description": "An arcade action game where players pilot a helicopter and shoot down enemy choppers. Includes special power-ups like a bomb that clears all enemies. Touted as one of the first Nepali-made action games on Android.",
       "key_nepali_content_theme": "Features 'Gorkhali' in title, reflecting Nepali identity.",
       "notes": "One of the first Nepali-made action games on Android.",
@@ -381,12 +529,19 @@
       }
     },
     {
+      "id": "elemento-dragons-evader",
       "company_name": "AR Cube (Arcube Games & Animation)",
       "game_title": "Elemento Dragons Evader",
       "publisher": "AR Cube",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Action", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Action",
+        "Casual"
+      ],
       "description": "A casual action game where the objective is to collect coins, avoid obstacles, and achieve a high score on the global leaderboard.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Not explicitly stated as Nepali content, but developed by a Nepali company.",
@@ -395,12 +550,17 @@
       "links": {}
     },
     {
+      "id": "naakaa-bike-rider",
       "company_name": "AR Cube (Arcube Games & Animation)",
       "game_title": "Naakaa - Bike Rider",
       "publisher": "AR Cube",
       "release_date": "Oct 2023",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Racing"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Racing"
+      ],
       "description": "The official game for the Nepali movie 'Naakaa', featuring endless racing with a first-person view and realistic vehicle sounds.",
       "downloads_rating": "5K+ downloads",
       "key_nepali_content_theme": "Official game for the Nepali movie 'Naakaa' (meaning checkpoint in Nepali).",
@@ -411,12 +571,17 @@
       }
     },
     {
+      "id": "polytricks",
       "company_name": "AR Cube (Arcube Games & Animation)",
       "game_title": "polyTricks",
       "publisher": "Arcube Games",
       "release_date": "2016",
-      "platforms": ["Android"],
-      "genres": ["Endless runner"],
+      "platforms": [
+        "Android"
+      ],
+      "genres": [
+        "Endless runner"
+      ],
       "description": "A 3D endless runner themed around Nepal’s social and political landscape. Players collect votes and money, avoid obstacles, and “do your tricks” on a journey from rookie to President of the country.",
       "key_nepali_content_theme": "Based on social, cultural, natural, and political aspects of Nepal; journey to become President of the country.",
       "notes": "3D game with beautiful graphics, realistic environments, obstacles, level ups, and dancing music.",
@@ -426,12 +591,19 @@
       }
     },
     {
+      "id": "juction-ludo",
       "company_name": "AR Cube (Arcube Games & Animation)",
       "game_title": "Juction Ludo",
       "publisher": "AR Cube",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Board Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Board Game",
+        "Casual"
+      ],
       "description": "An iconic board game where strategy meets luck, featuring voice chat for an enhanced social experience.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Iconic board game where strategy meets luck.",
@@ -440,12 +612,19 @@
       "links": {}
     },
     {
+      "id": "augmee",
       "company_name": "AR Cube (Arcube Games & Animation)",
       "game_title": "Augmee",
       "publisher": "AR Cube",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Educational", "Augmented Reality"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Educational",
+        "Augmented Reality"
+      ],
       "description": "An educational and immersive Augmented Reality (AR) app that aims to bring the wonders of the world directly to your fingertips.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Educational and immersive app that brings wonders of the world to fingertips.",
@@ -454,12 +633,19 @@
       "links": {}
     },
     {
+      "id": "piano-flow",
       "company_name": "AR Cube (Arcube Games & Animation)",
       "game_title": "Piano Flow",
       "publisher": "AR Cube",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Music", "Educational"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Music",
+        "Educational"
+      ],
       "description": "An immersive piano learning game built on the concept of flow state and sight reading.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Not explicitly stated as Nepali content, but developed by a Nepali company.",
@@ -468,12 +654,17 @@
       "links": {}
     },
     {
+      "id": "ekhata",
       "company_name": "AR Cube (Arcube Games & Animation)",
       "game_title": "eKhata",
       "publisher": "AR Cube",
       "release_date": "Nov 2023",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Finance"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Finance"
+      ],
       "description": "Not a game, but a business management app developed by Arcube.",
       "downloads_rating": "10+ downloads",
       "key_nepali_content_theme": "Not a game, but a business management app developed by Arcube.",
@@ -484,12 +675,18 @@
       }
     },
     {
+      "id": "sajha-bus-driving",
       "company_name": "Nepal Droid",
       "game_title": "Sajha Bus Driving",
       "publisher": "Nepal Droid",
       "release_date": "2016",
-      "platforms": ["Android"],
-      "genres": ["Obstacle driving", "Casual"],
+      "platforms": [
+        "Android"
+      ],
+      "genres": [
+        "Obstacle driving",
+        "Casual"
+      ],
       "description": "A casual driving game featuring Kathmandu’s iconic green Sajha Bus. It’s an obstacle-course style game where players drive a Sajha bus through traffic and hurdles, collecting coins and clearing over 100 levels.",
       "key_nepali_content_theme": "Features Kathmandu’s iconic green Sajha Bus, set in Nepali urban environment.",
       "notes": "Over 100 levels.",
@@ -499,12 +696,18 @@
       }
     },
     {
+      "id": "nepa-saga-epic-offline-rpg",
       "company_name": "Bajra Technologies (Bajra Studios)",
       "game_title": "Nepa: Saga – Epic Offline RPG",
       "publisher": "Bajra Technologies",
       "release_date": "2024",
-      "platforms": ["Android", "iOS"],
-      "genres": ["Action RPG"],
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "genres": [
+        "Action RPG"
+      ],
       "description": "A single-player action RPG set in “ancient Nepa,” a mystical realm based on Nepal. Players control Ekaa, a blacksmith-turned-hero, battling demons like the Ghyak and Mohini to save the land – all in Nepal’s first Unreal Engine-powered mobile game.",
       "key_nepali_content_theme": "Set in a mystical realm 'ancient Nepa' based on Nepal, features Nepali folklore creatures (Ghyak, Mohini).",
       "notes": "Nepal’s first Unreal Engine-powered mobile game.",
@@ -514,12 +717,19 @@
       }
     },
     {
+      "id": "nepalvr",
       "company_name": "Semantic Creations",
       "game_title": "NepalVR",
       "publisher": "Semantic Creations",
       "release_date": "2016 (app)",
-      "platforms": ["Mobile (Android) (VR-compatible)"],
-      "genres": ["Virtual Reality", "Tourism", "Interactive Experience"],
+      "platforms": [
+        "Mobile (Android) (VR-compatible)"
+      ],
+      "genres": [
+        "Virtual Reality",
+        "Tourism",
+        "Interactive Experience"
+      ],
       "description": "The first virtual reality application from Nepal specifically designed for tourism, offering a 360-degree virtual tour of exotic Nepali destinations and heritage sites.",
       "downloads_rating": "1K+ downloads",
       "key_nepali_content_theme": "First virtual reality application focused on tourism in Nepal; 360 Virtual Tour of exotic Nepali destinations and heritages.",
@@ -530,12 +740,18 @@
       }
     },
     {
+      "id": "red-tail-fox-jump",
       "company_name": "Red Tail Studios (Red Tail Fox Pvt. Ltd.)",
       "game_title": "Red Tail Fox Jump",
       "publisher": "Red Tail Studios",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Arcade", "Platformer"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Arcade",
+        "Platformer"
+      ],
       "description": "An arcade platformer game chronicling the journey of a fox perpetually jumping from one platform to the next.",
       "downloads_rating": "1K+ downloads",
       "key_nepali_content_theme": "Journey of a fox perpetually jumping from one platform to the next.",
@@ -546,12 +762,18 @@
       }
     },
     {
+      "id": "chronicles-of-the-himalayas",
       "company_name": "Sroth Code Games (defunct)",
       "game_title": "Chronicles of the Himalayas",
       "publisher": "Sroth Code Games",
       "release_date": "N/A",
-      "platforms": ["PC", "Mobile"],
-      "genres": ["Open-world"],
+      "platforms": [
+        "PC",
+        "Mobile"
+      ],
+      "genres": [
+        "Open-world"
+      ],
       "description": "An ambitious open-world game attempted by a former local studio, Sroth Code Games, set in the Himalayas.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Ambitious open-world game set in the Himalayas.",
@@ -560,12 +782,19 @@
       "links": {}
     },
     {
+      "id": "marriage-bhoos",
       "company_name": "Bhoos",
       "game_title": "Marriage",
       "publisher": "Bhoos",
       "release_date": "Oct 2016",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "Digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan, featuring voice chat and multiplayer options.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan.",
@@ -576,12 +805,19 @@
       }
     },
     {
+      "id": "call-break-bhoos",
       "company_name": "Bhoos",
       "game_title": "Call Break",
       "publisher": "Bhoos",
       "release_date": "2019",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "Digital adaptation of a popular traditional card game in South Asia, including Nepal, with multiplayer and various gameplay options.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Digital adaptation of a popular traditional card game in South Asia, including Nepal.",
@@ -592,12 +828,18 @@
       }
     },
     {
+      "id": "ludo-legend",
       "company_name": "Bhoos",
       "game_title": "Ludo Legend",
       "publisher": "Bhoos",
       "release_date": "2023",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Board Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Board Game",
+        "Casual"
+      ],
       "description": "Digital adaptation of the classic Ludo board game, featuring character-based pawns and customizable gameplay.",
       "downloads_rating": "10K+ downloads",
       "key_nepali_content_theme": "Digital adaptation of the classic Ludo board game.",
@@ -608,12 +850,18 @@
       }
     },
     {
+      "id": "carrom",
       "company_name": "Bhoos",
       "game_title": "Carrom",
       "publisher": "Bhoos",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Board Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Board Game",
+        "Casual"
+      ],
       "description": "Digital adaptation of the traditional Carrom board game, featuring offline play with friends and global multiplayer.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Digital adaptation of the traditional Carrom board game.",
@@ -624,12 +872,17 @@
       }
     },
     {
+      "id": "snadder",
       "company_name": "Bhoos",
       "game_title": "Snadder",
       "publisher": "Bhoos",
       "release_date": "2023",
-      "platforms": ["Mobile"],
-      "genres": ["Casual"],
+      "platforms": [
+        "Mobile"
+      ],
+      "genres": [
+        "Casual"
+      ],
       "description": "A casual game developed by Bhoos, venturing beyond their typical card game portfolio.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Not specified in research material.",
@@ -638,12 +891,18 @@
       "links": {}
     },
     {
+      "id": "jut-patti",
       "company_name": "Bhoos",
       "game_title": "Jut Patti",
       "publisher": "Bhoos",
       "release_date": "N/A",
-      "platforms": ["Mobile"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A traditional Nepali card game focused on card pairs, designed to be easy and time-efficient.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Traditional Nepali card game focused on card pairs.",
@@ -652,12 +911,18 @@
       "links": {}
     },
     {
+      "id": "stacks",
       "company_name": "Bhoos",
       "game_title": "Stacks",
       "publisher": "Bhoos",
       "release_date": "N/A",
-      "platforms": ["Mobile"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A traditional Nepali card game also known as 'Thichne Game', characterized by straightforward gameplay.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Traditional Nepali card game also known as 'Thichne Game'.",
@@ -666,12 +931,19 @@
       "links": {}
     },
     {
+      "id": "callbreak-com-card-game",
       "company_name": "Teslatech",
       "game_title": "Callbreak.com - Card game",
       "publisher": "Teslatech",
       "release_date": "Nov 2014",
-      "platforms": ["Mobile (Android)", "PC (Windows)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "PC (Windows)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A popular card game in South Asia, including Nepal (also known as Lakadi), featuring multiplayer, private tables, and offline play with AI.",
       "downloads_rating": "100M+ downloads, 4.2 stars",
       "key_nepali_content_theme": "Popular card game in South Asia, including Nepal (also known as Lakadi).",
@@ -682,12 +954,19 @@
       }
     },
     {
+      "id": "ludo-life-multiplayer-raja",
       "company_name": "Teslatech",
       "game_title": "Ludo Life: Multiplayer Raja",
       "publisher": "Teslatech",
       "release_date": "Oct 2022",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)"],
-      "genres": ["Board Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)"
+      ],
+      "genres": [
+        "Board Game",
+        "Casual"
+      ],
       "description": "A multiplayer strategic and competitive Ludo board game with ad-free experience and various play modes.",
       "downloads_rating": "1M+ downloads, 4.1 stars",
       "key_nepali_content_theme": "Multiplayer strategic and competitive Ludo board game.",
@@ -698,12 +977,18 @@
       }
     },
     {
+      "id": "shabda-paheli-nepali",
       "company_name": "Teslatech",
       "game_title": "Shabda Paheli - नेपाली",
       "publisher": "Teslatech",
       "release_date": "Nov 2020",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Word Game", "Puzzle"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Word Game",
+        "Puzzle"
+      ],
       "description": "A Nepali word puzzle game focusing on Nepali language content.",
       "downloads_rating": "1K+ downloads",
       "key_nepali_content_theme": "Nepali word puzzle game.",
@@ -714,12 +999,18 @@
       }
     },
     {
+      "id": "rummy-life-card-game",
       "company_name": "Teslatech",
       "game_title": "Rummy Life - Card Game",
       "publisher": "Teslatech",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "An Indian Rummy variant, popular in the South-Asian region including Nepal, offering an ad-free and clean design.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Indian Rummy variant, popular in South-Asian region including Nepal.",
@@ -730,12 +1021,18 @@
       }
     },
     {
+      "id": "callbreak-com-offline-tash",
       "company_name": "Teslatech",
       "game_title": "Callbreak.com: Offline Tash",
       "publisher": "Teslatech",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Card Game", "Casual"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Card Game",
+        "Casual"
+      ],
       "description": "A lite version of Callbreak, popular in India and Nepal, optimized for low storage devices.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Lite version of Callbreak, popular in India and Nepal.",
@@ -746,12 +1043,18 @@
       }
     },
     {
+      "id": "kauda-traditional-game",
       "company_name": "Burja Studios",
       "game_title": "Kauda - Traditional Game",
       "publisher": "Burja Studios",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Casual", "Gambling Simulation"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Casual",
+        "Gambling Simulation"
+      ],
       "description": "A simulation of the traditional gambling game played in Nepal with Cowry shells, using virtual currency.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Traditional gambling game played in Nepal with Cowry shells.",
@@ -762,12 +1065,18 @@
       }
     },
     {
+      "id": "jhandi-munda",
       "company_name": "Burja Studios",
       "game_title": "Jhandi Munda",
       "publisher": "Burja Studios",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Board Game", "Gambling Simulation"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Board Game",
+        "Gambling Simulation"
+      ],
       "description": "A digital adaptation of the traditional betting game popular in India and Nepal (also known as Langur Burja), played with six-sided dice.",
       "downloads_rating": "N/A",
       "key_nepali_content_theme": "Traditional betting gambling board game popular in India and Nepal (known as Langur Burja).",
@@ -778,12 +1087,18 @@
       }
     },
     {
+      "id": "langur-burja",
       "company_name": "Burja Studios",
       "game_title": "Langur Burja",
       "publisher": "Burja Studios",
       "release_date": "N/A",
-      "platforms": ["Mobile (Android)"],
-      "genres": ["Board Game", "Gambling Simulation"],
+      "platforms": [
+        "Mobile (Android)"
+      ],
+      "genres": [
+        "Board Game",
+        "Gambling Simulation"
+      ],
       "description": "A digital version of the traditional Nepali game played during festivals like Dashain and Tihar, using virtual coins.",
       "downloads_rating": "100K+ downloads",
       "key_nepali_content_theme": "Traditional Nepali game played during festivals like Dashain and Tihar (also known as Jhanda Burja and Khor Khore).",
@@ -798,8 +1113,17 @@
       "developer": "Ubisoft Montreal (main), Ubisoft Toronto, Ubisoft Shanghai, Ubisoft Kiev",
       "publisher": "Ubisoft",
       "release_date": "Nov 18, 2014 (NA)",
-      "platforms": ["PC", "PlayStation 4", "PlayStation 3", "Xbox One", "Xbox 360"],
-      "genres": ["First-Person Shooter", "Action-Adventure"],
+      "platforms": [
+        "PC",
+        "PlayStation 4",
+        "PlayStation 3",
+        "Xbox One",
+        "Xbox 360"
+      ],
+      "genres": [
+        "First-Person Shooter",
+        "Action-Adventure"
+      ],
       "description": "An open-world action-adventure game set in the fictional Himalayan country of Kyrat, heavily inspired by Nepal and its civil war. Players navigate diverse environments and explore a mystical dreamland called Shangri-La.",
       "specific_nepali_content_setting": "Set in the fictional Himalayan country of Kyrat, heavily inspired by the Nepalese Civil War. Features diverse environments (forests, rivers, mountains) and a mystical dreamland (Shangri-La).",
       "notes": "Protagonist Ajay Ghale is Kyrati-American; story involves civil war.",
@@ -814,8 +1138,15 @@
       "developer": "Naughty Dog",
       "publisher": "Sony Computer Entertainment",
       "release_date": "Oct 2009",
-      "platforms": ["PlayStation 3", "PlayStation 4 (Nathan Drake Collection)"],
-      "genres": ["Action-Adventure", "Third-person shooter", "Platform"],
+      "platforms": [
+        "PlayStation 3",
+        "PlayStation 4 (Nathan Drake Collection)"
+      ],
+      "genres": [
+        "Action-Adventure",
+        "Third-person shooter",
+        "Platform"
+      ],
       "description": "Nathan Drake travels through a war-torn Nepal in search of a path to the legendary Shambhala. Features levels set in a besieged Nepalese city and a remote mountain village in the Himalayas.",
       "specific_nepali_content_setting": "Nathan Drake travels through a war-torn Nepal in search of a path to the legendary Shambhala. Features levels set in a besieged Nepalese city and a remote mountain village in the Himalayas.",
       "notes": "Drake climbs a hotel in Nepal; story involves a civil war.",
@@ -830,8 +1161,20 @@
       "developer": "Crystal Dynamics (main), Nixxes Software, Buzz Monkey Software, Human Soft, Fathammer, Sixela Productions (ports)",
       "publisher": "Eidos Interactive, Square Enix Europe (PS3)",
       "release_date": "Apr 2006 (main)",
-      "platforms": ["PlayStation 2", "Windows", "Xbox", "Xbox 360", "PSP", "GBA", "DS", "Mobile", "PlayStation 3"],
-      "genres": ["Action-Adventure"],
+      "platforms": [
+        "PlayStation 2",
+        "Windows",
+        "Xbox",
+        "Xbox 360",
+        "PSP",
+        "GBA",
+        "DS",
+        "Mobile",
+        "PlayStation 3"
+      ],
+      "genres": [
+        "Action-Adventure"
+      ],
       "description": "Lara Croft’s globe-trotting adventure that includes a chapter set in Nepal’s Himalayas. In the climax of the game, Lara returns to a Nepalese mountain monastery to recover an artifact tied to her past.",
       "specific_nepali_content_setting": "Features a significant level set in Nepal, including a crashed plane wreckage, ice caves, and a monastery.",
       "notes": "Lara Croft searches for the Ghalali Key in Nepal.",
@@ -846,8 +1189,15 @@
       "developer": "Square Enix",
       "publisher": "Square Enix",
       "release_date": "2015",
-      "platforms": ["Mobile (Android)", "Mobile (iOS)", "Windows Phone"],
-      "genres": ["Endless Runner", "Action"],
+      "platforms": [
+        "Mobile (Android)",
+        "Mobile (iOS)",
+        "Windows Phone"
+      ],
+      "genres": [
+        "Endless Runner",
+        "Action"
+      ],
       "description": "A mobile endless-runner spin-off of Tomb Raider. One of its three chapters, “Mountain Pass,” is set in the Himalayas (Thorung Pass, Nepal), featuring snowy terrain and Nepalese theme as Lara runs, shoots, and rides vehicles through the obstacles.",
       "specific_nepali_content_setting": "One of its three chapters, “Mountain Pass,” is set in the Himalayas (Thorung Pass, Nepal), featuring snowy terrain and Nepalese theme.",
       "notes": "Thematic or visual connection to mountainous regions often associated with Nepal.",
@@ -862,8 +1212,15 @@
       "developer": "Blizzard Entertainment",
       "publisher": "Blizzard Entertainment",
       "release_date": "May 2016",
-      "platforms": ["PC", "PlayStation 4", "Xbox One"],
-      "genres": ["First-person shooter", "Hero shooter"],
+      "platforms": [
+        "PC",
+        "PlayStation 4",
+        "Xbox One"
+      ],
+      "genres": [
+        "First-person shooter",
+        "Hero shooter"
+      ],
       "description": "A team hero shooter that includes the multiplayer map **‘Nepal’** – a snowy monastery setting in the Himalayas. In this control map, players battle around a sacred temple village in Nepal, reflecting the game’s diverse global locales.",
       "specific_nepali_content_setting": "Features a 'Control map' named Nepal, with areas like Mountain Village, Shrine, and Sanctum. Lore ties to a monastery in the Himalayas, home of Shambali omnics, and hero Zenyatta.",
       "notes": "Nepal map is symmetrical and themed; music and snowy mountains contribute to the atmosphere.",
@@ -874,12 +1231,22 @@
       }
     },
     {
-      "game_title": "Overwatch 2",
+      "id": "overwatch-2",
       "developer": "Blizzard Entertainment",
       "publisher": "Blizzard Entertainment",
       "release_date": "Oct 2022",
-      "platforms": ["PC", "PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X/S", "Nintendo Switch"],
-      "genres": ["First-person shooter", "Hero shooter"],
+      "platforms": [
+        "PC",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X/S",
+        "Nintendo Switch"
+      ],
+      "genres": [
+        "First-person shooter",
+        "Hero shooter"
+      ],
       "description": "The free-to-play sequel to Overwatch, it retains all original maps including the Nepal map. Players can still fight for control of the Nepal sanctum in Overwatch 2’s updated 5v5 battles, enjoying the same Himalayan monastery backdrop within the new game.",
       "specific_nepali_content_setting": "Continues to feature the Nepal map and its associated lore from Overwatch 1.",
       "notes": "Sequel to Overwatch.",
@@ -894,8 +1261,14 @@
       "developer": "Treyarch",
       "publisher": "Activision",
       "release_date": "2018",
-      "platforms": ["PC", "PS4", "Xbox One"],
-      "genres": ["First-person shooter"],
+      "platforms": [
+        "PC",
+        "PS4",
+        "Xbox One"
+      ],
+      "genres": [
+        "First-person shooter"
+      ],
       "description": "A multiplayer-focused COD installment. Notably, one of its DLC maps “Elevation” is set in a remote village in Nepal, where players engage in firefights through hillside Nepalese streets.",
       "specific_nepali_content_setting": "One of its DLC maps “Elevation” is set in a remote village in Nepal, featuring hillside Nepalese streets.",
       "notes": "Only the multiplayer map features Nepal; Zombies mode and Blackout do not.",
@@ -910,8 +1283,15 @@
       "developer": "Artificial Mind & Movement",
       "publisher": "LucasArts",
       "release_date": "Jun 2009",
-      "platforms": ["Wii", "PlayStation 2", "PlayStation Portable", "Nintendo DS"],
-      "genres": ["Action-adventure"],
+      "platforms": [
+        "Wii",
+        "PlayStation 2",
+        "PlayStation Portable",
+        "Nintendo DS"
+      ],
+      "genres": [
+        "Action-adventure"
+      ],
       "description": "An Indy adventure game set in 1939 that spans the globe. One chapter takes Indy to Nepal, where he must battle Nazis on his quest for the biblical Staff of Moses.",
       "specific_nepali_content_setting": "Features a level explicitly set in Nepal, involving exploration of caves and combat encounters.",
       "notes": "The Nepal segment echoes the film *Raiders*’ Nepal bar scene in spirit.",
@@ -926,8 +1306,21 @@
       "developer": "Traveller's Tales",
       "publisher": "LucasArts",
       "release_date": "Jun 2008",
-      "platforms": ["PC", "PlayStation 2", "PlayStation 3", "PlayStation Portable", "Wii", "Xbox 360", "Nintendo DS"],
-      "genres": ["Platform", "Puzzle", "Adventure", "Action"],
+      "platforms": [
+        "PC",
+        "PlayStation 2",
+        "PlayStation 3",
+        "PlayStation Portable",
+        "Wii",
+        "Xbox 360",
+        "Nintendo DS"
+      ],
+      "genres": [
+        "Platform",
+        "Puzzle",
+        "Adventure",
+        "Action"
+      ],
       "description": "A family-friendly LEGO retelling of the first three Indiana Jones movies. It features the Nepal sequence from Raiders of the Lost Ark in blocky form – players as Lego Indy fight through Marion’s bar in Nepal and explore a snowy mountain dig site.",
       "specific_nepali_content_setting": "Includes a level 'Into the Mountains' set in Nepal, featuring Marion's tavern, a Nepalese village, and an icy canyon. Features 'Sherpa Brawler' enemy/character and 'Nepalese Altar' artifact.",
       "notes": "Reinterprets the first three Indiana Jones films in Lego style.",
@@ -942,8 +1335,17 @@
       "developer": "Traveller's Tales",
       "publisher": "LucasArts",
       "release_date": "Nov 2009",
-      "platforms": ["PC", "PlayStation 3", "PlayStation Portable", "Wii", "Xbox 360", "Nintendo DS"],
-      "genres": ["Action-adventure"],
+      "platforms": [
+        "PC",
+        "PlayStation 3",
+        "PlayStation Portable",
+        "Wii",
+        "Xbox 360",
+        "Nintendo DS"
+      ],
+      "genres": [
+        "Action-adventure"
+      ],
       "description": "The second LEGO Indy game covers all four movies. It revisits Nepal in the Raiders of the Lost Ark chapters and adds new levels, letting players experience the Himalayas and Marion’s Nepal bar in a humorous Lego style once again, alongside scenes from Temple of Doom and Crystal Skull.",
       "specific_nepali_content_setting": "Features the 'Sherpa Brawler' character, indicating continued use of Nepali-inspired elements; revisits Nepal in Raiders of the Lost Ark chapters.",
       "notes": "Sequel to 'The Original Adventures', covers 'Kingdom of the Crystal Skull' and other films.",
@@ -958,8 +1360,12 @@
       "developer": "Factor 5",
       "publisher": "JVC Musical Industries",
       "release_date": "Oct 1994",
-      "platforms": ["Super Nintendo (SNES)"],
-      "genres": ["Action-platformer"],
+      "platforms": [
+        "Super Nintendo (SNES)"
+      ],
+      "genres": [
+        "Action-platformer"
+      ],
       "description": "A 16-bit adaptation of the original Indy film trilogy. It includes levels based on *Raiders of the Lost Ark*, such as the bar fight in Marion’s Nepal tavern. Players run, jump, and whip through Nepal among other iconic locales from the movies.",
       "specific_nepali_content_setting": "Features a 'Nepal Himalayan Mountains' level and Marion's Nepal tavern.",
       "notes": "Video game adaptation of the first three Indiana Jones films.",
@@ -973,8 +1379,15 @@
       "developer": "Red Tribe",
       "publisher": "Brash Entertainment",
       "release_date": "2008",
-      "platforms": ["Xbox 360", "PlayStation 2", "Wii"],
-      "genres": ["Action", "Beat 'em up"],
+      "platforms": [
+        "Xbox 360",
+        "PlayStation 2",
+        "Wii"
+      ],
+      "genres": [
+        "Action",
+        "Beat 'em up"
+      ],
       "description": "A game based on the film *Jumper*. It follows the teleporter Griffin and features a mission set in Nepal. Griffin travels to a hidden monastery in Nepal to battle the Paladins, making use of his teleportation abilities in the Himalayan setting.",
       "specific_nepali_content_setting": "Protagonist Griffin travels to and fights in Nepal as part of his quest against the Paladins, in a hidden monastery.",
       "notes": "Extension of the movie 'Jumper', tells the backstory of Griffin.",
@@ -988,8 +1401,16 @@
       "developer": "Eidetic",
       "publisher": "989 Studios (Sony)",
       "release_date": "1999",
-      "platforms": ["PlayStation", "PlayStation 3 (PSN)", "PlayStation Vita (PSN)", "PlayStation Portable (PSN)"],
-      "genres": ["Third-person shooter", "Stealth"],
+      "platforms": [
+        "PlayStation",
+        "PlayStation 3 (PSN)",
+        "PlayStation Vita (PSN)",
+        "PlayStation Portable (PSN)"
+      ],
+      "genres": [
+        "Third-person shooter",
+        "Stealth"
+      ],
       "description": "A stealth-action thriller in which agency operatives investigate outbreaks of a deadly virus. Early in the storyline, Gabe Logan is sent to a viral outbreak site in Nepal, where a village in the Himalayas is decimated by the Syphon Filter virus.",
       "specific_nepali_content_setting": "A 'first bacterial attack' is located in Nepal, where a village in the Himalayas is decimated by the Syphon Filter virus.",
       "notes": "Protagonist Gabe Logan investigates biological outbreaks.",
@@ -1003,8 +1424,17 @@
       "developer": "Next Level Games",
       "publisher": "Activision",
       "release_date": "2007",
-      "platforms": ["PlayStation 2", "PlayStation Portable", "Wii", "Xbox 360", "PC", "Nintendo DS"],
-      "genres": ["Action beat 'em up"],
+      "platforms": [
+        "PlayStation 2",
+        "PlayStation Portable",
+        "Wii",
+        "Xbox 360",
+        "PC",
+        "Nintendo DS"
+      ],
+      "genres": [
+        "Action beat 'em up"
+      ],
       "description": "A light-hearted Spider-Man brawler where Spidey teams up with famous Marvel villains. The final world of the game is set in Nepal, where Spider-Man travels to a hidden temple in the Himalayas to fight Mysterio. The Nepal levels feature snowcapped village scenery.",
       "specific_nepali_content_setting": "The final world of the game is set in Nepal, featuring a hidden temple in the Himalayas and snowcapped village scenery.",
       "notes": "Reinterprets Spider-Man film moments with a humorous twist.",
@@ -1018,8 +1448,12 @@
       "developer": "Mitchell Corporation",
       "publisher": "Rising Star Games",
       "release_date": "2010",
-      "platforms": ["Nintendo DS"],
-      "genres": ["Puzzle action"],
+      "platforms": [
+        "Nintendo DS"
+      ],
+      "genres": [
+        "Puzzle action"
+      ],
       "description": "A modern entry in the **Pang/Buster Bros.** series. Players pop bouncing bubbles across various countries. Includes a stage in Nepal (Kathmandu), consistent with Pang’s world-tour theme – you’ll burst balloons against a Himalayan backdrop in this level.",
       "specific_nepali_content_setting": "Includes a stage in Nepal (Kathmandu), consistent with Pang’s world-tour theme – set against a Himalayan backdrop.",
       "notes": "The last official game in the Pang series.",
@@ -1033,8 +1467,13 @@
       "developer": "Mitchell Corporation",
       "publisher": "Capcom",
       "release_date": "1990 (Arcade), 1992 (SNES)",
-      "platforms": ["Arcade", "Super Nintendo (SNES)"],
-      "genres": ["Puzzle action"],
+      "platforms": [
+        "Arcade",
+        "Super Nintendo (SNES)"
+      ],
+      "genres": [
+        "Puzzle action"
+      ],
       "description": "Classic bubble-popping arcade game where the Tour Mode visits different countries. The **Nepal** stage is one of the later levels – set in the Himalayas – where players have to clear bouncing bubbles in front of a pixelated view of the Nepali mountains.",
       "specific_nepali_content_setting": "Features a level explicitly named 'Nepal' within its Arcade mode, set in the Himalayas with a view of Nepali mountains.",
       "notes": "Second game in the Pang series.",
@@ -1049,8 +1488,17 @@
       "developer": "Midway",
       "publisher": "Midway",
       "release_date": "1997",
-      "platforms": ["Arcade", "PlayStation", "Sega Saturn", "Nintendo 64", "PC"],
-      "genres": ["Action", "Arcade"],
+      "platforms": [
+        "Arcade",
+        "PlayStation",
+        "Sega Saturn",
+        "Nintendo 64",
+        "PC"
+      ],
+      "genres": [
+        "Action",
+        "Arcade"
+      ],
       "description": "A city-smashing arcade game where giant monsters destroy famous cities around the globe. **Kathmandu, Nepal** is one of the cities featured on the world tour (the monsters can climb and punch down Nepalese buildings on that level).",
       "specific_nepali_content_setting": "Features Kathmandu, Nepal, as one of the destructible cities on the world tour.",
       "notes": "Classic arcade game featuring global destruction.",
@@ -1064,8 +1512,13 @@
       "developer": "EA Canada",
       "publisher": "Electronic Arts",
       "release_date": "1997",
-      "platforms": ["PC", "PlayStation"],
-      "genres": ["Racing"],
+      "platforms": [
+        "PC",
+        "PlayStation"
+      ],
+      "genres": [
+        "Racing"
+      ],
       "description": "This early NFS title features several international tracks. One of the most famous is **“Mystic Peaks,”** a snowy high-speed circuit set in Nepal. Players race sports cars through Himalayan mountain roads, including views of peaks like Everest in the backdrop.",
       "specific_nepali_content_setting": "Features a track called 'Mystic Peaks' set in Nepal, with Himalayan mountain roads and views of peaks like Everest.",
       "notes": "One of the iconic tracks from the early Need for Speed series.",
@@ -1080,8 +1533,18 @@
       "developer": "Codemasters Cheshire",
       "publisher": "Codemasters (EA)",
       "release_date": "2020",
-      "platforms": ["PC", "PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X/S", "Google Stadia"],
-      "genres": ["Racing", "Off-road"],
+      "platforms": [
+        "PC",
+        "PlayStation 4",
+        "PlayStation 5",
+        "Xbox One",
+        "Xbox Series X/S",
+        "Google Stadia"
+      ],
+      "genres": [
+        "Racing",
+        "Off-road"
+      ],
       "description": "An off-road arcade racer that takes players to extreme tracks worldwide. **Nepal** is one of the key locations – Dirt 5 includes multiple Nepal tracks (e.g., Everest Overlook, Namche Bazaar) with icy roads and Himalayan vistas. Dynamic weather like snow blizzards add to the Nepal racing challenge.",
       "specific_nepali_content_setting": "Includes multiple Nepal tracks (e.g. Everest Overlook, Namche Bazaar) with icy roads and Himalayan vistas. Features dynamic weather like snow blizzards.",
       "notes": "Known for its dynamic weather system and diverse global locations.",
@@ -1096,8 +1559,19 @@
       "developer": "Mega Enterprise / Noise Factory",
       "publisher": "SNK Playmore",
       "release_date": "2002",
-      "platforms": ["Arcade", "Neo Geo", "PlayStation 2", "Xbox", "PC", "Nintendo Switch (ACA NeoGeo)", "PlayStation 4 (ACA NeoGeo)", "Xbox One (ACA NeoGeo)"],
-      "genres": ["Run-and-gun shooter"],
+      "platforms": [
+        "Arcade",
+        "Neo Geo",
+        "PlayStation 2",
+        "Xbox",
+        "PC",
+        "Nintendo Switch (ACA NeoGeo)",
+        "PlayStation 4 (ACA NeoGeo)",
+        "Xbox One (ACA NeoGeo)"
+      ],
+      "genres": [
+        "Run-and-gun shooter"
+      ],
       "description": "The fourth installment of the Metal Slug series. Mission 3, titled **“Snowy Road,”** takes place in the mountains of Nepal. The players fight through a rebel base in a snowy Nepali mountain region, bringing the franchise’s signature 2D shooting action to the Himalayas.",
       "specific_nepali_content_setting": "Mission 3, titled 'Snowy Road,' takes place in the mountains of Nepal, with players fighting through a rebel base in a snowy Nepali mountain region.",
       "notes": "Classic run-and-gun action with a specific Nepal-themed level.",
@@ -1112,8 +1586,14 @@
       "developer": "Psygnosis",
       "publisher": "Psygnosis",
       "release_date": "1996",
-      "platforms": ["PlayStation", "Sega Saturn", "PC"],
-      "genres": ["Futuristic racing"],
+      "platforms": [
+        "PlayStation",
+        "Sega Saturn",
+        "PC"
+      ],
+      "genres": [
+        "Futuristic racing"
+      ],
       "description": "A high-speed anti-gravity racing game. It features a track called **“Sagarmatha”** set in Nepal’s Himalayan highlands. In this course – named after Mt. Everest (Sagarmatha) – players pilot hovercraft racers around snow-laden Nepali mountain passes in the year 2097.",
       "specific_nepali_content_setting": "Features a track called 'Sagarmatha' set in Nepal’s Himalayan highlands, named after Mt. Everest.",
       "notes": "Iconic track in the futuristic racing genre.",
@@ -1128,8 +1608,15 @@
       "developer": "Lucasfilm Games",
       "publisher": "Lucasfilm Games",
       "release_date": "1988",
-      "platforms": ["Commodore 64", "MS-DOS", "Amiga", "Atari ST"],
-      "genres": ["Graphic adventure"],
+      "platforms": [
+        "Commodore 64",
+        "MS-DOS",
+        "Amiga",
+        "Atari ST"
+      ],
+      "genres": [
+        "Graphic adventure"
+      ],
       "description": "A comedic point-and-click adventure where tabloid journalist Zak McKracken travels the world to stop aliens. One stop is Kathmandu, Nepal, where Zak seeks wisdom from a guru in the Himalayas. Solving puzzles in Nepal is a key step in thwarting the alien plot.",
       "specific_nepali_content_setting": "Features Kathmandu, Nepal, where the protagonist seeks wisdom from a guru in the Himalayas as a key plot point.",
       "notes": "Classic Lucasfilm Games adventure title.",
