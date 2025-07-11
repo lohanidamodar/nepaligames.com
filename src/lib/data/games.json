@@ -40,7 +40,9 @@
       "key_nepali_content_theme": "Realistic Nepali setting, major player in traditional attire, travels through durbar squares, chautaris, villages of vintage Nepal; NPCs exchange greetings in local dialects.",
       "notes": "Solo developer project.",
       "category": "made by nepali individual, content about nepal",
-      "links": {}
+      "links": {
+        "itch.io": "https://ashimshakya.itch.io/didi"
+      }
     },
     {
       "id": "flight",
@@ -60,7 +62,9 @@
       "key_nepali_content_theme": "Meditative flying adventure in beautiful valleys and mountains of Nepal, specifically Kathmandu; transform between monk and raven.",
       "notes": "Features dynamic time of day and weather; solo developer project.",
       "category": "made by nepali individual, content about nepal",
-      "links": {}
+      "links": {
+        "itch.io": "https://ashimshakya.itch.io/flight"
+      }
     },
     {
       "id": "gopu",
@@ -78,7 +82,9 @@
       "key_nepali_content_theme": "Open-world adventure game by a solo Nepali artist.",
       "notes": "Continuously updated for funding members.",
       "category": "made by nepali individual",
-      "links": {}
+      "links": {
+        "itch.io": "https://ashimshakya.itch.io/gopu"
+      }
     },
     {
       "id": "stupid-joe",
