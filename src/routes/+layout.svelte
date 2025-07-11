@@ -8,7 +8,7 @@
 
 <div class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50">
 	<!-- Header -->
-	<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-lg border-b border-white/20">
+	<header class="sticky top-0 z-50 bg-white/95 shadow-lg border-b border-gray-200 will-change-transform">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<div class="flex justify-between items-center py-4">
 				<div class="flex items-center space-x-4">
@@ -24,28 +24,28 @@
 				<nav class="hidden md:flex space-x-1">
 					<a
 						href="/"
-						class="group px-4 py-2 text-gray-700 hover:text-nepal-red font-medium rounded-lg hover:bg-nepal-red/10 transition-all duration-300"
+						class="group px-4 py-2 text-gray-700 hover:text-nepal-red font-medium rounded-lg hover:bg-nepal-red/10 transition-colors duration-300"
 					>
 						<span class="flex items-center gap-2">
-							<span class="group-hover:scale-110 transition-transform duration-300">🏠</span>
+							<span class="group-hover:scale-110 transition-transform duration-300 will-change-transform">🏠</span>
 							Home
 						</span>
 					</a>
 					<a
 						href="/made-in-nepal"
-						class="group px-4 py-2 text-gray-700 hover:text-nepal-red font-medium rounded-lg hover:bg-nepal-red/10 transition-all duration-300"
+						class="group px-4 py-2 text-gray-700 hover:text-nepal-red font-medium rounded-lg hover:bg-nepal-red/10 transition-colors duration-300"
 					>
 						<span class="flex items-center gap-2">
-							<span class="group-hover:scale-110 transition-transform duration-300">🇳🇵</span>
+							<span class="group-hover:scale-110 transition-transform duration-300 will-change-transform">🇳🇵</span>
 							Made in Nepal
 						</span>
 					</a>
 					<a
 						href="/about-nepal"
-						class="group px-4 py-2 text-gray-700 hover:text-nepal-blue font-medium rounded-lg hover:bg-nepal-blue/10 transition-all duration-300"
+						class="group px-4 py-2 text-gray-700 hover:text-nepal-blue font-medium rounded-lg hover:bg-nepal-blue/10 transition-colors duration-300"
 					>
 						<span class="flex items-center gap-2">
-							<span class="group-hover:scale-110 transition-transform duration-300">🏔️</span>
+							<span class="group-hover:scale-110 transition-transform duration-300 will-change-transform">🏔️</span>
 							About Nepal
 						</span>
 					</a>
@@ -108,7 +108,7 @@
 						href="https://github.com/lohanidamodar/nepaligames.com"
 						target="_blank"
 						rel="noopener noreferrer"
-						class="group bg-white/10 backdrop-blur-sm p-3 rounded-full hover:bg-white/20 transition-all duration-300 transform hover:scale-110"
+						class="group bg-white/10 p-3 rounded-full hover:bg-white/20 transition-colors duration-300 transform hover:scale-110 will-change-transform"
 					>
 						<svg
 							class="w-6 h-6 text-white group-hover:text-yellow-300 transition-colors duration-300"

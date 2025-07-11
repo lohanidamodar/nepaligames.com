@@ -15,7 +15,7 @@
 </script>
 
 <div
-	class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:scale-[1.02] border border-gray-100 hover:border-nepal-red/20"
+	class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-500 transform hover:scale-[1.02] border border-gray-100 hover:border-nepal-red/20 will-change-transform"
 >
 	<!-- Game Image Placeholder -->
 	<div
@@ -29,9 +29,9 @@
 		<div class="absolute bottom-5 left-5 w-12 h-12 bg-purple-300/30 rounded-full"></div>
 
 		<div class="relative z-10 text-center">
-			<div class="text-6xl mb-2 group-hover:scale-110 transition-transform duration-500">🎮</div>
+			<div class="text-6xl mb-2 group-hover:scale-110 transition-transform duration-500 will-change-transform">🎮</div>
 			<div
-				class="text-sm text-gray-600 font-medium bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full"
+				class="text-sm text-gray-600 font-medium bg-white/80 px-3 py-1 rounded-full"
 			>
 				Image Coming Soon
 			</div>
@@ -42,7 +42,7 @@
 			<span
 				class="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold rounded-full shadow-lg {categoryColors[
 					game.category
-				]} backdrop-blur-sm"
+				]}"
 			>
 				{#if game.category === 'made-in-nepal'}
 					<span>🇳🇵</span>
@@ -56,7 +56,7 @@
 		<!-- Release Date Badge -->
 		<div class="absolute top-4 right-4">
 			<span
-				class="bg-white/90 backdrop-blur-sm text-gray-700 text-xs font-semibold px-2 py-1 rounded-full shadow-lg"
+				class="bg-white/90 text-gray-700 text-xs font-semibold px-2 py-1 rounded-full shadow-lg"
 			>
 				{game.releaseDate}
 			</span>
@@ -125,7 +125,7 @@
 				href={game.website}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="group/btn flex-1 bg-gradient-to-r from-nepal-red to-red-600 text-white text-center py-3 px-4 rounded-xl text-sm font-bold hover:from-red-600 hover:to-red-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+				class="group/btn flex-1 bg-gradient-to-r from-nepal-red to-red-600 text-white text-center py-3 px-4 rounded-xl text-sm font-bold hover:from-red-600 hover:to-red-700 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
 			>
 				<span class="flex items-center justify-center gap-2">
 					<span class="group-hover/btn:rotate-12 transition-transform duration-300">🌐</span>
@@ -137,7 +137,7 @@
 					href={game.steamUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="group/steam bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-4 rounded-xl text-sm font-bold hover:from-blue-700 hover:to-blue-800 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+					class="group/steam bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-4 rounded-xl text-sm font-bold hover:from-blue-700 hover:to-blue-800 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
 				>
 					<span class="flex items-center gap-1">
 						<span class="group-hover/steam:scale-110 transition-transform duration-300">⚙️</span>

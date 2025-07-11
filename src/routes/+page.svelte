@@ -31,7 +31,7 @@
 
 	<div class="relative z-10">
 		<div class="flex justify-center mb-6">
-			<div class="bg-white/10 backdrop-blur-sm rounded-full p-4">
+			<div class="bg-white/20 rounded-full p-4 will-change-transform">
 				<div class="text-6xl">🏔️</div>
 			</div>
 		</div>
@@ -50,7 +50,7 @@
 		<!-- Quick Stats -->
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
 			<div
-				class="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+				class="bg-white/20 p-8 rounded-xl border border-white/30 hover:bg-white/30 transition-colors duration-300 transform hover:scale-105 will-change-transform"
 			>
 				<div class="flex items-center justify-center mb-4">
 					<div class="bg-nepal-red/20 p-3 rounded-full">
@@ -64,7 +64,7 @@
 			</div>
 
 			<div
-				class="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+				class="bg-white/20 p-8 rounded-xl border border-white/30 hover:bg-white/30 transition-colors duration-300 transform hover:scale-105 will-change-transform"
 			>
 				<div class="flex items-center justify-center mb-4">
 					<div class="bg-nepal-blue/20 p-3 rounded-full">
@@ -78,7 +78,7 @@
 			</div>
 
 			<div
-				class="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+				class="bg-white/20 p-8 rounded-xl border border-white/30 hover:bg-white/30 transition-colors duration-300 transform hover:scale-105 will-change-transform"
 			>
 				<div class="flex items-center justify-center mb-4">
 					<div class="bg-green-600/20 p-3 rounded-full">
@@ -102,7 +102,7 @@
 	<!-- Filter Buttons -->
 	<div class="flex flex-wrap justify-center gap-4 mb-12">
 		<button
-			class="group px-8 py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white rounded-full font-medium hover:from-gray-700 hover:to-gray-800 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+			class="group px-8 py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white rounded-full font-medium hover:from-gray-700 hover:to-gray-800 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
 		>
 			<span class="flex items-center gap-2">
 				<span class="text-lg">🎮</span>
@@ -110,7 +110,7 @@
 			</span>
 		</button>
 		<button
-			class="group px-8 py-3 bg-gradient-to-r from-nepal-red to-red-600 text-white rounded-full font-medium hover:from-red-600 hover:to-red-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+			class="group px-8 py-3 bg-gradient-to-r from-nepal-red to-red-600 text-white rounded-full font-medium hover:from-red-600 hover:to-red-700 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
 		>
 			<span class="flex items-center gap-2">
 				<span class="text-lg">🇳🇵</span>
@@ -118,7 +118,7 @@
 			</span>
 		</button>
 		<button
-			class="group px-8 py-3 bg-gradient-to-r from-nepal-blue to-blue-600 text-white rounded-full font-medium hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+			class="group px-8 py-3 bg-gradient-to-r from-nepal-blue to-blue-600 text-white rounded-full font-medium hover:from-blue-600 hover:to-blue-700 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
 		>
 			<span class="flex items-center gap-2">
 				<span class="text-lg">🏔️</span>
@@ -148,7 +148,7 @@
 
 	<div class="relative z-10 text-center max-w-4xl mx-auto">
 		<div class="flex justify-center mb-6">
-			<div class="bg-white/10 backdrop-blur-sm rounded-full p-4">
+			<div class="bg-white/20 rounded-full p-4 will-change-transform">
 				<div class="text-4xl">💎</div>
 			</div>
 		</div>
@@ -167,7 +167,7 @@
 			href="https://github.com/lohanidamodar/nepaligames.com"
 			target="_blank"
 			rel="noopener noreferrer"
-			class="group inline-flex items-center gap-3 bg-white text-nepal-red font-bold py-4 px-8 rounded-xl hover:bg-yellow-50 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl"
+			class="group inline-flex items-center gap-3 bg-white text-nepal-red font-bold py-4 px-8 rounded-xl hover:bg-yellow-50 transition-colors duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl will-change-transform"
 		>
 			<span class="text-2xl group-hover:rotate-12 transition-transform duration-300">🚀</span>
 			<span class="text-lg">Contribute on GitHub</span>
