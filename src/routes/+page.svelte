@@ -2,10 +2,11 @@
 	import GameCard from '$lib/components/GameCard.svelte';
 	import type { PageData } from './$types';
 	import { onMount } from 'svelte';
+	import type { Game } from '$lib/types';
 
 	export let data: PageData;
 
-	let featuredGames = [];
+	let featuredGames: Game[] = [];
 	let loading = true;
 
 	async function fetchFeaturedGames() {
@@ -71,7 +72,7 @@
 					</div>
 				</div>
 				<div class="text-4xl font-bold text-yellow-300 mb-3">
-					{data.games.filter((g) => g.category === 'made-in-nepal').length}
+					{data.games.filter((g: Game) => g.categories.includes('made-in-nepal')).length}
 				</div>
 				<div class="text-blue-100 font-medium">Made in Nepal</div>
 			</div>
@@ -85,7 +86,7 @@
 					</div>
 				</div>
 				<div class="text-4xl font-bold text-yellow-300 mb-3">
-					{data.games.filter((g) => g.category === 'about-nepal').length}
+					{data.games.filter((g: Game) => g.categories.includes('about-nepal')).length}
 				</div>
 				<div class="text-blue-100 font-medium">About Nepal</div>
 			</div>
@@ -114,30 +115,33 @@
 
 	<!-- Filter Buttons -->
 	<div class="flex flex-wrap justify-center gap-4 mb-12">
-		<button
+		<a
+			href="/games"
 			class="group px-8 py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white rounded-full font-medium hover:from-gray-700 hover:to-gray-800 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
 		>
 			<span class="flex items-center gap-2">
 				<span class="text-lg">🎮</span>
 				All Games
 			</span>
-		</button>
-		<button
+		</a>
+		<a
+			href="/games?category=made-in-nepal"
 			class="group px-8 py-3 bg-gradient-to-r from-nepal-red to-red-600 text-white rounded-full font-medium hover:from-red-600 hover:to-red-700 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
 		>
 			<span class="flex items-center gap-2">
 				<span class="text-lg">🇳🇵</span>
 				Made in Nepal
 			</span>
-		</button>
-		<button
+		</a>
+		<a
+			href="/games?category=about-nepal"
 			class="group px-8 py-3 bg-gradient-to-r from-nepal-blue to-blue-600 text-white rounded-full font-medium hover:from-blue-600 hover:to-blue-700 transition-colors duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl will-change-transform"
 		>
 			<span class="flex items-center gap-2">
 				<span class="text-lg">🏔️</span>
 				About Nepal
 			</span>
-		</button>
+		</a>
 	</div>
 
 	<!-- Games Grid -->

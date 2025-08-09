@@ -11,7 +11,7 @@ export interface Game {
 	key_nepali_content_theme?: string;
 	specific_nepali_content_setting?: string;
 	notes?: string;
-	category?: string;
+	categories: string[];
 	downloads_rating?: string;
 	links?: {
 		[key: string]: string;
