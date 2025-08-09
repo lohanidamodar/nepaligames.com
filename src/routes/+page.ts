@@ -1,9 +1,9 @@
+import { loadGames } from '$lib/utils';
 import type { PageLoad } from './$types';
-import type { Game } from '$lib/types';
-import gameData from '$lib/data/games.json';
 
 export const load: PageLoad = async () => {
+	const games = loadGames();
 	return {
-		games: gameData.games as Game[]
+		games
 	};
 };

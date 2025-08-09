@@ -8,7 +8,9 @@
 
 <div class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50">
 	<!-- Header -->
-	<header class="sticky top-0 z-50 bg-white/95 shadow-lg border-b border-gray-200 will-change-transform">
+	<header
+		class="sticky top-0 z-50 bg-white/95 shadow-lg border-b border-gray-200 will-change-transform"
+	>
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<div class="flex justify-between items-center py-4">
 				<div class="flex items-center space-x-4">
@@ -27,26 +29,23 @@
 						class="group px-4 py-2 text-gray-700 hover:text-nepal-red font-medium rounded-lg hover:bg-nepal-red/10 transition-colors duration-300"
 					>
 						<span class="flex items-center gap-2">
-							<span class="group-hover:scale-110 transition-transform duration-300 will-change-transform">🏠</span>
+							<span
+								class="group-hover:scale-110 transition-transform duration-300 will-change-transform"
+								>🏠</span
+							>
 							Home
 						</span>
 					</a>
 					<a
-						href="/made-in-nepal"
-						class="group px-4 py-2 text-gray-700 hover:text-nepal-red font-medium rounded-lg hover:bg-nepal-red/10 transition-colors duration-300"
-					>
-						<span class="flex items-center gap-2">
-							<span class="group-hover:scale-110 transition-transform duration-300 will-change-transform">🇳🇵</span>
-							Made in Nepal
-						</span>
-					</a>
-					<a
-						href="/about-nepal"
+						href="/games"
 						class="group px-4 py-2 text-gray-700 hover:text-nepal-blue font-medium rounded-lg hover:bg-nepal-blue/10 transition-colors duration-300"
 					>
 						<span class="flex items-center gap-2">
-							<span class="group-hover:scale-110 transition-transform duration-300 will-change-transform">🏔️</span>
-							About Nepal
+							<span
+								class="group-hover:scale-110 transition-transform duration-300 will-change-transform"
+								>🎮</span
+							>
+							All Games
 						</span>
 					</a>
 				</nav>

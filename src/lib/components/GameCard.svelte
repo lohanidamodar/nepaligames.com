@@ -3,16 +3,14 @@
 
 	export let game: Game;
 
-	const categoryLabels = {
-		'made by nepali individual': 'Made by Nepali Individual',
-		'made by nepali company': 'Made by Nepali Company',
-		'content about nepal': 'Content About Nepal'
+	const categoryLabels: Record<string, string> = {
+		'made-in-nepal': 'Made in Nepal',
+		'about-nepal': 'About Nepal'
 	};
 
-	const categoryColors = {
-		'made by nepali individual': 'bg-nepal-red text-white',
-		'made by nepali company': 'bg-nepal-blue text-white',
-		'content about nepal': 'bg-yellow-400 text-black'
+	const categoryColors: Record<string, string> = {
+		'made-in-nepal': 'bg-nepal-red text-white',
+		'about-nepal': 'bg-nepal-blue text-white'
 	};
 </script>
 
@@ -42,19 +40,21 @@
 		</div>
 
 		<!-- Category Badge positioned absolutely -->
-		<div class="absolute top-4 left-4">
-			<span
-				class="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold rounded-full shadow-lg {categoryColors[
-					game.category
-				]}"
-			>
-				{#if game.category?.includes('nepali')}
-					<span>🇳🇵</span>
-				{:else}
-					<span>🏔️</span>
-				{/if}
-				{categoryLabels[game.category] || game.category}
-			</span>
+		<div class="absolute top-4 left-4 flex flex-col gap-2">
+			{#each game.categories as category}
+				<span
+					class="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold rounded-full shadow-lg {categoryColors[
+						category
+					]}"
+				>
+					{#if category === 'made-in-nepal'}
+						<span>🇳🇵</span>
+					{:else if category === 'about-nepal'}
+						<span>🏔️</span>
+					{/if}
+					{categoryLabels[category] || category}
+				</span>
+			{/each}
 		</div>
 
 		<!-- Release Date Badge -->
