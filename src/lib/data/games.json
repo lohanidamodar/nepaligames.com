@@ -191,9 +191,9 @@
       }
     },
     {
-      "id": "callbreak-ludo-29-card-game",
+      "id": "driving-school-2019",
       "company_name": "Yarsa Games",
-      "game_title": "Driving School 2019 (Nepal Driving License Test)",
+      "game_title": "Driving School 2019",
       "publisher": "Yarsa Games",
       "release_date": "2019",
       "platforms": [
@@ -229,31 +229,7 @@
       "key_nepali_content_theme": "Digital adaptation of the traditional board game Snakes and Ladders.",
       "notes": "Features global multiplayer, friend play, global leaderboards, and Adventure Mode. Does not facilitate real money gambling.",
       "category": "made by nepali company",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.snakenladder"
-      }
-    },
-    {
-      "id": "driving-school",
-      "company_name": "Yarsa Games",
-      "game_title": "Driving School",
-      "publisher": "Yarsa Games",
-      "release_date": "N/A (Yarsa Games started publishing 2018)",
-      "platforms": [
-        "Mobile (Android)",
-        "Mobile (iOS)"
-      ],
-      "genres": [
-        "Simulation"
-      ],
-      "description": "A simulation game designed to help users learn driving and obtain a license, with international mock exams and 3D gameplay.",
-      "downloads_rating": "5M+ downloads, 4.5 stars",
-      "key_nepali_content_theme": "Designed to help users learn driving and obtain a license, with international mock exams.",
-      "notes": "Features 150+ parking practice levels and 3D gameplay. Does not facilitate real money gambling.",
-      "category": "made by nepali company",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.nepaldrivinglicensetest"
-      }
+      "links": {}
     },
     {
       "id": "dominoes",
@@ -295,7 +271,7 @@
       "description": "A digital adaptation of a popular card game in South Asia, offering customizable cards.",
       "downloads_rating": "40K+ downloads, 4.2 stars",
       "key_nepali_content_theme": "Digital adaptation of a popular card game in South Asia.",
-      "notes": "Customizable cards. Intended for 18+ audience, does not facilitate real money gambling.",
+      "notes": "Customizable cards. Intended for 18+ audience, does not facilitate real money gambling. This game is part of a collection.",
       "category": "made by nepali company",
       "links": {
         "google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.cardgame"
@@ -524,9 +500,7 @@
       "key_nepali_content_theme": "Features 'Gorkhali' in title, reflecting Nepali identity.",
       "notes": "One of the first Nepali-made action games on Android.",
       "category": "made by nepali company",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=game.freakx.gorkhali.helicopter.combat"
-      }
+      "links": {}
     },
     {
       "id": "elemento-dragons-evader",
@@ -671,28 +645,7 @@
       "notes": "Simple lightweight app for small businesses to manage sales, expenses, products, and reports.",
       "category": "made by nepali company",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.arcube.ekhata"
-      }
-    },
-    {
-      "id": "sajha-bus-driving",
-      "company_name": "Nepal Droid",
-      "game_title": "Sajha Bus Driving",
-      "publisher": "Nepal Droid",
-      "release_date": "2016",
-      "platforms": [
-        "Android"
-      ],
-      "genres": [
-        "Obstacle driving",
-        "Casual"
-      ],
-      "description": "A casual driving game featuring Kathmandu’s iconic green Sajha Bus. It’s an obstacle-course style game where players drive a Sajha bus through traffic and hurdles, collecting coins and clearing over 100 levels.",
-      "key_nepali_content_theme": "Features Kathmandu’s iconic green Sajha Bus, set in Nepali urban environment.",
-      "notes": "Over 100 levels.",
-      "category": "made by nepali company, content about nepal",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.slashplus.sajhaplus.sajha_plus"
+        "google_play": "https://play.google.com/store/apps/details?id=com.Arcube.LedgerLite"
       }
     },
     {
@@ -735,9 +688,7 @@
       "key_nepali_content_theme": "First virtual reality application focused on tourism in Nepal; 360 Virtual Tour of exotic Nepali destinations and heritages.",
       "notes": "Allows app use in both VR and normal mode, supports phones without gyroscope sensor.",
       "category": "made by nepali company, content about nepal",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.semanticcreations.nepalvr"
-      }
+      "links": {}
     },
     {
       "id": "red-tail-fox-jump",
@@ -757,9 +708,7 @@
       "key_nepali_content_theme": "Journey of a fox perpetually jumping from one platform to the next.",
       "notes": "Developed using an in-house HTML5 game development engine called Red Tail Engine.",
       "category": "made by nepali company",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.redtailfox.redtailfoxjump"
-      }
+      "links": {}
     },
     {
       "id": "chronicles-of-the-himalayas",
