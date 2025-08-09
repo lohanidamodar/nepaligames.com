@@ -30,11 +30,11 @@ export function loadGames(): Game[] {
 	}
 
 	processedGames = gamesData.games.map((game) => {
-		const newGame: Partial<Game> & { category?: string } = { ...game };
+		const { category, ...gameWithoutCategory } = game as any;
 		return {
-			...newGame,
-			id: newGame.id || slugify(newGame.game_title || ''),
-			categories: standardizeCategory(newGame.category || '')
+			...gameWithoutCategory,
+			id: game.id || slugify(game.game_title || ''),
+			categories: standardizeCategory(category || '')
 		} as Game;
 	});
 

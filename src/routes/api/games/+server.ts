@@ -6,7 +6,7 @@ export async function GET({ url }) {
 	const page = parseInt(url.searchParams.get('page') || '1');
 	const pageSize = parseInt(url.searchParams.get('pageSize') || '10');
 	const search = url.searchParams.get('search')?.toLowerCase() || '';
-	const category = url.search_params.get('category')?.toLowerCase() || '';
+	const category = url.searchParams.get('category')?.toLowerCase() || '';
 
 	const allGames: Game[] = loadGames();
 
