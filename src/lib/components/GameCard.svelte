@@ -17,29 +17,23 @@
 <div
 	class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-500 transform hover:scale-[1.02] border border-gray-100 hover:border-nepal-red/20 will-change-transform"
 >
-	<!-- Game Image Placeholder -->
-	<div
-		class="relative h-48 bg-gradient-to-br from-nepal-blue/20 via-purple-100 to-nepal-red/20 flex items-center justify-center overflow-hidden"
-	>
-		<!-- Simple animated background -->
-		<div
-			class="absolute inset-0 bg-gradient-to-br from-nepal-blue/10 to-nepal-red/10 opacity-50 group-hover:opacity-70 transition-opacity duration-500"
-		></div>
-		<div class="absolute top-5 right-5 w-16 h-16 bg-white/20 rounded-full"></div>
-		<div class="absolute bottom-5 left-5 w-12 h-12 bg-purple-300/30 rounded-full"></div>
-
-		<div class="relative z-10 text-center">
-			<div
-				class="text-6xl mb-2 group-hover:scale-110 transition-transform duration-500 will-change-transform"
-			>
-				🎮
+	<!-- Game Image -->
+	<div class="relative h-48 bg-gray-200 flex items-center justify-center overflow-hidden">
+		{#if game.thumbnail}
+			<img
+				src={`/${game.thumbnail}`}
+				alt={game.game_title}
+				class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+			/>
+		{:else}
+			<!-- Placeholder -->
+			<div class="flex flex-col items-center text-gray-500">
+				<span class="text-4xl">🖼️</span>
+				<span class="mt-2 text-sm">No Image</span>
 			</div>
-			<div class="text-sm text-gray-600 font-medium bg-white/80 px-3 py-1 rounded-full">
-				Image Coming Soon
-			</div>
-		</div>
+		{/if}
 
-		<!-- Category Badge positioned absolutely -->
+		<!-- Category Badge -->
 		<div class="absolute top-4 left-4 flex flex-col gap-2">
 			{#each game.categories as category}
 				<span

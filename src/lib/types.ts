@@ -16,6 +16,7 @@ export interface Game {
 	links?: {
 		[key: string]: string;
 	};
+	thumbnail?: string;
 }
 
 export interface GameData {
