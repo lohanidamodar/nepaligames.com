@@ -160,6 +160,71 @@
 	</div>
 </section>
 
+<!-- Play Games Section -->
+<section class="mb-16">
+	<div class="text-center mb-12">
+		<h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Play Games</h2>
+		<p class="text-xl text-gray-600 mb-2">
+			Learn about Nepal's culture, heritage, and traditions through interactive games
+		</p>
+		<div class="w-24 h-1 bg-gradient-to-r from-nepal-red to-nepal-blue mx-auto rounded-full"></div>
+	</div>
+
+	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+		<a
+			href="/play/memory-match"
+			class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-500 transform hover:scale-[1.02] border border-gray-100 hover:border-purple-300 will-change-transform"
+		>
+			<div
+				class="relative h-48 bg-gradient-to-br from-nepal-blue/20 via-purple-100 to-nepal-red/20 flex items-center justify-center overflow-hidden"
+			>
+				<div
+					class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-nepal-red/10 opacity-50 group-hover:opacity-70 transition-opacity duration-500"
+				></div>
+				<div class="relative z-10 text-center">
+					<div
+						class="text-6xl mb-2 group-hover:scale-110 transition-transform duration-500 will-change-transform"
+					>
+						🧠
+					</div>
+				</div>
+				<div class="absolute top-4 left-4">
+					<span
+						class="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold rounded-full shadow-lg bg-purple-600 text-white"
+					>
+						🎴 Memory
+					</span>
+				</div>
+			</div>
+			<div class="p-6">
+				<h3
+					class="text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors duration-300"
+				>
+					Memory Match: Nepal Heritage
+				</h3>
+				<p class="text-gray-700 text-sm mb-4 leading-relaxed">
+					Flip cards to match pairs and discover fascinating facts about Nepal's UNESCO World Heritage
+					Sites, festivals, wildlife, and cultural traditions.
+				</p>
+				<div class="flex flex-wrap gap-1">
+					<span
+						class="inline-block px-2 py-1 text-xs bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 rounded-md font-medium"
+						>Memory</span
+					>
+					<span
+						class="inline-block px-2 py-1 text-xs bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 rounded-md font-medium"
+						>Educational</span
+					>
+					<span
+						class="inline-block px-2 py-1 text-xs bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 rounded-md font-medium"
+						>Culture</span
+					>
+				</div>
+			</div>
+		</a>
+	</div>
+</section>
+
 <!-- Call to Action -->
 <section
 	class="relative overflow-hidden bg-gradient-to-r from-nepal-red via-purple-600 to-nepal-blue text-white py-16 px-8 rounded-2xl shadow-2xl"

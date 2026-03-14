@@ -48,6 +48,18 @@
 							All Games
 						</span>
 					</a>
+					<a
+						href="/play/memory-match"
+						class="group px-4 py-2 text-gray-700 hover:text-purple-600 font-medium rounded-lg hover:bg-purple-600/10 transition-colors duration-300"
+					>
+						<span class="flex items-center gap-2">
+							<span
+								class="group-hover:scale-110 transition-transform duration-300 will-change-transform"
+								>🧠</span
+							>
+							Play
+						</span>
+					</a>
 				</nav>
 
 				<!-- Mobile menu button -->
