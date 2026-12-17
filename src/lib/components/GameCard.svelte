@@ -10,7 +10,19 @@
 <article
 	class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
 >
-	<GameArt {game} {eager} />
+	<div class="relative">
+		<GameArt {game} {eager} />
+		{#if game.media?.youtube}
+			<span
+				class="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-semibold text-white"
+			>
+				<svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true">
+					<path d="M8 5v14l11-7z" />
+				</svg>
+				Trailer
+			</span>
+		{/if}
+	</div>
 	<div class="flex flex-1 flex-col gap-3 p-4">
 		<div class="flex flex-wrap gap-1.5 text-xs font-semibold">
 			{#each game.origin as o (o)}
