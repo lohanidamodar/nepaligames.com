@@ -42,6 +42,7 @@ export const statusLabels: Record<Status, string> = {
 	released: 'Released',
 	'early-access': 'Early access',
 	'in-development': 'In development',
+	'coming-soon': 'Coming soon',
 	unavailable: 'No longer available'
 };
 

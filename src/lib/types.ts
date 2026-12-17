@@ -2,7 +2,7 @@ export type Origin = 'made-in-nepal' | 'about-nepal';
 export type Platform =
 	'android' | 'ios' | 'windows' | 'macos' | 'linux' | 'web' | 'console' | 'retro';
 export type Price = 'free' | 'paid' | 'unknown';
-export type Status = 'released' | 'early-access' | 'in-development' | 'unavailable';
+export type Status = 'released' | 'early-access' | 'in-development' | 'coming-soon' | 'unavailable';
 
 export interface GameLink {
 	type: string;

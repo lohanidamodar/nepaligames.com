@@ -3253,7 +3253,7 @@
 					"price": "Free"
 				}
 			],
-			"developerUrl": "https://lohanidamodar.itch.io/",
+			"developerUrl": "https://www.popupbits.com/games/langur-and-luck",
 			"developer": "PopupBits (Damodar Lohani)",
 			"origin": [
 				"made-in-nepal",
@@ -3264,7 +3264,7 @@
 			"slug": "ox-rush",
 			"title": "Ox Rush: Nepali Ox Racing",
 			"tagline": "Combat ox racing in the mud: stand on the plough, yell Hai!, and race your oxen across a Nepali festival.",
-			"description": "Stand on the plough and race a pair of oxen through the mud of a Nepali village festival. Boost with a shout of \"Hai!\", throw abir at rivals, snatch garlands and keep your team on the track. Supports keyboard and gamepad, with an interactive tutorial and photo mode.",
+			"description": "Stand on the plough and race a pair of oxen through the mud of a Nepali village festival. Boost with a shout of \"Hai!\", throw abir at rivals, snatch garlands and keep your team on the track. Supports keyboard and gamepad, with an interactive tutorial and photo mode. Early access on Windows, with a free demo.",
 			"platforms": [
 				"windows"
 			],
@@ -3281,7 +3281,7 @@
 				"Combat"
 			],
 			"price": "paid",
-			"priceLabel": "$2.99+",
+			"priceLabel": "$4.99, free demo",
 			"status": "early-access",
 			"releaseDate": "Dec 2026",
 			"added": "2026-12-09",
@@ -3302,10 +3302,10 @@
 					"type": "itch",
 					"label": "itch.io",
 					"url": "https://lohanidamodar.itch.io/ox-rush",
-					"price": "$2.99+"
+					"price": "$4.99, free demo"
 				}
 			],
-			"developerUrl": "https://lohanidamodar.itch.io/",
+			"developerUrl": "https://www.popupbits.com/games/ox-rush",
 			"developer": "PopupBits (Damodar Lohani)",
 			"origin": [
 				"made-in-nepal",
@@ -3332,7 +3332,7 @@
 				"Low-poly"
 			],
 			"price": "paid",
-			"priceLabel": "$2.99+",
+			"priceLabel": "$2.99",
 			"status": "early-access",
 			"releaseDate": "Nov 2026",
 			"added": "2026-11-23",
@@ -3353,10 +3353,10 @@
 					"type": "itch",
 					"label": "itch.io",
 					"url": "https://lohanidamodar.itch.io/momo-chowk",
-					"price": "$2.99+"
+					"price": "$2.99"
 				}
 			],
-			"developerUrl": "https://lohanidamodar.itch.io/",
+			"developerUrl": "https://www.popupbits.com/games/momo-chowk",
 			"developer": "PopupBits (Damodar Lohani)",
 			"origin": [
 				"made-in-nepal",
@@ -3469,7 +3469,7 @@
 					"price": "Pay what you want"
 				}
 			],
-			"developerUrl": "https://lohanidamodar.itch.io/",
+			"developerUrl": "https://www.popupbits.com/games/devalaya",
 			"developer": "PopupBits (Damodar Lohani)",
 			"origin": [
 				"made-in-nepal",
@@ -3695,6 +3695,52 @@
 			"origin": [
 				"made-in-nepal",
 				"about-nepal"
+			]
+		},
+		{
+			"slug": "a-thousand-daemons-apart",
+			"title": "A Thousand Daemons Apart",
+			"developer": "PopupBits (Damodar Lohani)",
+			"developerUrl": "https://www.popupbits.com/games/a-thousand-daemons-apart",
+			"releaseDate": "Coming soon",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Action"
+			],
+			"tags": [
+				"Survivors-like",
+				"3D"
+			],
+			"price": "unknown",
+			"priceLabel": "Free demo coming soon",
+			"status": "coming-soon",
+			"added": "2026-12-17",
+			"tagline": "Fight through a daemon-haunted forest to find your missing brother.",
+			"description": "A 3D survivors-like set in Saalantara, a fictional forest inspired by Himalayan landscapes. Gather tejas, offer marigolds at forest shrines for blessings, and break the wardens’ rotstones before the fifteen-minute clock runs out. Six weapons, including the Kodanda bow and Sudarshana Chakra, grow with the tejas you collect. A free Windows demo is coming to itch.io.",
+			"media": {
+				"coverSource": "https://www.popupbits.com/images/games/a-thousand-daemons-apart/shot-01.webp",
+				"screenshots": [
+					"https://www.popupbits.com/images/games/a-thousand-daemons-apart/shot-01.webp",
+					"https://www.popupbits.com/images/games/a-thousand-daemons-apart/shot-02.webp",
+					"https://www.popupbits.com/images/games/a-thousand-daemons-apart/shot-03.webp"
+				]
+			},
+			"links": [
+				{
+					"type": "official_website",
+					"label": "PopupBits game page",
+					"url": "https://www.popupbits.com/games/a-thousand-daemons-apart"
+				},
+				{
+					"type": "itch_profile",
+					"label": "Follow on itch.io",
+					"url": "https://lohanidamodar.itch.io"
+				}
 			]
 		}
 	]

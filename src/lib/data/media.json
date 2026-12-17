@@ -281,5 +281,9 @@
 	"kheti": {
 		"icon": true,
 		"og": true
+	},
+	"a-thousand-daemons-apart": {
+		"cover": true,
+		"og": true
 	}
 }
