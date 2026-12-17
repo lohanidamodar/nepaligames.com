@@ -1,34 +1,115 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import '@fontsource-variable/anek-devanagari';
+@import '@fontsource/mukta/400.css';
+@import '@fontsource/mukta/600.css';
+@import '@fontsource/mukta/700.css';
 
-body {
-	margin: 0;
-	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Palette: the crimson and blue of the national flag, marigold (sayapatri),
+ * Newari brick, and handmade lokta paper for the light background.
+ */
+:root {
+	--bg: #f8f3ea;
+	--surface: #fffdf9;
+	--surface-2: #f1e9dc;
+	--ink: #1d1a22;
+	--muted: #5d5664;
+	--line: #e2d7c6;
+	--crimson: #c3102f;
+	--crimson-ink: #ffffff;
+	--blue: #13398f;
+	--marigold: #b86e00;
+	--marigold-soft: #f7d48b;
+	--brick: #9c3f24;
+	--focus: #13398f;
+	color-scheme: light;
 }
 
-/* Performance optimizations */
-.will-change-transform {
-	will-change: transform;
+.dark {
+	--bg: #121019;
+	--surface: #1b1824;
+	--surface-2: #252131;
+	--ink: #f5efe6;
+	--muted: #aea6b8;
+	--line: #332d40;
+	--crimson: #ff5d72;
+	--crimson-ink: #1b0a10;
+	--blue: #8eaaff;
+	--marigold: #f3b445;
+	--marigold-soft: #5a4214;
+	--brick: #e58a6b;
+	--focus: #f3b445;
+	color-scheme: dark;
 }
 
-/* Optimize specific high-performance elements */
-.scroll-smooth {
-	scroll-behavior: smooth;
+@theme inline {
+	--color-bg: var(--bg);
+	--color-surface: var(--surface);
+	--color-surface-2: var(--surface-2);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-line: var(--line);
+	--color-crimson: var(--crimson);
+	--color-crimson-ink: var(--crimson-ink);
+	--color-blue: var(--blue);
+	--color-marigold: var(--marigold);
+	--color-marigold-soft: var(--marigold-soft);
+	--color-brick: var(--brick);
+	--font-display: 'Anek Devanagari Variable', 'Mukta', system-ui, sans-serif;
+	--font-sans: 'Mukta', 'Anek Devanagari Variable', system-ui, sans-serif;
 }
 
-/* Hardware acceleration for animated elements */
-.gpu-accelerated {
-	transform: translate3d(0, 0, 0);
-	backface-visibility: hidden;
-	perspective: 1000px;
+@layer base {
+	html {
+		background: var(--bg);
+		color: var(--ink);
+		-webkit-text-size-adjust: 100%;
+	}
+	body {
+		@apply font-sans antialiased;
+		background: var(--bg);
+		color: var(--ink);
+		font-size: 1.0625rem;
+		line-height: 1.6;
+	}
+	h1,
+	h2,
+	h3 {
+		@apply font-display;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+	:focus-visible {
+		outline: 3px solid var(--focus);
+		outline-offset: 2px;
+		border-radius: 6px;
+	}
+	::selection {
+		background: var(--marigold-soft);
+	}
 }
 
-/* Reduce motion for users who prefer it */
+/* The two-colour rule from the flag, used as a quiet accent. */
+.flag-rule {
+	height: 6px;
+	background: linear-gradient(90deg, var(--crimson) 0 70%, var(--blue) 70% 100%);
+}
+
+.no-scrollbar {
+	scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-	* {
+	*,
+	*::before,
+	*::after {
 		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}

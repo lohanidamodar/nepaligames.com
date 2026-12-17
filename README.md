@@ -13,109 +13,44 @@ This website celebrates the growing gaming culture of Nepal by showcasing:
 
 ## Features
 
-- 🎮 Clean, modern design using TailwindCSS
-- 📱 Responsive layout for all devices
-- 🏷️ Category-based filtering (Made in Nepal / About Nepal)
-- 🔗 Direct links to game websites and Steam pages
-- 📊 Quick statistics overview
-- 🎨 Nepal flag-inspired color scheme
+- Games made in Nepal and games about Nepal, with cover art, screenshots, trailers and store links
+- Search and filters: platform, genre, free/paid, made in Nepal / about Nepal
+- Featured and new sections, a detail page per game, dark and light themes
+- SEO: per-game Open Graph cards, `VideoGame` JSON-LD, sitemap and robots
+- Agent-friendly Markdown: every page has a `.md` twin (`/games/<slug>.md`, `/games.md`, `/index.md`), plus `/llms.txt`, `/llms-full.txt` and `/api/games.json`
 
-## Tech Stack
+## Tech stack
 
-- **Framework**: SvelteKit (latest version)
-- **Styling**: TailwindCSS
-- **Language**: TypeScript
-- **Data**: JSON-based game database
-- **Build Tool**: Vite
+SvelteKit 3 (Svelte 5 runes), Vite 8, Tailwind CSS 4, TypeScript. Every page is
+prerendered with `@sveltejs/adapter-static`.
 
 ## Development
 
-### Prerequisites
-
-- Node.js 18+
-- npm
-
-### Getting Started
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/lohanidamodar/nepaligames.com.git
-cd nepaligames.com
-```
-
-2. Install dependencies:
+Requires Node.js 22.17 or newer.
 
 ```bash
 npm install
+npm run dev      # http://localhost:5173
+npm run check    # type check
+npm run lint     # prettier + eslint
+npm run build    # static site in .svelte-kit/cloudflare
 ```
 
-3. Start the development server:
+## Adding a game
 
-```bash
-npm run dev
-```
+1. Add an entry to `src/lib/data/games.json` (see `src/lib/types.ts` for every field).
+2. Run `npm run media` to download its cover and icon as WebP and render its
+   Open Graph card (`static/media/<slug>/`, `static/og/<slug>.jpg`).
+3. Open a pull request.
 
-4. Open [http://localhost:5173](http://localhost:5173) in your browser
+Or [submit a game](https://github.com/lohanidamodar/nepaligames.com/issues/new?template=submit-game.yml)
+through the issue form.
 
-### Available Scripts
+## Deployment
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run check` - Run TypeScript checks
-- `npm run lint` - Run ESLint
-- `npm run format` - Format code with Prettier
-
-## Contributing
-
-We welcome contributions! Help us build the most comprehensive database of Nepali games:
-
-1. Fork the repository
-2. Add game data to `src/lib/data/games.json`
-3. Follow the existing data structure
-4. Create a pull request
-
-### Game Data Structure
-
-```json
-{
-  "id": "game-slug",
-  "title": "Game Title",
-  "description": "Game description...",
-  "developer": "Developer Name",
-  "publisher": "Publisher Name",
-  "category": "made-in-nepal" | "about-nepal",
-  "platforms": ["PC", "Mobile", "Console"],
-  "releaseDate": "YYYY",
-  "genre": ["Action", "Adventure"],
-  "website": "https://game-website.com",
-  "steamUrl": "https://store.steampowered.com/...",
-  "imageUrl": "/images/game-image.jpg",
-  "tags": ["tag1", "tag2"],
-  "status": "released" | "upcoming" | "early-access"
-}
-```
-
-## Project Structure
-
-```
-src/
-├── lib/
-│   ├── components/
-│   │   └── GameCard.svelte      # Reusable game card component
-│   ├── data/
-│   │   └── games.json           # Game database
-│   └── types.ts                 # TypeScript type definitions
-├── routes/
-│   ├── +layout.svelte           # Main layout
-│   ├── +page.svelte             # Homepage
-│   ├── +page.ts                 # Homepage data loader
-│   ├── made-in-nepal/           # Made in Nepal page
-│   └── about-nepal/             # About Nepal page
-├── app.html                     # HTML template
-└── app.css                      # Global styles
-```
+Cloudflare Pages (project `nepaligames`) builds every push: `main` goes to
+https://nepaligames.com, other branches get a preview URL. The build runs
+`npm run build` and serves `.svelte-kit/cloudflare`; `.node-version` pins Node.
 
 ## License
 

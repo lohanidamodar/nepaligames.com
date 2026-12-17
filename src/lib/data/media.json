@@ -1,0 +1,285 @@
+{
+	"gauley": {
+		"cover": true,
+		"og": true
+	},
+	"didi": {
+		"cover": true,
+		"og": true
+	},
+	"flight": {
+		"cover": true,
+		"og": true
+	},
+	"gopu": {
+		"cover": true,
+		"og": true
+	},
+	"stupid-joe": {
+		"og": true
+	},
+	"urban-legends-survival": {
+		"og": true
+	},
+	"ludo-neo-classic": {
+		"icon": true,
+		"og": true
+	},
+	"call-break-multiplayer": {
+		"icon": true,
+		"og": true
+	},
+	"ludo": {
+		"icon": true,
+		"og": true
+	},
+	"driving-school-2019": {
+		"icon": true,
+		"og": true
+	},
+	"snakes-and-ladders": {
+		"og": true
+	},
+	"dominoes": {
+		"icon": true,
+		"og": true
+	},
+	"dhumbal": {
+		"icon": true,
+		"og": true
+	},
+	"marriage": {
+		"icon": true,
+		"og": true
+	},
+	"indian-rummy": {
+		"icon": true,
+		"og": true
+	},
+	"rummy": {
+		"icon": true,
+		"og": true
+	},
+	"solitaire": {
+		"icon": true,
+		"og": true
+	},
+	"block-match": {
+		"icon": true,
+		"og": true
+	},
+	"real-city-driving-simulator": {
+		"icon": true,
+		"og": true
+	},
+	"gin-rummy": {
+		"icon": true,
+		"og": true
+	},
+	"hearts": {
+		"icon": true,
+		"og": true
+	},
+	"baghchal-tigers-and-goats": {
+		"icon": true,
+		"og": true
+	},
+	"gorkhali-helicopter-combat": {
+		"og": true
+	},
+	"elemento-dragons-evader": {
+		"og": true
+	},
+	"naakaa-bike-rider": {
+		"icon": true,
+		"og": true
+	},
+	"polytricks": {
+		"og": true
+	},
+	"juction-ludo": {
+		"og": true
+	},
+	"augmee": {
+		"og": true
+	},
+	"piano-flow": {
+		"og": true
+	},
+	"nepa-saga-epic-offline-rpg": {
+		"icon": true,
+		"og": true
+	},
+	"nepalvr": {
+		"og": true
+	},
+	"red-tail-fox-jump": {
+		"og": true
+	},
+	"chronicles-of-the-himalayas": {
+		"og": true
+	},
+	"marriage-bhoos": {
+		"icon": true,
+		"og": true
+	},
+	"call-break-bhoos": {
+		"icon": true,
+		"og": true
+	},
+	"ludo-legend": {
+		"icon": true,
+		"og": true
+	},
+	"carrom": {
+		"icon": true,
+		"og": true
+	},
+	"snadder": {
+		"og": true
+	},
+	"jut-patti": {
+		"og": true
+	},
+	"stacks": {
+		"og": true
+	},
+	"callbreak-com-card-game": {
+		"icon": true,
+		"og": true
+	},
+	"ludo-life-multiplayer-raja": {
+		"icon": true,
+		"og": true
+	},
+	"shabda-paheli-nepali": {
+		"icon": true,
+		"og": true
+	},
+	"rummy-life-card-game": {
+		"icon": true,
+		"og": true
+	},
+	"callbreak-com-offline-tash": {
+		"icon": true,
+		"og": true
+	},
+	"kauda-traditional-game": {
+		"og": true
+	},
+	"jhandi-munda": {
+		"icon": true,
+		"og": true
+	},
+	"langur-burja": {
+		"icon": true,
+		"og": true
+	},
+	"far-cry-4": {
+		"og": true
+	},
+	"uncharted-2-among-thieves": {
+		"og": true
+	},
+	"tomb-raider-legend": {
+		"cover": true,
+		"og": true
+	},
+	"lara-croft-relic-run": {
+		"og": true
+	},
+	"overwatch": {
+		"og": true
+	},
+	"overwatch-2": {
+		"og": true
+	},
+	"call-of-duty-black-ops-4": {
+		"og": true
+	},
+	"indiana-jones-and-the-staff-of-kings": {
+		"og": true
+	},
+	"lego-indiana-jones-the-original-adventures": {
+		"cover": true,
+		"og": true
+	},
+	"lego-indiana-jones-2-the-adventure-continues": {
+		"cover": true,
+		"og": true
+	},
+	"indiana-jones-greatest-adventures": {
+		"og": true
+	},
+	"jumper-griffin-s-story": {
+		"og": true
+	},
+	"syphon-filter": {
+		"og": true
+	},
+	"spider-man-friend-or-foe": {
+		"og": true
+	},
+	"pang-magical-michael": {
+		"og": true
+	},
+	"super-buster-bros-super-pang": {
+		"og": true
+	},
+	"rampage-world-tour": {
+		"og": true
+	},
+	"need-for-speed-ii": {
+		"og": true
+	},
+	"dirt-5": {
+		"cover": true,
+		"og": true
+	},
+	"metal-slug-4": {
+		"og": true
+	},
+	"wipeout-2097-wipeout-xl": {
+		"og": true
+	},
+	"zak-mckracken-and-the-alien-mindbenders": {
+		"og": true
+	},
+	"langur-and-luck": {
+		"cover": true,
+		"og": true
+	},
+	"ox-rush": {
+		"cover": true,
+		"og": true
+	},
+	"momo-chowk": {
+		"cover": true,
+		"og": true
+	},
+	"momo-pasal": {
+		"cover": true,
+		"icon": true,
+		"og": true
+	},
+	"devalaya": {
+		"cover": true,
+		"og": true
+	},
+	"palo-palo": {
+		"icon": true,
+		"og": true
+	},
+	"mero-nepali": {
+		"icon": true,
+		"og": true
+	},
+	"colors-of-nepal": {
+		"icon": true,
+		"og": true
+	},
+	"kheti": {
+		"icon": true,
+		"og": true
+	}
+}

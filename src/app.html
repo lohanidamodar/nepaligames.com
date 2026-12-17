@@ -2,13 +2,22 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Nepali Games</title>
-		<meta
-			name="description"
-			content="Discover games made in Nepal, by Nepali developers, or featuring Nepal as a setting"
-		/>
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.png" sizes="32x32" />
+		<meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)" />
+		<script>
+			// Apply the saved or system theme before first paint.
+			try {
+				const t = localStorage.getItem('theme');
+				const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+				if (dark) document.documentElement.classList.add('dark');
+			} catch {
+				if (matchMedia('(prefers-color-scheme: dark)').matches)
+					document.documentElement.classList.add('dark');
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

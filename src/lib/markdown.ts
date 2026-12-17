@@ -1,0 +1,115 @@
+// Markdown versions of the site's pages, built from the same data as the HTML,
+// for AI agents and LLM tools. Served at <page>.md and listed in /llms.txt.
+import {
+	SITE,
+	coverOf,
+	featuredGames,
+	games,
+	newGames,
+	originLabels,
+	platformLabels,
+	priceLabels,
+	stats,
+	statusLabels,
+	summary
+} from '#lib/games.ts';
+import type { Game } from '#lib/types.ts';
+
+const pageUrl = (game: Game) => `${SITE.url}/games/${game.slug}`;
+
+export const markdownResponse = (body: string) =>
+	new Response(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+
+function listLine(game: Game) {
+	const meta = [
+		game.origin.map((o) => originLabels[o]).join(' + '),
+		game.platforms.map((p) => platformLabels[p]).join(', '),
+		game.developer
+	]
+		.filter(Boolean)
+		.join(' · ');
+	return `- [${game.title}](${pageUrl(game)}.md): ${summary(game)} (${meta})`;
+}
+
+export function gameMarkdown(game: Game): string {
+	const { cover, icon } = coverOf(game);
+	const lines = [
+		`# ${game.title}${game.titleNe ? ` (${game.titleNe})` : ''}`,
+		'',
+		`> ${summary(game, 300)}`,
+		'',
+		`- Page: ${pageUrl(game)}`,
+		`- Category: ${game.origin.map((o) => originLabels[o]).join(', ')}`,
+		`- Platforms: ${game.platforms.map((p) => platformLabels[p]).join(', ')}`,
+		`- Genres: ${game.genres.join(', ')}`,
+		`- Price: ${game.priceLabel ?? priceLabels[game.price]}`,
+		`- Status: ${statusLabels[game.status]}`
+	];
+	if (game.developer)
+		lines.push(
+			`- Developer: ${game.developerUrl ? `[${game.developer}](${game.developerUrl})` : game.developer}`
+		);
+	if (game.publisher) lines.push(`- Publisher: ${game.publisher}`);
+	if (game.releaseDate) lines.push(`- Released: ${game.releaseDate}`);
+	if (game.popularity) lines.push(`- Popularity: ${game.popularity}`);
+	if (cover || icon) lines.push(`- Image: ${SITE.url}${cover ?? icon}`);
+
+	lines.push('', '## About', '', game.description);
+	if (game.nepalConnection) lines.push('', '## Connection to Nepal', '', game.nepalConnection);
+	if (game.notes) lines.push('', '## Notes', '', game.notes);
+	if (game.links.length) {
+		lines.push('', '## Links', '');
+		for (const l of game.links)
+			lines.push(`- [${l.label}](${l.url})${l.price ? `: ${l.price}` : ''}`);
+	}
+	if (game.media?.youtube)
+		lines.push('', `Trailer: https://www.youtube.com/watch?v=${game.media.youtube}`);
+	lines.push(
+		'',
+		`Part of [${SITE.name}](${SITE.url}/games.md), a directory of games from and about Nepal.`,
+		''
+	);
+	return lines.join('\n');
+}
+
+export function gamesMarkdown(): string {
+	const made = games.filter((g) => g.origin.includes('made-in-nepal'));
+	const about = games.filter((g) => !g.origin.includes('made-in-nepal'));
+	return [
+		`# All games: ${SITE.name}`,
+		'',
+		`> ${stats.total} games made in Nepal or set in Nepal. Each link is the Markdown version of the game's page; drop .md for HTML.`,
+		'',
+		`## Made in Nepal (${made.length})`,
+		'',
+		...made.map(listLine),
+		'',
+		`## About Nepal, made elsewhere (${about.length})`,
+		'',
+		...about.map(listLine),
+		''
+	].join('\n');
+}
+
+export function homeMarkdown(): string {
+	return [
+		`# ${SITE.name} (${SITE.nameNe})`,
+		'',
+		`> ${SITE.description}`,
+		'',
+		`${SITE.name} lists ${stats.total} games: ${stats.madeInNepal} made in Nepal or by Nepali developers, and ${stats.aboutNepal} set in or about Nepal. Browse and filter them at ${SITE.url}/games (Markdown: ${SITE.url}/games.md).`,
+		'',
+		'## Featured',
+		'',
+		...featuredGames.map(listLine),
+		'',
+		'## New',
+		'',
+		...newGames.map(listLine),
+		'',
+		'## Submit a game',
+		'',
+		`Made a game in Nepal, or about Nepal? Submit it: ${SITE.submitUrl}`,
+		''
+	].join('\n');
+}

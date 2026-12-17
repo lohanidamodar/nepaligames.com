@@ -1,143 +1,250 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { page as pageStore } from '$app/stores';
-	import GameCard from '$lib/components/GameCard.svelte';
-	import type { Game } from '$lib/types';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import GameCard from '#lib/components/GameCard.svelte';
+	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import {
+		SITE,
+		allGenres,
+		allPlatforms,
+		games,
+		originLabels,
+		platformLabels,
+		priceLabels
+	} from '#lib/games.ts';
+	import { ldScript } from '#lib/jsonld.ts';
+	import type { Origin, Platform } from '#lib/types.ts';
 
-	let games: Game[] = [];
-	let total = 0;
-	let currentPage = 1;
-	let pageSize = 20;
-	let search = '';
-	let category = '';
-	let loading = false;
+	// The page is prerendered with every game; filters come from the URL once
+	// the page is running in the browser, so links like ?platform=ios work.
+	let mounted = $state(false);
+	onMount(() => (mounted = true));
+	const params = $derived(mounted ? page.url.searchParams : new URLSearchParams());
 
-	async function fetchGames() {
-		loading = true;
-		const params = new URLSearchParams({
-			page: String(currentPage),
-			pageSize: String(pageSize),
-			search,
-			category
+	const q = $derived(params.get('q') ?? '');
+	const origin = $derived((params.get('origin') ?? '') as Origin | '');
+	const platforms = $derived(params.getAll('platform') as Platform[]);
+	const genre = $derived(params.get('genre') ?? '');
+	const price = $derived(params.get('price') ?? '');
+	const sort = $derived(params.get('sort') ?? 'featured');
+
+	// Follows the URL, but can be typed into ahead of it.
+	let query = $derived(q);
+
+	function update(changes: Record<string, string | string[] | null>) {
+		const url = new URL(page.url.href);
+		for (const [k, v] of Object.entries(changes)) {
+			url.searchParams.delete(k);
+			if (Array.isArray(v)) v.forEach((x) => url.searchParams.append(k, x));
+			else if (v) url.searchParams.set(k, v);
+		}
+		goto(url, { replace: true, reset: false });
+	}
+
+	function togglePlatform(p: Platform) {
+		update({
+			platform: platforms.includes(p) ? platforms.filter((x) => x !== p) : [...platforms, p]
 		});
-		const res = await fetch(`/api/games?${params}`);
-		const data = await res.json();
-		games = data.games;
-		total = data.total;
-		loading = false;
 	}
 
-	function handleSearch(e: Event) {
-		const target = e.target as HTMLInputElement;
-		search = target.value;
-		currentPage = 1;
-		fetchGames();
-	}
-
-	function setCategory(newCategory: string) {
-		category = newCategory;
-		currentPage = 1;
-		fetchGames();
-	}
-
-	function nextPage() {
-		if (currentPage * pageSize < total) {
-			currentPage++;
-			fetchGames();
-		}
-	}
-
-	function prevPage() {
-		if (currentPage > 1) {
-			currentPage--;
-			fetchGames();
-		}
-	}
-
-	onMount(() => {
-		const initialCategory = $pageStore.url.searchParams.get('category');
-		if (initialCategory) {
-			category = initialCategory;
-		}
-		fetchGames();
+	const norm = (s: string) => s.toLowerCase().normalize('NFKD');
+	const filtered = $derived.by(() => {
+		const needle = norm(q.trim());
+		const list = games.filter(
+			(g) =>
+				(!needle ||
+					norm(
+						[
+							g.title,
+							g.titleNe,
+							g.developer,
+							g.publisher,
+							g.tagline,
+							g.description,
+							...g.genres,
+							...(g.tags ?? [])
+						]
+							.filter(Boolean)
+							.join(' ')
+					).includes(needle)) &&
+				(!origin || g.origin.includes(origin)) &&
+				(!platforms.length || platforms.some((p) => g.platforms.includes(p))) &&
+				(!genre || g.genres.includes(genre)) &&
+				(!price || g.price === price)
+		);
+		if (sort === 'new') return list.sort((a, b) => b.added.localeCompare(a.added));
+		if (sort === 'az') return list.sort((a, b) => a.title.localeCompare(b.title));
+		return list.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 	});
+
+	const active = $derived(!!(q || origin || platforms.length || genre || price));
+
+	const ld = ldScript({
+		'@context': 'https://schema.org',
+		'@type': 'ItemList',
+		name: `All games on ${SITE.name}`,
+		numberOfItems: games.length,
+		itemListElement: games.map((g, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			url: `${SITE.url}/games/${g.slug}`,
+			name: g.title
+		}))
+	});
+
+	const chip =
+		'rounded-full border px-3.5 py-1.5 text-sm font-semibold transition border-line bg-surface text-muted hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg';
 </script>
 
+<Seo
+	title="All games"
+	description="Browse {games.length} games made in Nepal or set in Nepal. Filter by platform, genre, price and whether the game was made in Nepal or is about Nepal."
+	markdown="/games.md"
+/>
 <svelte:head>
-	<title>All Games - Nepali Games</title>
-	<meta name="description" content="Search and filter through all games related to Nepal." />
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html ld}
 </svelte:head>
 
-<section class="mb-12">
-	<div class="text-center mb-8">
-		<h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">All Games</h1>
-		<p class="text-xl text-gray-600">
-			Explore the full collection of games made in, or about, Nepal.
-		</p>
-	</div>
+<div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
+	<h1 class="text-4xl font-bold sm:text-5xl">All games</h1>
+	<p class="mt-2 text-muted">Games made in Nepal and games about Nepal, on every platform.</p>
 
-	<div class="mb-8 p-4 bg-white rounded-lg shadow-md">
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-			<div class="md:col-span-2">
+	<div class="mt-6 space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+		<div class="flex flex-col gap-3 sm:flex-row">
+			<label class="relative flex-1">
+				<span class="sr-only">Search games</span>
+				<svg
+					viewBox="0 0 24 24"
+					class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					aria-hidden="true"
+				>
+					<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+				</svg>
 				<input
-					type="text"
-					placeholder="Search by title, developer, or description..."
-					class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nepal-blue"
-					on:input={handleSearch}
-					bind:value={search}
+					type="search"
+					placeholder="Search by title, studio or genre"
+					bind:value={query}
+					oninput={() => update({ q: query })}
+					class="w-full rounded-full border border-line bg-bg py-2.5 pr-4 pl-11 text-ink placeholder:text-muted"
 				/>
-			</div>
-			<div class="grid grid-cols-3 gap-2">
-				<button
-					class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors {category === ''
-						? 'bg-nepal-blue text-white'
-						: 'bg-gray-200 text-gray-700 hover:bg-gray-300'}"
-					on:click={() => setCategory('')}>All</button
-				>
-				<button
-					class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors {category ===
-					'made-in-nepal'
-						? 'bg-nepal-red text-white'
-						: 'bg-gray-200 text-gray-700 hover:bg-gray-300'}"
-					on:click={() => setCategory('made-in-nepal')}>Made in Nepal</button
-				>
-				<button
-					class="px-4 py-2 text-sm font-semibold rounded-lg transition-colors {category ===
-					'about-nepal'
-						? 'bg-purple-600 text-white'
-						: 'bg-gray-200 text-gray-700 hover:bg-gray-300'}"
-					on:click={() => setCategory('about-nepal')}>About Nepal</button
-				>
+			</label>
+			<div class="flex gap-2">
+				<label class="flex-1 sm:flex-none">
+					<span class="sr-only">Genre</span>
+					<select
+						value={genre}
+						onchange={(e) => update({ genre: e.currentTarget.value })}
+						class="w-full rounded-full border border-line bg-bg px-4 py-2.5 text-ink"
+					>
+						<option value="">All genres</option>
+						{#each allGenres as g (g)}<option value={g}>{g}</option>{/each}
+					</select>
+				</label>
+				<label class="flex-1 sm:flex-none">
+					<span class="sr-only">Sort</span>
+					<select
+						value={sort}
+						onchange={(e) =>
+							update({ sort: e.currentTarget.value === 'featured' ? null : e.currentTarget.value })}
+						class="w-full rounded-full border border-line bg-bg px-4 py-2.5 text-ink"
+					>
+						<option value="featured">Featured first</option>
+						<option value="new">Newest</option>
+						<option value="az">A–Z</option>
+					</select>
+				</label>
 			</div>
 		</div>
-	</div>
 
-	{#if loading}
-		<div class="text-center py-16">
-			<p class="text-lg text-gray-500">Loading games...</p>
-		</div>
-	{:else if games.length > 0}
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-			{#each games as game (game.id)}
-				<GameCard {game} />
+		<div
+			class="flex flex-wrap items-center gap-2"
+			role="group"
+			aria-label="Made in Nepal or about Nepal"
+		>
+			<button
+				type="button"
+				class={chip}
+				aria-pressed={!origin}
+				onclick={() => update({ origin: null })}
+			>
+				Everything
+			</button>
+			{#each Object.entries(originLabels) as [value, label] (value)}
+				<button
+					type="button"
+					class={chip}
+					aria-pressed={origin === value}
+					onclick={() => update({ origin: origin === value ? null : value })}
+				>
+					{label}
+				</button>
+			{/each}
+			<span class="mx-1 hidden h-6 w-px bg-line sm:block" aria-hidden="true"></span>
+			{#each ['free', 'paid'] as const as p (p)}
+				<button
+					type="button"
+					class={chip}
+					aria-pressed={price === p}
+					onclick={() => update({ price: price === p ? null : p })}
+				>
+					{priceLabels[p]}
+				</button>
 			{/each}
 		</div>
-		<div class="flex justify-between items-center mt-8">
-			<button
-				class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 disabled:opacity-50"
-				on:click={prevPage}
-				disabled={currentPage === 1}>Previous</button
-			>
-			<span class="text-gray-600">Page {currentPage} of {Math.ceil(total / pageSize)}</span>
-			<button
-				class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 disabled:opacity-50"
-				on:click={nextPage}
-				disabled={currentPage * pageSize >= total}>Next</button
-			>
+
+		<div class="flex flex-wrap gap-2" role="group" aria-label="Platforms">
+			{#each allPlatforms as p (p)}
+				<button
+					type="button"
+					class={[chip, 'inline-flex items-center gap-1.5']}
+					aria-pressed={platforms.includes(p)}
+					onclick={() => togglePlatform(p)}
+				>
+					<PlatformIcon platform={p} />{platformLabels[p]}
+				</button>
+			{/each}
 		</div>
+	</div>
+
+	<div class="mt-6 flex items-center justify-between gap-4" aria-live="polite">
+		<p class="text-muted">
+			<strong class="text-ink">{filtered.length}</strong>
+			{filtered.length === 1 ? 'game' : 'games'}
+		</p>
+		{#if active}
+			<button
+				type="button"
+				class="font-semibold text-crimson hover:underline"
+				onclick={() => goto('/games', { replace: true, reset: false })}
+			>
+				Clear filters
+			</button>
+		{/if}
+	</div>
+
+	{#if filtered.length}
+		<ul class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+			{#each filtered as game, i (game.slug)}
+				<li><GameCard {game} eager={i < 4} /></li>
+			{/each}
+		</ul>
 	{:else}
-		<div class="text-center py-16">
-			<p class="text-xl text-gray-500">No games found for the selected criteria.</p>
+		<div class="mt-6 rounded-2xl border border-dashed border-line p-10 text-center">
+			<p class="text-lg font-semibold">No games match those filters.</p>
+			<p class="mt-1 text-muted">
+				Know one we're missing? <a
+					class="font-semibold text-crimson hover:underline"
+					href={SITE.submitUrl}
+				>
+					Submit it
+				</a>.
+			</p>
 		</div>
 	{/if}
-</section>
+</div>

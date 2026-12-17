@@ -1,0 +1,3 @@
+/api/games /api/games.json 301
+/made-in-nepal /games?origin=made-in-nepal 301
+/about-nepal /games?origin=about-nepal 301

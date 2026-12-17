@@ -1,0 +1,48 @@
+name: Submit a game
+description: Add a game made in Nepal, or a game about Nepal, to nepaligames.com
+title: 'Submit: '
+labels: ['game submission']
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for submitting! Listing is free. We'll review the game and add it to the directory.
+  - type: input
+    id: title
+    attributes:
+      label: Game title
+    validations:
+      required: true
+  - type: input
+    id: developer
+    attributes:
+      label: Developer or studio
+    validations:
+      required: true
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Category
+      multiple: true
+      options:
+        - Made in Nepal (by a Nepali developer or studio)
+        - About Nepal (set in Nepal or with Nepali content)
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Store or download links
+      description: Google Play, App Store, Steam, itch.io, website…
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One or two sentences about the game and its connection to Nepal.
+    validations:
+      required: true
+  - type: input
+    id: trailer
+    attributes:
+      label: Trailer (YouTube link, optional)

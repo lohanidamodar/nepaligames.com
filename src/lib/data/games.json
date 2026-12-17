@@ -1,836 +1,2257 @@
 {
 	"games": [
 		{
-			"id": "gauley",
-			"game_title": "Gauley",
+			"slug": "gauley",
+			"title": "Gauley",
 			"developer": "Ashim Shakya",
-			"publisher": "Ashim Shakya",
-			"release_date": "Mar 23, 2025 (Early Access)",
-			"platforms": ["PC (Windows)"],
-			"genres": ["RPG", "Adventure", "Simulation"],
+			"releaseDate": "Mar 23, 2025 (Early Access)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"windows"
+			],
+			"platformNotes": [
+				"PC (Windows)"
+			],
+			"genres": [
+				"Adventure",
+				"RPG",
+				"Simulation"
+			],
+			"tags": [
+				"RPG",
+				"Adventure",
+				"Simulation"
+			],
+			"price": "paid",
+			"priceLabel": "$15.00+",
+			"status": "early-access",
+			"tagline": "Explore the vibrant magic of Nepal.",
 			"description": "An ambitious solo-developed open-world RPG that simulates the lifestyle, diverse culture, and traditions of Nepal in a satirical manner, exploring the vibrant magic of the country.",
-			"key_nepali_content_theme": "Simulates lifestyle, diverse culture and tradition of Nepal in a satirical manner; explores the vibrant magic of Nepal.",
+			"nepalConnection": "Simulates lifestyle, diverse culture and tradition of Nepal in a satirical manner; explores the vibrant magic of Nepal.",
 			"notes": "Solo venture, aims to put Nepali/South Asian art and game development on international radar, uses Unreal Engine 5.",
-			"category": "made by nepali individual, content about nepal",
-			"links": {
-				"itch.io": "https://ashimshakya.itch.io/gauley"
-			}
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzE4MjQ2MDY0LmpwZw==/original/jPZtjV.jpg",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvMzA1MDY4OS8xODI0NjA4NS5qcGc=/original/C66osQ.jpg",
+					"https://img.itch.zone/aW1hZ2UvMzA1MDY4OS8xODI0NjA5My5qcGc=/original/oIlVt9.jpg",
+					"https://img.itch.zone/aW1hZ2UvMzA1MDY4OS8xODI0NjA4Ni5qcGc=/original/NjJajB.jpg",
+					"https://img.itch.zone/aW1hZ2UvMzA1MDY4OS8xODI0NjA4OS5qcGc=/original/SDjknA.jpg",
+					"https://img.itch.zone/aW1hZ2UvMzA1MDY4OS8xODI0NjA5MC5qcGc=/original/Bsu5Fg.jpg",
+					"https://img.itch.zone/aW1hZ2UvMzA1MDY4OS8xODI0NjA5OS5qcGc=/original/%2BGwmDp.jpg"
+				],
+				"youtube": "57RBAkPf4H4"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://ashimshakya.itch.io/gauley"
+				}
+			],
+			"added": "2025-07-11",
+			"featured": true
 		},
 		{
-			"id": "didi",
-			"game_title": "DIDI",
+			"slug": "didi",
+			"title": "DIDI",
 			"developer": "Ashim Shakya",
-			"publisher": "Ashim Shakya",
-			"release_date": "Apr 20, 2024",
-			"platforms": ["PC (Windows)", "Android"],
-			"genres": ["Action-Adventure", "Survival Horror"],
+			"releaseDate": "Apr 20, 2024",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"windows",
+				"android"
+			],
+			"platformNotes": [
+				"PC (Windows)",
+				"Android"
+			],
+			"genres": [
+				"Action",
+				"Adventure",
+				"Horror"
+			],
+			"tags": [
+				"Action-Adventure",
+				"Survival Horror"
+			],
+			"price": "paid",
+			"priceLabel": "$4.00+",
+			"status": "released",
+			"tagline": "Just when your dreams are settled, destiny calls for you..",
 			"description": "A survival horror game set in a realistic Nepali environment, featuring a major player in traditional attire navigating through durbar squares, chautaris, and villages of vintage Nepal.",
-			"key_nepali_content_theme": "Realistic Nepali setting, major player in traditional attire, travels through durbar squares, chautaris, villages of vintage Nepal; NPCs exchange greetings in local dialects.",
+			"nepalConnection": "Realistic Nepali setting, major player in traditional attire, travels through durbar squares, chautaris, villages of vintage Nepal; NPCs exchange greetings in local dialects.",
 			"notes": "Solo developer project.",
-			"category": "made by nepali individual, content about nepal",
-			"links": {
-				"itch.io": "https://ashimshakya.itch.io/didi"
-			}
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzUxMjI2NjMucG5n/original/QDsdrW.png",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvOTA2ODM1LzUxMjI3MDEuanBn/original/NEHD18.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTA2ODM1LzUxMjI2OTguanBn/original/1PfRqz.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTA2ODM1LzUxMjI2OTcuanBn/original/UMuo7M.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTA2ODM1LzUxMjI2OTkuanBn/original/QBTSRE.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTA2ODM1LzUxMjI2OTYuanBn/original/mMN9M%2B.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTA2ODM1LzUxMjI2OTUuanBn/original/QEI9gc.jpg"
+				],
+				"youtube": "mAm083bbp1A"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://ashimshakya.itch.io/didi"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "flight",
-			"game_title": "Flight",
+			"slug": "flight",
+			"title": "Flight",
 			"developer": "Ashim Shakya",
-			"publisher": "Ashim Shakya",
-			"release_date": "Aug 20, 2023",
-			"platforms": ["PC (Windows)", "Android"],
-			"genres": ["Adventure", "Meditative"],
+			"releaseDate": "Aug 20, 2023",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"windows",
+				"android"
+			],
+			"platformNotes": [
+				"PC (Windows)",
+				"Android"
+			],
+			"genres": [
+				"Adventure",
+				"Casual"
+			],
+			"tags": [
+				"Adventure",
+				"Meditative"
+			],
+			"price": "paid",
+			"priceLabel": "$4.00+",
+			"status": "released",
+			"tagline": "Meditative Flight with dynamic time of day and weather.",
 			"description": "A meditative flying adventure game set in the beautiful valleys and mountains of Nepal, specifically Kathmandu, where players can transform between a monk and a raven.",
-			"key_nepali_content_theme": "Meditative flying adventure in beautiful valleys and mountains of Nepal, specifically Kathmandu; transform between monk and raven.",
+			"nepalConnection": "Meditative flying adventure in beautiful valleys and mountains of Nepal, specifically Kathmandu; transform between monk and raven.",
 			"notes": "Features dynamic time of day and weather; solo developer project.",
-			"category": "made by nepali individual, content about nepal",
-			"links": {
-				"itch.io": "https://ashimshakya.itch.io/flight"
-			}
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzUxNzEyODIuanBn/original/3AfcAo.jpg",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvOTE0NjgxLzUxNzk1MjcuanBn/original/YMKsi5.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTE0NjgxLzUxNzk1MjUuanBn/original/2Qt64K.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTE0NjgxLzUxNzk1MzQuanBn/original/LMRI%2Fx.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTE0NjgxLzUxNzk1MzUuanBn/original/fVxe5k.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTE0NjgxLzUxNzk1MjYuanBn/original/wKfwVk.jpg",
+					"https://img.itch.zone/aW1hZ2UvOTE0NjgxLzUxNzk1MzguanBn/original/g5wt0y.jpg"
+				],
+				"youtube": "DMYY6KS2kmQ"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://ashimshakya.itch.io/flight"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "gopu",
-			"game_title": "Gopu",
+			"slug": "gopu",
+			"title": "Gopu",
 			"developer": "Ashim Shakya",
-			"publisher": "Ashim Shakya",
-			"release_date": "Early Access (In development)",
-			"platforms": ["PC (Windows)"],
-			"genres": ["Adventure"],
+			"releaseDate": "Early Access (In development)",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"windows"
+			],
+			"platformNotes": [
+				"PC (Windows)"
+			],
+			"genres": [
+				"Adventure"
+			],
+			"tags": [
+				"Adventure"
+			],
+			"price": "paid",
+			"priceLabel": "$4.00+",
+			"status": "in-development",
+			"tagline": "Gopu is an Open-world Adventure Game by solo developer and artist Ashim Shakya.",
 			"description": "An open-world adventure game developed by a solo Nepali artist.",
-			"key_nepali_content_theme": "Open-world adventure game by a solo Nepali artist.",
+			"nepalConnection": "Open-world adventure game by a solo Nepali artist.",
 			"notes": "Continuously updated for funding members.",
-			"category": "made by nepali individual",
-			"links": {
-				"itch.io": "https://ashimshakya.itch.io/gopu"
-			}
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzE0Njg0MDM4LmpwZw==/original/2STyyb.jpg",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvMjQ3MzM2My8xNDY4MzkxNy5qcGc=/original/zcGrhX.jpg",
+					"https://img.itch.zone/aW1hZ2UvMjQ3MzM2My8xNDY4MzkxOS5qcGc=/original/vw4BEc.jpg",
+					"https://img.itch.zone/aW1hZ2UvMjQ3MzM2My8xNDY4MzkxOC5qcGc=/original/VEm5KN.jpg",
+					"https://img.itch.zone/aW1hZ2UvMjQ3MzM2My8xNDY4MzkyMC5qcGc=/original/7JAd42.jpg",
+					"https://img.itch.zone/aW1hZ2UvMjQ3MzM2My8xNDY4MzkzMC5qcGc=/original/MU246V.jpg",
+					"https://img.itch.zone/aW1hZ2UvMjQ3MzM2My8xNDY4MzkzMS5qcGc=/original/QrGzbd.jpg"
+				],
+				"youtube": "fLRS6XQzL58"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://ashimshakya.itch.io/gopu"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "stupid-joe",
-			"game_title": "Stupid Joe",
+			"slug": "stupid-joe",
+			"title": "Stupid Joe",
 			"developer": "Ashim Shakya",
-			"publisher": "Ashim Shakya",
-			"release_date": "N/A",
-			"platforms": ["Android"],
-			"genres": ["Casual"],
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Android"
+			],
+			"genres": [
+				"Casual"
+			],
+			"tags": [
+				"Casual"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A game developed by Nepali individual developer Ashim Shakya.",
-			"key_nepali_content_theme": "Not specified in research material.",
+			"nepalConnection": "Not specified in research material.",
 			"notes": "Developed by Ashim Shakya.",
-			"category": "made by nepali individual",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "urban-legends-survival",
-			"game_title": "Urban Legends - Survival",
+			"slug": "urban-legends-survival",
+			"title": "Urban Legends - Survival",
 			"developer": "Ashim Shakya",
-			"publisher": "Ashim Shakya",
-			"release_date": "N/A",
-			"platforms": ["Android"],
-			"genres": ["Survival"],
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Android"
+			],
+			"genres": [
+				"Casual"
+			],
+			"tags": [
+				"Survival"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A survival game developed by Nepali individual developer Ashim Shakya.",
-			"key_nepali_content_theme": "Not specified in research material.",
+			"nepalConnection": "Not specified in research material.",
 			"notes": "Developed by Ashim Shakya.",
-			"category": "made by nepali individual",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "ludo-neo-classic",
-			"game_title": "Ludo Neo-Classic",
+			"slug": "ludo-neo-classic",
+			"title": "Ludo Neo-Classic",
 			"developer": "Jeevan Shrestha (Neoclassic Tech)",
 			"publisher": "Neoclassic Tech",
-			"release_date": "2016",
-			"platforms": ["Android", "iOS", "Windows"],
-			"genres": ["Board Game"],
+			"releaseDate": "2016",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios",
+				"windows"
+			],
+			"platformNotes": [
+				"Android",
+				"iOS",
+				"Windows"
+			],
+			"genres": [
+				"Board"
+			],
+			"tags": [
+				"Board Game"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "The most versatile/customizable/multi variants Ludo game available for mobile.",
 			"description": "A digital version of the classic Ludo board game with Nepali rules and design. It’s one of the first popular Nepali-made mobile games.",
-			"key_nepali_content_theme": "Digital version of Ludo with Nepali rules and design.",
+			"nepalConnection": "Digital version of Ludo with Nepali rules and design.",
 			"notes": "One of the first popular Nepali-made mobile games.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.js.ludo"
-			}
+			"popularity": "10M+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/IMhZU_rXMlH0yddszIKJ7Q202Pnps2mz9gzn2RqcJuTANy9nLwhh8IZXtisb4xx_1dVd4VC52qyOt1QDUeOul7Q=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/NErppUXNoPqjlyhxFFnyQeqE4O2WbV-VZJDESFsSRixBOFJmcQO-HX7ktdUIGEVqchwpd9YZhu06PLVYZKrJnsM=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/2qEwey54EV8OxcNmJHHztM3KTG_cHeLvSWCn92tuNgxhYwkS_o-soq6hhBSrZYGEL1Wq_UNgW2RWG8wDldzx4A=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/5hzhNNDFaeDM8kGubdRpT4jPUUsRuf3rFG8U8NFr2d_ABPlGocLEgNy3mOV6oFl7jZMNUGg1XtyBHBaOfH9x=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/bdMHX-kCI1gXqclY1VixE1Ezz5mLshXpNNU0LFklFkpiKT5oA6X4H9tJdgLQWIPyu3gYZGb-Plpt1BPD-Og3=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/WsP1RF0_bhFONkbTYOx-aQE2Cj3iYDjzPWQ0f1ITY8pl_CrpZRAupe0SF_1Rxy3hb2F_NbTotQxTLC9wKjD-Aw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/FfbVrTYa5r_Ul9q8vtSVGBTjyG9SrdgS-tTLH0hF5bXgqoSOSOV0Ck1VjRtUH8anx7YrVKhOpLa9LvCdqTWN=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.js.ludo"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "call-break-multiplayer",
-			"company_name": "Yarsa Games",
-			"game_title": "Call Break Multiplayer",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "call-break-multiplayer",
+			"title": "Call Break Multiplayer",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Callbreak Multiplayer is online version of popular card game Call break",
 			"description": "A digital adaptation of a popular traditional card game in South Asia, including Nepal.",
-			"downloads_rating": "100M+ downloads, 4.3 stars",
-			"key_nepali_content_theme": "Digital adaptation of a popular traditional card game in South Asia, including Nepal.",
+			"nepalConnection": "Digital adaptation of a popular traditional card game in South Asia, including Nepal.",
 			"notes": "One of Yarsa Games' most popular titles. Does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.callbreakmultiplayer"
-			}
+			"popularity": "100M+ downloads, 4.3 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/B2CzAR1C4khH3Kueoe8qv-jPCwaK59U5x-cq_tYxq8P5zyOBs5bAZ_bm-RlmIn_G5i_7urAXLHFa1rMIc4R2XQ=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/oVcl9WtbvfY51YNpU9P_IUWAlp4SOaIPkTL90Ca3Hxr3AUVUAIM-Hrwax7DrrFBgJKeFKjCg4gc-6ZndfxlL=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/XXd5K-f3-ear0goWlfmNsrSs7DllEP_ZRQ3SjouZwuoo-_pXPLXLToIR9UTMSvInZyBHddSUy0_cKf4s2jkeZA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/R0sV6gnZqFeeh2_9gja3e8bBvG0Gobj3V29ADv6U4VD2BnEA2izi_gkgfXOtZm8Gbdf7cwKc-q6aRkJlVajC8Q=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/KwYoiPOCCwAMoMVBRACEX9tfhsIDATg69XozPkrYW2M5Lixg4z1UGFzUTVXWKLmyAgHvwTKvGLNX-QwUsCo3mQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/pQ79CdnbS25m62Q9F_5fj9EO1Y8SLf8OK48Ufv70BkX7UdN3OK1llTDfDAEncoDp2J9eiq-xnPJwrHK74-qH0Q=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/h0nrMuAbgOvPMmMsDaV-F5F2TWW7CUgnF83bJnfUY0evL09ouNRa4gkHF50L_3TmIN7i3NXqvTfzvVsi2V_n=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.callbreakmultiplayer"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "ludo",
-			"company_name": "Yarsa Games",
-			"game_title": "Ludo",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Board Game", "Casual"],
+			"slug": "ludo",
+			"title": "Ludo",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Board",
+				"Casual"
+			],
+			"tags": [
+				"Board Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Ludo game, Snake & Ladder and Carrom: play online or offline with your friends.",
 			"description": "A digital adaptation of the traditional board game Ludo, supporting offline play with bots and local multiplayer.",
-			"downloads_rating": "100M+ downloads, 4.3 stars",
-			"key_nepali_content_theme": "Digital adaptation of the traditional board game Ludo.",
+			"nepalConnection": "Digital adaptation of the traditional board game Ludo.",
 			"notes": "Supports offline play with bots and pass-and-play local multiplayer. Does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.ludo"
-			}
+			"popularity": "100M+ downloads, 4.3 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/q4wf7_02s7dV-E4MN2hoB6GQLnr9g5WnPms-V_DPxinbilbrbLKz_QTguIguBKgdtGNyGTu9Bnk7EkGNyEsSXw=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/Hg5qSGn8vuXSWa0BWp_XGP4_XBgXPmu4O0PhBlE3mbQ9D28WileBnlWTGQac7j0bXbDgOy3dmk9KIDojqi7Q=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/xfA0BvAaNH0DuPo05c6piMh0qI4K8G5KBQKAfA0jfDuy7co5XnCpKBmSjd3_YGkQuN5lwA39zFYs6zj1ApDP_w=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/43SWS00oVtQiIbOlKIWMFxD1L77vNds1x8JcFjU-FC83Q9M5KIxr8Kk9Sqjp2_Ccs7Bl7r4OdjJkfXJXP_MLbH8=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/lsp_pj4bXgaDY13_rrLR_kqd6dQBw3HnTN1XTzpojHISuJIfVrPx7d098GMYJk3RK3B0vtgZqL2Qp272UjZbug=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/PlT2dZ3DVS9-qxmCPfX26VF5A4xHns1iiOV3n2-VpU7V1QPiyZCt2n-rbnowVEoJuYZpvX-QwYYOOQXibe-7=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/P_8NzScSx_gJ3RXF1ycSY9mpc7Af-74PUbJ3pGd8gKCf7y2hK1D-i-5jp57656s4bBKxQnZZ_dFhE-JoWz_kCBo=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.ludo"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "driving-school-2019",
-			"company_name": "Yarsa Games",
-			"game_title": "Driving School 2019",
-			"publisher": "Yarsa Games",
-			"release_date": "2019",
-			"platforms": ["Android"],
-			"genres": ["Driving simulation"],
+			"slug": "driving-school-2019",
+			"title": "Driving School 2019",
+			"developer": "Yarsa Games",
+			"releaseDate": "2019",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Android"
+			],
+			"genres": [
+				"Racing",
+				"Simulation"
+			],
+			"tags": [
+				"Driving simulation"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Car driving & parking game with bus driving & motorcycle driving school.",
 			"description": "A driving and parking simulator designed to help players prepare for Nepal’s driving license test. Features multiple vehicles and written quiz modes to learn road signs and rules.",
-			"key_nepali_content_theme": "Designed to help users prepare for Nepal’s driving license test, includes Nepali road signs and rules.",
+			"nepalConnection": "Designed to help users prepare for Nepal’s driving license test, includes Nepali road signs and rules.",
 			"notes": "Features multiple vehicles and written quiz modes to learn road signs and rules.",
-			"category": "made by nepali company, content about nepal",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.nepaldrivinglicensetest"
-			}
+			"popularity": "5M+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/7U_DS2uZXNFpzXMT4N665KjdXuzk79qIJSn_C5pBItNwLH5VhuNq5riGJN5ZrrlvBXbQpYRxrBZHztXKbAI23w=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/R2WHzaLtRxBm5AiBRpbaMG7xZ18-6awG-LvTAsyrURi77PMd0Vl8SGU9WtfPG7hJYXhvIUNnbZWjuGMaaK5t=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/2b76WmFQt5JS7rx3lgWgq4uQilXGQUgYspmNCIszGp04ntUPwwmURUFZhQtHztZ5xIxSV3fcDPKuYCqNa_bVddw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/R0lrxXg_DxbnuWNWiRCm_nyt-gTuJoEe7dd1TEZts-0fNvuOTkwQfN3dcmY6p-5F3-92BLrhaiN4H5A7h9XvdMs=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/rJk9ZGRaxS119pK3cfiym0WsKhjgfw5xRaY9zz2KcDZyT_MU4Nbolo5jLjePmYsON0Kpqnkg3DXPS2Xh768_Dw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/sp7LFLAe-cxAogGST4nJJJI5meHFCCXXhqNxMWaAQMU06bVqvK7ASSe9Dx_9UeteSQXFv47GDvwGUKZOpIoUwzw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/aK2Ap7Md4qxRAj9s4E3tGXwrBeIO-JAMqA4Zs4omZHPs_vOZOQkRxHujLuZdlFyRHVW8JuwMvZQoIwfe4Wfz_g=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.nepaldrivinglicensetest"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "snakes-and-ladders",
-			"company_name": "Yarsa Games",
-			"game_title": "Snakes and Ladders",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Board Game", "Casual"],
+			"slug": "snakes-and-ladders",
+			"title": "Snakes and Ladders",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Board",
+				"Casual"
+			],
+			"tags": [
+				"Board Game",
+				"Casual"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A digital adaptation of the traditional board game Snakes and Ladders, featuring global multiplayer and adventure mode.",
-			"downloads_rating": "1M+ downloads, 4.2 stars",
-			"key_nepali_content_theme": "Digital adaptation of the traditional board game Snakes and Ladders.",
+			"nepalConnection": "Digital adaptation of the traditional board game Snakes and Ladders.",
 			"notes": "Features global multiplayer, friend play, global leaderboards, and Adventure Mode. Does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {}
+			"popularity": "1M+ downloads, 4.2 stars",
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "dominoes",
-			"company_name": "Yarsa Games",
-			"game_title": "Dominoes",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Board Game", "Casual"],
+			"slug": "dominoes",
+			"title": "Dominoes",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Board",
+				"Casual"
+			],
+			"tags": [
+				"Board Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Dominoes is easy to play, simple but strategic game.",
 			"description": "A digital adaptation of the traditional game Dominoes, offering three game modes and customizable tiles.",
-			"downloads_rating": "100K+ downloads, 4.4 stars",
-			"key_nepali_content_theme": "Digital adaptation of the traditional game Dominoes.",
+			"nepalConnection": "Digital adaptation of the traditional game Dominoes.",
 			"notes": "Offers three game modes, customizable tiles, and a global leaderboard. Does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.dominoes"
-			}
+			"popularity": "100K+ downloads, 4.4 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/yXx84AgGEJ_7N6b1BpbNI4du9-TEhvJ05HUnV14fq5UminDtT2inqSOwz3L7ZPqv8XCj5woyaOSNEfcfcJAakQ=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/h5-tpdxI1mP9GodMnbr9IGGrQ0AIAA3eAI2vp8VZrs_RrRcZYyNKCCTXyzL9nfwoBMC-_KW3kYj5hZZoZxc7=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/dbbgJI6xE-ZUuRUDgG3oFDg8MWukfAdyXVpfAP0YkT4lmrkYLpJkJWWfQm-sqfgOGDjnZXN55hAT--Mc-1jlYQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/uKXkE9xr6rFBywP3FrWwcAqnvkTKpdvUf5kYD971EL2QV_WVcw6eeRuMR5EJThUOv5cQj8l0cyD9XPSn-A5t=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/BPwdPN5LzM13IgBxLvXH879buGQ4oTNl5RmtkVVJ11APdb2fpccIAbG82bXW3RLYH9-iqdu_9sdyqxexXiqUag=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/cGbgzxibJeOAC8IBlQh-vm108giyilLOHVtQywjBTyxsEZFGoztYbbPVO7CxwlJTGcCHxn74NNzmrpQf7ded=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/g0uFUrY6HWW9QNrMRCpTy5riDu9ahRa6ykATGQUo1WS0H-k-g2BtdQj5LqkIMhaNbD90eRE3B7Bj54c90MOIvHo=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.dominoes"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "dhumbal",
-			"company_name": "Yarsa Games",
-			"game_title": "Dhumbal",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "dhumbal",
+			"title": "Dhumbal",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Callbreak, Rummy, 29, Marriage, Ludo, Spades, Gin Rummy, Kitti & More - 12 in 1",
 			"description": "A digital adaptation of a popular card game in South Asia, offering customizable cards.",
-			"downloads_rating": "40K+ downloads, 4.2 stars",
-			"key_nepali_content_theme": "Digital adaptation of a popular card game in South Asia.",
+			"nepalConnection": "Digital adaptation of a popular card game in South Asia.",
 			"notes": "Customizable cards. Intended for 18+ audience, does not facilitate real money gambling. This game is part of a collection.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.cardgame"
-			}
+			"popularity": "40K+ downloads, 4.2 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/kZg_jjo4JIi9zZa_PwR5mNPJzSC-PFM2Sfeq0i6pzZept6JI6VQEKmuQSA-UMlFMhtnDRx3Wu1N8DHIRkndoNQ=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/PgnpqkPvRF_3szwtE8bLQUjkzL9zFSTCH-LG7W_DpWCZzoEREA7RfQc5K6VHRZD_RP8kAAldT4zSWqqdfxyHUg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/kEvEiH54u5pE8Lq3xnbR4AnYMHR1uYkXYPPBvFYO43OEPIMCC9rbBwx42TqMfOwjP_iiTegVU8VH6Wb8dMIG=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/KPlle7M0u1iSiw5k4LeHKhkepRxCLBRpii0RZSKlGuFKNEOV_vPcCk5GrjpBdIY5om0vKaauC7GghUzqBuExOgM=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/0WFyx-OH4QnxjmDXl5juBk8bAQbNM9J4RUxcdbwxb-8CFpxU37dHErmdz75Jy0OaQTLEFbMXzUK8neHei4sdvQY=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/p7mwMDaL9qtqbSkE2bDRVKAXavf1593GpKVt7RRSWLuKNxjoduy6iarGp6hUyhujOzqTjagEtGt-I-shlIboQg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/pV3W45FsBZUkt27R5hzkXlP8Ay-Rf4RRuAC-z9HS0Ie13S5lTI2aMZ0S5AFgMNNbxPBQvGu-9AZzjElN3RyERg=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.cardgame"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "marriage",
-			"company_name": "Yarsa Games",
-			"game_title": "Marriage",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "marriage",
+			"title": "Marriage",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Marriage Card Game is a variant of rummy card game played with 21 cards.",
 			"description": "A digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan.",
-			"downloads_rating": "1M+ downloads, 4.5 stars",
-			"key_nepali_content_theme": "Digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan.",
+			"nepalConnection": "Digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan.",
 			"notes": "Intended for 18+ audience, does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.marriage"
-			}
+			"popularity": "1M+ downloads, 4.5 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/44ktKCnRFfSC6wgM2rAR4YRvwk7nMklYvtXqaqBGZvgBJR0J3egRJY0s7hS7cfsB-Wflr6Ey-z3JTepHKG4=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/FcouA--TCtemlGb64PKNdMKfsQg0NyynkTFsgnRd8uM1Gm_2pL39BkYDSZWlkB-l04N1SU-MA60wbWDG1vIbikk=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/qzWG2D55DMH63jvFAtdxf07ow08MnL6CCtcZ4RfmEKYqasmYkgpe930UIHnfg12pYjHudFq3_vzlqFKL9M_3T8o=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/hTZXz_Q3mz11p3ZOw_vigPSsm9WeJ1kkoFglrt_gwy4rzJoX-18OrxwioyJyNZp_1YSpwCyeSkXt40JUppB-Pn0=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/AubO0ORgeTHqmVoJ6SUalYiaor-SHnC5HqHOAhc1OPh0OCYBPE2W4o-hC9gq7RBdPoGPLPFlRB7YAjYYScRx7U0=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/u0bqHfwBw4zUf7YZsTBmb1rBQFFBlWJw1w3vgCiuvIgvUTmIoBOvFif6GKxmOrR3Xg3qLM9vIluYiHY8jvSIDgQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/fT616I48GZ7nQEWDbkXOaGTirrB6i6-Ni_3U7QgGvY56xxQxmLioAKSxgFLx4m6h1lonyMhvXoZ1qqf-ofPg=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.marriage"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "indian-rummy",
-			"company_name": "Yarsa Games",
-			"game_title": "Indian Rummy",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "indian-rummy",
+			"title": "Indian Rummy",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Play 13-card Indian Rummy offline against bots.",
 			"description": "A digital adaptation of the classic Indian Rummy game, allowing play against bots.",
-			"downloads_rating": "7M+ downloads, 4.4 stars",
-			"key_nepali_content_theme": "Digital adaptation of the classic Indian Rummy game.",
+			"nepalConnection": "Digital adaptation of the classic Indian Rummy game.",
 			"notes": "Play against bots. Intended for 18+ audience, does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.indianrummy"
-			}
+			"popularity": "7M+ downloads, 4.4 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/MrugodGFiNUA5OdH1YuNZZ5Klkk3yHvjYlCWi45v5-j5IZe3yudR-Xlme4QRSa1G3nsAXg6i1FD2Zhr41uhD7w=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/mTVYWuWoQvmILEqIxKwXWyAG9HHfO9iHCYLTKBijP4Qs1cvkWiA9x-hEeFxUG_bElvQo8qG0fURP3U9IeSXp=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/_B52K-GMM3i0oY4gohLnOO4PjIyL88KEw_aerpiYkqrJQ8YGwcg4KeNFtkhpATf6MTdfjwjkgJEOdJunfYdUXg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/S9u9xrJCnEXeQ2EDElHQ6bY1u-4Y424ljw8HQL6JUawQFphMRaMxpJ2YjIsDh7lqTXBW0gVCI-hIbdLdrzj6oto=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/cfEYLMFY-OXzaIRQgq0-SypsN_BL3FJqw_vOv_8lPOFKsu926snbY0NKPS2eHw-MeUSJ6YmdRNK9RGCrmU2KWw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/ZekWn_ZYpCV4-CqEz7nqfjHWY61-PfkJqI6Qi6Laht1eDJ9hiPnnBCyG11JU7exhcBUpHCHFmIMbczC0x4yExg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/XwmVKgwar_2w2TmoOdX6B9-LlC3D4iVr3fkV9BwLbzxIjsHXZhUTklxbWmT6pBsTFXjgDgWob-thysq1TCzjIg=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.indianrummy"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "rummy",
-			"company_name": "Yarsa Games",
-			"game_title": "Rummy",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "rummy",
+			"title": "Rummy",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Rummy is a popular online multiplayer card game. Enjoy the Rummy in your circle.",
 			"description": "A multiplayer Rummy game featuring global matchmaking and leaderboards.",
-			"downloads_rating": "1M+ downloads, 4.2 stars",
-			"key_nepali_content_theme": "Multiplayer Rummy game.",
+			"nepalConnection": "Multiplayer Rummy game.",
 			"notes": "Features global matchmaking, play with friends, and a worldwide leaderboard. Intended for 18+ audience, does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.rummy"
-			}
+			"popularity": "1M+ downloads, 4.2 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/Hw0mDuuQSt4k-vu8_yDsQSJ4pjNsK04k5CgnwwkPsOt3K9hhXDEMPzvGmsMACIi6zGCAjHxKQ72QB_0La2it6aw=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/TxzAroC4jJxVoGHqiOOjolAq7yrpSMfK4yhw1WpN6Ide0m4r9wmh9bsN6vtxXWoftDv6DabDC-llZQJhCxQPlw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/Azg6ryCkiTyEzxkZbifM45wABPAj4NyNYU0qRll4zoKh7kO6ieWqNelkFIImisE71OtD-06-7aRzGCyEZGr-1A=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/dSXL5r0y7rD8hsuGjCb6fmSTeObQzx9MmKCcnH_o2YATJZh97-EKyAm18AodHaun1tSsl_kzGGt6ohud9DFAPg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/1C83F_QJjuR6bvs0ooWVUbJ06Alt8qKt_klRM4FsXzmOv7FUz4pyGLDYv-Cen8DLG8IcPwvzdWGBtvtpf9XX=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/wFkgc6gIR7HaawBQ9y9CFSsP3KN0M2Q6zt8TQw3C2JbdKN440-O8iegwOA3zOlA45WGij13ltyW3aAVMGy4YIQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/PG83ziDULvVMHhi4RReL7x8VM8OUsKMXX1Ezyw3tEmJrUTs2QciVtdkzfAK7_S9sW963Svbwv_YubV5bWcERA1s=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.rummy"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "solitaire",
-			"company_name": "Yarsa Games",
-			"game_title": "Solitaire",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Puzzle", "Casual"],
+			"slug": "solitaire",
+			"title": "Solitaire",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Puzzle",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Puzzle",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Solitaire collection comes with Classic, Spider, Pyramid, Freecell solitaire.",
 			"description": "A classic card game offering various modes like Classic, Spider, Pyramid, and Free Cell.",
-			"downloads_rating": "100K+ downloads, 4.6 stars",
-			"key_nepali_content_theme": "Classic card game for relaxation and mental challenge.",
+			"nepalConnection": "Classic card game for relaxation and mental challenge.",
 			"notes": "Offers Classic, Spider, Pyramid, and Free Cell modes. Does not collect or share user data.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.solitaire"
-			}
+			"popularity": "100K+ downloads, 4.6 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/fOGux6DVsnUJidCpdqqPdtvtIB6PXjU3xtqZ_1ym4nxIkKq7n0ESTi2QVf2W7ZNn-sOGnAt5K6pecUZlR_ut=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/B5DbTEgT5RBbTy8KvZozHv11v1wj55pkhE4Y4qo3QPQFYf-oJMI-ZWHKCsOJGkctDqJXkg7CxRlprPlEGrfK=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/Lth4-kwYY5xLSsmMuvOH88qF1gw9EvpAzBbm4K8mRarUvqu-hLSeSGFIEHMeAegpL8WYj5YYWSITlQkRN40oNvI=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/DZtzcESgrX-qsryyixT5JG4_tpLggP9kDQ-RVp2kz10PM5J8IF02B3B9-bORyvk--3wxVhiRuiL3LkqfDmjvlw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/csyNUVaeiHgp361vyF8WTDMukFS3kQN1g2c1sLPcqCy3ygjMeoFbihfwTb4EbUamGfD-xq1lqIU95JfCcACTQVY=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/se9K1c_KEfS8ToJW-l5U9tQVpYtGF7XgZQrNcS_U82ws5sgPBBWT3iXpjyov12VulwD3cSAWIRcvudsjYGia=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/faYNqbVDVSevWRP-2zJRTnzQAspWLU4gZb91dKbX2bTiddumjyE7ccJk6xjr3m9C7nuND0fIvUu36c_iADoT=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.solitaire"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "block-match",
-			"company_name": "Yarsa Games",
-			"game_title": "Block Match",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Puzzle", "Casual"],
+			"slug": "block-match",
+			"title": "Block Match",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Puzzle",
+				"Casual"
+			],
+			"tags": [
+				"Puzzle",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Block Match Puzzle ! Perfect for relaxation offline game.",
 			"description": "A new, free, and offline casual puzzle game with addictive gameplay.",
-			"downloads_rating": "100K+ downloads, 3.2 stars",
-			"key_nepali_content_theme": "New, free, and offline casual puzzle game.",
+			"nepalConnection": "New, free, and offline casual puzzle game.",
 			"notes": "Addictive gameplay.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.blockpuzzle"
-			}
+			"popularity": "100K+ downloads, 3.2 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/fYaeQKLU8_ZmfICMyDx-GZDy91rbR1lOj4KGKXsj46egefaK1Lzc3Q6CXxRaCGttVsruc7_eev2QPj6Y1AAg2w=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/RHCebyCU-vX8Bam_LIomMelXsGmYXeAFA3_jKpJZM7nmMxdS238eFaVVARCETc-kGnLavXxp8tufRw84sefo=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/w4tBvlQjGFSiReYtPnc-b6DjTNoCNBAYKqdpOLP13u199AyjNPQoGhbLZaRsT12lDCEBMuW6gsurVl7H6Ttwpw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/AGiOD_BjmvGeKf6kCyYNDQPYsJRbsJmTupPXlBSEfqKbZR1vXyeZFjJfewZobsYx_nQoFxuwYSHFaTm0m8bYS-M=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/s0q3JxH3SasAQwkg7bP3qdgTZDnkgA49AphUZoFZ5BBt9G-JOLcsnTLmMtUf242o9PINOyv3wR9G6GWdE8xsdQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/t96RESllQDdPfhMfYadag7qhKHNHxy5Ydxraan_lQWvoTtqq4GfIRX07cTJzcwrivPJFw6yg9Gd_B93Gnim9Ht0=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/nU2aMzGapzWn0sUAM3ajcdcfZ2v6M-7IS-Xt6T1FljueScW7wSg-Jl0QGWBYnkdgGu_2STgdArIRdw9TuZeMww=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.blockpuzzle"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "real-city-driving-simulator",
-			"company_name": "Yarsa Games",
-			"game_title": "Real City Driving Simulator",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Simulation", "Driving"],
+			"slug": "real-city-driving-simulator",
+			"title": "Real City Driving Simulator",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Racing",
+				"Simulation"
+			],
+			"tags": [
+				"Simulation",
+				"Driving"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Sheru Bhai Game with Sapwa Bhai open-world city game: race, dive, farm & explore",
 			"description": "An open-world 3D car simulation game providing an ultimate driving experience.",
-			"downloads_rating": "1M+ downloads, 5 stars",
-			"key_nepali_content_theme": "Open-world 3D car simulation.",
+			"nepalConnection": "Open-world 3D car simulation.",
 			"notes": "Provides an ultimate driving experience.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.carstuntgame"
-			}
+			"popularity": "1M+ downloads, 5 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/pcsb/AEecphbz6Oxj7ID1g8oUBDEz4-9hpImR9WGv8B8ofvNYB5bYHcZSSirrYMId2gMN_n8xU0G_-a0DSacJcydLvR8wtqb4G0-SMOZr=s256-rw"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.carstuntgame"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "gin-rummy",
-			"company_name": "Yarsa Games",
-			"game_title": "Gin Rummy",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "gin-rummy",
+			"title": "Gin Rummy",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Enjoy unstoppable and offline fun with easy to play Gin Rummy card game.",
 			"description": "An offline Gin Rummy card game.",
-			"downloads_rating": "1K+ downloads, 5 stars",
-			"key_nepali_content_theme": "Offline Gin Rummy card game.",
+			"nepalConnection": "Offline Gin Rummy card game.",
 			"notes": "Intended for 18+ audience, does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.ginrummy"
-			}
+			"popularity": "1K+ downloads, 5 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/eFQjGvrl0KshHWqLV-fY96OqLfCSwWcuo0mWiBUVkClzTC-LA5dJWFSs1NpndKvtTwnI1Vb9x-Kx0KFgBeNIn6c=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/Kq5wTYbNgSc3dB35k-cumh__9hkkH-Lc3WDv8tgERw6i17om_qKCryXz2QGvdcPlnMtLFccWv_LYI9u2c8XwHg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/V27BQbbFgjPgDMZdH5qDxAgOGDTAOARnvUqoq6Uv6zBQqRPQV2I6H0iDOeyM-zL-__JqoJT28LXxCtVcaLIo4TY=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/XJr_W8x5z6dHhN4bcQeFjuj9_ox2sH7h92fDPuH0cFFSpbAvqmtqHhqN-sMqrCQ_66HKn4o6Qcuyy42aG1jPXg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/NUncWtL8HtpR7xAO-5oyMrZuqt1jpDhiJCwyamRxv3STGmA4bZlRLkhdvh25KkiHnN9RTE0kA6CqCen2Hd0q3GY=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/pqk4B0RL8Nuf5JXj2aOU6P4xY4_raeqwyrvSZPHTAVNw80pwpb4f3mEDgE1xwH1274FEiUbERhguj1Q6B3daHiE=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/TRu75JGK_WkQ7LPQ_d2fPS_De-tP5yf0p2TQ6PrU9uH6KyBpJQwlRQzKzB-quDvdaDUkJeB5nTvNxeJEItxjPV4=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.ginrummy"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "hearts",
-			"company_name": "Yarsa Games",
-			"game_title": "Hearts",
-			"publisher": "Yarsa Games",
-			"release_date": "N/A (Yarsa Games started publishing 2018)",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "hearts",
+			"title": "Hearts",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Hearts is a classic card game for every to enjoy",
 			"description": "A beloved card game combining fun and strategy.",
-			"downloads_rating": "1K+ downloads, 5 stars",
-			"key_nepali_content_theme": "Beloved card game combining fun and strategy.",
+			"nepalConnection": "Beloved card game combining fun and strategy.",
 			"notes": "Intended for 18+ audience, does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.yarsa.games.hearts"
-			}
+			"popularity": "1K+ downloads, 5 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/SUjHZPtVEbZ3TfAlA-bJsia9GX17dJFAGS46MZGzhvqlsS3Y8YADEHpSKJ8kLYgh9wK8MSHOoLdsRvR11qZn=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/vA_bH5OlikM-kXKR9qp7Pc9CeqZ3x2S4newo8VFOEzniiEkDBBWlagprAV9FwEXzHBiJFJ2lSEykdh7KMsvyBtU=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/UbJzP_tiwUB_4Wz-jjnmWEVZ5iA-4MPdrCKSEC8N33SYlAk8OzaJ2xKONlaFX6yAHRIcUGN5M1cN4Xf1K63RgME=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/0OahrkXzUm0Tfq71FvaDvJPN5GFfQVD6pU48DrNEm1_ictqqWZqF9Z8h-vFIZpPQaUVG1gsLFvIYUPakGmt3Jw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/HeD2BTDmGmxaNaKIkYXwvO0sbt-CARiK3UPUlGA68jlX8StqfURl8LQj6RCBebBT5VxjhsVVFjADdntoFlAf=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/H3WdfYzGopwAPDhp8fnUWRD-IxGrhpzE_Q5JlFuEJQjLzg9lyhIh7JORIp_Yi46RALwnLXT9brorqT9OL546nw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/6tkgHBhu-CuMTjv2Ee1OGmPJrl_67W0M5rAgPYv8VAJgdnuTuIwsnascaA0R6QQsFAv3CkhQhPJPoaKt5VnHvw=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.hearts"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "baghchal-tigers-and-goats",
-			"company_name": "TechnoGuff",
-			"game_title": "BaghChal – Tigers and Goats",
-			"publisher": "TechnoGuff",
-			"release_date": "2014",
-			"platforms": ["Android"],
-			"genres": ["Board Game", "Strategy"],
+			"slug": "baghchal-tigers-and-goats",
+			"title": "BaghChal – Tigers and Goats",
+			"developer": "TechnoGuff",
+			"releaseDate": "2014",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Android"
+			],
+			"genres": [
+				"Board",
+				"Strategy"
+			],
+			"tags": [
+				"Board Game",
+				"Strategy"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Baghchal ( Bagchal ) Nepali Game , Goats and tigers game from Nepal.",
 			"description": "Mobile adaptation of the traditional Nepali strategy board game Bagh Chal. Allows one-player (AI) or two-player modes and even online matches, bringing the goats-vs-tigers game to digital form.",
-			"key_nepali_content_theme": "Digital adaptation of the traditional Nepali strategy board game Bagh Chal.",
+			"nepalConnection": "Digital adaptation of the traditional Nepali strategy board game Bagh Chal.",
 			"notes": "One of the earliest digital adaptations of Bagh Chal.",
-			"category": "made by nepali company, content about nepal",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.sudarshanz"
-			}
+			"popularity": "500K+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/SncjL7wqEvAdoI-mEVS4H-obDl_hms1Rauruj4mRSkAGlQTvAF-lpGmMXR6HCn6tvmPv7nVGMfwf1Rc2tkQo=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/3gLyh_2BigBloSb9SAPDmkMvMIGnACT1r8hjqmMw1PjMwt-dQiyZFy8wCU3yBV4BlpHqsGcQc9AxPE1AXMGAKiw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/AqJHdP_1b-LQBGy7G825XKcgbRzHeQtrsC9eWoCO4-PXVMl3Mqb9Hi1NLV-3uv0LVJ6_Fb463SKt9E9QOqEAEQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/HSdq-aIEqh3E4bn0xiY44Ti2YKZ10O1THMOQHXXHqM5_xhPZdEoSdEinvCax2VvNqE9mZaSrfQ7NjLgS8ZsXsQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/zuOTbz4uqLTt6bhPkg-4PBy7ga-OqM2FbViY0GYTJrK8dzRFyBwGhHKgKtIRTusFH2BFvo61i4gXwmyRkUUyWA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/-9oBxT3ZRSLb2p6Q1A6U_NKt7_Oie4YluRxPEULclq5I5vz1obUkxMh_DEG7n0fI1oLxhfkXawQD27eIUJgeYkE=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/mV5-J15vUA7_rdwl3hSQKRs4s5M0LbQpVkTFpsgXWrZnw_KRzTGL5dxwQpm5y9duNX4oFlh3ePXiAQXYdesBuMs=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.sudarshanz"
+				}
+			],
+			"added": "2025-07-11",
+			"featured": true
 		},
 		{
-			"id": "gorkhali-helicopter-combat",
-			"company_name": "Apps Sathi (Nabin Raj Acharya)",
-			"game_title": "Gorkhali Helicopter Combat",
+			"slug": "gorkhali-helicopter-combat",
+			"title": "Gorkhali Helicopter Combat",
+			"developer": "Apps Sathi (Nabin Raj Acharya)",
 			"publisher": "Apps Sathi",
-			"release_date": "2015",
-			"platforms": ["Android"],
-			"genres": ["Action", "Shooter"],
+			"releaseDate": "2015",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Android"
+			],
+			"genres": [
+				"Shooter",
+				"Action"
+			],
+			"tags": [
+				"Action",
+				"Shooter"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "An arcade action game where players pilot a helicopter and shoot down enemy choppers. Includes special power-ups like a bomb that clears all enemies. Touted as one of the first Nepali-made action games on Android.",
-			"key_nepali_content_theme": "Features 'Gorkhali' in title, reflecting Nepali identity.",
+			"nepalConnection": "Features 'Gorkhali' in title, reflecting Nepali identity.",
 			"notes": "One of the first Nepali-made action games on Android.",
-			"category": "made by nepali company",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "elemento-dragons-evader",
-			"company_name": "AR Cube (Arcube Games & Animation)",
-			"game_title": "Elemento Dragons Evader",
+			"slug": "elemento-dragons-evader",
+			"title": "Elemento Dragons Evader",
+			"developer": "AR Cube (Arcube Games & Animation)",
 			"publisher": "AR Cube",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Action", "Casual"],
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Action",
+				"Casual"
+			],
+			"tags": [
+				"Action",
+				"Casual"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A casual action game where the objective is to collect coins, avoid obstacles, and achieve a high score on the global leaderboard.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Not explicitly stated as Nepali content, but developed by a Nepali company.",
+			"nepalConnection": "Not explicitly stated as Nepali content, but developed by a Nepali company.",
 			"notes": "Aim is to collect coins, avoid obstacles, achieve high score on global leaderboard.",
-			"category": "made by nepali company",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "naakaa-bike-rider",
-			"company_name": "AR Cube (Arcube Games & Animation)",
-			"game_title": "Naakaa - Bike Rider",
+			"slug": "naakaa-bike-rider",
+			"title": "Naakaa - Bike Rider",
+			"developer": "AR Cube (Arcube Games & Animation)",
 			"publisher": "AR Cube",
-			"release_date": "Oct 2023",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Racing"],
+			"releaseDate": "Oct 2023",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Racing"
+			],
+			"tags": [
+				"Racing"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Naakaa is an endless Bike Racing Game . Enjoy the Ride !",
 			"description": "The official game for the Nepali movie 'Naakaa', featuring endless racing with a first-person view and realistic vehicle sounds.",
-			"downloads_rating": "5K+ downloads",
-			"key_nepali_content_theme": "Official game for the Nepali movie 'Naakaa' (meaning checkpoint in Nepali).",
+			"nepalConnection": "Official game for the Nepali movie 'Naakaa' (meaning checkpoint in Nepali).",
 			"notes": "Endless racing, first-person view, real-life vehicle sounds, online leaderboards, tournaments.",
-			"category": "made by nepali company, content about nepal",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.arcubegames.naakaa"
-			}
+			"popularity": "5K+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/Qdm08-X_UobhLfV61F6SrvqTKJFZlMEFEulu-STA-6oXHMhFeeU0Y9iQUfnuq-R-4n9n94EGDGiJeZFTdt4O2g=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/3GPthYOGth8sJKT2J4HZO5XOk3uxeHXmsDElRf-a95qDXeoBzChb9XaObWCsKextetzCjtsNCu3Tya2bjrxl0w=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/0LX97M8wOoabIQxInHd7O9ym_gDEV5VzMbHIlbcmpcNQPIs4r1qDbMpvjak3JETZ5UJuhd4nXS82v24Ap3SBYA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/GFYNs2HKoiuH9UJg2dknGgtCX0drES-6J_BcAyrwvMJPyM_IbkFTtgGBDu7tYKxfRgFgjdZiRiqSwvlxQqFB=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/DShy1XLdzy0jdzPPPTqTakpLFec76OAgDoOTQIZ-EwZ5Pyh1kOjKlEPj9TvVZEWU-bhwz4_a2yVVfuB_FGD6=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/1xQtRKjb0Ve_eAxCcGmgAGxuylx24owyPhkD-ozA_eaYkbnd0BvR-R3v-5bKeroetvSHtIFZh0VKgVqoAhxDXg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/YEMNNBzUwhjfTzfHXpEVouDcKjqI-UMDbbPPDBXNDUxHv8BQ9-sRL0DDq2ASSdx0y_ThnkEyjPZP3SxlfNFE9Q=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.arcubegames.naakaa"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "polytricks",
-			"company_name": "AR Cube (Arcube Games & Animation)",
-			"game_title": "polyTricks",
+			"slug": "polytricks",
+			"title": "polyTricks",
+			"developer": "AR Cube (Arcube Games & Animation)",
 			"publisher": "Arcube Games",
-			"release_date": "2016",
-			"platforms": ["Android"],
-			"genres": ["Endless runner"],
+			"releaseDate": "2016",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Android"
+			],
+			"genres": [
+				"Racing"
+			],
+			"tags": [
+				"Endless runner"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A 3D endless runner themed around Nepal’s social and political landscape. Players collect votes and money, avoid obstacles, and “do your tricks” on a journey from rookie to President of the country.",
-			"key_nepali_content_theme": "Based on social, cultural, natural, and political aspects of Nepal; journey to become President of the country.",
+			"nepalConnection": "Based on social, cultural, natural, and political aspects of Nepal; journey to become President of the country.",
 			"notes": "3D game with beautiful graphics, realistic environments, obstacles, level ups, and dancing music.",
-			"category": "made by nepali company, content about nepal",
-			"links": {
-				"official_website": "https://www.arcube.com.np/polytricks/"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "official_website",
+					"label": "Official website",
+					"url": "https://www.arcube.com.np/polytricks/"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "juction-ludo",
-			"company_name": "AR Cube (Arcube Games & Animation)",
-			"game_title": "Juction Ludo",
+			"slug": "juction-ludo",
+			"title": "Juction Ludo",
+			"developer": "AR Cube (Arcube Games & Animation)",
 			"publisher": "AR Cube",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Board Game", "Casual"],
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Board",
+				"Casual"
+			],
+			"tags": [
+				"Board Game",
+				"Casual"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "An iconic board game where strategy meets luck, featuring voice chat for an enhanced social experience.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Iconic board game where strategy meets luck.",
+			"nepalConnection": "Iconic board game where strategy meets luck.",
 			"notes": "Features voice chat. Developed by Arcube Games & Animation.",
-			"category": "made by nepali company",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "augmee",
-			"company_name": "AR Cube (Arcube Games & Animation)",
-			"game_title": "Augmee",
+			"slug": "augmee",
+			"title": "Augmee",
+			"developer": "AR Cube (Arcube Games & Animation)",
 			"publisher": "AR Cube",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Educational", "Augmented Reality"],
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Educational",
+				"VR / AR"
+			],
+			"tags": [
+				"Educational",
+				"Augmented Reality"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "An educational and immersive Augmented Reality (AR) app that aims to bring the wonders of the world directly to your fingertips.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Educational and immersive app that brings wonders of the world to fingertips.",
+			"nepalConnection": "Educational and immersive app that brings wonders of the world to fingertips.",
 			"notes": "Augmented Reality app.",
-			"category": "made by nepali company",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "piano-flow",
-			"company_name": "AR Cube (Arcube Games & Animation)",
-			"game_title": "Piano Flow",
+			"slug": "piano-flow",
+			"title": "Piano Flow",
+			"developer": "AR Cube (Arcube Games & Animation)",
 			"publisher": "AR Cube",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Music", "Educational"],
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Educational",
+				"Music"
+			],
+			"tags": [
+				"Music",
+				"Educational"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "An immersive piano learning game built on the concept of flow state and sight reading.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Not explicitly stated as Nepali content, but developed by a Nepali company.",
+			"nepalConnection": "Not explicitly stated as Nepali content, but developed by a Nepali company.",
 			"notes": "Immersive piano learning game built on flow state and sight reading.",
-			"category": "made by nepali company",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "ekhata",
-			"company_name": "AR Cube (Arcube Games & Animation)",
-			"game_title": "eKhata",
-			"publisher": "AR Cube",
-			"release_date": "Nov 2023",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Finance"],
-			"description": "Not a game, but a business management app developed by Arcube.",
-			"downloads_rating": "10+ downloads",
-			"key_nepali_content_theme": "Not a game, but a business management app developed by Arcube.",
-			"notes": "Simple lightweight app for small businesses to manage sales, expenses, products, and reports.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.Arcube.LedgerLite"
-			}
-		},
-		{
-			"id": "nepa-saga-epic-offline-rpg",
-			"company_name": "Bajra Technologies (Bajra Studios)",
-			"game_title": "Nepa: Saga – Epic Offline RPG",
+			"slug": "nepa-saga-epic-offline-rpg",
+			"title": "Nepa: Saga – Epic Offline RPG",
+			"developer": "Bajra Technologies (Bajra Studios)",
 			"publisher": "Bajra Technologies",
-			"release_date": "2024",
-			"platforms": ["Android", "iOS"],
-			"genres": ["Action RPG"],
+			"releaseDate": "2024",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Android",
+				"iOS"
+			],
+			"genres": [
+				"Action",
+				"RPG"
+			],
+			"tags": [
+				"Action RPG"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Nepal’s Pioneering Unreal Engine Offline Action RPG",
 			"description": "A single-player action RPG set in “ancient Nepa,” a mystical realm based on Nepal. Players control Ekaa, a blacksmith-turned-hero, battling demons like the Ghyak and Mohini to save the land – all in Nepal’s first Unreal Engine-powered mobile game.",
-			"key_nepali_content_theme": "Set in a mystical realm 'ancient Nepa' based on Nepal, features Nepali folklore creatures (Ghyak, Mohini).",
+			"nepalConnection": "Set in a mystical realm 'ancient Nepa' based on Nepal, features Nepali folklore creatures (Ghyak, Mohini).",
 			"notes": "Nepal’s first Unreal Engine-powered mobile game.",
-			"category": "made by nepali company, content about nepal",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.bajratechnologies.studio.nepasaga"
-			}
+			"popularity": "50K+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/A2XqDG02kPEyDCzg9EXi1Md4_FjA3A6i04RJc7SVMrzKW_Dya0NAAoAxRe0dxaxtSlQ5rbEgU1216F4pNiOC=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/qJ-rhHVkhwQbak_XZY0zBiEshaSnp1M9tFVHrmp1tZRYg_zgCwX3chgxcGi95xYh9nUp6cgGSqeQAvn1HEkD=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/kqHy3Mn9WSkROfoT4gFGgGYSOIO7M1Z4RnGfv40HSWckriAs7UPiAF2MgW0bjQlqQ2VNgSu4OztEDK3NVIzkRg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/aecAjZSDBqUf2XFGXoOebui2fb-KFDtDViPPLjlbgdx0XXl3Tzg26lIHhRn3y6EcLdMv8eQGDbtgMS-1OrH_=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/Q7clv_-MIoc84fZH_jrNwds3i3_YTtNKELO98AMqgPPFbsYl33crVwehXaCgtk0rnSdmja9Qn0iqCIu3QcF9=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.bajratechnologies.studio.nepasaga"
+				}
+			],
+			"added": "2025-07-11",
+			"featured": true
 		},
 		{
-			"id": "nepalvr",
-			"company_name": "Semantic Creations",
-			"game_title": "NepalVR",
-			"publisher": "Semantic Creations",
-			"release_date": "2016 (app)",
-			"platforms": ["Mobile (Android) (VR-compatible)"],
-			"genres": ["Virtual Reality", "Tourism", "Interactive Experience"],
+			"slug": "nepalvr",
+			"title": "NepalVR",
+			"developer": "Semantic Creations",
+			"releaseDate": "2016 (app)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android) (VR-compatible)"
+			],
+			"genres": [
+				"Educational",
+				"VR / AR"
+			],
+			"tags": [
+				"Virtual Reality",
+				"Tourism",
+				"Interactive Experience"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "The first virtual reality application from Nepal specifically designed for tourism, offering a 360-degree virtual tour of exotic Nepali destinations and heritage sites.",
-			"downloads_rating": "1K+ downloads",
-			"key_nepali_content_theme": "First virtual reality application focused on tourism in Nepal; 360 Virtual Tour of exotic Nepali destinations and heritages.",
+			"nepalConnection": "First virtual reality application focused on tourism in Nepal; 360 Virtual Tour of exotic Nepali destinations and heritages.",
 			"notes": "Allows app use in both VR and normal mode, supports phones without gyroscope sensor.",
-			"category": "made by nepali company, content about nepal",
-			"links": {}
+			"popularity": "1K+ downloads",
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "red-tail-fox-jump",
-			"company_name": "Red Tail Studios (Red Tail Fox Pvt. Ltd.)",
-			"game_title": "Red Tail Fox Jump",
+			"slug": "red-tail-fox-jump",
+			"title": "Red Tail Fox Jump",
+			"developer": "Red Tail Studios (Red Tail Fox Pvt. Ltd.)",
 			"publisher": "Red Tail Studios",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Arcade", "Platformer"],
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Platformer",
+				"Arcade"
+			],
+			"tags": [
+				"Arcade",
+				"Platformer"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "An arcade platformer game chronicling the journey of a fox perpetually jumping from one platform to the next.",
-			"downloads_rating": "1K+ downloads",
-			"key_nepali_content_theme": "Journey of a fox perpetually jumping from one platform to the next.",
+			"nepalConnection": "Journey of a fox perpetually jumping from one platform to the next.",
 			"notes": "Developed using an in-house HTML5 game development engine called Red Tail Engine.",
-			"category": "made by nepali company",
-			"links": {}
+			"popularity": "1K+ downloads",
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "chronicles-of-the-himalayas",
-			"company_name": "Sroth Code Games (defunct)",
-			"game_title": "Chronicles of the Himalayas",
+			"slug": "chronicles-of-the-himalayas",
+			"title": "Chronicles of the Himalayas",
+			"developer": "Sroth Code Games (defunct)",
 			"publisher": "Sroth Code Games",
-			"release_date": "N/A",
-			"platforms": ["PC", "Mobile"],
-			"genres": ["Open-world"],
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"windows",
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"PC",
+				"Mobile"
+			],
+			"genres": [
+				"Open world"
+			],
+			"tags": [
+				"Open-world"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "An ambitious open-world game attempted by a former local studio, Sroth Code Games, set in the Himalayas.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Ambitious open-world game set in the Himalayas.",
+			"nepalConnection": "Ambitious open-world game set in the Himalayas.",
 			"notes": "Attempted by a former local studio.",
-			"category": "made by nepali company, content about nepal",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "marriage-bhoos",
-			"company_name": "Bhoos",
-			"game_title": "Marriage",
-			"publisher": "Bhoos",
-			"release_date": "Oct 2016",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "marriage-bhoos",
+			"title": "Marriage",
+			"developer": "Bhoos",
+			"releaseDate": "Oct 2016",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Marriage Card Game is a popular variant of rummy game. Play Taas (Tash) game",
 			"description": "Digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan, featuring voice chat and multiplayer options.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan.",
+			"nepalConnection": "Digital adaptation of the 21-card Rummy game, popular in Nepal, India, and Bhutan.",
 			"notes": "Features voice chat, single-player with bots, hotspot mode, and multiplayer. Does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.bhoos.marriage"
-			}
+			"popularity": "1M+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/YjuGV9rPbBGGUtOpAOoSFzIINlkBEWsqiZjKOAiu_S-IdSHzWJf1JTMTMTre0-gxgI9s92H1qL7dIEbONqZP2-U=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/SfLbz_6EuPCH5qlQ8_FRa98gnm3bqqvepiWxjP1K5vxU2Ql8jtfVhguaQREsfHLJbNe9T_j5rEh2uYwg4jQa=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/9HZFywbSKBU1vdwcz_DInozQ0nely6f1t4QE2qxHBvH-5Wi_zoeOboKrlysXxyBmd62v0IwofH9HmKXXNaiV0g=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/PV_9aDbqbo-EsCPEeuPYobI4rb4T7e3olxkC1HdeUbXcHWmb0DoN97WxUIEtJNudZ03yQ_LKP9mhTFfTx7pG=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/V1uDDIGOn5et7EXFp2HrJOR6Znu7lrhZhQLA6i1h62tv-s-YxRwRsnpLrCzcVw3vhBj7V46r_EbmMPG9wNxYIMY=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/556qHeRF7B68vyZZ6-zcUq2MQKmqdM3jMESgNr10UhhYAuFO0SjD5cb-CgFxvw42UvGK4ejcctMVj7T9H5OQKA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/awNsxD0diiltFR-0F0S-7xl37_eGZARGqP_Rbj88pqr0kmQH2vTDD5JtkRjadDT4dS4vnpR1my4oslYvJIcZ=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.bhoos.marriage"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "call-break-bhoos",
-			"company_name": "Bhoos",
-			"game_title": "Call Break",
-			"publisher": "Bhoos",
-			"release_date": "2019",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "call-break-bhoos",
+			"title": "Call Break",
+			"developer": "Bhoos",
+			"releaseDate": "2019",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Play classic Call break (Lakadi / Lakdi) with friends in online or offline mode.",
 			"description": "Digital adaptation of a popular traditional card game in South Asia, including Nepal, with multiplayer and various gameplay options.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Digital adaptation of a popular traditional card game in South Asia, including Nepal.",
+			"nepalConnection": "Digital adaptation of a popular traditional card game in South Asia, including Nepal.",
 			"notes": "Features multiplayer, local hotspot, private table, cards tracker, and various gameplay options. Does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.bhoos.cpl"
-			}
+			"popularity": "1M+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/sS6Ztwblkf4kACfYoLY7uCMjDLj9n9wSUQQp1eK6FgyVgsMOfFZv1UJ1LUGNFKREjYVG13quNSIeeEyRWXOt=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/pJuGlQmL7C_fT2rlE8xQsEIS-FQptRy7sUxOnNfzxNdVvQRlLyw23pRCNERRxHfZxBLfhA1ltTG3JkS2Chws=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/hkJQZOCl3iGF9aTDjSPLWZ-o47SOR5WLIHUEDzSvAWE6fbeYppRCwxvcAYu5Xwk1rU-rh45V3looXT7ITxc83Q=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/cOgZRok24zVz0ale_1nRGHt9ADvcVbuNIsj3LzgbHd5_uCm4pXAHc1SXHwh2F7UfTb5sCfOmXTjU6_9bMnZ5=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/F3385z-HFW5J2qnm13cKEKEkrx5x7GMReS8Dr_pDoEMPx_G9HYWjI1CZLMDPFgiLZUz7qcReM8mGXX283AQyZw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/c32xDOggyJl4RhG40fsQtHQiD10hmYc86gLUK1Ryxinq6UmB_UirMUCvIPEWLbt7NqAyR1nsqdcTK64kU2zMZcY=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/CE3_AoGHtdGIe86s1-_BhRWwOIftU8l0CU00RJTGTq57jdRkQ9fz3pF8WAYHCzeyiDP5XZOYTeYE5xUjuUsncLo=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.bhoos.cpl"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "ludo-legend",
-			"company_name": "Bhoos",
-			"game_title": "Ludo Legend",
-			"publisher": "Bhoos",
-			"release_date": "2023",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Board Game", "Casual"],
+			"slug": "ludo-legend",
+			"title": "Ludo Legend",
+			"developer": "Bhoos",
+			"releaseDate": "2023",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Board",
+				"Casual"
+			],
+			"tags": [
+				"Board Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Fun with Ludo Legend among family and friends",
 			"description": "Digital adaptation of the classic Ludo board game, featuring character-based pawns and customizable gameplay.",
-			"downloads_rating": "10K+ downloads",
-			"key_nepali_content_theme": "Digital adaptation of the classic Ludo board game.",
+			"nepalConnection": "Digital adaptation of the classic Ludo board game.",
 			"notes": "Features character-based pawns and character bots, customizable gameplay, and various game modes (Classic, Double Rush, Battle Mode).",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.bhoos.ludo"
-			}
+			"popularity": "10K+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/7kPyLHEl8iT3rCrQFSSrALRltjH-EdcDT94EZMWhyA4HgjqFRUwFiFWz-Nwuk5Nr3szyw7_GEAQU27PBOsKQxA=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/Sw4kxMgYnI3kotECt9ZktEpxIGKhPo8s8HQs-K0m8Db-XxM_01lUzDmH281e6SmyHpd19Ak93gd3F9o2WQqT6pY=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/oj2G6yxmvJ_xQ49h9hNkW58crA5dtXR3LNgkA6WFV3lKS3LWNvJwYnqSXDfwvujIM7kL4wQDVJQeUDyqXSkYaA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/LasWe1Lt5bEHZ2EolKsZ1TTwoPV5pkIfoawv85gLs0gN7MBYSL4aw_uLSo5hIH9SP8D5jinfn17wnAR9NxCoHEs=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/eR1aokwOz3Q0pl2FgcqJCzoH9vzG3-vIRKwG6FqJY3S1puibVq-b2Tr6fNSfVhRZGL5a7HKVdgjpH_nggTzEy74=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/LW1Bl-GAhxEG5luyusg9nS1wK7cNSmnC0p2N_AgsK4uqNVMpTXPGlRM4hCSFlmCxSdQSLvF8-NC6D2AHtErJew=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/aIwFls3FGPdwQmpUBiW0vqiHQkQKVVhzhL0HmuHe-o2i1OQPehYATvFp8VlWjFko0X8wa9BKtbr_JRlEt-BN=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.bhoos.ludo"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "carrom",
-			"company_name": "Bhoos",
-			"game_title": "Carrom",
-			"publisher": "Bhoos",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Board Game", "Casual"],
+			"slug": "carrom",
+			"title": "Carrom",
+			"developer": "Bhoos",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Board",
+				"Casual"
+			],
+			"tags": [
+				"Board Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Relive the joy of Carom Board in both online and offline mode.",
 			"description": "Digital adaptation of the traditional Carrom board game, featuring offline play with friends and global multiplayer.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Digital adaptation of the traditional Carrom board game.",
+			"nepalConnection": "Digital adaptation of the traditional Carrom board game.",
 			"notes": "Features offline play with friends, global multiplayer, leaderboards, smooth controls, and realistic physics.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.bhoos.carrom"
-			}
+			"popularity": "500K+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/M7PNlf7K0tq-zg7VUorwS22zvcwPmsFH5EjJv-ttlvOop75vcwK6kcNhAkC0ed7V6UFCWSaBCcD7IWutceGS=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/X1cwpAV60DUdL980Z9AlOWijhmTQoJ3N2xUkJHhhJIB7b6fN6AyNstjYYtVTPqw4pGO6vpWc_QqnfgfRALVz=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/TX9vMeQcnV5aGl7lXW1KyQNvLwmgeyk9MUTZUK8tLDX_1c2F8fajyDLf-FRXJY481DMGI02tE6A1qhGQLfz7=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/E66YT2F2OTEdIZe_vSVjNa51WhtQIiZbXNMQEO-3xL964HTZDviY_mWbPOahlwxikjl9u4y8lRTY5VP7hsUQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/JXMZVoeOee4YBndK1kHVi5BhoBtdrs8r-0efxMJ36cVIByBwlESFxIYh4pH0Oy3sFrXRMtmksNI_CIS5aPW0DA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/MgDsexakBuwzWwEA1Z1x221zOub_Q6FI-dmSEYJqYw2p5MoH0rJCaOafk9UGWlQd-RlnW2RrBMrIghkla7yi_yQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/GbThGVvt_Z52SyCSXLvi60rrXTP_MKDRmGHX6x_yyvnQg9YHJrCLlObMK14StMYv9I7LlB0D4WB7My683UnTl5I=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.bhoos.carrom"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "snadder",
-			"company_name": "Bhoos",
-			"game_title": "Snadder",
-			"publisher": "Bhoos",
-			"release_date": "2023",
-			"platforms": ["Mobile"],
-			"genres": ["Casual"],
+			"slug": "snadder",
+			"title": "Snadder",
+			"developer": "Bhoos",
+			"releaseDate": "2023",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile"
+			],
+			"genres": [
+				"Casual"
+			],
+			"tags": [
+				"Casual"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A casual game developed by Bhoos, venturing beyond their typical card game portfolio.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Not specified in research material.",
+			"nepalConnection": "Not specified in research material.",
 			"notes": "Ventured beyond card games.",
-			"category": "made by nepali company",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "jut-patti",
-			"company_name": "Bhoos",
-			"game_title": "Jut Patti",
-			"publisher": "Bhoos",
-			"release_date": "N/A",
-			"platforms": ["Mobile"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "jut-patti",
+			"title": "Jut Patti",
+			"developer": "Bhoos",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A traditional Nepali card game focused on card pairs, designed to be easy and time-efficient.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Traditional Nepali card game focused on card pairs.",
+			"nepalConnection": "Traditional Nepali card game focused on card pairs.",
 			"notes": "Easy and time-efficient.",
-			"category": "made by nepali company",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "stacks",
-			"company_name": "Bhoos",
-			"game_title": "Stacks",
-			"publisher": "Bhoos",
-			"release_date": "N/A",
-			"platforms": ["Mobile"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "stacks",
+			"title": "Stacks",
+			"developer": "Bhoos",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A traditional Nepali card game also known as 'Thichne Game', characterized by straightforward gameplay.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Traditional Nepali card game also known as 'Thichne Game'.",
+			"nepalConnection": "Traditional Nepali card game also known as 'Thichne Game'.",
 			"notes": "Straightforward game.",
-			"category": "made by nepali company",
-			"links": {}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "callbreak-com-card-game",
-			"company_name": "Teslatech",
-			"game_title": "Callbreak.com - Card game",
-			"publisher": "Teslatech",
-			"release_date": "Nov 2014",
-			"platforms": ["Mobile (Android)", "PC (Windows)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "callbreak-com-card-game",
+			"title": "Callbreak.com - Card game",
+			"developer": "Teslatech",
+			"releaseDate": "Nov 2014",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"windows"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"PC (Windows)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Play Call break card games, the classic tash game also known as Lakdi.",
 			"description": "A popular card game in South Asia, including Nepal (also known as Lakadi), featuring multiplayer, private tables, and offline play with AI.",
-			"downloads_rating": "100M+ downloads, 4.2 stars",
-			"key_nepali_content_theme": "Popular card game in South Asia, including Nepal (also known as Lakadi).",
+			"nepalConnection": "Popular card game in South Asia, including Nepal (also known as Lakadi).",
 			"notes": "Features multiplayer, private tables, offline play with AI, leaderboards. Does not offer real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=io.teslatech.callbreak"
-			}
+			"popularity": "100M+ downloads, 4.2 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/mIbPjJ5ofaTRYzOI3fXzjRZqs3qtzhuAXcs518faSN1rPc9eYR8VUDrDYMGhtwFjoV8cM_u3pBaQ8qINDSPb=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/D5TpMNDhUw75qHwyILfTrwbDqT4XzWXqi0GCmU3dJ2mGdWA5UrM1wykSBaKeCfbgJlFJMi1xNHSmx4j9S8BoOQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/wF3Agn7GOaoh0KpLd7S2McS0Dn6o02cJ47ce3fmSwyL6xvvFHP9xGOZU2i1iL8LTROeY4-OSqowh02zcJZ6d5g=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/gHvVNSnmIEpLSKjBjfXfCj1aDulgqU4adn8vOYOwOoIlddGYoRRbH_WP0Fi_f7ooFq3i3RRkP-5-YqKJmz7gyg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/zyTfeWBk-uNc1TLULdZuaFhSQi6f2vhbfkquBT2l47FmntKS0Yv_Q6lOoVmPW2Ujx3lA33fBL8tFsb7OLCdqGQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/jKTMMqaLlm__h3JZ4XIKN5ORsGWHXGs81dZLJcC73anhjff4OaACoJd9S_DBg4FQYGsPvU4nfxkVneQytrLj_Hk=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/RvAC2_yclpkLc6H0CL1eRBSW3TH_8xY0y2jGWu7u0TWEkNVLFAHntfZ32PS2QLJ23z2tcIUxLPBaGeZ7pDDYvg=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.teslatech.callbreak"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "ludo-life-multiplayer-raja",
-			"company_name": "Teslatech",
-			"game_title": "Ludo Life: Multiplayer Raja",
-			"publisher": "Teslatech",
-			"release_date": "Oct 2022",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)"],
-			"genres": ["Board Game", "Casual"],
+			"slug": "ludo-life-multiplayer-raja",
+			"title": "Ludo Life: Multiplayer Raja",
+			"developer": "Teslatech",
+			"releaseDate": "Oct 2022",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)"
+			],
+			"genres": [
+				"Board",
+				"Casual"
+			],
+			"tags": [
+				"Board Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Play Ludo online. Join live Ludo matches and challenge friends worldwide anytime",
 			"description": "A multiplayer strategic and competitive Ludo board game with ad-free experience and various play modes.",
-			"downloads_rating": "1M+ downloads, 4.1 stars",
-			"key_nepali_content_theme": "Multiplayer strategic and competitive Ludo board game.",
+			"nepalConnection": "Multiplayer strategic and competitive Ludo board game.",
 			"notes": "Ad-free experience, single player vs. bots, pass & play, private lobby, online multiplayer. Does not facilitate real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=np.com.teslatech.ludo"
-			}
+			"popularity": "1M+ downloads, 4.1 stars",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/9oXX6Y0wXVErnXLl5elbXT73gm0Mw9YDAN87Ma4kpMC2oWfq7h808MF0n6anIvJy51P5IHBo5T7dadi1WQu0=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/crzNwfuYCodF9SVeEJ57aR6oFbV6e1PZGUlOJl8gYVhSZNgFu7xYKWdbLw8d3zI1dyAUTDo6Z7rrgwBnGvItJw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/XDTiadDMtiarDTXADzroWYkJfVOLAqwStzspsYXtjXesvcFWSiF2a_UMmB0jBHFyal5wO6mNnczNUxXzPMLD-Q=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/b-utvYUhYliGWzggFJ1q1cXYQB7mmKcRWWOeuberAvWh64utVtXQtSmRweCFR8S5WWcdvcCTlzhyS-bi-Z253g=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/yjVsDCMKMhbTy2n9Bf8VYKJXRFv6B0Z2idGfRWT6tLn6pV7YJErsXGIjopu1vaMZlb7eEW_Cgc1pLWDP4Beu-Q=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/NvfDwfEqSuaUQ0Xs0ezfe_c746_ziw4TjyFsd3MsqLb1t9J5yo3mNFbiFDrsaDVlFWi_WVqoT9ad1QcSCbE3WA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/GiVu27Rd49-4uMI3OElldPBQ49M9zqZAdjCiL8OGPxXebf5VLiBZqUxjOli65QlCb3NXmVg3L9fIeyvOZ13C=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=np.com.teslatech.ludo"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "shabda-paheli-nepali",
-			"company_name": "Teslatech",
-			"game_title": "Shabda Paheli - नेपाली",
-			"publisher": "Teslatech",
-			"release_date": "Nov 2020",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Word Game", "Puzzle"],
+			"slug": "shabda-paheli-nepali",
+			"title": "Shabda Paheli - नेपाली",
+			"developer": "Teslatech",
+			"releaseDate": "Nov 2020",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Puzzle",
+				"Word"
+			],
+			"tags": [
+				"Word Game",
+				"Puzzle"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Nepali cross-word puzzle game",
 			"description": "A Nepali word puzzle game focusing on Nepali language content.",
-			"downloads_rating": "1K+ downloads",
-			"key_nepali_content_theme": "Nepali word puzzle game.",
+			"nepalConnection": "Nepali word puzzle game.",
 			"notes": "Focuses on Nepali language content.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=np.com.teslatech.sabdapaheli"
-			}
+			"popularity": "1K+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/TTb7e6SpgQgZ5Q0dgOdef7MFw0MxdSCypaLIdpErNFGBzv8OqUDmLpo6Ex2h-e6qlo1hOhHquBHHLyUS6EYuWg=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/fmO6nrUV9fBojEDdYrTDF3ZYv5Dk1tCvlmUsEKgU7lt2sFVtg20f5V3wyCpx9OWhoBq21CemN2agPtME0K1K8_k=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/32VDDKjYRDybhB7P9LKrj-iBEqg0jjFiWrEVr74yM8lHe5Z6cmpU4_68G_jlimi6N2P6FfuMrgd2G9KuBq8m7g=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/D84fLmbCnZwhEISCq_MF4r2n3qPzVjtURns2-nHiPtXu6scnfzLiGM-zz7RYnjJo4KmLSypPiMhtrV7Sfa3B=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/AiAGbXY1SEN8Ekh-Ad28Om72EU1tPUH1c5r_fPUGFxvo6kOGOE0FHmtvGpvd2zvup6u2vlbd-W8_09lZvHp35ww=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/b1kEqakEg9uCnp7P9FmC5sdx0W-nOSVtLG1vNNHmQLbeoVXjt6QH0az_gkTO4Qe25aa3OBV7CimsMT0K3u4Jdw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/ZzXUAVd0XbyPo0cE5Cd7hMGSrLjGOr87nUYISEe200gI9G6VqBb9Bg0gtU4kDjtxaeD47N82EiMNx0asgn84=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=np.com.teslatech.sabdapaheli"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "rummy-life-card-game",
-			"company_name": "Teslatech",
-			"game_title": "Rummy Life - Card Game",
-			"publisher": "Teslatech",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "rummy-life-card-game",
+			"title": "Rummy Life - Card Game",
+			"developer": "Teslatech",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Play Rummy card game offline or online.",
 			"description": "An Indian Rummy variant, popular in the South-Asian region including Nepal, offering an ad-free and clean design.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Indian Rummy variant, popular in South-Asian region including Nepal.",
+			"nepalConnection": "Indian Rummy variant, popular in South-Asian region including Nepal.",
 			"notes": "Ad-free, clean design, offline play, customizable assets. Does not offer real money gambling.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.teslatech.rummy"
-			}
+			"popularity": "100K+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/ll3CeUOpsuNVA4UO0je1jd9U_SHUCh06VfBt88oQIIFMPJgROkhdPo0gEaL_J2WGozM9pM8bw-UIZMqbv6xz3Q=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/Vx35rosxWHdF5BnyrryN-zUBopaDqAXjlsX7QooYsLa20OuHs2X33kW71B2FNZmacm7QsFbuFfCZJMBsf4VEKA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/0E3oAmN8bUh_OfA1ANEiCF5soO4fuMHGHQUaMCoOdkMV4lqgvumDDw2_IaMGMDehMinZJxvEhNYQWtuquzAj=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/irV2rtqZdnV5OdvQT_JEsqqVRzf9WKnPZ4ei7-13jz8kjvrrPi3TN508hWUkZowndnszYXjrMuMB1Nsa814GVQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/wUK04RQKuP7t652N-H1q1gnt8ej0DfgXttGPXx3fXKftW6uSaUBnx3QGGQBlnTNbP-_K7HwHzwMTBS-lh_jHCQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/tSc3hF_B0If5no3V1ntmT64CgSySHVb3fma8EnYG1fh83AuC0HBdPTn5bDy9tBQCc-qM-uYO28IguC1wAFyYbA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/aNGB4Reub3g5_V8wCchuYdRVT5V609FWqvZpNRwcHxTH6nFeaxhToqWQtmTrVRK0_L57NAEng48jCWZ4PpPW1Ls=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.teslatech.rummy"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "callbreak-com-offline-tash",
-			"company_name": "Teslatech",
-			"game_title": "Callbreak.com: Offline Tash",
-			"publisher": "Teslatech",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Card Game", "Casual"],
+			"slug": "callbreak-com-offline-tash",
+			"title": "Callbreak.com: Offline Tash",
+			"developer": "Teslatech",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Card",
+				"Casual"
+			],
+			"tags": [
+				"Card Game",
+				"Casual"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Play Call break & Tash offline! Classic card fun in Callbreak Lite",
 			"description": "A lite version of Callbreak, popular in India and Nepal, optimized for low storage devices.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Lite version of Callbreak, popular in India and Nepal.",
+			"nepalConnection": "Lite version of Callbreak, popular in India and Nepal.",
 			"notes": "Optimized for low storage devices, offers online multiplayer and offline play with AI bots.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=np.com.teslatech.callbreaklite"
-			}
+			"popularity": "1M+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/JVdYpEepIIMUtF4tjMYxMzROqZQP1dIlQ-ZAxqlVCewEEjz4_XaEAQysZjil2NeXhQt56Rm5m_Azl4KXpPD4VPk=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/GMS6rqjiGpxAXrvtLJSa-TFpPOi9KK_2q8U7m4J0_exLrD3SPJHnmeAYPtLhHCQuOmkl9lpojBFXyx-qDVSW=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/NVP3yndokHbOYLLrkosHQqeMBOdVuTeV5JC5SVA1ejBAPo43vn56QPfDoZubekOTqA-P_1n3kxQmOd5e0Vu2yQ=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/wEZkr1T92_262GxoA8U1FjevPvs-OJrMMM9fg-8CEubypf6eYCxHKW3CjbCacQIparEg3J0EQkbZyjWF6MBW-Q=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/uImiw8UJ-usgWwYbEqUgqDUTP0t6jrXiWKPbVbEM7HOkyzMCj1XLz0LKAeVPCWzYY9EKmbRTHtTimVlgrxun8Q=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/Q_JzT49r7SjrGwsR5rwUvdIhzeLWTJX2KwynCRgHNIJIEOH_xQ00oqBqXswTktD7wHEkk5RiXNKV7EgSp6XF4w=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/uF2ROOwvoRT5Ml7VZ34LGi-3oKA_I2YSw4l7NfqDed8xcRA97NAVq5ZZdLfrCExVx0VCWm_xawxRsT-NtgvRQA=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=np.com.teslatech.callbreaklite"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "kauda-traditional-game",
-			"company_name": "Burja Studios",
-			"game_title": "Kauda - Traditional Game",
-			"publisher": "Burja Studios",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Casual", "Gambling Simulation"],
+			"slug": "kauda-traditional-game",
+			"title": "Kauda - Traditional Game",
+			"developer": "Burja Studios",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Simulation",
+				"Casual",
+				"Dice"
+			],
+			"tags": [
+				"Casual",
+				"Gambling Simulation"
+			],
+			"price": "unknown",
+			"status": "unavailable",
 			"description": "A simulation of the traditional gambling game played in Nepal with Cowry shells, using virtual currency.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Traditional gambling game played in Nepal with Cowry shells.",
+			"nepalConnection": "Traditional gambling game played in Nepal with Cowry shells.",
 			"notes": "Simulated game, no direct money involved.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.acharya.kauda"
-			}
+			"media": {},
+			"links": [],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "jhandi-munda",
-			"company_name": "Burja Studios",
-			"game_title": "Jhandi Munda",
-			"publisher": "Burja Studios",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Board Game", "Gambling Simulation"],
+			"slug": "jhandi-munda",
+			"title": "Jhandi Munda",
+			"developer": "Burja Studios",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Board",
+				"Simulation",
+				"Dice"
+			],
+			"tags": [
+				"Board Game",
+				"Gambling Simulation"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Langur Burja / Jhandi Burja festival dice game with 3D dice. Plays offline.",
 			"description": "A digital adaptation of the traditional betting game popular in India and Nepal (also known as Langur Burja), played with six-sided dice.",
-			"downloads_rating": "N/A",
-			"key_nepali_content_theme": "Traditional betting gambling board game popular in India and Nepal (known as Langur Burja).",
+			"nepalConnection": "Traditional betting gambling board game popular in India and Nepal (known as Langur Burja).",
 			"notes": "Played with 6 six-sided dice, simulates rolling dice. No direct money involved.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=game.burjastudios.jhandimunda"
-			}
+			"popularity": "1M+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/pcsb/AEecphYY3_gmnNCAfyrq9jfqMDTswn5U6RX-lJbmnsejem3CyuUgtDWZZGRW16e3YVMRxGA4JLZodos6ZayZSHzZD0rnbxd7l6Ke=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/c--D0L44lGU_RdOaDWaXBqRtB2p0NNwBr2iTH1y65_9PdV8B_GLEZfkAKRkF1RO33r9Y5RPv0WOJN1RCPdDZxg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/AKfJ-UlE6aRigUjrpBkiwAbXquJDCpXCo9inTmwoVtC8ib8EqtArI30SEIJwewiQ82NFmNw3kl5jvg7OB4Ntrw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/Lyw26dJHWp6YK1nvzrxF1iQauZrCPiBOUdRp-XJ9Hz4d0eD_GK8Fpbog-epiwNUaZhgaCi_vnKUkl0BcUcJSxw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/RaiNxMdbPqCas29cFpUpx_Sj2n7iGrQGm95o1kMg_8z5m568A_hfQ5QElI1Bk7Guca40-6YJqtTDcjxPN7nA=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/Fa8UO2JMZaBHtS6h0sFnhuc2_E1-6lWA8ZbVV2z_Z1rgJm8ArX45q87mRPpSGaxOvf7ymSGS6sl155CZaoUN=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/dHRsw6SCg4s2DWDv1R5OBdsxR9vVWGPzd9OSgqAQrKKMzqIy8-3YJ2MwPkukFPXroWW0cF5Wh59IQLFCQy8lXQ=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=game.burjastudios.jhandimunda"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"id": "langur-burja",
-			"company_name": "Burja Studios",
-			"game_title": "Langur Burja",
-			"publisher": "Burja Studios",
-			"release_date": "N/A",
-			"platforms": ["Mobile (Android)"],
-			"genres": ["Board Game", "Gambling Simulation"],
+			"slug": "langur-burja",
+			"title": "Langur Burja",
+			"developer": "Burja Studios",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"platformNotes": [
+				"Mobile (Android)"
+			],
+			"genres": [
+				"Board",
+				"Simulation",
+				"Dice"
+			],
+			"tags": [
+				"Board Game",
+				"Gambling Simulation"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Enjoy Langur Burja also known as Jhandi Munda/Khor Khore/Jhanda Munda dice game.",
 			"description": "A digital version of the traditional Nepali game played during festivals like Dashain and Tihar, using virtual coins.",
-			"downloads_rating": "100K+ downloads",
-			"key_nepali_content_theme": "Traditional Nepali game played during festivals like Dashain and Tihar (also known as Jhanda Burja and Khor Khore).",
+			"nepalConnection": "Traditional Nepali game played during festivals like Dashain and Tihar (also known as Jhanda Burja and Khor Khore).",
 			"notes": "Simulated game with virtual coins, no in-app purchases for real money. Play as dealer with friends without coins.",
-			"category": "made by nepali company",
-			"links": {
-				"google_play": "https://play.google.com/store/apps/details?id=com.nepdroid.langurburja"
-			}
+			"popularity": "100K+ downloads",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/dqGSsVd95lfTuqpcS-APZ1oD4tAwwXysVP5HmDOoPTJeBB8jeEri_mYIMFZJReY_PRkVkaXl0FUYvcOyOzsyqw=s256-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/n1VP8sZX1PW9vIhWoLUqCOFAD03D9cE7k7WYBrlFfUFUUDaNu_8yKTaxIWbetDCWeX08ZhIPfFiUlIXUKPoFGg=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/ZbSnPPnmW50ea83WjZRJB6CUjYGlkpa89norCoX2Zc5kmeZFzIUM__hgWJfKJkzx_t0dp-VnKp5AiB4YHQvl=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/tOssbX6Mk0qrGcYBUE0H-4iDI_5TFTPdDd_p7Gpc10w-ZieI3OP6yAj4uWWZoFBLM94ZGXRC2wiLBHoDA8PMtw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/IY-DWHcyb8SVktUKceUE3CwBf1qjFUqLxle1VyIs-Y_C3NEhl0ddAU0R3IzVmNpPlhuFE1lUgkPMfrNxMFEqxHE=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/SEpBS5JFGJ37sqAki511w6M1cjgmg_6lzbUXwTLp1ByVPHHPZbTMNQBsfy4d7gbeTMk940U0nUSkTFKtIUDqcw=w960-h540-rw",
+					"https://play-lh.googleusercontent.com/2PC8QbiPs2RpKzHvep_Uej6NPa01sWK8ufJ77kD8vCgi4NdKBBaTM6EFVfJf_wAQ-SgMufn2SdowQHMsVTQzjw=w960-h540-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.nepdroid.langurburja"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Far Cry 4",
+			"slug": "far-cry-4",
+			"title": "Far Cry 4",
 			"developer": "Ubisoft Montreal (main), Ubisoft Toronto, Ubisoft Shanghai, Ubisoft Kiev",
 			"publisher": "Ubisoft",
-			"release_date": "Nov 18, 2014 (NA)",
-			"platforms": ["PC", "PlayStation 4", "PlayStation 3", "Xbox One", "Xbox 360"],
-			"genres": ["First-Person Shooter", "Action-Adventure"],
+			"releaseDate": "Nov 18, 2014 (NA)",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"windows",
+				"console"
+			],
+			"platformNotes": [
+				"PC",
+				"PlayStation 4",
+				"PlayStation 3",
+				"Xbox One",
+				"Xbox 360"
+			],
+			"genres": [
+				"Shooter",
+				"Action",
+				"Adventure"
+			],
+			"tags": [
+				"First-Person Shooter",
+				"Action-Adventure"
+			],
+			"price": "paid",
+			"status": "released",
 			"description": "An open-world action-adventure game set in the fictional Himalayan country of Kyrat, heavily inspired by Nepal and its civil war. Players navigate diverse environments and explore a mystical dreamland called Shangri-La.",
-			"specific_nepali_content_setting": "Set in the fictional Himalayan country of Kyrat, heavily inspired by the Nepalese Civil War. Features diverse environments (forests, rivers, mountains) and a mystical dreamland (Shangri-La).",
+			"nepalConnection": "Set in the fictional Himalayan country of Kyrat, heavily inspired by the Nepalese Civil War. Features diverse environments (forests, rivers, mountains) and a mystical dreamland (Shangri-La).",
 			"notes": "Protagonist Ajay Ghale is Kyrati-American; story involves civil war.",
-			"category": "content about nepal",
-			"links": {
-				"ubisoft": "https://www.ubisoft.com/en-us/game/far-cry-4",
-				"wikipedia": "https://en.wikipedia.org/wiki/Far_Cry_4"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/298110/Far_Cry_4/"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Far_Cry_4"
+				}
+			],
+			"added": "2025-07-11",
+			"featured": true
 		},
 		{
-			"game_title": "Uncharted 2: Among Thieves",
+			"slug": "uncharted-2-among-thieves",
+			"title": "Uncharted 2: Among Thieves",
 			"developer": "Naughty Dog",
 			"publisher": "Sony Computer Entertainment",
-			"release_date": "Oct 2009",
-			"platforms": ["PlayStation 3", "PlayStation 4 (Nathan Drake Collection)"],
-			"genres": ["Action-Adventure", "Third-person shooter", "Platform"],
+			"releaseDate": "Oct 2009",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"console"
+			],
+			"platformNotes": [
+				"PlayStation 3",
+				"PlayStation 4 (Nathan Drake Collection)"
+			],
+			"genres": [
+				"Shooter",
+				"Action",
+				"Adventure",
+				"Platformer"
+			],
+			"tags": [
+				"Action-Adventure",
+				"Third-person shooter",
+				"Platform"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "Nathan Drake travels through a war-torn Nepal in search of a path to the legendary Shambhala. Features levels set in a besieged Nepalese city and a remote mountain village in the Himalayas.",
-			"specific_nepali_content_setting": "Nathan Drake travels through a war-torn Nepal in search of a path to the legendary Shambhala. Features levels set in a besieged Nepalese city and a remote mountain village in the Himalayas.",
+			"nepalConnection": "Nathan Drake travels through a war-torn Nepal in search of a path to the legendary Shambhala. Features levels set in a besieged Nepalese city and a remote mountain village in the Himalayas.",
 			"notes": "Drake climbs a hotel in Nepal; story involves a civil war.",
-			"category": "content about nepal",
-			"links": {
-				"playstation": "https://www.playstation.com/en-us/uncharted/",
-				"wikipedia": "https://en.wikipedia.org/wiki/Uncharted_2:_Among_Thieves"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "playstation",
+					"label": "PlayStation",
+					"url": "https://www.playstation.com/en-us/uncharted/"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Uncharted_2:_Among_Thieves"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Tomb Raider: Legend",
+			"slug": "tomb-raider-legend",
+			"title": "Tomb Raider: Legend",
 			"developer": "Crystal Dynamics (main), Nixxes Software, Buzz Monkey Software, Human Soft, Fathammer, Sixela Productions (ports)",
 			"publisher": "Eidos Interactive, Square Enix Europe (PS3)",
-			"release_date": "Apr 2006 (main)",
+			"releaseDate": "Apr 2006 (main)",
+			"origin": [
+				"about-nepal"
+			],
 			"platforms": [
+				"console",
+				"windows",
+				"android",
+				"ios"
+			],
+			"platformNotes": [
 				"PlayStation 2",
 				"Windows",
 				"Xbox",
@@ -841,54 +2262,142 @@
 				"Mobile",
 				"PlayStation 3"
 			],
-			"genres": ["Action-Adventure"],
+			"genres": [
+				"Action",
+				"Adventure"
+			],
+			"tags": [
+				"Action-Adventure"
+			],
+			"price": "paid",
+			"priceLabel": "$6.99",
+			"status": "released",
 			"description": "Lara Croft’s globe-trotting adventure that includes a chapter set in Nepal’s Himalayas. In the climax of the game, Lara returns to a Nepalese mountain monastery to recover an artifact tied to her past.",
-			"specific_nepali_content_setting": "Features a significant level set in Nepal, including a crashed plane wreckage, ice caves, and a monastery.",
+			"nepalConnection": "Features a significant level set in Nepal, including a crashed plane wreckage, ice caves, and a monastery.",
 			"notes": "Lara Croft searches for the Ghalali Key in Nepal.",
-			"category": "content about nepal",
-			"links": {
-				"steam": "https://store.steampowered.com/app/7000/Tomb_Raider_Legend/",
-				"wikipedia": "https://en.wikipedia.org/wiki/Tomb_Raider:_Legend"
-			}
+			"media": {
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7000/header.jpg?t=1729009388",
+				"screenshots": [
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7000/0000001591.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7000/0000001592.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7000/0000001593.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7000/0000001594.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7000/0000001595.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7000/0000001596.1920x1080.600x338.jpg"
+				]
+			},
+			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/7000/Tomb_Raider_Legend/"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Legend"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Lara Croft: Relic Run",
+			"slug": "lara-croft-relic-run",
+			"title": "Lara Croft: Relic Run",
 			"developer": "Square Enix",
-			"publisher": "Square Enix",
-			"release_date": "2015",
-			"platforms": ["Mobile (Android)", "Mobile (iOS)", "Windows Phone"],
-			"genres": ["Endless Runner", "Action"],
-			"description": "A mobile endless-runner spin-off of Tomb Raider. One of its three chapters, “Mountain Pass,” is set in the Himalayas (Thorung Pass, Nepal), featuring snowy terrain and Nepalese theme as Lara runs, shoots, and rides vehicles through the obstacles.",
-			"specific_nepali_content_setting": "One of its three chapters, “Mountain Pass,” is set in the Himalayas (Thorung Pass, Nepal), featuring snowy terrain and Nepalese theme.",
-			"notes": "Thematic or visual connection to mountainous regions often associated with Nepal.",
-			"category": "content about nepal",
-			"links": {
-				"apple_app_store": "https://apps.apple.com/app/id966639163",
-				"wikipedia": "https://en.wikipedia.org/wiki/Lara_Croft:_Relic_Run"
-			}
-		},
-		{
-			"game_title": "Overwatch",
-			"developer": "Blizzard Entertainment",
-			"publisher": "Blizzard Entertainment",
-			"release_date": "May 2016",
-			"platforms": ["PC", "PlayStation 4", "Xbox One"],
-			"genres": ["First-person shooter", "Hero shooter"],
-			"description": "A team hero shooter that includes the multiplayer map **‘Nepal’** – a snowy monastery setting in the Himalayas. In this control map, players battle around a sacred temple village in Nepal, reflecting the game’s diverse global locales.",
-			"specific_nepali_content_setting": "Features a 'Control map' named Nepal, with areas like Mountain Village, Shrine, and Sanctum. Lore ties to a monastery in the Himalayas, home of Shambali omnics, and hero Zenyatta.",
-			"notes": "Nepal map is symmetrical and themed; music and snowy mountains contribute to the atmosphere.",
-			"category": "content about nepal",
-			"links": {
-				"official_website": "https://overwatch.blizzard.com",
-				"wikipedia": "https://en.wikipedia.org/wiki/Overwatch"
-			}
-		},
-		{
-			"id": "overwatch-2",
-			"developer": "Blizzard Entertainment",
-			"publisher": "Blizzard Entertainment",
-			"release_date": "Oct 2022",
+			"releaseDate": "2015",
+			"origin": [
+				"about-nepal"
+			],
 			"platforms": [
+				"android",
+				"ios",
+				"retro"
+			],
+			"platformNotes": [
+				"Mobile (Android)",
+				"Mobile (iOS)",
+				"Windows Phone"
+			],
+			"genres": [
+				"Racing",
+				"Action"
+			],
+			"tags": [
+				"Endless Runner",
+				"Action"
+			],
+			"price": "unknown",
+			"status": "released",
+			"description": "A mobile endless-runner spin-off of Tomb Raider. One of its three chapters, “Mountain Pass,” is set in the Himalayas (Thorung Pass, Nepal), featuring snowy terrain and Nepalese theme as Lara runs, shoots, and rides vehicles through the obstacles.",
+			"nepalConnection": "One of its three chapters, “Mountain Pass,” is set in the Himalayas (Thorung Pass, Nepal), featuring snowy terrain and Nepalese theme.",
+			"notes": "Thematic or visual connection to mountainous regions often associated with Nepal.",
+			"media": {},
+			"links": [
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Lara_Croft:_Relic_Run"
+				}
+			],
+			"added": "2025-07-11"
+		},
+		{
+			"slug": "overwatch",
+			"title": "Overwatch",
+			"developer": "Blizzard Entertainment",
+			"releaseDate": "May 2016",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"windows",
+				"console"
+			],
+			"platformNotes": [
+				"PC",
+				"PlayStation 4",
+				"Xbox One"
+			],
+			"genres": [
+				"Shooter"
+			],
+			"tags": [
+				"First-person shooter",
+				"Hero shooter"
+			],
+			"price": "paid",
+			"status": "released",
+			"description": "A team hero shooter that includes the multiplayer map ‘Nepal’ – a snowy monastery setting in the Himalayas. In this control map, players battle around a sacred temple village in Nepal, reflecting the game’s diverse global locales.",
+			"nepalConnection": "Features a 'Control map' named Nepal, with areas like Mountain Village, Shrine, and Sanctum. Lore ties to a monastery in the Himalayas, home of Shambali omnics, and hero Zenyatta.",
+			"notes": "Nepal map is symmetrical and themed; music and snowy mountains contribute to the atmosphere.",
+			"media": {},
+			"links": [
+				{
+					"type": "official_website",
+					"label": "Official website",
+					"url": "https://overwatch.blizzard.com"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Overwatch"
+				}
+			],
+			"added": "2025-07-11"
+		},
+		{
+			"slug": "overwatch-2",
+			"title": "Overwatch 2",
+			"developer": "Blizzard Entertainment",
+			"releaseDate": "Oct 2022",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"windows",
+				"console"
+			],
+			"platformNotes": [
 				"PC",
 				"PlayStation 4",
 				"PlayStation 5",
@@ -896,54 +2405,136 @@
 				"Xbox Series X/S",
 				"Nintendo Switch"
 			],
-			"genres": ["First-person shooter", "Hero shooter"],
+			"genres": [
+				"Shooter"
+			],
+			"tags": [
+				"First-person shooter",
+				"Hero shooter"
+			],
+			"price": "free",
+			"status": "released",
 			"description": "The free-to-play sequel to Overwatch, it retains all original maps including the Nepal map. Players can still fight for control of the Nepal sanctum in Overwatch 2’s updated 5v5 battles, enjoying the same Himalayan monastery backdrop within the new game.",
-			"specific_nepali_content_setting": "Continues to feature the Nepal map and its associated lore from Overwatch 1.",
+			"nepalConnection": "Continues to feature the Nepal map and its associated lore from Overwatch 1.",
 			"notes": "Sequel to Overwatch.",
-			"category": "content about nepal",
-			"links": {
-				"official_website": "https://overwatch.blizzard.com",
-				"wikipedia": "https://en.wikipedia.org/wiki/Overwatch_2"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "official_website",
+					"label": "Official website",
+					"url": "https://overwatch.blizzard.com"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Overwatch_2"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Call of Duty: Black Ops 4",
+			"slug": "call-of-duty-black-ops-4",
+			"title": "Call of Duty: Black Ops 4",
 			"developer": "Treyarch",
 			"publisher": "Activision",
-			"release_date": "2018",
-			"platforms": ["PC", "PS4", "Xbox One"],
-			"genres": ["First-person shooter"],
+			"releaseDate": "2018",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"windows",
+				"console"
+			],
+			"platformNotes": [
+				"PC",
+				"PS4",
+				"Xbox One"
+			],
+			"genres": [
+				"Shooter"
+			],
+			"tags": [
+				"First-person shooter"
+			],
+			"price": "paid",
+			"status": "released",
 			"description": "A multiplayer-focused COD installment. Notably, one of its DLC maps “Elevation” is set in a remote village in Nepal, where players engage in firefights through hillside Nepalese streets.",
-			"specific_nepali_content_setting": "One of its DLC maps “Elevation” is set in a remote village in Nepal, featuring hillside Nepalese streets.",
+			"nepalConnection": "One of its DLC maps “Elevation” is set in a remote village in Nepal, featuring hillside Nepalese streets.",
 			"notes": "Only the multiplayer map features Nepal; Zombies mode and Blackout do not.",
-			"category": "content about nepal",
-			"links": {
-				"official_website": "https://www.callofduty.com/blackops4",
-				"wikipedia": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_4"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "official_website",
+					"label": "Official website",
+					"url": "https://www.callofduty.com/blackops4"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_4"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Indiana Jones and the Staff of Kings",
+			"slug": "indiana-jones-and-the-staff-of-kings",
+			"title": "Indiana Jones and the Staff of Kings",
 			"developer": "Artificial Mind & Movement",
 			"publisher": "LucasArts",
-			"release_date": "Jun 2009",
-			"platforms": ["Wii", "PlayStation 2", "PlayStation Portable", "Nintendo DS"],
-			"genres": ["Action-adventure"],
+			"releaseDate": "Jun 2009",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"console"
+			],
+			"platformNotes": [
+				"Wii",
+				"PlayStation 2",
+				"PlayStation Portable",
+				"Nintendo DS"
+			],
+			"genres": [
+				"Action",
+				"Adventure"
+			],
+			"tags": [
+				"Action-adventure"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "An Indy adventure game set in 1939 that spans the globe. One chapter takes Indy to Nepal, where he must battle Nazis on his quest for the biblical Staff of Moses.",
-			"specific_nepali_content_setting": "Features a level explicitly set in Nepal, involving exploration of caves and combat encounters.",
+			"nepalConnection": "Features a level explicitly set in Nepal, involving exploration of caves and combat encounters.",
 			"notes": "The Nepal segment echoes the film *Raiders*’ Nepal bar scene in spirit.",
-			"category": "content about nepal",
-			"links": {
-				"mobygames": "https://www.mobygames.com/game/34927/indiana-jones-and-the-staff-of-kings/",
-				"wikipedia": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Staff_of_Kings"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "mobygames",
+					"label": "MobyGames",
+					"url": "https://www.mobygames.com/game/34927/indiana-jones-and-the-staff-of-kings/"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Staff_of_Kings"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Lego Indiana Jones: The Original Adventures",
+			"slug": "lego-indiana-jones-the-original-adventures",
+			"title": "Lego Indiana Jones: The Original Adventures",
 			"developer": "Traveller's Tales",
 			"publisher": "LucasArts",
-			"release_date": "Jun 2008",
+			"releaseDate": "Jun 2008",
+			"origin": [
+				"about-nepal"
+			],
 			"platforms": [
+				"windows",
+				"console"
+			],
+			"platformNotes": [
 				"PC",
 				"PlayStation 2",
 				"PlayStation 3",
@@ -952,22 +2543,63 @@
 				"Xbox 360",
 				"Nintendo DS"
 			],
-			"genres": ["Platform", "Puzzle", "Adventure", "Action"],
+			"genres": [
+				"Puzzle",
+				"Action",
+				"Adventure",
+				"Platformer"
+			],
+			"tags": [
+				"Platform",
+				"Puzzle",
+				"Adventure",
+				"Action"
+			],
+			"price": "paid",
+			"priceLabel": "$19.99",
+			"status": "released",
 			"description": "A family-friendly LEGO retelling of the first three Indiana Jones movies. It features the Nepal sequence from Raiders of the Lost Ark in blocky form – players as Lego Indy fight through Marion’s bar in Nepal and explore a snowy mountain dig site.",
-			"specific_nepali_content_setting": "Includes a level 'Into the Mountains' set in Nepal, featuring Marion's tavern, a Nepalese village, and an icy canyon. Features 'Sherpa Brawler' enemy/character and 'Nepalese Altar' artifact.",
+			"nepalConnection": "Includes a level 'Into the Mountains' set in Nepal, featuring Marion's tavern, a Nepalese village, and an icy canyon. Features 'Sherpa Brawler' enemy/character and 'Nepalese Altar' artifact.",
 			"notes": "Reinterprets the first three Indiana Jones films in Lego style.",
-			"category": "content about nepal",
-			"links": {
-				"steam": "https://store.steampowered.com/app/32330/LEGO_Indiana_Jones_The_Original_Adventures/",
-				"wikipedia": "https://en.wikipedia.org/wiki/Lego_Indiana_Jones:_The_Original_Adventures"
-			}
+			"media": {
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32330/header.jpg?t=1699055876",
+				"screenshots": [
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32330/0000009292.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32330/0000009293.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32330/0000009294.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32330/0000009295.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32330/0000009296.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32330/0000009297.1920x1080.600x338.jpg"
+				]
+			},
+			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/32330/LEGO_Indiana_Jones_The_Original_Adventures/"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Lego_Indiana_Jones:_The_Original_Adventures"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Lego Indiana Jones 2: The Adventure Continues",
+			"slug": "lego-indiana-jones-2-the-adventure-continues",
+			"title": "Lego Indiana Jones 2: The Adventure Continues",
 			"developer": "Traveller's Tales",
 			"publisher": "LucasArts",
-			"release_date": "Nov 2009",
+			"releaseDate": "Nov 2009",
+			"origin": [
+				"about-nepal"
+			],
 			"platforms": [
+				"windows",
+				"console"
+			],
+			"platformNotes": [
 				"PC",
 				"PlayStation 3",
 				"PlayStation Portable",
@@ -975,72 +2607,174 @@
 				"Xbox 360",
 				"Nintendo DS"
 			],
-			"genres": ["Action-adventure"],
+			"genres": [
+				"Action",
+				"Adventure"
+			],
+			"tags": [
+				"Action-adventure"
+			],
+			"price": "paid",
+			"priceLabel": "$19.99",
+			"status": "released",
 			"description": "The second LEGO Indy game covers all four movies. It revisits Nepal in the Raiders of the Lost Ark chapters and adds new levels, letting players experience the Himalayas and Marion’s Nepal bar in a humorous Lego style once again, alongside scenes from Temple of Doom and Crystal Skull.",
-			"specific_nepali_content_setting": "Features the 'Sherpa Brawler' character, indicating continued use of Nepali-inspired elements; revisits Nepal in Raiders of the Lost Ark chapters.",
+			"nepalConnection": "Features the 'Sherpa Brawler' character, indicating continued use of Nepali-inspired elements; revisits Nepal in Raiders of the Lost Ark chapters.",
 			"notes": "Sequel to 'The Original Adventures', covers 'Kingdom of the Crystal Skull' and other films.",
-			"category": "content about nepal",
-			"links": {
-				"steam": "https://store.steampowered.com/app/32450/LEGO_Indiana_Jones_2_The_Adventure_Continues/",
-				"wikipedia": "https://en.wikipedia.org/wiki/Lego_Indiana_Jones_2:_The_Adventure_Continues"
-			}
+			"media": {
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32450/header.jpg?t=1724886380",
+				"screenshots": [
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32450/ss_bbcf7499401550eda7f6ffa097478dc8a698837a.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32450/ss_64ee750e5dc0660bb63cadeab56b34c81043e6cf.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32450/ss_e13155b1b14c922c1ad8849761d474551fff35ee.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32450/ss_f422c20015b1088d44b0eceda6bf78c55afe96da.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32450/ss_ad49c3465ef24c37c3e99110f77edabce9a99dbc.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32450/ss_1ebf0887c71407b5468b6839850d1ae589b61ea9.1920x1080.600x338.jpg"
+				]
+			},
+			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/32450/LEGO_Indiana_Jones_2_The_Adventure_Continues/"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Lego_Indiana_Jones_2:_The_Adventure_Continues"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Indiana Jones’ Greatest Adventures",
+			"slug": "indiana-jones-greatest-adventures",
+			"title": "Indiana Jones’ Greatest Adventures",
 			"developer": "Factor 5",
 			"publisher": "JVC Musical Industries",
-			"release_date": "Oct 1994",
-			"platforms": ["Super Nintendo (SNES)"],
-			"genres": ["Action-platformer"],
+			"releaseDate": "Oct 1994",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"console"
+			],
+			"platformNotes": [
+				"Super Nintendo (SNES)"
+			],
+			"genres": [
+				"Action",
+				"Platformer"
+			],
+			"tags": [
+				"Action-platformer"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A 16-bit adaptation of the original Indy film trilogy. It includes levels based on *Raiders of the Lost Ark*, such as the bar fight in Marion’s Nepal tavern. Players run, jump, and whip through Nepal among other iconic locales from the movies.",
-			"specific_nepali_content_setting": "Features a 'Nepal Himalayan Mountains' level and Marion's Nepal tavern.",
+			"nepalConnection": "Features a 'Nepal Himalayan Mountains' level and Marion's Nepal tavern.",
 			"notes": "Video game adaptation of the first three Indiana Jones films.",
-			"category": "content about nepal",
-			"links": {
-				"wikipedia": "https://en.wikipedia.org/wiki/Indiana_Jones%27_Greatest_Adventures"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Indiana_Jones%27_Greatest_Adventures"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Jumper: Griffin’s Story",
+			"slug": "jumper-griffin-s-story",
+			"title": "Jumper: Griffin’s Story",
 			"developer": "Red Tribe",
 			"publisher": "Brash Entertainment",
-			"release_date": "2008",
-			"platforms": ["Xbox 360", "PlayStation 2", "Wii"],
-			"genres": ["Action", "Beat 'em up"],
+			"releaseDate": "2008",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"console"
+			],
+			"platformNotes": [
+				"Xbox 360",
+				"PlayStation 2",
+				"Wii"
+			],
+			"genres": [
+				"Action"
+			],
+			"tags": [
+				"Action",
+				"Beat 'em up"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A game based on the film *Jumper*. It follows the teleporter Griffin and features a mission set in Nepal. Griffin travels to a hidden monastery in Nepal to battle the Paladins, making use of his teleportation abilities in the Himalayan setting.",
-			"specific_nepali_content_setting": "Protagonist Griffin travels to and fights in Nepal as part of his quest against the Paladins, in a hidden monastery.",
+			"nepalConnection": "Protagonist Griffin travels to and fights in Nepal as part of his quest against the Paladins, in a hidden monastery.",
 			"notes": "Extension of the movie 'Jumper', tells the backstory of Griffin.",
-			"category": "content about nepal",
-			"links": {
-				"wikipedia": "https://en.wikipedia.org/wiki/Jumper:_Griffin%27s_Story"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Jumper:_Griffin%27s_Story"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Syphon Filter",
+			"slug": "syphon-filter",
+			"title": "Syphon Filter",
 			"developer": "Eidetic",
 			"publisher": "989 Studios (Sony)",
-			"release_date": "1999",
+			"releaseDate": "1999",
+			"origin": [
+				"about-nepal"
+			],
 			"platforms": [
+				"console"
+			],
+			"platformNotes": [
 				"PlayStation",
 				"PlayStation 3 (PSN)",
 				"PlayStation Vita (PSN)",
 				"PlayStation Portable (PSN)"
 			],
-			"genres": ["Third-person shooter", "Stealth"],
+			"genres": [
+				"Shooter"
+			],
+			"tags": [
+				"Third-person shooter",
+				"Stealth"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A stealth-action thriller in which agency operatives investigate outbreaks of a deadly virus. Early in the storyline, Gabe Logan is sent to a viral outbreak site in Nepal, where a village in the Himalayas is decimated by the Syphon Filter virus.",
-			"specific_nepali_content_setting": "A 'first bacterial attack' is located in Nepal, where a village in the Himalayas is decimated by the Syphon Filter virus.",
+			"nepalConnection": "A 'first bacterial attack' is located in Nepal, where a village in the Himalayas is decimated by the Syphon Filter virus.",
 			"notes": "Protagonist Gabe Logan investigates biological outbreaks.",
-			"category": "content about nepal",
-			"links": {
-				"wikipedia": "https://en.wikipedia.org/wiki/Syphon_Filter"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Syphon_Filter"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Spider-Man: Friend or Foe",
+			"slug": "spider-man-friend-or-foe",
+			"title": "Spider-Man: Friend or Foe",
 			"developer": "Next Level Games",
 			"publisher": "Activision",
-			"release_date": "2007",
+			"releaseDate": "2007",
+			"origin": [
+				"about-nepal"
+			],
 			"platforms": [
+				"console",
+				"windows"
+			],
+			"platformNotes": [
 				"PlayStation 2",
 				"PlayStation Portable",
 				"Wii",
@@ -1048,83 +2782,208 @@
 				"PC",
 				"Nintendo DS"
 			],
-			"genres": ["Action beat 'em up"],
+			"genres": [
+				"Action"
+			],
+			"tags": [
+				"Action beat 'em up"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A light-hearted Spider-Man brawler where Spidey teams up with famous Marvel villains. The final world of the game is set in Nepal, where Spider-Man travels to a hidden temple in the Himalayas to fight Mysterio. The Nepal levels feature snowcapped village scenery.",
-			"specific_nepali_content_setting": "The final world of the game is set in Nepal, featuring a hidden temple in the Himalayas and snowcapped village scenery.",
+			"nepalConnection": "The final world of the game is set in Nepal, featuring a hidden temple in the Himalayas and snowcapped village scenery.",
 			"notes": "Reinterprets Spider-Man film moments with a humorous twist.",
-			"category": "content about nepal",
-			"links": {
-				"wikipedia": "https://en.wikipedia.org/wiki/Spider-Man:_Friend_or_Foe"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Spider-Man:_Friend_or_Foe"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Pang: Magical Michael",
+			"slug": "pang-magical-michael",
+			"title": "Pang: Magical Michael",
 			"developer": "Mitchell Corporation",
 			"publisher": "Rising Star Games",
-			"release_date": "2010",
-			"platforms": ["Nintendo DS"],
-			"genres": ["Puzzle action"],
-			"description": "A modern entry in the **Pang/Buster Bros.** series. Players pop bouncing bubbles across various countries. Includes a stage in Nepal (Kathmandu), consistent with Pang’s world-tour theme – you’ll burst balloons against a Himalayan backdrop in this level.",
-			"specific_nepali_content_setting": "Includes a stage in Nepal (Kathmandu), consistent with Pang’s world-tour theme – set against a Himalayan backdrop.",
+			"releaseDate": "2010",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"console"
+			],
+			"platformNotes": [
+				"Nintendo DS"
+			],
+			"genres": [
+				"Puzzle",
+				"Action"
+			],
+			"tags": [
+				"Puzzle action"
+			],
+			"price": "unknown",
+			"status": "released",
+			"description": "A modern entry in the Pang/Buster Bros. series. Players pop bouncing bubbles across various countries. Includes a stage in Nepal (Kathmandu), consistent with Pang’s world-tour theme – you’ll burst balloons against a Himalayan backdrop in this level.",
+			"nepalConnection": "Includes a stage in Nepal (Kathmandu), consistent with Pang’s world-tour theme – set against a Himalayan backdrop.",
 			"notes": "The last official game in the Pang series.",
-			"category": "content about nepal",
-			"links": {
-				"wikipedia": "https://en.wikipedia.org/wiki/Pang:_Magical_Michael"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Pang:_Magical_Michael"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Super Buster Bros. (Super Pang)",
+			"slug": "super-buster-bros-super-pang",
+			"title": "Super Buster Bros. (Super Pang)",
 			"developer": "Mitchell Corporation",
 			"publisher": "Capcom",
-			"release_date": "1990 (Arcade), 1992 (SNES)",
-			"platforms": ["Arcade", "Super Nintendo (SNES)"],
-			"genres": ["Puzzle action"],
-			"description": "Classic bubble-popping arcade game where the Tour Mode visits different countries. The **Nepal** stage is one of the later levels – set in the Himalayas – where players have to clear bouncing bubbles in front of a pixelated view of the Nepali mountains.",
-			"specific_nepali_content_setting": "Features a level explicitly named 'Nepal' within its Arcade mode, set in the Himalayas with a view of Nepali mountains.",
+			"releaseDate": "1990 (Arcade), 1992 (SNES)",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"retro",
+				"console"
+			],
+			"platformNotes": [
+				"Arcade",
+				"Super Nintendo (SNES)"
+			],
+			"genres": [
+				"Puzzle",
+				"Action"
+			],
+			"tags": [
+				"Puzzle action"
+			],
+			"price": "unknown",
+			"status": "released",
+			"description": "Classic bubble-popping arcade game where the Tour Mode visits different countries. The Nepal stage is one of the later levels – set in the Himalayas – where players have to clear bouncing bubbles in front of a pixelated view of the Nepali mountains.",
+			"nepalConnection": "Features a level explicitly named 'Nepal' within its Arcade mode, set in the Himalayas with a view of Nepali mountains.",
 			"notes": "Second game in the Pang series.",
-			"category": "content about nepal",
-			"links": {
-				"fandom": "https://capcom.fandom.com/wiki/Super_Pang",
-				"wikipedia": "https://en.wikipedia.org/wiki/Super_Buster_Bros."
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "fandom",
+					"label": "Fandom wiki",
+					"url": "https://capcom.fandom.com/wiki/Super_Pang"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Super_Buster_Bros."
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Rampage World Tour",
+			"slug": "rampage-world-tour",
+			"title": "Rampage World Tour",
 			"developer": "Midway",
-			"publisher": "Midway",
-			"release_date": "1997",
-			"platforms": ["Arcade", "PlayStation", "Sega Saturn", "Nintendo 64", "PC"],
-			"genres": ["Action", "Arcade"],
-			"description": "A city-smashing arcade game where giant monsters destroy famous cities around the globe. **Kathmandu, Nepal** is one of the cities featured on the world tour (the monsters can climb and punch down Nepalese buildings on that level).",
-			"specific_nepali_content_setting": "Features Kathmandu, Nepal, as one of the destructible cities on the world tour.",
+			"releaseDate": "1997",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"retro",
+				"console",
+				"windows"
+			],
+			"platformNotes": [
+				"Arcade",
+				"PlayStation",
+				"Sega Saturn",
+				"Nintendo 64",
+				"PC"
+			],
+			"genres": [
+				"Action",
+				"Arcade"
+			],
+			"tags": [
+				"Action",
+				"Arcade"
+			],
+			"price": "unknown",
+			"status": "released",
+			"description": "A city-smashing arcade game where giant monsters destroy famous cities around the globe. Kathmandu, Nepal is one of the cities featured on the world tour (the monsters can climb and punch down Nepalese buildings on that level).",
+			"nepalConnection": "Features Kathmandu, Nepal, as one of the destructible cities on the world tour.",
 			"notes": "Classic arcade game featuring global destruction.",
-			"category": "content about nepal",
-			"links": {
-				"wikipedia": "https://en.wikipedia.org/wiki/Rampage_World_Tour"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Rampage_World_Tour"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Need for Speed II",
+			"slug": "need-for-speed-ii",
+			"title": "Need for Speed II",
 			"developer": "EA Canada",
 			"publisher": "Electronic Arts",
-			"release_date": "1997",
-			"platforms": ["PC", "PlayStation"],
-			"genres": ["Racing"],
-			"description": "This early NFS title features several international tracks. One of the most famous is **“Mystic Peaks,”** a snowy high-speed circuit set in Nepal. Players race sports cars through Himalayan mountain roads, including views of peaks like Everest in the backdrop.",
-			"specific_nepali_content_setting": "Features a track called 'Mystic Peaks' set in Nepal, with Himalayan mountain roads and views of peaks like Everest.",
+			"releaseDate": "1997",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"windows",
+				"console"
+			],
+			"platformNotes": [
+				"PC",
+				"PlayStation"
+			],
+			"genres": [
+				"Racing"
+			],
+			"tags": [
+				"Racing"
+			],
+			"price": "unknown",
+			"status": "released",
+			"description": "This early NFS title features several international tracks. One of the most famous is “Mystic Peaks,” a snowy high-speed circuit set in Nepal. Players race sports cars through Himalayan mountain roads, including views of peaks like Everest in the backdrop.",
+			"nepalConnection": "Features a track called 'Mystic Peaks' set in Nepal, with Himalayan mountain roads and views of peaks like Everest.",
 			"notes": "One of the iconic tracks from the early Need for Speed series.",
-			"category": "content about nepal",
-			"links": {
-				"playstation_store": "https://store.playstation.com/#!/en-us/games/need-for-speed-ii",
-				"wikipedia": "https://en.wikipedia.org/wiki/Need_for_Speed_II"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "playstation_store",
+					"label": "PlayStation Store",
+					"url": "https://store.playstation.com/#!/en-us/games/need-for-speed-ii"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Need_for_Speed_II"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Dirt 5",
+			"slug": "dirt-5",
+			"title": "Dirt 5",
 			"developer": "Codemasters Cheshire",
 			"publisher": "Codemasters (EA)",
-			"release_date": "2020",
+			"releaseDate": "2020",
+			"origin": [
+				"about-nepal"
+			],
 			"platforms": [
+				"windows",
+				"console"
+			],
+			"platformNotes": [
 				"PC",
 				"PlayStation 4",
 				"PlayStation 5",
@@ -1132,22 +2991,59 @@
 				"Xbox Series X/S",
 				"Google Stadia"
 			],
-			"genres": ["Racing", "Off-road"],
-			"description": "An off-road arcade racer that takes players to extreme tracks worldwide. **Nepal** is one of the key locations – Dirt 5 includes multiple Nepal tracks (e.g., Everest Overlook, Namche Bazaar) with icy roads and Himalayan vistas. Dynamic weather like snow blizzards add to the Nepal racing challenge.",
-			"specific_nepali_content_setting": "Includes multiple Nepal tracks (e.g. Everest Overlook, Namche Bazaar) with icy roads and Himalayan vistas. Features dynamic weather like snow blizzards.",
+			"genres": [
+				"Racing"
+			],
+			"tags": [
+				"Racing",
+				"Off-road"
+			],
+			"price": "paid",
+			"priceLabel": "$59.99",
+			"status": "released",
+			"description": "An off-road arcade racer that takes players to extreme tracks worldwide. Nepal is one of the key locations – Dirt 5 includes multiple Nepal tracks (e.g., Everest Overlook, Namche Bazaar) with icy roads and Himalayan vistas. Dynamic weather like snow blizzards add to the Nepal racing challenge.",
+			"nepalConnection": "Includes multiple Nepal tracks (e.g. Everest Overlook, Namche Bazaar) with icy roads and Himalayan vistas. Features dynamic weather like snow blizzards.",
 			"notes": "Known for its dynamic weather system and diverse global locations.",
-			"category": "content about nepal",
-			"links": {
-				"steam": "https://store.steampowered.com/app/1038250/DIRT_5/",
-				"wikipedia": "https://en.wikipedia.org/wiki/Dirt_5"
-			}
+			"media": {
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1038250/header.jpg?t=1777484267",
+				"screenshots": [
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1038250/ss_2c729458cc922e01c065b2943ba970b70a308a08.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1038250/ss_51b23d1162d8bb5ed997e8edad0267091fa53b9b.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1038250/ss_ae5158d1b7d161647e6210822c46841ccf5b3611.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1038250/ss_4f3e32e8936bff0683e7f2966256e723a6387f56.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1038250/ss_79914152ed03af43d812879b69daca06e7819524.1920x1080.600x338.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1038250/ss_0151407d27ed5bea417f7018fd3dabc47c6a9b04.1920x1080.600x338.jpg"
+				]
+			},
+			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/1038250/DIRT_5/"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Dirt_5"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Metal Slug 4",
+			"slug": "metal-slug-4",
+			"title": "Metal Slug 4",
 			"developer": "Mega Enterprise / Noise Factory",
 			"publisher": "SNK Playmore",
-			"release_date": "2002",
+			"releaseDate": "2002",
+			"origin": [
+				"about-nepal"
+			],
 			"platforms": [
+				"retro",
+				"console",
+				"windows"
+			],
+			"platformNotes": [
 				"Arcade",
 				"Neo Geo",
 				"PlayStation 2",
@@ -1157,47 +3053,601 @@
 				"PlayStation 4 (ACA NeoGeo)",
 				"Xbox One (ACA NeoGeo)"
 			],
-			"genres": ["Run-and-gun shooter"],
-			"description": "The fourth installment of the Metal Slug series. Mission 3, titled **“Snowy Road,”** takes place in the mountains of Nepal. The players fight through a rebel base in a snowy Nepali mountain region, bringing the franchise’s signature 2D shooting action to the Himalayas.",
-			"specific_nepali_content_setting": "Mission 3, titled 'Snowy Road,' takes place in the mountains of Nepal, with players fighting through a rebel base in a snowy Nepali mountain region.",
+			"genres": [
+				"Shooter"
+			],
+			"tags": [
+				"Run-and-gun shooter"
+			],
+			"price": "unknown",
+			"status": "released",
+			"description": "The fourth installment of the Metal Slug series. Mission 3, titled “Snowy Road,” takes place in the mountains of Nepal. The players fight through a rebel base in a snowy Nepali mountain region, bringing the franchise’s signature 2D shooting action to the Himalayas.",
+			"nepalConnection": "Mission 3, titled 'Snowy Road,' takes place in the mountains of Nepal, with players fighting through a rebel base in a snowy Nepali mountain region.",
 			"notes": "Classic run-and-gun action with a specific Nepal-themed level.",
-			"category": "content about nepal",
-			"links": {
-				"fandom": "https://metalslug.fandom.com/wiki/Snowy_Road",
-				"wikipedia": "https://en.wikipedia.org/wiki/Metal_Slug_4"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "fandom",
+					"label": "Fandom wiki",
+					"url": "https://metalslug.fandom.com/wiki/Snowy_Road"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Metal_Slug_4"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Wipeout 2097 (Wipeout XL)",
+			"slug": "wipeout-2097-wipeout-xl",
+			"title": "Wipeout 2097 (Wipeout XL)",
 			"developer": "Psygnosis",
-			"publisher": "Psygnosis",
-			"release_date": "1996",
-			"platforms": ["PlayStation", "Sega Saturn", "PC"],
-			"genres": ["Futuristic racing"],
-			"description": "A high-speed anti-gravity racing game. It features a track called **“Sagarmatha”** set in Nepal’s Himalayan highlands. In this course – named after Mt. Everest (Sagarmatha) – players pilot hovercraft racers around snow-laden Nepali mountain passes in the year 2097.",
-			"specific_nepali_content_setting": "Features a track called 'Sagarmatha' set in Nepal’s Himalayan highlands, named after Mt. Everest.",
+			"releaseDate": "1996",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"console",
+				"windows"
+			],
+			"platformNotes": [
+				"PlayStation",
+				"Sega Saturn",
+				"PC"
+			],
+			"genres": [
+				"Racing"
+			],
+			"tags": [
+				"Futuristic racing"
+			],
+			"price": "unknown",
+			"status": "released",
+			"description": "A high-speed anti-gravity racing game. It features a track called “Sagarmatha” set in Nepal’s Himalayan highlands. In this course – named after Mt. Everest (Sagarmatha) – players pilot hovercraft racers around snow-laden Nepali mountain passes in the year 2097.",
+			"nepalConnection": "Features a track called 'Sagarmatha' set in Nepal’s Himalayan highlands, named after Mt. Everest.",
 			"notes": "Iconic track in the futuristic racing genre.",
-			"category": "content about nepal",
-			"links": {
-				"fandom": "https://wipeout.fandom.com/wiki/Sagarmatha",
-				"wikipedia": "https://en.wikipedia.org/wiki/Wipeout_2097"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "fandom",
+					"label": "Fandom wiki",
+					"url": "https://wipeout.fandom.com/wiki/Sagarmatha"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Wipeout_2097"
+				}
+			],
+			"added": "2025-07-11"
 		},
 		{
-			"game_title": "Zak McKracken and the Alien Mindbenders",
+			"slug": "zak-mckracken-and-the-alien-mindbenders",
+			"title": "Zak McKracken and the Alien Mindbenders",
 			"developer": "Lucasfilm Games",
-			"publisher": "Lucasfilm Games",
-			"release_date": "1988",
-			"platforms": ["Commodore 64", "MS-DOS", "Amiga", "Atari ST"],
-			"genres": ["Graphic adventure"],
+			"releaseDate": "1988",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"retro"
+			],
+			"platformNotes": [
+				"Commodore 64",
+				"MS-DOS",
+				"Amiga",
+				"Atari ST"
+			],
+			"genres": [
+				"Adventure"
+			],
+			"tags": [
+				"Graphic adventure"
+			],
+			"price": "unknown",
+			"status": "released",
 			"description": "A comedic point-and-click adventure where tabloid journalist Zak McKracken travels the world to stop aliens. One stop is Kathmandu, Nepal, where Zak seeks wisdom from a guru in the Himalayas. Solving puzzles in Nepal is a key step in thwarting the alien plot.",
-			"specific_nepali_content_setting": "Features Kathmandu, Nepal, where the protagonist seeks wisdom from a guru in the Himalayas as a key plot point.",
+			"nepalConnection": "Features Kathmandu, Nepal, where the protagonist seeks wisdom from a guru in the Himalayas as a key plot point.",
 			"notes": "Classic Lucasfilm Games adventure title.",
-			"category": "content about nepal",
-			"links": {
-				"strategywiki": "https://strategywiki.org/wiki/Zak_McKracken_and_the_Aliens/Chapter_6:_Nepal",
-				"wikipedia": "https://en.wikipedia.org/wiki/Zak_McKracken_and_the_Alien_Mindbenders"
-			}
+			"media": {},
+			"links": [
+				{
+					"type": "strategywiki",
+					"label": "StrategyWiki",
+					"url": "https://strategywiki.org/wiki/Zak_McKracken_and_the_Alien_Mindbenders"
+				},
+				{
+					"type": "wikipedia",
+					"label": "Wikipedia",
+					"url": "https://en.wikipedia.org/wiki/Zak_McKracken_and_the_Alien_Mindbenders"
+				}
+			],
+			"added": "2025-07-11"
+		},
+		{
+			"slug": "langur-and-luck",
+			"title": "Langur & Luck",
+			"tagline": "A dice-building roguelike inspired by the Nepali folk game Langur Burja.",
+			"description": "Langur & Luck turns the six-symbol dice of Langur Burja (Jhandi Munda) into a dice-building roguelike. Build a bag of dice, read the odds and push your luck through a run. Free to play in the browser or on Windows.",
+			"platforms": [
+				"web",
+				"windows"
+			],
+			"genres": [
+				"Strategy",
+				"Dice"
+			],
+			"tags": [
+				"Dice",
+				"Roguelike",
+				"Singleplayer"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "in-development",
+			"releaseDate": "Dec 2026",
+			"added": "2026-12-14",
+			"nepalConnection": "Built on Langur Burja, the dice game played across Nepal during Dashain and Tihar.",
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzMzODE4MTc4LnBuZw==/original/cfn%2Bg6.png",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvNTU5OTUzNS8zMzgxODE4Ni5wbmc=/original/KnS%2Biu.png",
+					"https://img.itch.zone/aW1hZ2UvNTU5OTUzNS8zMzgxODE4Ny5wbmc=/original/9e5pey.png",
+					"https://img.itch.zone/aW1hZ2UvNTU5OTUzNS8zMzgxODE4NS5wbmc=/original/z6jKRn.png",
+					"https://img.itch.zone/aW1hZ2UvNTU5OTUzNS8zMzgxODE4OC5wbmc=/original/mMnX5D.png"
+				],
+				"youtube": "3n7SXSiObxc"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://lohanidamodar.itch.io/langur-and-luck",
+					"price": "Free"
+				}
+			],
+			"developerUrl": "https://lohanidamodar.itch.io/",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
+		},
+		{
+			"slug": "ox-rush",
+			"title": "Ox Rush: Nepali Ox Racing",
+			"tagline": "Combat ox racing in the mud: stand on the plough, yell Hai!, and race your oxen across a Nepali festival.",
+			"description": "Stand on the plough and race a pair of oxen through the mud of a Nepali village festival. Boost with a shout of \"Hai!\", throw abir at rivals, snatch garlands and keep your team on the track. Supports keyboard and gamepad, with an interactive tutorial and photo mode.",
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Racing",
+				"Action",
+				"Arcade"
+			],
+			"tags": [
+				"Racing",
+				"Animals",
+				"Arcade",
+				"Low-poly",
+				"Combat"
+			],
+			"price": "paid",
+			"priceLabel": "$2.99+",
+			"status": "early-access",
+			"releaseDate": "Dec 2026",
+			"added": "2026-12-09",
+			"nepalConnection": "An ox race through the mud at a Nepali village festival, with abir and garlands.",
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzMzNTEwNjU2LnBuZw==/original/amL%2FsJ.png",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDg0Ni5wbmc=/original/kIKakr.png",
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDY4Mi5wbmc=/original/MYSCaT.png",
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDgxNC5wbmc=/original/vRAJGF.png",
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDY4MS5wbmc=/original/0GHD2D.png",
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDY4MC5wbmc=/original/JgVTK7.png"
+				],
+				"youtube": "3ZIXQGQoqSY"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://lohanidamodar.itch.io/ox-rush",
+					"price": "$2.99+"
+				}
+			],
+			"developerUrl": "https://lohanidamodar.itch.io/",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
+		},
+		{
+			"slug": "momo-chowk",
+			"title": "Momo Chowk: A Cozy Momo Shop",
+			"tagline": "Run a tiny momo shop on a Nepali village chowk. Knead, fold, steam and serve, one plate at a time.",
+			"description": "A cozy first-person cooking and management game set on a Nepali village chowk. Knead the dough, fold each momo by hand, steam and serve your neighbours, one plate at a time. Available in English, Nepali and Hindi.",
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Simulation",
+				"Casual"
+			],
+			"tags": [
+				"Cooking",
+				"Cozy",
+				"First-person",
+				"Management",
+				"Low-poly"
+			],
+			"price": "paid",
+			"priceLabel": "$2.99+",
+			"status": "early-access",
+			"releaseDate": "Nov 2026",
+			"added": "2026-11-23",
+			"nepalConnection": "Set on a village chowk, cooking Nepal’s favourite dumpling.",
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzMzNDYwMTY0LnBuZw==/original/RenNh7.png",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDAzOS5wbmc=/original/MjSLnt.png",
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDA1My5wbmc=/original/BuMl1C.png",
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDA2Ni5wbmc=/original/C%2FF7I%2F.png",
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDA4OC5wbmc=/original/mVlJAV.png",
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDEwMC5wbmc=/original/RSTy6C.png"
+				],
+				"youtube": "oJ8mbj93yj4"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://lohanidamodar.itch.io/momo-chowk",
+					"price": "$2.99+"
+				}
+			],
+			"developerUrl": "https://lohanidamodar.itch.io/",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
+		},
+		{
+			"slug": "momo-pasal",
+			"title": "Momo Pasal",
+			"tagline": "Steam, fry and serve veg momos in your own Kathmandu shop, and grow it big.",
+			"description": "Run a little veg momo shop in Kathmandu. Fill the steamer, pull the momos out the moment they are ready, plate them, add achar and serve before customers walk off. Earn XP to unlock more steamer tiers, plates, paneer, mushroom and cheese-corn momo, and grow from a street cart to a momo empire.",
+			"platforms": [
+				"android",
+				"ios",
+				"windows"
+			],
+			"genres": [
+				"Simulation",
+				"Casual"
+			],
+			"tags": [
+				"Cooking",
+				"Time management",
+				"Food"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"releaseDate": "Nov 2026",
+			"added": "2026-11-19",
+			"featured": true,
+			"nepalConnection": "A momo shop in Kathmandu, with achar, jhol and the street-food rush.",
+			"media": {
+				"iconSource": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/68/20/6568204f-944b-402e-172d-7a6f66ac00ce/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+				"coverSource": "https://img.itch.zone/aW1nLzMyMTQwOTAwLnBuZw==/original/dSZnha.png",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/4NjHaB3d4DCMJ-I5lm5_Cd88bfvwbLtHoTJfPomlCpC_CPPdFrIRMD6HU684DzfQResu1SzL_ZxwRZNj0ZDwNBY=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/krUNYdnuNb5aRYr14yJScOxpXd-6RG_V4NcXse11vlDLA6VsbRN8VieiF-tx3tGnXFGJzel880y1DZ9tpVIZ-Xg=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/kVRz3EGegv9Kh1Rsy7-SN1TwBaHJuHxvgYaLoHHtBH8XO49b9dMVIiq8mq5yjGbZw16MvoCRPy5pL8K7McW0iL4=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/CINwQ8fxnnLznXpwSLaNniwzRF-WCrSqA4q-_vRbFmLOXM72-5ztzqZ9AlUteX-wUJb5rZX8czkROZdR_HpVpCg=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/J47wzp-OnJCrB2C-L8hR3M9q1BmVgd7axEnS1g8C5eKizBCsFGLsUhLSktWHU_9CaWHt-2Ypwe97dMQP47Lk-w=w540-h960-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.popupbits.momo_pasal",
+					"price": "Free"
+				},
+				{
+					"type": "apple_app_store",
+					"label": "App Store",
+					"url": "https://apps.apple.com/us/app/momo-pasal-momo-cooking-game/id6836201006",
+					"price": "$0.99"
+				},
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://lohanidamodar.itch.io/momo-pasal",
+					"price": "$1.99+"
+				}
+			],
+			"developerUrl": "https://www.popupbits.com/products/momo-pasal",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
+		},
+		{
+			"slug": "devalaya",
+			"title": "Devalaya",
+			"tagline": "Tend a tiny roadside shrine into a golden Grand Pagoda. A cozy temple-management and decoration sim.",
+			"description": "Start with a tiny roadside shrine and tend it, piece by piece, into a golden Grand Pagoda. A cozy, low-poly temple-management and decoration sim made with Godot. Pay what you want on itch.io.",
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Simulation",
+				"Casual"
+			],
+			"tags": [
+				"Cozy",
+				"Building",
+				"Management",
+				"Low-poly"
+			],
+			"price": "free",
+			"priceLabel": "Pay what you want",
+			"status": "released",
+			"releaseDate": "Jul 13, 2026",
+			"added": "2026-07-13",
+			"nepalConnection": "Nepali pagoda temple architecture, from roadside shrine to Grand Pagoda.",
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzI4NDY1MDExLnBuZw==/original/WOJdtp.png",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvNDc3Mzk0OC8yODQ2NDk1Mi5wbmc=/original/CzfOE5.png",
+					"https://img.itch.zone/aW1hZ2UvNDc3Mzk0OC8yODQ2NDk1My5wbmc=/original/WXDiFi.png",
+					"https://img.itch.zone/aW1hZ2UvNDc3Mzk0OC8yODQ2NDk1MC5wbmc=/original/9X5%2F2L.png",
+					"https://img.itch.zone/aW1hZ2UvNDc3Mzk0OC8yODQ2NDk0OS5wbmc=/original/BiT1yC.png",
+					"https://img.itch.zone/aW1hZ2UvNDc3Mzk0OC8yODQ2NDk1MS5wbmc=/original/anHeTl.png"
+				]
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://lohanidamodar.itch.io/devalaya",
+					"price": "Pay what you want"
+				}
+			],
+			"developerUrl": "https://lohanidamodar.itch.io/",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
+		},
+		{
+			"slug": "palo-palo",
+			"title": "Palo Palo",
+			"tagline": "Quick games for the family, inspired by Nepal. Take turns on one device.",
+			"description": "Pick a game, take a turn and pass the phone. Palo Palo is a pocket arcade of short pass-and-play games inspired by Nepal: fold and steam momos in Momo Rush, match painted toys to their shadows, stack cups and duel kites over Kathmandu rooftops. Play together on one device, practise solo or take on the daily challenge.",
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"genres": [
+				"Casual",
+				"Arcade"
+			],
+			"tags": [
+				"Party",
+				"Pass and play",
+				"Family"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"releaseDate": "Nov 30, 2026",
+			"added": "2026-11-30",
+			"featured": true,
+			"nepalConnection": "Mini-games built around momo, kite flying over Kathmandu and Nepali toys.",
+			"media": {
+				"iconSource": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/38/7f/7f/387f7f89-dd41-354d-74e7-fa63cf4c4ec1/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+				"screenshots": [
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/46/e4/f8/46e4f88d-834a-0e78-a020-e430c5e455e2/iphone69_01_home.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9f/7a/85/9f7a8548-dffa-3326-5c01-f8ded10b4863/iphone69_02_momo_rush.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/58/56/d0/5856d03f-0288-f448-36a4-6895b1aed8c8/iphone69_03_shadow_match.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ec/26/85/ec268538-e965-64cf-6c78-143572957338/iphone69_04_cup_stack.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c5/85/8f/c5858f89-5219-ff36-969e-c2d4af1cc889/iphone69_05_kite_duel.png/392x696bb.webp"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.popupbits.palopalo",
+					"price": "Free"
+				},
+				{
+					"type": "apple_app_store",
+					"label": "App Store",
+					"url": "https://apps.apple.com/us/app/palo-palo/id6840555647",
+					"price": "$2.99"
+				}
+			],
+			"developerUrl": "https://www.popupbits.com/products/palopalo",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
+		},
+		{
+			"slug": "mero-nepali",
+			"title": "Mero Nepali",
+			"titleNe": "मेरो नेपाली",
+			"tagline": "A fun way for kids to learn the basics of the Nepali language.",
+			"description": "Learning games for children: the Nepali alphabet, barakhari, numbers, colours, animals and 100+ words, across eight levels with tracing and native audio pronunciation. Free with no ads on Android.",
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"genres": [
+				"Educational",
+				"Word"
+			],
+			"tags": [
+				"Kids",
+				"Language learning",
+				"Devanagari"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"releaseDate": "Aug 2026",
+			"added": "2026-08-27",
+			"nepalConnection": "Teaches the Nepali language and Devanagari script.",
+			"media": {
+				"iconSource": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/57/76/36/57763636-5eef-e5d6-ddfe-3a073bf58e90/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/peXDhQovGdU-0pi_veJlMAP2KZQOvno2Qg1dMiDh1wmzIA1Ex_0GZBPMaq0efP6NbGJZV9FR0tDOYOJ5SFInMw=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/TVFOCirxh1Z30aMw0xczms_ac1mB-uh_v22O3vCEjh55qy36JbOoysOx0JY2cyHOuCLbBFR6p4B3NRJO9pgv=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/mCubanqo2BGxOz0A6y6L6FH16eigxtbh2SlPoKvyw6MI5afgxne8uvao2TwyJtuUraRtr9CZTI6EmEWBrS6f=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/WzV02Y0rPFCuV5sFj0Iy80YkEU872zzJ8Z_q5kdhfNYTtEXjOjgeMNGlnCM47FK3RUSAU2ci1CVc73so18a_=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/iN-H038tP-T_MpnlQMrYy1ZVJ7By-A5fqE0w34TsBtAWBdnqjEBUgCMD_DzGhyepEEk3iOqdx9z-vvnECMtjWw=w540-h960-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=dev.appwriters.mero_nepali",
+					"price": "Free"
+				},
+				{
+					"type": "apple_app_store",
+					"label": "App Store",
+					"url": "https://apps.apple.com/us/app/mero-nepali-%E0%A4%AE-%E0%A4%B0-%E0%A4%A8-%E0%A4%AA-%E0%A4%B2/id6761828591",
+					"price": "$1.99"
+				}
+			],
+			"developerUrl": "https://www.popupbits.com/products/mero-nepali",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
+		},
+		{
+			"slug": "colors-of-nepal",
+			"title": "Colors of Nepal",
+			"tagline": "Color temples, momo, festivals and Himalayan animals. Offline, with no ads.",
+			"description": "A colouring book for the whole family with pages drawn from Nepal: temples and stupas, Himalayan animals, festivals, food and places. Little Artist mode has big buttons and no reading; Grown-up mode has detailed mandalas and scenes. Finished pages come alive with fluttering prayer flags and rising kites.",
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"genres": [
+				"Casual",
+				"Educational"
+			],
+			"tags": [
+				"Colouring",
+				"Kids",
+				"Art"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"releaseDate": "Dec 2026",
+			"added": "2026-12-06",
+			"nepalConnection": "Every page is drawn from Nepal: temples, festivals, food and wildlife.",
+			"media": {
+				"iconSource": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/32/36/74/32367417-4f8b-0999-7131-a224efd262f6/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg",
+				"screenshots": [
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7a/75/13/7a751340-8b62-bf88-c02b-b6451b587b8d/iphone_01_finished_page.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9b/ec/69/9bec6910-cc50-0047-92d2-38c42b3719cd/iphone_02_coloring.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5a/6f/01/5a6f014d-99bd-14c2-7eb4-4121d0c444f7/iphone_03_pages.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/54/70/51/54705190-73ef-aa42-6ffc-f1b4271b00ea/iphone_04_passport.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a0/2b/8e/a02b8eb9-cbc8-2ba5-81e1-daadc0d42969/iphone_05_my_pictures.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1d/74/fb/1d74fb1f-ab53-3cf0-fe52-40bf1b24db2a/iphone_06_grown_up.png/392x696bb.webp"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.popupbits.colors_of_nepal",
+					"price": "Free"
+				},
+				{
+					"type": "apple_app_store",
+					"label": "App Store",
+					"url": "https://apps.apple.com/us/app/colors-of-nepal-coloring-book/id6842804313",
+					"price": "$1.99"
+				}
+			],
+			"developerUrl": "https://www.popupbits.com/products/colors-of-nepal",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
+		},
+		{
+			"slug": "kheti",
+			"title": "Kheti: Nepali Hillside Farm",
+			"titleNe": "खेती",
+			"tagline": "3D Nepali terrace farming game. Plant crops, feed your family and automate.",
+			"description": "Tend your own 3D Nepali hillside homestead. Plant and harvest crops on terraced fields, feed your family through the seasons and build up to automation, in a warm, tactile farming game inspired by life in the hills of Nepal.",
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Simulation",
+				"Casual"
+			],
+			"tags": [
+				"Farming",
+				"3D",
+				"Cozy"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"releaseDate": "Dec 2026",
+			"added": "2026-12-10",
+			"featured": true,
+			"nepalConnection": "Terrace farming in the Nepali hills.",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/qWZKV8eTY4dk-xCPlHd1fLryKQeq3xAsGB10jfuPnvjzy95KA1NCQimZaT5aMOK_zGMTu5zBVE546_D8g3PkeOU=s512-rw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/zZF6kvhpkEEqxaoKdWf-IGCmiGGhcJz-DJIknI_EM43iEwDk9OPym6kWUDx921WB9xc1BOPqI_I2pX-adFKZyMQ=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/jd-aLqNDKJWIDLcRuqIoAgDX209B6rbG3UHi_oZ7ow9iPc3n2LTE6G7m9OYtqVKMkNVJuhb_zs7x5qckN2Nn=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/UbnukzTVoYmXSi07aoNz6IepwQF8N1mM-RjxiXPbQYxZ0dUJ2VI0TGT3K56HCdmj6x1t5zw4rLMCT7n7lq-z=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/l6PggyDRUdWyvV1r_dMKQiiXJAeVIAFQSBqNbAc4yc3vxy__qB18nEWK_kH9LugQIqu78fYM9UriiifFj29bFw=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/AFnLiflTesIsWMmo63_FJXEr-5u6Q5_Nd43fIHqcT2l0H3xpTF34tAcJvK7CkXrjf30xVu2od8lqFxfFxZ3iSg=w540-h960-rw",
+					"https://play-lh.googleusercontent.com/ZCe0sAgwhKcEfLKNj9exAV6gFeUyp3nz_56R-0Fak5j8HDMTKeFUl8Xp5yrtN22fMEgVEHHLxwa78S1ryM1cb38=w540-h960-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.popupbits.kheti",
+					"price": "Free"
+				}
+			],
+			"developerUrl": "https://www.popupbits.com/products/kheti",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
 		}
 	]
 }

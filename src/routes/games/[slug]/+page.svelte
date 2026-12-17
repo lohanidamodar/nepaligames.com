@@ -1,0 +1,310 @@
+<script lang="ts">
+	import GameArt from '#lib/components/GameArt.svelte';
+	import GameCard from '#lib/components/GameCard.svelte';
+	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import {
+		coverOf,
+		originLabels,
+		otherLinks,
+		platformLabels,
+		priceLabels,
+		statusLabels,
+		storeLinks,
+		summary
+	} from '#lib/games.ts';
+	import { ldScript, videoGameLd } from '#lib/jsonld.ts';
+
+	let { data } = $props();
+	const game = $derived(data.game);
+	const art = $derived(coverOf(game));
+	const shots = $derived(game.media?.screenshots ?? []);
+	let playTrailer = $state(false);
+	$effect(() => {
+		void game.slug;
+		playTrailer = false;
+	});
+
+	const storeIcon: Record<string, string> = {
+		google_play: 'Get it on Google Play',
+		apple_app_store: 'Download on the App Store',
+		steam: 'Buy on Steam',
+		itch: 'Get it on itch.io',
+		playstation_store: 'PlayStation Store'
+	};
+</script>
+
+<Seo
+	title={game.title}
+	description={summary(game, 158)}
+	image={art.og}
+	markdown="/games/{game.slug}.md"
+	type="article"
+/>
+<svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html ldScript(videoGameLd(game))}
+</svelte:head>
+
+<article class="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+	<nav aria-label="Breadcrumb" class="text-sm text-muted">
+		<ol class="flex flex-wrap gap-1.5">
+			<li><a href="/" class="hover:text-ink">Home</a> /</li>
+			<li><a href="/games" class="hover:text-ink">Games</a> /</li>
+			<li aria-current="page" class="text-ink">{game.title}</li>
+		</ol>
+	</nav>
+
+	<div class="mt-5 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+		<div class="self-start overflow-hidden rounded-3xl border border-line shadow-sm">
+			{#if game.media?.youtube && playTrailer}
+				<div class="aspect-video">
+					<iframe
+						class="size-full"
+						src="https://www.youtube-nocookie.com/embed/{game.media.youtube}?autoplay=1"
+						title="{game.title} trailer"
+						allow="autoplay; encrypted-media; picture-in-picture"
+						allowfullscreen
+					></iframe>
+				</div>
+			{:else if game.media?.youtube}
+				<button
+					type="button"
+					class="group relative block w-full"
+					onclick={() => (playTrailer = true)}
+					aria-label="Play the {game.title} trailer"
+				>
+					<GameArt {game} eager size="hero" />
+					<span
+						class="absolute inset-0 grid place-items-center bg-black/20 group-hover:bg-black/30"
+					>
+						<span
+							class="grid size-18 place-items-center rounded-full bg-crimson text-crimson-ink shadow-xl"
+						>
+							<svg viewBox="0 0 24 24" class="ml-1 size-8" fill="currentColor" aria-hidden="true">
+								<path d="M8 5v14l11-7z" />
+							</svg>
+						</span>
+					</span>
+					<span
+						class="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-sm font-semibold text-white"
+					>
+						Watch trailer
+					</span>
+				</button>
+			{:else}
+				<GameArt {game} eager size="hero" />
+			{/if}
+		</div>
+
+		<div>
+			<div class="flex flex-wrap gap-2 text-sm font-semibold">
+				{#each game.origin as o (o)}
+					<a
+						href="/games?origin={o}"
+						class={[
+							'rounded-full px-3 py-1',
+							o === 'made-in-nepal' ? 'bg-crimson text-crimson-ink' : 'bg-blue/15 text-blue'
+						]}
+					>
+						{originLabels[o]}
+					</a>
+				{/each}
+				<span class="rounded-full bg-surface-2 px-3 py-1 text-ink">
+					{statusLabels[game.status]}
+				</span>
+			</div>
+			<div class="mt-4 flex items-start gap-4">
+				{#if art.icon && art.cover}
+					<img
+						src={art.icon}
+						alt=""
+						width="72"
+						height="72"
+						class="size-16 shrink-0 rounded-2xl shadow-md sm:size-18"
+					/>
+				{/if}
+				<div>
+					<h1 class="text-4xl font-bold sm:text-5xl">{game.title}</h1>
+					{#if game.titleNe}<p class="mt-1 font-display text-2xl text-muted" lang="ne">
+							{game.titleNe}
+						</p>{/if}
+				</div>
+			</div>
+			{#if game.tagline}<p class="mt-4 text-xl text-muted">{game.tagline}</p>{/if}
+
+			{#if storeLinks(game).length}
+				<ul class="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+					{#each storeLinks(game) as l (l.url)}
+						<li>
+							<a
+								href={l.url}
+								rel="noopener"
+								class="flex items-center justify-between gap-3 rounded-full bg-ink px-5 py-3 font-semibold text-bg hover:opacity-90 sm:justify-start"
+							>
+								<span>{storeIcon[l.type] ?? l.label}</span>
+								{#if l.price}<span class="rounded-full bg-bg/15 px-2 py-0.5 text-sm">
+										{l.price}
+									</span>{/if}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{:else if game.status === 'unavailable'}
+				<p class="mt-6 rounded-2xl bg-surface-2 p-4 text-muted">
+					This game is no longer available in stores.
+				</p>
+			{/if}
+
+			<dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6 text-sm">
+				{#if game.developer}
+					<div class="col-span-2">
+						<dt class="text-muted">Developer</dt>
+						<dd class="font-semibold">
+							{#if game.developerUrl}<a
+									href={game.developerUrl}
+									class="text-crimson hover:underline"
+								>
+									{game.developer}
+								</a>{:else}{game.developer}{/if}
+						</dd>
+					</div>
+				{/if}
+				{#if game.publisher}
+					<div>
+						<dt class="text-muted">Publisher</dt>
+						<dd class="font-semibold">{game.publisher}</dd>
+					</div>
+				{/if}
+				{#if game.releaseDate}
+					<div>
+						<dt class="text-muted">Released</dt>
+						<dd class="font-semibold">{game.releaseDate}</dd>
+					</div>
+				{/if}
+				<div>
+					<dt class="text-muted">Price</dt>
+					<dd class="font-semibold">{game.priceLabel ?? priceLabels[game.price]}</dd>
+				</div>
+				{#if game.popularity}
+					<div>
+						<dt class="text-muted">Popularity</dt>
+						<dd class="font-semibold">{game.popularity}</dd>
+					</div>
+				{/if}
+				<div class="col-span-2">
+					<dt class="text-muted">Platforms</dt>
+					<dd class="mt-1 flex flex-wrap gap-2">
+						{#each game.platforms as p (p)}
+							<a
+								href="/games?platform={p}"
+								class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-semibold hover:border-ink"
+							>
+								<PlatformIcon platform={p} />{platformLabels[p]}
+							</a>
+						{/each}
+					</dd>
+					{#if game.platformNotes?.length}
+						<dd class="mt-1 text-muted">{game.platformNotes.join(', ')}</dd>
+					{/if}
+				</div>
+				<div class="col-span-2">
+					<dt class="text-muted">Genres</dt>
+					<dd class="mt-1 flex flex-wrap gap-1.5">
+						{#each game.genres as g (g)}
+							<a
+								href="/games?genre={encodeURIComponent(g)}"
+								class="rounded-md bg-surface-2 px-2 py-0.5 hover:text-crimson"
+							>
+								{g}
+							</a>
+						{/each}
+					</dd>
+				</div>
+			</dl>
+		</div>
+	</div>
+
+	{#if shots.length}
+		<section class="mt-12" aria-labelledby="media">
+			<h2 id="media" class="text-2xl font-bold sm:text-3xl">Screenshots</h2>
+			<ul
+				class="no-scrollbar -mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
+			>
+				{#each shots as src, i (src)}
+					<li class="shrink-0 snap-start">
+						<a
+							href={src}
+							target="_blank"
+							rel="noopener"
+							class="block overflow-hidden rounded-2xl border border-line bg-surface-2"
+						>
+							<img
+								{src}
+								alt="{game.title} screenshot {i + 1}"
+								loading="lazy"
+								decoding="async"
+								referrerpolicy="no-referrer"
+								class="h-64 w-auto max-w-none sm:h-80"
+							/>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+
+	<div class="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+		<section aria-labelledby="about">
+			<h2 id="about" class="text-2xl font-bold sm:text-3xl">About the game</h2>
+			<p class="mt-3 text-lg leading-relaxed whitespace-pre-line">{game.description}</p>
+			{#if game.notes}<p class="mt-4 text-muted">{game.notes}</p>{/if}
+		</section>
+		<aside class="space-y-6">
+			{#if game.nepalConnection}
+				<section
+					class="rounded-2xl border-l-4 border-crimson bg-surface p-5"
+					aria-labelledby="nepal"
+				>
+					<h2 id="nepal" class="text-xl font-bold">Connection to Nepal</h2>
+					<p class="mt-2 text-muted">{game.nepalConnection}</p>
+				</section>
+			{/if}
+			{#if otherLinks(game).length}
+				<section aria-labelledby="links">
+					<h2 id="links" class="text-xl font-bold">Links</h2>
+					<ul class="mt-2 space-y-1">
+						{#each otherLinks(game) as l (l.url)}
+							<li>
+								<a href={l.url} rel="noopener" class="font-semibold text-crimson hover:underline">
+									{l.label} ↗
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</section>
+			{/if}
+			<p class="text-sm text-muted">
+				Something wrong or out of date? <a
+					class="underline hover:text-ink"
+					href="https://github.com/lohanidamodar/nepaligames.com/issues/new?title={encodeURIComponent(
+						`Update: ${game.title}`
+					)}"
+				>
+					Suggest a fix
+				</a>.
+			</p>
+		</aside>
+	</div>
+
+	{#if data.related.length}
+		<section class="mt-16" aria-labelledby="related">
+			<h2 id="related" class="text-2xl font-bold sm:text-3xl">You might also like</h2>
+			<ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+				{#each data.related as g (g.slug)}
+					<li><GameCard game={g} /></li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+</article>
