@@ -4516,6 +4516,55 @@
 					"price": "Free"
 				}
 			]
+		},
+		{
+			"slug": "jumprift",
+			"title": "JumpRift",
+			"developer": "Ket Games",
+			"developerUrl": "https://ket-games.github.io/games/jumprift/",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Platformer",
+				"Casual"
+			],
+			"tags": [
+				"3D",
+				"Floating islands",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Jump across floating islands, dodge moving obstacles and master precise jumps.",
+			"description": "A 3D platformer across floating islands, with moving and rotating platforms, precise jumps over gaps and checkpoints along the way. Play it in Day Mode, with bright colourful islands, or in Night Mode, with glowing obstacles and lit paths through darker skies.",
+			"popularity": "10+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/Aq6RUdgM0IgmWF5orYmFdpZQCDpeg69tz0drUEpSksxZe5cDELrKcXUGFSWLAQzviMo6wkjELEVU6Feoogv15g",
+				"coverSource": "https://i.ytimg.com/vi/QXFPKIZ9TkU/maxresdefault.jpg",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/2cbzWhMERgENEEbwWZaDOU6b9H_PtIEGpI50ByUbeKS2iq5H0JzZRoF4w2UX2PH0AqoGDK6xmOpn1BslNukP=w720-rw",
+					"https://play-lh.googleusercontent.com/nfmdnLbuWTaAOiXV2IRe4xpoWK0E68dOZMr9GYbQGS1SovpdxiB3bdNKl25vvuUuVfnCbypg5II8XgPsK0jhcPI=w720-rw",
+					"https://play-lh.googleusercontent.com/QU_eLsCy5lggYmfPrS6kjyusCbq1kk-JU68pR_Y2Ku8kRUc-NKGqUnWHpDHjiH9BG-KfAcDzGpELXJJDSvM7aw=w720-rw",
+					"https://play-lh.googleusercontent.com/KBNWE_j0Ix3M13AyacVkkOb8CnCey2e8UcEYcGLtfMj1ntEfzuUmVu55fEm1s9RbQq5vbZKS2V6CO8b47XztrA=w720-rw",
+					"https://play-lh.googleusercontent.com/r9HKOTv2NRD5VEZgnQzRAzXTOaXkcnXRjb36Dn26oRdHPnqhzmjzQrfHgm4BnQx2EWD5kymoSDOQyzqXooJXOMk=w720-rw",
+					"https://play-lh.googleusercontent.com/LZy95Fy-qDe3ERonaZSxXsiNhBA7bJ0ha0oNwkEIZ39auvY7P9jrAxir-x4k0mkmynl3vOavxcPoeTNYXxkN_rg=w720-rw"
+				],
+				"youtube": "QXFPKIZ9TkU"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.ketgames.jumprift",
+					"price": "Free"
+				}
+			]
 		}
 	]
 }

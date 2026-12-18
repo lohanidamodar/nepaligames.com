@@ -369,5 +369,10 @@
 	"khelharu": {
 		"cover": true,
 		"og": true
+	},
+	"jumprift": {
+		"cover": true,
+		"icon": true,
+		"og": true
 	}
 }
