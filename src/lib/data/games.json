@@ -160,6 +160,63 @@
 			"featured": true
 		},
 		{
+			"slug": "palo-palo",
+			"title": "Palo Palo",
+			"tagline": "Quick games for the family, inspired by Nepal. Take turns on one device.",
+			"description": "Pick a game, take a turn and pass the phone. Palo Palo is a pocket arcade of short pass-and-play games inspired by Nepal: fold and steam momos in Momo Rush, match painted toys to their shadows, stack cups and duel kites over Kathmandu rooftops. Play together on one device, practise solo or take on the daily challenge.",
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"genres": [
+				"Casual",
+				"Arcade"
+			],
+			"tags": [
+				"Party",
+				"Pass and play",
+				"Family"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"releaseDate": "Nov 30, 2026",
+			"added": "2026-11-30",
+			"featured": true,
+			"nepalConnection": "Mini-games built around momo, kite flying over Kathmandu and Nepali toys.",
+			"media": {
+				"iconSource": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/38/7f/7f/387f7f89-dd41-354d-74e7-fa63cf4c4ec1/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+				"screenshots": [
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/46/e4/f8/46e4f88d-834a-0e78-a020-e430c5e455e2/iphone69_01_home.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9f/7a/85/9f7a8548-dffa-3326-5c01-f8ded10b4863/iphone69_02_momo_rush.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/58/56/d0/5856d03f-0288-f448-36a4-6895b1aed8c8/iphone69_03_shadow_match.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ec/26/85/ec268538-e965-64cf-6c78-143572957338/iphone69_04_cup_stack.png/392x696bb.webp",
+					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c5/85/8f/c5858f89-5219-ff36-969e-c2d4af1cc889/iphone69_05_kite_duel.png/392x696bb.webp"
+				],
+				"youtube": "9oYT7Pukfzo"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.popupbits.palopalo",
+					"price": "Free"
+				},
+				{
+					"type": "apple_app_store",
+					"label": "App Store",
+					"url": "https://apps.apple.com/us/app/palo-palo/id6840555647",
+					"price": "$2.99"
+				}
+			],
+			"developerUrl": "https://www.popupbits.com/products/palopalo",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			]
+		},
+		{
 			"slug": "didi",
 			"title": "DIDI",
 			"developer": "Ashim Shakya",
@@ -1084,8 +1141,7 @@
 					"url": "https://play.google.com/store/apps/details?id=com.sudarshanz"
 				}
 			],
-			"added": "2025-07-11",
-			"featured": true
+			"added": "2025-07-11"
 		},
 		{
 			"slug": "naakaa-bike-rider",
@@ -1166,7 +1222,8 @@
 			"nepalConnection": "Based on social, cultural, natural, and political aspects of Nepal; journey to become President of the country.",
 			"notes": "3D game with beautiful graphics, realistic environments, obstacles, level ups, and dancing music.",
 			"media": {
-				"youtube": "yix9jOWXk2s"
+				"youtube": "yix9jOWXk2s",
+				"coverSource": "https://www.arcube.com.np/wp-content/uploads/2017/05/polyTricks_01.jpg"
 			},
 			"links": [
 				{
@@ -1227,8 +1284,7 @@
 					"url": "https://play.google.com/store/apps/details?id=com.bajratechnologies.studio.nepasaga"
 				}
 			],
-			"added": "2025-07-11",
-			"featured": true
+			"added": "2025-07-11"
 		},
 		{
 			"slug": "marriage-bhoos",
@@ -1829,7 +1885,8 @@
 			"nepalConnection": "Set in the fictional Himalayan country of Kyrat, heavily inspired by the Nepalese Civil War. Features diverse environments (forests, rivers, mountains) and a mystical dreamland (Shangri-La).",
 			"notes": "Protagonist Ajay Ghale is Kyrati-American; story involves civil war.",
 			"media": {
-				"youtube": "7JFOLJv4s6Y"
+				"youtube": "7JFOLJv4s6Y",
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/731cff7e53820cb83436f93bfa86e493f6a0af45/header.jpg"
 			},
 			"links": [
 				{
@@ -1843,8 +1900,7 @@
 					"url": "https://en.wikipedia.org/wiki/Far_Cry_4"
 				}
 			],
-			"added": "2025-07-11",
-			"featured": true
+			"added": "2025-07-11"
 		},
 		{
 			"slug": "uncharted-2-among-thieves",
@@ -1860,7 +1916,8 @@
 			],
 			"platformNotes": [
 				"PlayStation 3",
-				"PlayStation 4 (Nathan Drake Collection)"
+				"PlayStation 4 (Nathan Drake Collection)",
+				"PS4 (Uncharted: The Nathan Drake Collection)"
 			],
 			"genres": [
 				"Shooter",
@@ -1879,13 +1936,15 @@
 			"nepalConnection": "Nathan Drake travels through a war-torn Nepal in search of a path to the legendary Shambhala. Features levels set in a besieged Nepalese city and a remote mountain village in the Himalayas.",
 			"notes": "Drake climbs a hotel in Nepal; story involves a civil war.",
 			"media": {
-				"youtube": "Sy7egE6CcVs"
+				"youtube": "Sy7egE6CcVs",
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/7/7b/Uncharted_2_box_artwork.jpg"
 			},
 			"links": [
 				{
-					"type": "playstation",
-					"label": "PlayStation",
-					"url": "https://www.playstation.com/en-us/uncharted/"
+					"type": "playstation_store",
+					"label": "PlayStation Store",
+					"url": "https://store.playstation.com/en-us/concept/205353",
+					"price": "Nathan Drake Collection"
 				},
 				{
 					"type": "wikipedia",
@@ -1991,7 +2050,8 @@
 			"nepalConnection": "One of its three chapters, “Mountain Pass,” is set in the Himalayas (Thorung Pass, Nepal), featuring snowy terrain and Nepalese theme.",
 			"notes": "Thematic or visual connection to mountainous regions often associated with Nepal.",
 			"media": {
-				"youtube": "jDq_PPpgLaI"
+				"youtube": "jDq_PPpgLaI",
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/c/ca/Lara_Croft_Relic_Run_Icon.png"
 			},
 			"links": [
 				{
@@ -2032,7 +2092,8 @@
 			"nepalConnection": "Features a 'Control map' named Nepal, with areas like Mountain Village, Shrine, and Sanctum. Lore ties to a monastery in the Himalayas, home of Shambali omnics, and hero Zenyatta.",
 			"notes": "Nepal map is symmetrical and themed; music and snowy mountains contribute to the atmosphere.",
 			"media": {
-				"youtube": "FqnKB22pOC0"
+				"youtube": "FqnKB22pOC0",
+				"coverSource": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Overwatch.svg/960px-Overwatch.svg.png"
 			},
 			"links": [
 				{
@@ -2081,9 +2142,16 @@
 			"nepalConnection": "Continues to feature the Nepal map and its associated lore from Overwatch 1.",
 			"notes": "Sequel to Overwatch.",
 			"media": {
-				"youtube": "dZl1yGUetjI"
+				"youtube": "dZl1yGUetjI",
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2357570/32426bd27ad8b76d17a19452ffb56f327a1b7fec/header_alt_assets_24.jpg"
 			},
 			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/2357570/Overwatch/",
+					"price": "Free"
+				},
 				{
 					"type": "official_website",
 					"label": "Official website",
@@ -2127,7 +2195,8 @@
 			"nepalConnection": "One of its DLC maps “Elevation” is set in a remote village in Nepal, featuring hillside Nepalese streets.",
 			"notes": "Only the multiplayer map features Nepal; Zombies mode and Blackout do not.",
 			"media": {
-				"youtube": "6kqe2ICmTxc"
+				"youtube": "6kqe2ICmTxc",
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/1/1c/Call_of_Duty_Black_Ops_4_official_box_art.jpg"
 			},
 			"links": [
 				{
@@ -2174,7 +2243,8 @@
 			"nepalConnection": "Features a level explicitly set in Nepal, involving exploration of caves and combat encounters.",
 			"notes": "The Nepal segment echoes the film *Raiders*’ Nepal bar scene in spirit.",
 			"media": {
-				"youtube": "eGbzutiBhjs"
+				"youtube": "eGbzutiBhjs",
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/7/79/Staff_of_Kings.jpg"
 			},
 			"links": [
 				{
@@ -2341,7 +2411,9 @@
 			"description": "A 16-bit adaptation of the original Indy film trilogy. It includes levels based on *Raiders of the Lost Ark*, such as the bar fight in Marion’s Nepal tavern. Players run, jump, and whip through Nepal among other iconic locales from the movies.",
 			"nepalConnection": "Features a 'Nepal Himalayan Mountains' level and Marion's Nepal tavern.",
 			"notes": "Video game adaptation of the first three Indiana Jones films.",
-			"media": {},
+			"media": {
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/0/01/IJ-GA.jpg"
+			},
 			"links": [
 				{
 					"type": "wikipedia",
@@ -2381,7 +2453,8 @@
 			"nepalConnection": "Protagonist Griffin travels to and fights in Nepal as part of his quest against the Paladins, in a hidden monastery.",
 			"notes": "Extension of the movie 'Jumper', tells the backstory of Griffin.",
 			"media": {
-				"youtube": "rQNbHvrYYJo"
+				"youtube": "rQNbHvrYYJo",
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/d/d8/Griffin%27s_Story_Cover.jpg"
 			},
 			"links": [
 				{
@@ -2422,7 +2495,9 @@
 			"description": "A stealth-action thriller in which agency operatives investigate outbreaks of a deadly virus. Early in the storyline, Gabe Logan is sent to a viral outbreak site in Nepal, where a village in the Himalayas is decimated by the Syphon Filter virus.",
 			"nepalConnection": "A 'first bacterial attack' is located in Nepal, where a village in the Himalayas is decimated by the Syphon Filter virus.",
 			"notes": "Protagonist Gabe Logan investigates biological outbreaks.",
-			"media": {},
+			"media": {
+				"coverSource": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Syphon_filter_logo.png"
+			},
 			"links": [
 				{
 					"type": "wikipedia",
@@ -2465,7 +2540,8 @@
 			"nepalConnection": "The final world of the game is set in Nepal, featuring a hidden temple in the Himalayas and snowcapped village scenery.",
 			"notes": "Reinterprets Spider-Man film moments with a humorous twist.",
 			"media": {
-				"youtube": "2oSjCPhy4nM"
+				"youtube": "2oSjCPhy4nM",
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/e/e3/Spider-Man_Friend_or_Foe_cover.jpg"
 			},
 			"links": [
 				{
@@ -2503,7 +2579,9 @@
 			"description": "A modern entry in the Pang/Buster Bros. series. Players pop bouncing bubbles across various countries. Includes a stage in Nepal (Kathmandu), consistent with Pang’s world-tour theme – you’ll burst balloons against a Himalayan backdrop in this level.",
 			"nepalConnection": "Includes a stage in Nepal (Kathmandu), consistent with Pang’s world-tour theme – set against a Himalayan backdrop.",
 			"notes": "The last official game in the Pang series.",
-			"media": {},
+			"media": {
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/a/a4/Pang-magical-michael-nintendo-ds.jpg"
+			},
 			"links": [
 				{
 					"type": "wikipedia",
@@ -2542,7 +2620,9 @@
 			"description": "Classic bubble-popping arcade game where the Tour Mode visits different countries. The Nepal stage is one of the later levels – set in the Himalayas – where players have to clear bouncing bubbles in front of a pixelated view of the Nepali mountains.",
 			"nepalConnection": "Features a level explicitly named 'Nepal' within its Arcade mode, set in the Himalayas with a view of Nepali mountains.",
 			"notes": "Second game in the Pang series.",
-			"media": {},
+			"media": {
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/a/a2/Super_Buster_Bros._SNES.png"
+			},
 			"links": [
 				{
 					"type": "fandom",
@@ -2590,7 +2670,9 @@
 			"description": "A city-smashing arcade game where giant monsters destroy famous cities around the globe. Kathmandu, Nepal is one of the cities featured on the world tour (the monsters can climb and punch down Nepalese buildings on that level).",
 			"nepalConnection": "Features Kathmandu, Nepal, as one of the destructible cities on the world tour.",
 			"notes": "Classic arcade game featuring global destruction.",
-			"media": {},
+			"media": {
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/e/ec/Rampagewt.jpg"
+			},
 			"links": [
 				{
 					"type": "wikipedia",
@@ -2628,13 +2710,10 @@
 			"description": "This early NFS title features several international tracks. One of the most famous is “Mystic Peaks,” a snowy high-speed circuit set in Nepal. Players race sports cars through Himalayan mountain roads, including views of peaks like Everest in the backdrop.",
 			"nepalConnection": "Features a track called 'Mystic Peaks' set in Nepal, with Himalayan mountain roads and views of peaks like Everest.",
 			"notes": "One of the iconic tracks from the early Need for Speed series.",
-			"media": {},
+			"media": {
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/7/7b/NFS_II_%28PC%2C_US%29_cover_art.jpg"
+			},
 			"links": [
-				{
-					"type": "playstation_store",
-					"label": "PlayStation Store",
-					"url": "https://store.playstation.com/#!/en-us/games/need-for-speed-ii"
-				},
 				{
 					"type": "wikipedia",
 					"label": "Wikipedia",
@@ -2738,7 +2817,9 @@
 			"description": "The fourth installment of the Metal Slug series. Mission 3, titled “Snowy Road,” takes place in the mountains of Nepal. The players fight through a rebel base in a snowy Nepali mountain region, bringing the franchise’s signature 2D shooting action to the Himalayas.",
 			"nepalConnection": "Mission 3, titled 'Snowy Road,' takes place in the mountains of Nepal, with players fighting through a rebel base in a snowy Nepali mountain region.",
 			"notes": "Classic run-and-gun action with a specific Nepal-themed level.",
-			"media": {},
+			"media": {
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/e/ea/Metal_Slug_4_arcade_flyer.jpg"
+			},
 			"links": [
 				{
 					"type": "fandom",
@@ -2781,7 +2862,9 @@
 			"description": "A high-speed anti-gravity racing game. It features a track called “Sagarmatha” set in Nepal’s Himalayan highlands. In this course – named after Mt. Everest (Sagarmatha) – players pilot hovercraft racers around snow-laden Nepali mountain passes in the year 2097.",
 			"nepalConnection": "Features a track called 'Sagarmatha' set in Nepal’s Himalayan highlands, named after Mt. Everest.",
 			"notes": "Iconic track in the futuristic racing genre.",
-			"media": {},
+			"media": {
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/f/f7/WipEout2097Cover.jpg"
+			},
 			"links": [
 				{
 					"type": "fandom",
@@ -2824,7 +2907,9 @@
 			"description": "A comedic point-and-click adventure where tabloid journalist Zak McKracken travels the world to stop aliens. One stop is Kathmandu, Nepal, where Zak seeks wisdom from a guru in the Himalayas. Solving puzzles in Nepal is a key step in thwarting the alien plot.",
 			"nepalConnection": "Features Kathmandu, Nepal, where the protagonist seeks wisdom from a guru in the Himalayas as a key plot point.",
 			"notes": "Classic Lucasfilm Games adventure title.",
-			"media": {},
+			"media": {
+				"coverSource": "https://upload.wikimedia.org/wikipedia/en/1/17/Zak_McKracken_artwork.jpg"
+			},
 			"links": [
 				{
 					"type": "strategywiki",
@@ -2858,8 +2943,8 @@
 				"Singleplayer"
 			],
 			"price": "free",
-			"priceLabel": "Free",
-			"status": "in-development",
+			"priceLabel": "Free demo · Early Access coming soon",
+			"status": "coming-soon",
 			"releaseDate": "Dec 2026",
 			"added": "2026-12-14",
 			"nepalConnection": "Built on Langur Burja, the dice game played across Nepal during Dashain and Tihar.",
@@ -2878,7 +2963,7 @@
 					"type": "itch",
 					"label": "itch.io",
 					"url": "https://lohanidamodar.itch.io/langur-and-luck",
-					"price": "Free"
+					"price": "Free demo"
 				}
 			],
 			"developerUrl": "https://www.popupbits.com/games/langur-and-luck",
@@ -2912,7 +2997,6 @@
 			"status": "released",
 			"releaseDate": "Nov 2026",
 			"added": "2026-11-19",
-			"featured": true,
 			"nepalConnection": "A momo shop in Kathmandu, with achar, jhol and the street-food rush.",
 			"media": {
 				"iconSource": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/68/20/6568204f-944b-402e-172d-7a6f66ac00ce/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
@@ -2995,63 +3079,6 @@
 				}
 			],
 			"developerUrl": "https://www.popupbits.com/games/devalaya",
-			"developer": "PopupBits (Damodar Lohani)",
-			"origin": [
-				"made-in-nepal",
-				"about-nepal"
-			]
-		},
-		{
-			"slug": "palo-palo",
-			"title": "Palo Palo",
-			"tagline": "Quick games for the family, inspired by Nepal. Take turns on one device.",
-			"description": "Pick a game, take a turn and pass the phone. Palo Palo is a pocket arcade of short pass-and-play games inspired by Nepal: fold and steam momos in Momo Rush, match painted toys to their shadows, stack cups and duel kites over Kathmandu rooftops. Play together on one device, practise solo or take on the daily challenge.",
-			"platforms": [
-				"android",
-				"ios"
-			],
-			"genres": [
-				"Casual",
-				"Arcade"
-			],
-			"tags": [
-				"Party",
-				"Pass and play",
-				"Family"
-			],
-			"price": "free",
-			"priceLabel": "Free on Android",
-			"status": "released",
-			"releaseDate": "Nov 30, 2026",
-			"added": "2026-11-30",
-			"featured": true,
-			"nepalConnection": "Mini-games built around momo, kite flying over Kathmandu and Nepali toys.",
-			"media": {
-				"iconSource": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/38/7f/7f/387f7f89-dd41-354d-74e7-fa63cf4c4ec1/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
-				"screenshots": [
-					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/46/e4/f8/46e4f88d-834a-0e78-a020-e430c5e455e2/iphone69_01_home.png/392x696bb.webp",
-					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9f/7a/85/9f7a8548-dffa-3326-5c01-f8ded10b4863/iphone69_02_momo_rush.png/392x696bb.webp",
-					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/58/56/d0/5856d03f-0288-f448-36a4-6895b1aed8c8/iphone69_03_shadow_match.png/392x696bb.webp",
-					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ec/26/85/ec268538-e965-64cf-6c78-143572957338/iphone69_04_cup_stack.png/392x696bb.webp",
-					"https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c5/85/8f/c5858f89-5219-ff36-969e-c2d4af1cc889/iphone69_05_kite_duel.png/392x696bb.webp"
-				],
-				"youtube": "9oYT7Pukfzo"
-			},
-			"links": [
-				{
-					"type": "google_play",
-					"label": "Google Play",
-					"url": "https://play.google.com/store/apps/details?id=com.popupbits.palopalo",
-					"price": "Free"
-				},
-				{
-					"type": "apple_app_store",
-					"label": "App Store",
-					"url": "https://apps.apple.com/us/app/palo-palo/id6840555647",
-					"price": "$2.99"
-				}
-			],
-			"developerUrl": "https://www.popupbits.com/products/palopalo",
 			"developer": "PopupBits (Damodar Lohani)",
 			"origin": [
 				"made-in-nepal",
@@ -3194,7 +3221,6 @@
 			"status": "released",
 			"releaseDate": "Dec 2026",
 			"added": "2026-12-10",
-			"featured": true,
 			"nepalConnection": "Terrace farming in the Nepali hills.",
 			"media": {
 				"iconSource": "https://play-lh.googleusercontent.com/qWZKV8eTY4dk-xCPlHd1fLryKQeq3xAsGB10jfuPnvjzy95KA1NCQimZaT5aMOK_zGMTu5zBVE546_D8g3PkeOU=s512-rw",
@@ -4444,6 +4470,50 @@
 					"type": "itch",
 					"label": "itch.io",
 					"url": "https://skybaseinnovations.itch.io/tripharu-explorer-annapurna"
+				}
+			]
+		},
+		{
+			"slug": "khelharu",
+			"title": "Khelharu",
+			"titleNe": "खेलहरू",
+			"developer": "Damodar Lohani",
+			"developerUrl": "https://www.khelharu.com/",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"web"
+			],
+			"genres": [
+				"Puzzle",
+				"Word",
+				"Educational"
+			],
+			"tags": [
+				"Daily puzzle",
+				"Culture",
+				"Heritage",
+				"Proverbs",
+				"History"
+			],
+			"price": "free",
+			"priceLabel": "Free, no ads",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Daily browser games that celebrate Nepali culture, language and heritage.",
+			"description": "A home for free daily web games about Nepal, in English and Nepali. Lok Lahar is a Nepali take on Connections: find four groups of four that share something. Sampada Chinari is a daily quiz on Nepali landmarks and heritage sites. Ukhaan Tukka asks you to solve a traditional Nepali proverb, and Gorkha Files is an interactive timeline of the unification of Nepal. No ads and no in-app purchases.",
+			"nepalConnection": "Every game is about Nepal: its proverbs, heritage sites, culture and the history of its unification.",
+			"media": {
+				"coverSource": "scripts/media-src/khelharu.jpg"
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play on khelharu.com",
+					"url": "https://www.khelharu.com/",
+					"price": "Free"
 				}
 			]
 		}

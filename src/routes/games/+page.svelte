@@ -117,9 +117,9 @@
 	<h1 class="text-4xl font-bold sm:text-5xl">All games</h1>
 	<p class="mt-2 text-muted">Games made in Nepal and games about Nepal, on every platform.</p>
 
-	<div class="mt-6 space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+	<div class="mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
 		<div class="flex flex-col gap-3 sm:flex-row">
-			<div class="flex gap-2">
+			<div class="flex min-w-0 flex-1 gap-2">
 				<label class="relative flex-1">
 					<span class="sr-only">Search games</span>
 					<svg
@@ -170,7 +170,7 @@
 					<select
 						value={genre}
 						onchange={(e) => update({ genre: e.currentTarget.value })}
-						class="w-full rounded-full border border-line bg-bg px-4 py-2.5 text-ink"
+						class="select w-full rounded-full border border-line bg-bg py-2.5 pr-10 pl-4 font-semibold text-ink sm:w-44"
 					>
 						<option value="">All genres</option>
 						{#each allGenres as g (g)}<option value={g}>{g}</option>{/each}
@@ -182,7 +182,7 @@
 						value={sort}
 						onchange={(e) =>
 							update({ sort: e.currentTarget.value === 'featured' ? null : e.currentTarget.value })}
-						class="w-full rounded-full border border-line bg-bg px-4 py-2.5 text-ink"
+						class="select w-full rounded-full border border-line bg-bg py-2.5 pr-10 pl-4 font-semibold text-ink sm:w-44"
 					>
 						<option value="featured">Featured first</option>
 						<option value="new">Newest</option>

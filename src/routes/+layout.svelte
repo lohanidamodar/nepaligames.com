@@ -59,25 +59,25 @@
 		aria-label="Main (mobile)"
 		class="no-scrollbar overflow-x-auto border-t border-line md:hidden"
 	>
-		<ul class="flex gap-1 px-3 py-2 text-sm whitespace-nowrap">
+		<ul class="flex gap-0.5 px-2 py-2 text-sm whitespace-nowrap">
 			{#each nav as item (item.href)}
 				<li>
 					<a
 						href={item.href}
-						class="block rounded-full px-3 py-1.5 font-semibold text-muted hover:bg-surface-2"
+						class="block rounded-full px-2.5 py-1.5 font-semibold text-muted hover:bg-surface-2"
 					>
 						{item.label}
 					</a>
 				</li>
 			{/each}
-			<li>
+			<li class="ml-auto">
 				<a
 					target="_blank"
 					rel="noopener noreferrer"
 					href={SITE.submitUrl}
 					class="block rounded-full px-3 py-1.5 font-semibold text-crimson"
 				>
-					Submit a game
+					Submit
 				</a>
 			</li>
 		</ul>

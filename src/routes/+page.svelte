@@ -1,5 +1,5 @@
 <script lang="ts">
-	import GameArt from '#lib/components/GameArt.svelte';
+	import FeaturedSlider from '#lib/components/FeaturedSlider.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -11,12 +11,10 @@
 		newGames,
 		originLabels,
 		platformLabels,
-		stats,
-		summary
+		stats
 	} from '#lib/games.ts';
 	import { ldScript } from '#lib/jsonld.ts';
 
-	const [lead, ...restFeatured] = featuredGames;
 	const counts = Object.fromEntries(
 		allPlatforms.map((p) => [p, games.filter((g) => g.platforms.includes(p)).length])
 	);
@@ -104,49 +102,15 @@
 </section>
 
 <!-- Featured -->
-{#if lead}
+{#if featuredGames.length}
 	<section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6" aria-labelledby="featured">
 		<div class="flex items-end justify-between gap-4">
 			<h2 id="featured" class="text-3xl font-bold sm:text-4xl">Featured</h2>
 			<a href="/games" class="font-semibold text-crimson hover:underline">See all games →</a>
 		</div>
-		<div class="mt-6 grid gap-5 lg:grid-cols-3">
-			<article
-				class="group relative overflow-hidden rounded-3xl border border-line bg-surface shadow-sm flex flex-col lg:col-span-2 lg:row-span-2"
-			>
-				<div class="lg:min-h-72 lg:flex-1">
-					<GameArt game={lead} eager size="hero" fill />
-				</div>
-				<div class="p-5 sm:p-7">
-					<p class="text-sm font-semibold text-crimson">
-						{lead.origin.map((o) => originLabels[o]).join(' · ')}
-					</p>
-					<h3 class="mt-1 text-3xl font-bold sm:text-4xl">
-						<a href="/games/{lead.slug}" class="after:absolute after:inset-0 after:content-['']">
-							{lead.title}
-						</a>
-					</h3>
-					<p class="mt-2 max-w-2xl text-muted">{summary(lead, 200)}</p>
-					<ul class="mt-4 flex gap-3 text-muted">
-						{#each lead.platforms as p (p)}
-							<li class="flex items-center gap-1.5 text-sm">
-								<PlatformIcon platform={p} />{platformLabels[p]}
-							</li>
-						{/each}
-					</ul>
-				</div>
-			</article>
-			{#each restFeatured.slice(0, 2) as game (game.slug)}
-				<GameCard {game} />
-			{/each}
+		<div class="mt-6">
+			<FeaturedSlider games={featuredGames} />
 		</div>
-		{#if restFeatured.length > 2}
-			<div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-				{#each restFeatured.slice(2, 8) as game (game.slug)}
-					<GameCard {game} />
-				{/each}
-			</div>
-		{/if}
 	</section>
 {/if}
 

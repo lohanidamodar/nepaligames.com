@@ -6,8 +6,16 @@
 		game,
 		eager = false,
 		size = 'card',
-		fill = false
-	}: { game: Game; eager?: boolean; size?: 'card' | 'hero'; fill?: boolean } = $props();
+		fill = false,
+		cover = false
+	}: {
+		game: Game;
+		eager?: boolean;
+		size?: 'card' | 'hero';
+		fill?: boolean;
+		/** Fill a positioned parent edge to edge. */
+		cover?: boolean;
+	} = $props();
 
 	const art = $derived(coverOf(game));
 	// A stable hue per game for the fallback tile.
@@ -16,8 +24,10 @@
 
 <div
 	class={[
-		'relative w-full overflow-hidden bg-surface-2',
-		fill ? 'aspect-video lg:aspect-auto lg:h-full' : 'aspect-video'
+		'overflow-hidden bg-surface-2',
+		cover
+			? 'absolute inset-0'
+			: ['relative w-full', fill ? 'aspect-video lg:aspect-auto lg:h-full' : 'aspect-video']
 	]}
 >
 	{#if art.cover}

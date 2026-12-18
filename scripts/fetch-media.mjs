@@ -27,6 +27,8 @@ const exists = (p) =>
 	);
 
 async function download(url) {
+	// Local art (for example a screenshot we took) lives in scripts/media-src.
+	if (!/^https?:/.test(url)) return fs.readFile(path.join(root, url));
 	for (let attempt = 0; attempt < 3; attempt++) {
 		const res = await fetch(url, { headers: { 'user-agent': UA } });
 		if (res.status === 429) {
@@ -121,6 +123,27 @@ async function ogCard(game, art, isIcon) {
 	return sharp(Buffer.from(svg)).composite(layers).jpeg({ quality: 78, mozjpeg: true }).toBuffer();
 }
 
+// Wide art is cropped to 16:9. Box art, posters and logos are shown whole on a
+// blurred copy of themselves, so nothing is cut off or stretched.
+async function widescreen(buf) {
+	const { width = 16, height = 9 } = await sharp(buf).metadata();
+	if (width / height > 1.6) return sharp(buf).resize(960, 540, { fit: 'cover' }).png().toBuffer();
+	const bg = await sharp(buf)
+		.resize(960, 540, { fit: 'cover' })
+		.blur(28)
+		.modulate({ brightness: 0.7 })
+		.png()
+		.toBuffer();
+	const fg = await sharp(buf)
+		.resize(900, 500, { fit: 'inside', withoutEnlargement: width / height < 1.2 ? false : true })
+		.png()
+		.toBuffer();
+	return sharp(bg)
+		.composite([{ input: fg, gravity: 'center' }])
+		.png()
+		.toBuffer();
+}
+
 let failures = 0;
 for (const game of games) {
 	const dir = path.join(root, 'static/media', game.slug);
@@ -133,9 +156,10 @@ for (const game of games) {
 			const out = path.join(dir, 'cover.webp');
 			if (force || !(await exists(out))) {
 				const buf = await download(game.media.coverSource);
-				await sharp(buf).resize(960, 540, { fit: 'cover' }).webp({ quality: 74 }).toFile(out);
-				await sharp(buf)
-					.resize(480, 270, { fit: 'cover' })
+				const wide = await widescreen(buf);
+				await sharp(wide).webp({ quality: 74 }).toFile(out);
+				await sharp(wide)
+					.resize(480, 270)
 					.webp({ quality: 72 })
 					.toFile(path.join(dir, 'cover-480.webp'));
 			}

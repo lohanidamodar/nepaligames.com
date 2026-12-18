@@ -80,6 +80,7 @@
 		"og": true
 	},
 	"polytricks": {
+		"cover": true,
 		"og": true
 	},
 	"nepa-saga-epic-offline-rpg": {
@@ -131,9 +132,11 @@
 		"og": true
 	},
 	"far-cry-4": {
+		"cover": true,
 		"og": true
 	},
 	"uncharted-2-among-thieves": {
+		"cover": true,
 		"og": true
 	},
 	"tomb-raider-legend": {
@@ -141,18 +144,23 @@
 		"og": true
 	},
 	"lara-croft-relic-run": {
+		"cover": true,
 		"og": true
 	},
 	"overwatch": {
+		"cover": true,
 		"og": true
 	},
 	"overwatch-2": {
+		"cover": true,
 		"og": true
 	},
 	"call-of-duty-black-ops-4": {
+		"cover": true,
 		"og": true
 	},
 	"indiana-jones-and-the-staff-of-kings": {
+		"cover": true,
 		"og": true
 	},
 	"lego-indiana-jones-the-original-adventures": {
@@ -164,27 +172,35 @@
 		"og": true
 	},
 	"indiana-jones-greatest-adventures": {
+		"cover": true,
 		"og": true
 	},
 	"jumper-griffin-s-story": {
+		"cover": true,
 		"og": true
 	},
 	"syphon-filter": {
+		"cover": true,
 		"og": true
 	},
 	"spider-man-friend-or-foe": {
+		"cover": true,
 		"og": true
 	},
 	"pang-magical-michael": {
+		"cover": true,
 		"og": true
 	},
 	"super-buster-bros-super-pang": {
+		"cover": true,
 		"og": true
 	},
 	"rampage-world-tour": {
+		"cover": true,
 		"og": true
 	},
 	"need-for-speed-ii": {
+		"cover": true,
 		"og": true
 	},
 	"dirt-5": {
@@ -192,12 +208,15 @@
 		"og": true
 	},
 	"metal-slug-4": {
+		"cover": true,
 		"og": true
 	},
 	"wipeout-2097-wipeout-xl": {
+		"cover": true,
 		"og": true
 	},
 	"zak-mckracken-and-the-alien-mindbenders": {
+		"cover": true,
 		"og": true
 	},
 	"langur-and-luck": {
@@ -344,6 +363,10 @@
 		"og": true
 	},
 	"tripharu-explorer-annapurna": {
+		"cover": true,
+		"og": true
+	},
+	"khelharu": {
 		"cover": true,
 		"og": true
 	}

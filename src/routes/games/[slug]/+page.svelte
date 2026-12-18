@@ -30,7 +30,8 @@
 		apple_app_store: 'Download on the App Store',
 		steam: 'Buy on Steam',
 		itch: 'Get it on itch.io',
-		playstation_store: 'PlayStation Store'
+		playstation_store: 'PlayStation Store',
+		web: 'Play in your browser'
 	};
 </script>
 
@@ -151,10 +152,26 @@
 						</li>
 					{/each}
 				</ul>
-			{:else if game.status === 'unavailable'}
-				<p class="mt-6 rounded-2xl bg-surface-2 p-4 text-muted">
-					This game is no longer available in stores.
-				</p>
+			{:else}
+				{#if game.status === 'unavailable' || game.status === 'released'}
+					<p class="mt-6 text-sm text-muted">Not in any store we know of. More about it:</p>
+				{/if}
+				{#if otherLinks(game).length}
+					<ul class="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+						{#each otherLinks(game) as l (l.url)}
+							<li>
+								<a
+									target="_blank"
+									rel="noopener noreferrer"
+									href={l.url}
+									class="flex items-center justify-between gap-3 rounded-full border-2 border-ink px-5 py-2.5 font-semibold text-ink hover:bg-ink hover:text-bg sm:justify-start"
+								>
+									{l.label} <span aria-hidden="true">↗</span>
+								</a>
+							</li>
+						{/each}
+					</ul>
+				{/if}
 			{/if}
 
 			<dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6 text-sm">
