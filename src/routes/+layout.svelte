@@ -46,6 +46,8 @@
 			</ul>
 		</nav>
 		<a
+			target="_blank"
+			rel="noopener noreferrer"
 			href={SITE.submitUrl}
 			class="ml-auto hidden rounded-full bg-crimson px-4 py-2 font-semibold text-crimson-ink hover:opacity-90 sm:inline-flex md:ml-0"
 		>
@@ -69,7 +71,12 @@
 				</li>
 			{/each}
 			<li>
-				<a href={SITE.submitUrl} class="block rounded-full px-3 py-1.5 font-semibold text-crimson">
+				<a
+					target="_blank"
+					rel="noopener noreferrer"
+					href={SITE.submitUrl}
+					class="block rounded-full px-3 py-1.5 font-semibold text-crimson"
+				>
 					Submit a game
 				</a>
 			</li>
@@ -101,8 +108,16 @@
 		<div>
 			<p class="font-semibold">Contribute</p>
 			<ul class="mt-2 space-y-1 text-muted">
-				<li><a class="hover:text-ink" href={SITE.submitUrl}>Submit your game</a></li>
-				<li><a class="hover:text-ink" href={SITE.repo}>Source on GitHub</a></li>
+				<li>
+					<a target="_blank" rel="noopener noreferrer" class="hover:text-ink" href={SITE.submitUrl}>
+						Submit your game
+					</a>
+				</li>
+				<li>
+					<a target="_blank" rel="noopener noreferrer" class="hover:text-ink" href={SITE.repo}>
+						Source on GitHub
+					</a>
+				</li>
 				<li><a class="hover:text-ink" href="/llms.txt">llms.txt</a></li>
 				<li><a class="hover:text-ink" href="/sitemap.xml">Sitemap</a></li>
 			</ul>

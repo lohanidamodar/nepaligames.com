@@ -55,6 +55,111 @@
 			"featured": true
 		},
 		{
+			"slug": "ox-rush",
+			"title": "Ox Rush: Nepali Ox Racing",
+			"tagline": "Combat ox racing in the mud: stand on the plough, yell Hai!, and race your oxen across a Nepali festival.",
+			"description": "Stand on the plough and race a pair of oxen through the mud of a Nepali village festival. Boost with a shout of \"Hai!\", throw abir at rivals, snatch garlands and keep your team on the track. Supports keyboard and gamepad, with an interactive tutorial and photo mode. Early access on Windows, with a free demo.",
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Racing",
+				"Action",
+				"Arcade"
+			],
+			"tags": [
+				"Racing",
+				"Animals",
+				"Arcade",
+				"Low-poly",
+				"Combat"
+			],
+			"price": "paid",
+			"priceLabel": "$4.99, free demo",
+			"status": "early-access",
+			"releaseDate": "Dec 2026",
+			"added": "2026-12-09",
+			"nepalConnection": "An ox race through the mud at a Nepali village festival, with abir and garlands.",
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzMzNTEwNjU2LnBuZw==/original/amL%2FsJ.png",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDg0Ni5wbmc=/original/kIKakr.png",
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDY4Mi5wbmc=/original/MYSCaT.png",
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDgxNC5wbmc=/original/vRAJGF.png",
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDY4MS5wbmc=/original/0GHD2D.png",
+					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDY4MC5wbmc=/original/JgVTK7.png"
+				],
+				"youtube": "3ZIXQGQoqSY"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://lohanidamodar.itch.io/ox-rush",
+					"price": "$4.99, free demo"
+				}
+			],
+			"developerUrl": "https://www.popupbits.com/games/ox-rush",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"featured": true
+		},
+		{
+			"slug": "momo-chowk",
+			"title": "Momo Chowk: A Cozy Momo Shop",
+			"tagline": "Run a tiny momo shop on a Nepali village chowk. Knead, fold, steam and serve, one plate at a time.",
+			"description": "A cozy first-person cooking and management game set on a Nepali village chowk. Knead the dough, fold each momo by hand, steam and serve your neighbours, one plate at a time. Available in English, Nepali and Hindi.",
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Simulation",
+				"Casual"
+			],
+			"tags": [
+				"Cooking",
+				"Cozy",
+				"First-person",
+				"Management",
+				"Low-poly"
+			],
+			"price": "paid",
+			"priceLabel": "$2.99",
+			"status": "early-access",
+			"releaseDate": "Nov 2026",
+			"added": "2026-11-23",
+			"nepalConnection": "Set on a village chowk, cooking Nepal’s favourite dumpling.",
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzMzNDYwMTY0LnBuZw==/original/RenNh7.png",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDAzOS5wbmc=/original/MjSLnt.png",
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDA1My5wbmc=/original/BuMl1C.png",
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDA2Ni5wbmc=/original/C%2FF7I%2F.png",
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDA4OC5wbmc=/original/mVlJAV.png",
+					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDEwMC5wbmc=/original/RSTy6C.png"
+				],
+				"youtube": "oJ8mbj93yj4"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://lohanidamodar.itch.io/momo-chowk",
+					"price": "$2.99"
+				}
+			],
+			"developerUrl": "https://www.popupbits.com/games/momo-chowk",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"featured": true
+		},
+		{
 			"slug": "didi",
 			"title": "DIDI",
 			"developer": "Ashim Shakya",
@@ -207,62 +312,6 @@
 					"url": "https://ashimshakya.itch.io/gopu"
 				}
 			],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "stupid-joe",
-			"title": "Stupid Joe",
-			"developer": "Ashim Shakya",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android"
-			],
-			"platformNotes": [
-				"Android"
-			],
-			"genres": [
-				"Casual"
-			],
-			"tags": [
-				"Casual"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "A game developed by Nepali individual developer Ashim Shakya.",
-			"nepalConnection": "Not specified in research material.",
-			"notes": "Developed by Ashim Shakya.",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "urban-legends-survival",
-			"title": "Urban Legends - Survival",
-			"developer": "Ashim Shakya",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android"
-			],
-			"platformNotes": [
-				"Android"
-			],
-			"genres": [
-				"Casual"
-			],
-			"tags": [
-				"Survival"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "A survival game developed by Nepali individual developer Ashim Shakya.",
-			"nepalConnection": "Not specified in research material.",
-			"notes": "Developed by Ashim Shakya.",
-			"media": {},
-			"links": [],
 			"added": "2025-07-11"
 		},
 		{
@@ -471,39 +520,6 @@
 					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.nepaldrivinglicensetest"
 				}
 			],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "snakes-and-ladders",
-			"title": "Snakes and Ladders",
-			"developer": "Yarsa Games",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android",
-				"ios"
-			],
-			"platformNotes": [
-				"Mobile (Android)",
-				"Mobile (iOS)"
-			],
-			"genres": [
-				"Board",
-				"Casual"
-			],
-			"tags": [
-				"Board Game",
-				"Casual"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "A digital adaptation of the traditional board game Snakes and Ladders, featuring global multiplayer and adventure mode.",
-			"nepalConnection": "Digital adaptation of the traditional board game Snakes and Ladders.",
-			"notes": "Features global multiplayer, friend play, global leaderboards, and Adventure Mode. Does not facilitate real money gambling.",
-			"popularity": "1M+ downloads, 4.2 stars",
-			"media": {},
-			"links": [],
 			"added": "2025-07-11"
 		},
 		{
@@ -1072,71 +1088,6 @@
 			"featured": true
 		},
 		{
-			"slug": "gorkhali-helicopter-combat",
-			"title": "Gorkhali Helicopter Combat",
-			"developer": "Apps Sathi (Nabin Raj Acharya)",
-			"publisher": "Apps Sathi",
-			"releaseDate": "2015",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android"
-			],
-			"platformNotes": [
-				"Android"
-			],
-			"genres": [
-				"Shooter",
-				"Action"
-			],
-			"tags": [
-				"Action",
-				"Shooter"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "An arcade action game where players pilot a helicopter and shoot down enemy choppers. Includes special power-ups like a bomb that clears all enemies. Touted as one of the first Nepali-made action games on Android.",
-			"nepalConnection": "Features 'Gorkhali' in title, reflecting Nepali identity.",
-			"notes": "One of the first Nepali-made action games on Android.",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "elemento-dragons-evader",
-			"title": "Elemento Dragons Evader",
-			"developer": "AR Cube (Arcube Games & Animation)",
-			"publisher": "AR Cube",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android",
-				"ios"
-			],
-			"platformNotes": [
-				"Mobile (Android)",
-				"Mobile (iOS)"
-			],
-			"genres": [
-				"Action",
-				"Casual"
-			],
-			"tags": [
-				"Action",
-				"Casual"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "A casual action game where the objective is to collect coins, avoid obstacles, and achieve a high score on the global leaderboard.",
-			"nepalConnection": "Not explicitly stated as Nepali content, but developed by a Nepali company.",
-			"notes": "Aim is to collect coins, avoid obstacles, achieve high score on global leaderboard.",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
 			"slug": "naakaa-bike-rider",
 			"title": "Naakaa - Bike Rider",
 			"developer": "AR Cube (Arcube Games & Animation)",
@@ -1227,105 +1178,6 @@
 			"added": "2025-07-11"
 		},
 		{
-			"slug": "juction-ludo",
-			"title": "Juction Ludo",
-			"developer": "AR Cube (Arcube Games & Animation)",
-			"publisher": "AR Cube",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android",
-				"ios"
-			],
-			"platformNotes": [
-				"Mobile (Android)",
-				"Mobile (iOS)"
-			],
-			"genres": [
-				"Board",
-				"Casual"
-			],
-			"tags": [
-				"Board Game",
-				"Casual"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "An iconic board game where strategy meets luck, featuring voice chat for an enhanced social experience.",
-			"nepalConnection": "Iconic board game where strategy meets luck.",
-			"notes": "Features voice chat. Developed by Arcube Games & Animation.",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "augmee",
-			"title": "Augmee",
-			"developer": "AR Cube (Arcube Games & Animation)",
-			"publisher": "AR Cube",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android",
-				"ios"
-			],
-			"platformNotes": [
-				"Mobile (Android)",
-				"Mobile (iOS)"
-			],
-			"genres": [
-				"Educational",
-				"VR / AR"
-			],
-			"tags": [
-				"Educational",
-				"Augmented Reality"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "An educational and immersive Augmented Reality (AR) app that aims to bring the wonders of the world directly to your fingertips.",
-			"nepalConnection": "Educational and immersive app that brings wonders of the world to fingertips.",
-			"notes": "Augmented Reality app.",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "piano-flow",
-			"title": "Piano Flow",
-			"developer": "AR Cube (Arcube Games & Animation)",
-			"publisher": "AR Cube",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android",
-				"ios"
-			],
-			"platformNotes": [
-				"Mobile (Android)",
-				"Mobile (iOS)"
-			],
-			"genres": [
-				"Educational",
-				"Music"
-			],
-			"tags": [
-				"Music",
-				"Educational"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "An immersive piano learning game built on the concept of flow state and sight reading.",
-			"nepalConnection": "Not explicitly stated as Nepali content, but developed by a Nepali company.",
-			"notes": "Immersive piano learning game built on flow state and sight reading.",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
 			"slug": "nepa-saga-epic-offline-rpg",
 			"title": "Nepa: Saga – Epic Offline RPG",
 			"developer": "Bajra Technologies (Bajra Studios)",
@@ -1377,107 +1229,6 @@
 			],
 			"added": "2025-07-11",
 			"featured": true
-		},
-		{
-			"slug": "nepalvr",
-			"title": "NepalVR",
-			"developer": "Semantic Creations",
-			"releaseDate": "2016 (app)",
-			"origin": [
-				"made-in-nepal",
-				"about-nepal"
-			],
-			"platforms": [
-				"android"
-			],
-			"platformNotes": [
-				"Mobile (Android) (VR-compatible)"
-			],
-			"genres": [
-				"Educational",
-				"VR / AR"
-			],
-			"tags": [
-				"Virtual Reality",
-				"Tourism",
-				"Interactive Experience"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "The first virtual reality application from Nepal specifically designed for tourism, offering a 360-degree virtual tour of exotic Nepali destinations and heritage sites.",
-			"nepalConnection": "First virtual reality application focused on tourism in Nepal; 360 Virtual Tour of exotic Nepali destinations and heritages.",
-			"notes": "Allows app use in both VR and normal mode, supports phones without gyroscope sensor.",
-			"popularity": "1K+ downloads",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "red-tail-fox-jump",
-			"title": "Red Tail Fox Jump",
-			"developer": "Red Tail Studios (Red Tail Fox Pvt. Ltd.)",
-			"publisher": "Red Tail Studios",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android"
-			],
-			"platformNotes": [
-				"Mobile (Android)"
-			],
-			"genres": [
-				"Platformer",
-				"Arcade"
-			],
-			"tags": [
-				"Arcade",
-				"Platformer"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "An arcade platformer game chronicling the journey of a fox perpetually jumping from one platform to the next.",
-			"nepalConnection": "Journey of a fox perpetually jumping from one platform to the next.",
-			"notes": "Developed using an in-house HTML5 game development engine called Red Tail Engine.",
-			"popularity": "1K+ downloads",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "chronicles-of-the-himalayas",
-			"title": "Chronicles of the Himalayas",
-			"developer": "Sroth Code Games (defunct)",
-			"publisher": "Sroth Code Games",
-			"origin": [
-				"made-in-nepal",
-				"about-nepal"
-			],
-			"platforms": [
-				"windows",
-				"android",
-				"ios"
-			],
-			"platformNotes": [
-				"PC",
-				"Mobile"
-			],
-			"genres": [
-				"Open world"
-			],
-			"tags": [
-				"Open-world"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "An ambitious open-world game attempted by a former local studio, Sroth Code Games, set in the Himalayas.",
-			"nepalConnection": "Ambitious open-world game set in the Himalayas.",
-			"notes": "Attempted by a former local studio.",
-			"media": {
-				"youtube": "5WWffVf0db4"
-			},
-			"links": [],
-			"added": "2025-07-11"
 		},
 		{
 			"slug": "marriage-bhoos",
@@ -1684,98 +1435,6 @@
 					"url": "https://play.google.com/store/apps/details?id=com.bhoos.carrom"
 				}
 			],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "snadder",
-			"title": "Snadder",
-			"developer": "Bhoos",
-			"releaseDate": "2023",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android",
-				"ios"
-			],
-			"platformNotes": [
-				"Mobile"
-			],
-			"genres": [
-				"Casual"
-			],
-			"tags": [
-				"Casual"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "A casual game developed by Bhoos, venturing beyond their typical card game portfolio.",
-			"nepalConnection": "Not specified in research material.",
-			"notes": "Ventured beyond card games.",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "jut-patti",
-			"title": "Jut Patti",
-			"developer": "Bhoos",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android",
-				"ios"
-			],
-			"platformNotes": [
-				"Mobile"
-			],
-			"genres": [
-				"Card",
-				"Casual"
-			],
-			"tags": [
-				"Card Game",
-				"Casual"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "A traditional Nepali card game focused on card pairs, designed to be easy and time-efficient.",
-			"nepalConnection": "Traditional Nepali card game focused on card pairs.",
-			"notes": "Easy and time-efficient.",
-			"media": {},
-			"links": [],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "stacks",
-			"title": "Stacks",
-			"developer": "Bhoos",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android",
-				"ios"
-			],
-			"platformNotes": [
-				"Mobile"
-			],
-			"genres": [
-				"Card",
-				"Casual"
-			],
-			"tags": [
-				"Card Game",
-				"Casual"
-			],
-			"price": "unknown",
-			"status": "released",
-			"description": "A traditional Nepali card game also known as 'Thichne Game', characterized by straightforward gameplay.",
-			"nepalConnection": "Traditional Nepali card game also known as 'Thichne Game'.",
-			"notes": "Straightforward game.",
-			"media": {},
-			"links": [],
 			"added": "2025-07-11"
 		},
 		{
@@ -2031,37 +1690,6 @@
 					"url": "https://play.google.com/store/apps/details?id=np.com.teslatech.callbreaklite"
 				}
 			],
-			"added": "2025-07-11"
-		},
-		{
-			"slug": "kauda-traditional-game",
-			"title": "Kauda - Traditional Game",
-			"developer": "Burja Studios",
-			"origin": [
-				"made-in-nepal"
-			],
-			"platforms": [
-				"android"
-			],
-			"platformNotes": [
-				"Mobile (Android)"
-			],
-			"genres": [
-				"Simulation",
-				"Casual",
-				"Dice"
-			],
-			"tags": [
-				"Casual",
-				"Gambling Simulation"
-			],
-			"price": "unknown",
-			"status": "unavailable",
-			"description": "A simulation of the traditional gambling game played in Nepal with Cowry shells, using virtual currency.",
-			"nepalConnection": "Traditional gambling game played in Nepal with Cowry shells.",
-			"notes": "Simulated game, no direct money involved.",
-			"media": {},
-			"links": [],
 			"added": "2025-07-11"
 		},
 		{
@@ -3254,109 +2882,6 @@
 				}
 			],
 			"developerUrl": "https://www.popupbits.com/games/langur-and-luck",
-			"developer": "PopupBits (Damodar Lohani)",
-			"origin": [
-				"made-in-nepal",
-				"about-nepal"
-			]
-		},
-		{
-			"slug": "ox-rush",
-			"title": "Ox Rush: Nepali Ox Racing",
-			"tagline": "Combat ox racing in the mud: stand on the plough, yell Hai!, and race your oxen across a Nepali festival.",
-			"description": "Stand on the plough and race a pair of oxen through the mud of a Nepali village festival. Boost with a shout of \"Hai!\", throw abir at rivals, snatch garlands and keep your team on the track. Supports keyboard and gamepad, with an interactive tutorial and photo mode. Early access on Windows, with a free demo.",
-			"platforms": [
-				"windows"
-			],
-			"genres": [
-				"Racing",
-				"Action",
-				"Arcade"
-			],
-			"tags": [
-				"Racing",
-				"Animals",
-				"Arcade",
-				"Low-poly",
-				"Combat"
-			],
-			"price": "paid",
-			"priceLabel": "$4.99, free demo",
-			"status": "early-access",
-			"releaseDate": "Dec 2026",
-			"added": "2026-12-09",
-			"nepalConnection": "An ox race through the mud at a Nepali village festival, with abir and garlands.",
-			"media": {
-				"coverSource": "https://img.itch.zone/aW1nLzMzNTEwNjU2LnBuZw==/original/amL%2FsJ.png",
-				"screenshots": [
-					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDg0Ni5wbmc=/original/kIKakr.png",
-					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDY4Mi5wbmc=/original/MYSCaT.png",
-					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDgxNC5wbmc=/original/vRAJGF.png",
-					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDY4MS5wbmc=/original/0GHD2D.png",
-					"https://img.itch.zone/aW1hZ2UvNTU1MTAxMC8zMzUxMDY4MC5wbmc=/original/JgVTK7.png"
-				],
-				"youtube": "3ZIXQGQoqSY"
-			},
-			"links": [
-				{
-					"type": "itch",
-					"label": "itch.io",
-					"url": "https://lohanidamodar.itch.io/ox-rush",
-					"price": "$4.99, free demo"
-				}
-			],
-			"developerUrl": "https://www.popupbits.com/games/ox-rush",
-			"developer": "PopupBits (Damodar Lohani)",
-			"origin": [
-				"made-in-nepal",
-				"about-nepal"
-			]
-		},
-		{
-			"slug": "momo-chowk",
-			"title": "Momo Chowk: A Cozy Momo Shop",
-			"tagline": "Run a tiny momo shop on a Nepali village chowk. Knead, fold, steam and serve, one plate at a time.",
-			"description": "A cozy first-person cooking and management game set on a Nepali village chowk. Knead the dough, fold each momo by hand, steam and serve your neighbours, one plate at a time. Available in English, Nepali and Hindi.",
-			"platforms": [
-				"windows"
-			],
-			"genres": [
-				"Simulation",
-				"Casual"
-			],
-			"tags": [
-				"Cooking",
-				"Cozy",
-				"First-person",
-				"Management",
-				"Low-poly"
-			],
-			"price": "paid",
-			"priceLabel": "$2.99",
-			"status": "early-access",
-			"releaseDate": "Nov 2026",
-			"added": "2026-11-23",
-			"nepalConnection": "Set on a village chowk, cooking Nepal’s favourite dumpling.",
-			"media": {
-				"coverSource": "https://img.itch.zone/aW1nLzMzNDYwMTY0LnBuZw==/original/RenNh7.png",
-				"screenshots": [
-					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDAzOS5wbmc=/original/MjSLnt.png",
-					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDA1My5wbmc=/original/BuMl1C.png",
-					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDA2Ni5wbmc=/original/C%2FF7I%2F.png",
-					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDA4OC5wbmc=/original/mVlJAV.png",
-					"https://img.itch.zone/aW1hZ2UvNTQyMTUwMi8zMzQ2MDEwMC5wbmc=/original/RSTy6C.png"
-				],
-				"youtube": "oJ8mbj93yj4"
-			},
-			"links": [
-				{
-					"type": "itch",
-					"label": "itch.io",
-					"url": "https://lohanidamodar.itch.io/momo-chowk",
-					"price": "$2.99"
-				}
-			],
-			"developerUrl": "https://www.popupbits.com/games/momo-chowk",
 			"developer": "PopupBits (Damodar Lohani)",
 			"origin": [
 				"made-in-nepal",

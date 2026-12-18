@@ -52,7 +52,7 @@
 				height="256"
 				loading={eager ? 'eager' : 'lazy'}
 				decoding="async"
-				class="size-[46%] max-h-32 max-w-32 rounded-[22%] shadow-xl ring-1 ring-black/10"
+				class="aspect-square h-[46%] max-h-32 w-auto rounded-[22%] object-cover shadow-xl ring-1 ring-black/10"
 			/>
 		</div>
 	{:else}

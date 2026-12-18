@@ -138,8 +138,9 @@
 					{#each storeLinks(game) as l (l.url)}
 						<li>
 							<a
+								target="_blank"
+								rel="noopener noreferrer"
 								href={l.url}
-								rel="noopener"
 								class="flex items-center justify-between gap-3 rounded-full bg-ink px-5 py-3 font-semibold text-bg hover:opacity-90 sm:justify-start"
 							>
 								<span>{storeIcon[l.type] ?? l.label}</span>
@@ -162,6 +163,8 @@
 						<dt class="text-muted">Developer</dt>
 						<dd class="font-semibold">
 							{#if game.developerUrl}<a
+									target="_blank"
+									rel="noopener noreferrer"
 									href={game.developerUrl}
 									class="text-crimson hover:underline"
 								>
@@ -276,7 +279,12 @@
 					<ul class="mt-2 space-y-1">
 						{#each otherLinks(game) as l (l.url)}
 							<li>
-								<a href={l.url} rel="noopener" class="font-semibold text-crimson hover:underline">
+								<a
+									target="_blank"
+									rel="noopener noreferrer"
+									href={l.url}
+									class="font-semibold text-crimson hover:underline"
+								>
 									{l.label} ↗
 								</a>
 							</li>
@@ -286,6 +294,8 @@
 			{/if}
 			<p class="text-sm text-muted">
 				Something wrong or out of date? <a
+					target="_blank"
+					rel="noopener noreferrer"
 					class="underline hover:text-ink"
 					href="https://github.com/lohanidamodar/nepaligames.com/issues/new?title={encodeURIComponent(
 						`Update: ${game.title}`

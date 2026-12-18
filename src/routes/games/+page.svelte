@@ -80,6 +80,11 @@
 	});
 
 	const active = $derived(!!(q || origin || platforms.length || genre || price));
+	const filterCount = $derived(
+		[origin, genre, price, sort !== 'featured'].filter(Boolean).length + platforms.length
+	);
+	// On phones the filters fold away behind a button; from sm up they are always shown.
+	let showFilters = $state(false);
 
 	const ld = ldScript({
 		'@context': 'https://schema.org',
@@ -114,27 +119,52 @@
 
 	<div class="mt-6 space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
 		<div class="flex flex-col gap-3 sm:flex-row">
-			<label class="relative flex-1">
-				<span class="sr-only">Search games</span>
-				<svg
-					viewBox="0 0 24 24"
-					class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					aria-hidden="true"
-				>
-					<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-				</svg>
-				<input
-					type="search"
-					placeholder="Search by title, studio or genre"
-					bind:value={query}
-					oninput={() => update({ q: query })}
-					class="w-full rounded-full border border-line bg-bg py-2.5 pr-4 pl-11 text-ink placeholder:text-muted"
-				/>
-			</label>
 			<div class="flex gap-2">
+				<label class="relative flex-1">
+					<span class="sr-only">Search games</span>
+					<svg
+						viewBox="0 0 24 24"
+						class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						aria-hidden="true"
+					>
+						<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+					</svg>
+					<input
+						type="search"
+						placeholder="Search by title, studio or genre"
+						bind:value={query}
+						oninput={() => update({ q: query })}
+						class="w-full rounded-full border border-line bg-bg py-2.5 pr-4 pl-11 text-ink placeholder:text-muted"
+					/>
+				</label>
+				<button
+					type="button"
+					class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-bg px-4 py-2.5 font-semibold text-ink sm:hidden"
+					aria-expanded={showFilters}
+					aria-controls="game-sorts game-filters"
+					onclick={() => (showFilters = !showFilters)}
+				>
+					<svg
+						viewBox="0 0 24 24"
+						class="size-5"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						aria-hidden="true"
+					>
+						<path d="M4 6h16M7 12h10M10 18h4" />
+					</svg>
+					Filters{#if filterCount}<span
+							class="rounded-full bg-crimson px-1.5 text-xs text-crimson-ink"
+						>
+							{filterCount}
+						</span>{/if}
+				</button>
+			</div>
+			<div id="game-sorts" class={['gap-2 sm:flex', showFilters ? 'flex' : 'hidden']}>
 				<label class="flex-1 sm:flex-none">
 					<span class="sr-only">Genre</span>
 					<select
@@ -162,53 +192,55 @@
 			</div>
 		</div>
 
-		<div
-			class="flex flex-wrap items-center gap-2"
-			role="group"
-			aria-label="Made in Nepal or about Nepal"
-		>
-			<button
-				type="button"
-				class={chip}
-				aria-pressed={!origin}
-				onclick={() => update({ origin: null })}
+		<div id="game-filters" class={['space-y-4 sm:block', showFilters ? 'block' : 'hidden']}>
+			<div
+				class="flex flex-wrap items-center gap-2"
+				role="group"
+				aria-label="Made in Nepal or about Nepal"
 			>
-				Everything
-			</button>
-			{#each Object.entries(originLabels) as [value, label] (value)}
 				<button
 					type="button"
 					class={chip}
-					aria-pressed={origin === value}
-					onclick={() => update({ origin: origin === value ? null : value })}
+					aria-pressed={!origin}
+					onclick={() => update({ origin: null })}
 				>
-					{label}
+					Everything
 				</button>
-			{/each}
-			<span class="mx-1 hidden h-6 w-px bg-line sm:block" aria-hidden="true"></span>
-			{#each ['free', 'paid'] as const as p (p)}
-				<button
-					type="button"
-					class={chip}
-					aria-pressed={price === p}
-					onclick={() => update({ price: price === p ? null : p })}
-				>
-					{priceLabels[p]}
-				</button>
-			{/each}
-		</div>
+				{#each Object.entries(originLabels) as [value, label] (value)}
+					<button
+						type="button"
+						class={chip}
+						aria-pressed={origin === value}
+						onclick={() => update({ origin: origin === value ? null : value })}
+					>
+						{label}
+					</button>
+				{/each}
+				<span class="mx-1 hidden h-6 w-px bg-line sm:block" aria-hidden="true"></span>
+				{#each ['free', 'paid'] as const as p (p)}
+					<button
+						type="button"
+						class={chip}
+						aria-pressed={price === p}
+						onclick={() => update({ price: price === p ? null : p })}
+					>
+						{priceLabels[p]}
+					</button>
+				{/each}
+			</div>
 
-		<div class="flex flex-wrap gap-2" role="group" aria-label="Platforms">
-			{#each allPlatforms as p (p)}
-				<button
-					type="button"
-					class={[chip, 'inline-flex items-center gap-1.5']}
-					aria-pressed={platforms.includes(p)}
-					onclick={() => togglePlatform(p)}
-				>
-					<PlatformIcon platform={p} />{platformLabels[p]}
-				</button>
-			{/each}
+			<div class="flex flex-wrap gap-2" role="group" aria-label="Platforms">
+				{#each allPlatforms as p (p)}
+					<button
+						type="button"
+						class={[chip, 'inline-flex items-center gap-1.5']}
+						aria-pressed={platforms.includes(p)}
+						onclick={() => togglePlatform(p)}
+					>
+						<PlatformIcon platform={p} />{platformLabels[p]}
+					</button>
+				{/each}
+			</div>
 		</div>
 	</div>
 
@@ -239,6 +271,8 @@
 			<p class="text-lg font-semibold">No games match those filters.</p>
 			<p class="mt-1 text-muted">
 				Know one we're missing? <a
+					target="_blank"
+					rel="noopener noreferrer"
 					class="font-semibold text-crimson hover:underline"
 					href={SITE.submitUrl}
 				>

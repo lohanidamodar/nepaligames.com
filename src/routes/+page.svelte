@@ -141,8 +141,8 @@
 			{/each}
 		</div>
 		{#if restFeatured.length > 2}
-			<div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-				{#each restFeatured.slice(2, 6) as game (game.slug)}
+			<div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+				{#each restFeatured.slice(2, 8) as game (game.slug)}
 					<GameCard {game} />
 				{/each}
 			</div>
@@ -206,6 +206,8 @@
 			need is a store or download link.
 		</p>
 		<a
+			target="_blank"
+			rel="noopener noreferrer"
 			href={SITE.submitUrl}
 			class="relative mt-6 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-blue hover:bg-white/90 dark:bg-crimson dark:text-crimson-ink"
 		>
