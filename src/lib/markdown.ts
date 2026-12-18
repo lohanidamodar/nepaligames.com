@@ -113,3 +113,28 @@ export function homeMarkdown(): string {
 		''
 	].join('\n');
 }
+
+/** A Markdown list page: a studio, a platform, or made in / about Nepal. */
+export function listMarkdown(
+	title: string,
+	description: string,
+	path: string,
+	list: Game[],
+	facts: string[] = []
+): string {
+	return [
+		`# ${title}`,
+		'',
+		`> ${description}`,
+		'',
+		`- Page: ${SITE.url}${path}`,
+		...facts,
+		'',
+		`## Games (${list.length})`,
+		'',
+		...list.map(listLine),
+		'',
+		`Part of [${SITE.name}](${SITE.url}/llms.txt), a directory of games from and about Nepal.`,
+		''
+	].join('\n');
+}

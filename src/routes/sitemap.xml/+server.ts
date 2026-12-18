@@ -1,4 +1,4 @@
-import { SITE, coverOf, games } from '#lib/games.ts';
+import { SITE, allPlatforms, coverOf, developers, games, originPages } from '#lib/games.ts';
 
 export const prerender = true;
 
@@ -10,6 +10,19 @@ export function GET() {
 	const urls = [
 		`<url><loc>${SITE.url}/</loc><lastmod>${latest}</lastmod><priority>1.0</priority></url>`,
 		`<url><loc>${SITE.url}/games</loc><lastmod>${latest}</lastmod><priority>0.9</priority></url>`,
+		...Object.values(originPages).map(
+			(p) =>
+				`<url><loc>${SITE.url}${p.path}</loc><lastmod>${latest}</lastmod><priority>0.8</priority></url>`
+		),
+		`<url><loc>${SITE.url}/developers</loc><lastmod>${latest}</lastmod><priority>0.7</priority></url>`,
+		...allPlatforms.map(
+			(p) =>
+				`<url><loc>${SITE.url}/platforms/${p}</loc><lastmod>${latest}</lastmod><priority>0.7</priority></url>`
+		),
+		...developers.map((d) => {
+			const last = d.games.reduce((m, g) => (g.added > m ? g.added : m), '2025-01-01');
+			return `<url><loc>${SITE.url}/developers/${d.slug}</loc><lastmod>${last}</lastmod><priority>0.6</priority></url>`;
+		}),
 		...games.map((g) => {
 			const { cover, icon } = coverOf(g);
 			const img = cover ?? icon;

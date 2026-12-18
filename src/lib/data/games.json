@@ -374,7 +374,7 @@
 		{
 			"slug": "ludo-neo-classic",
 			"title": "Ludo Neo-Classic",
-			"developer": "Jeevan Shrestha (Neoclassic Tech)",
+			"developer": "Neoclassic Tech",
 			"publisher": "Neoclassic Tech",
 			"releaseDate": "2016",
 			"origin": [
@@ -402,7 +402,7 @@
 			"tagline": "The most versatile/customizable/multi variants Ludo game available for mobile.",
 			"description": "A digital version of the classic Ludo board game with Nepali rules and design. It’s one of the first popular Nepali-made mobile games.",
 			"nepalConnection": "Digital version of Ludo with Nepali rules and design.",
-			"notes": "One of the first popular Nepali-made mobile games.",
+			"notes": "One of the first popular Nepali-made mobile games. Made by Jeevan Shrestha at Neoclassic Tech.",
 			"popularity": "10M+ downloads",
 			"media": {
 				"iconSource": "https://play-lh.googleusercontent.com/IMhZU_rXMlH0yddszIKJ7Q202Pnps2mz9gzn2RqcJuTANy9nLwhh8IZXtisb4xx_1dVd4VC52qyOt1QDUeOul7Q=s256-rw",
@@ -1289,7 +1289,7 @@
 		{
 			"slug": "marriage-bhoos",
 			"title": "Marriage",
-			"developer": "Bhoos",
+			"developer": "Bhoos Games",
 			"releaseDate": "Oct 2016",
 			"origin": [
 				"made-in-nepal"
@@ -1342,7 +1342,7 @@
 		{
 			"slug": "call-break-bhoos",
 			"title": "Call Break",
-			"developer": "Bhoos",
+			"developer": "Bhoos Games",
 			"releaseDate": "2019",
 			"origin": [
 				"made-in-nepal"
@@ -1395,7 +1395,7 @@
 		{
 			"slug": "ludo-legend",
 			"title": "Ludo Legend",
-			"developer": "Bhoos",
+			"developer": "Bhoos Games",
 			"releaseDate": "2023",
 			"origin": [
 				"made-in-nepal"
@@ -1446,7 +1446,7 @@
 		{
 			"slug": "carrom",
 			"title": "Carrom",
-			"developer": "Bhoos",
+			"developer": "Bhoos Games",
 			"origin": [
 				"made-in-nepal"
 			],
@@ -1853,7 +1853,7 @@
 		{
 			"slug": "far-cry-4",
 			"title": "Far Cry 4",
-			"developer": "Ubisoft Montreal (main), Ubisoft Toronto, Ubisoft Shanghai, Ubisoft Kiev",
+			"developer": "Ubisoft Montreal",
 			"publisher": "Ubisoft",
 			"releaseDate": "Nov 18, 2014 (NA)",
 			"origin": [
@@ -1883,7 +1883,7 @@
 			"status": "released",
 			"description": "An open-world action-adventure game set in the fictional Himalayan country of Kyrat, heavily inspired by Nepal and its civil war. Players navigate diverse environments and explore a mystical dreamland called Shangri-La.",
 			"nepalConnection": "Set in the fictional Himalayan country of Kyrat, heavily inspired by the Nepalese Civil War. Features diverse environments (forests, rivers, mountains) and a mystical dreamland (Shangri-La).",
-			"notes": "Protagonist Ajay Ghale is Kyrati-American; story involves civil war.",
+			"notes": "Protagonist Ajay Ghale is Kyrati-American; story involves civil war. Co-developed with Ubisoft Toronto, Ubisoft Shanghai and Ubisoft Kiev.",
 			"media": {
 				"youtube": "7JFOLJv4s6Y",
 				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/731cff7e53820cb83436f93bfa86e493f6a0af45/header.jpg"
@@ -1957,7 +1957,7 @@
 		{
 			"slug": "tomb-raider-legend",
 			"title": "Tomb Raider: Legend",
-			"developer": "Crystal Dynamics (main), Nixxes Software, Buzz Monkey Software, Human Soft, Fathammer, Sixela Productions (ports)",
+			"developer": "Crystal Dynamics",
 			"publisher": "Eidos Interactive, Square Enix Europe (PS3)",
 			"releaseDate": "Apr 2006 (main)",
 			"origin": [
@@ -1992,7 +1992,7 @@
 			"status": "released",
 			"description": "Lara Croft’s globe-trotting adventure that includes a chapter set in Nepal’s Himalayas. In the climax of the game, Lara returns to a Nepalese mountain monastery to recover an artifact tied to her past.",
 			"nepalConnection": "Features a significant level set in Nepal, including a crashed plane wreckage, ice caves, and a monastery.",
-			"notes": "Lara Croft searches for the Ghalali Key in Nepal.",
+			"notes": "Lara Croft searches for the Ghalali Key in Nepal. Ports by Nixxes Software, Buzz Monkey Software, Human Soft, Fathammer and Sixela Productions.",
 			"media": {
 				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7000/header.jpg?t=1729009388",
 				"screenshots": [
@@ -4477,7 +4477,7 @@
 			"slug": "khelharu",
 			"title": "Khelharu",
 			"titleNe": "खेलहरू",
-			"developer": "Damodar Lohani",
+			"developer": "PopupBits (Damodar Lohani)",
 			"developerUrl": "https://www.khelharu.com/",
 			"origin": [
 				"made-in-nepal",

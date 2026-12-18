@@ -7,9 +7,10 @@
 	let { children } = $props();
 
 	const nav = [
-		{ href: '/games', label: 'All games' },
-		{ href: '/games?origin=made-in-nepal', label: 'Made in Nepal' },
-		{ href: '/games?origin=about-nepal', label: 'About Nepal' }
+		{ href: '/games', label: 'Games' },
+		{ href: '/made-in-nepal', label: 'Made in Nepal' },
+		{ href: '/about-nepal', label: 'About Nepal' },
+		{ href: '/developers', label: 'Studios' }
 	];
 </script>
 
@@ -49,7 +50,7 @@
 			target="_blank"
 			rel="noopener noreferrer"
 			href={SITE.submitUrl}
-			class="ml-auto hidden rounded-full bg-crimson px-4 py-2 font-semibold text-crimson-ink hover:opacity-90 sm:inline-flex md:ml-0"
+			class="ml-auto inline-flex rounded-full bg-crimson px-3 py-1.5 text-sm font-semibold text-crimson-ink hover:opacity-90 sm:px-4 sm:py-2 sm:text-base md:ml-0"
 		>
 			Submit a game
 		</a>
@@ -70,16 +71,6 @@
 					</a>
 				</li>
 			{/each}
-			<li class="ml-auto">
-				<a
-					target="_blank"
-					rel="noopener noreferrer"
-					href={SITE.submitUrl}
-					class="block rounded-full px-3 py-1.5 font-semibold text-crimson"
-				>
-					Submit
-				</a>
-			</li>
 		</ul>
 	</nav>
 </header>
@@ -100,9 +91,12 @@
 			<p class="font-semibold">Browse</p>
 			<ul class="mt-2 space-y-1 text-muted">
 				<li><a class="hover:text-ink" href="/games">All games</a></li>
-				<li><a class="hover:text-ink" href="/games?origin=made-in-nepal">Made in Nepal</a></li>
-				<li><a class="hover:text-ink" href="/games?origin=about-nepal">About Nepal</a></li>
-				<li><a class="hover:text-ink" href="/games?platform=android">Android games</a></li>
+				<li><a class="hover:text-ink" href="/made-in-nepal">Made in Nepal</a></li>
+				<li><a class="hover:text-ink" href="/about-nepal">About Nepal</a></li>
+				<li><a class="hover:text-ink" href="/developers">Studios</a></li>
+				<li><a class="hover:text-ink" href="/platforms/android">Android games</a></li>
+				<li><a class="hover:text-ink" href="/platforms/windows">PC games</a></li>
+				<li><a class="hover:text-ink" href="/llms.txt">For AI agents (llms.txt)</a></li>
 			</ul>
 		</div>
 		<div>

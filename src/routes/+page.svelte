@@ -86,13 +86,13 @@
 		</form>
 		<div class="mt-6 flex flex-wrap gap-2">
 			<a
-				href="/games?origin=made-in-nepal"
+				href="/made-in-nepal"
 				class="rounded-full bg-crimson px-4 py-2 font-semibold text-crimson-ink hover:opacity-90"
 			>
 				{originLabels['made-in-nepal']} · {stats.madeInNepal}
 			</a>
 			<a
-				href="/games?origin=about-nepal"
+				href="/about-nepal"
 				class="rounded-full border border-blue/40 px-4 py-2 font-semibold text-blue hover:bg-blue/10"
 			>
 				{originLabels['about-nepal']} · {stats.aboutNepal}
@@ -138,7 +138,7 @@
 		{#each allPlatforms as p (p)}
 			<li>
 				<a
-					href="/games?platform={p}"
+					href="/platforms/{p}"
 					class="flex h-full flex-col gap-2 rounded-2xl border border-line bg-surface p-4 hover:border-crimson hover:shadow-md"
 				>
 					<PlatformIcon platform={p} class="size-7 text-crimson" />

@@ -1,0 +1,14 @@
+{
+	"Yarsa Games": {
+		"url": "https://www.yarsagames.com/",
+		"location": "Pokhara, Nepal"
+	},
+	"PopupBits (Damodar Lohani)": {
+		"url": "https://www.popupbits.com/",
+		"about": "PopupBits is the game studio of Damodar Lohani."
+	},
+	"Teslatech": { "location": "Lalitpur, Nepal" },
+	"Neoclassic Tech": { "url": "https://neoclassictech.com/", "location": "Kathmandu, Nepal" },
+	"Dark Matter Game Production": { "url": "https://darkmattergame.net/", "location": "Bagmati, Nepal" },
+	"Ket Games": { "url": "https://ket-games.github.io/", "location": "Nepal" }
+}

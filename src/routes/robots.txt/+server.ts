@@ -2,9 +2,35 @@ import { SITE } from '#lib/games.ts';
 
 export const prerender = true;
 
+// Search engines and AI agents are all welcome: the directory exists to be found.
+const agents = [
+	'GPTBot',
+	'OAI-SearchBot',
+	'ChatGPT-User',
+	'ClaudeBot',
+	'Claude-User',
+	'Claude-SearchBot',
+	'PerplexityBot',
+	'Perplexity-User',
+	'Google-Extended',
+	'Applebot-Extended',
+	'CCBot'
+];
+
 export function GET() {
 	return new Response(
-		`User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n\n# Markdown versions of every page for LLM tools:\n# ${SITE.url}/llms.txt\n# ${SITE.url}/llms-full.txt\n`,
+		[
+			'User-agent: *',
+			'Allow: /',
+			'',
+			...agents.flatMap((a) => [`User-agent: ${a}`, 'Allow: /', '']),
+			`Sitemap: ${SITE.url}/sitemap.xml`,
+			'',
+			'# Markdown versions of every page for LLM tools:',
+			`# ${SITE.url}/llms.txt`,
+			`# ${SITE.url}/llms-full.txt`,
+			''
+		].join('\n'),
 		{ headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
 	);
 }
