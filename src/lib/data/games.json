@@ -3742,6 +3742,1185 @@
 					"url": "https://lohanidamodar.itch.io"
 				}
 			]
+		},
+		{
+			"slug": "mighty-survivor",
+			"title": "Mighty Survivor",
+			"developer": "Yarsa Games",
+			"developerUrl": "https://www.yarsagames.com/",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Action",
+				"Shooter"
+			],
+			"tags": [
+				"Survival",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Fight through the waves of evil and be the saviour of the world!",
+			"description": "An offline hero-survival shooter where you pick a hero, mow down waves and take on bosses across varied terrain.",
+			"popularity": "100K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/YYnazwfxd4iWUVQR2ukU9KgVsDCEnGVFIWENINfIZeYkcslk7whgubqufZycZXwMP4R_nJ6FA-MXoavu73XBZco",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/ReyqrPG3hQ0SR9XTe0n4Ex5LX-_knQOVzq-aLMrhRRUZDo93WW5RJWEerW068T4jB9gIrF6PHMDAdaY8WR_PqQ=w720-rw",
+					"https://play-lh.googleusercontent.com/oBWaPnKGB2ux7ZilI8dX1mOEuuCfEJHWXVqWDXcoU6kURsDeNKfte3xYu0Ipw4T5N-EsfDM2KBwCOEPAdxsulgE=w720-rw",
+					"https://play-lh.googleusercontent.com/5vMBdYRbBhoQO_tx0g0mUwJ6i8Pxyr4Jy1boLmxGHxRHqtOIdrccQp0USmjRjQM2lz8o-mZ2-p_L5KdF55g9aqY=w720-rw",
+					"https://play-lh.googleusercontent.com/KfgxKsRGHtiE3NaFcrHBfQXMunrC3SfzyOvg4gPFC-DMxjfN-BU5E__O07Us76s0-5MY5UsWy23khICYi31c5w=w720-rw",
+					"https://play-lh.googleusercontent.com/7ufc9CN42bwiz0p9VTXM-4kuI8TGUOdyg0UXJSh41eGaR5F9iz3FJfkIn99FXtCGWYevuvhpgC8jMpp7vfc1=w720-rw",
+					"https://play-lh.googleusercontent.com/cJ2KlKM95AnFBqoa-dhn8mWSUpfC2GxxJs4Fv3Ywk4aAoC6O7mIXH3zyLCgtBpp1_SapIdkNhbUyzAEsnO2p8A=w720-rw"
+				],
+				"youtube": "nDwn6wv8LDU"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.mightysurvivorforce",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "parchisi",
+			"title": "Parchisi",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Board",
+				"Casual"
+			],
+			"tags": [
+				"Dice",
+				"Family",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Offline classic board game fun-roll dice, strategize & enjoy family play!",
+			"description": "An offline take on the classic cross-and-circle dice race for two to four players.",
+			"popularity": "100K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/DpXy4tlc0egEAGsRtknBh9RHMCe607_zEqToV5zHTLlSjNKPwMr1AGZFIwAhitOD1MrsrJgRwqlT2tNXzDl0Zw",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/C_rzRrGrkfwNZBGa3gPp3MEHDEiY0HHSJ1NVpRn20YJbH1gG5T9R6Ojv41rYjNq3sB8yxVNMcyl84JbxhQ1cug=w720-rw",
+					"https://play-lh.googleusercontent.com/y6MXN8ShDwcYmb1CTGev6gk3CVV2noy1-vz066134ZkNFGly6LnyO_4brn6Zqiz_EFW3GGVxbbJxlRdsSXqchQ=w720-rw",
+					"https://play-lh.googleusercontent.com/E14MQczsgTI5ZhXbgwYGtoHKhXEiSPNzInOa5oyo3ZHpaibbEi92_2CVy3G6f3KyFmTqzCy1-0LHeaTQhRcmkg=w720-rw",
+					"https://play-lh.googleusercontent.com/aW1UlhsGsu-ykbdd3AFhG6lsdvivS3XlPhVAB0LeThrbAaQQ9FKURcwEinEAjbm7JqhOEPrDf_HUqAxSUwAL=w720-rw",
+					"https://play-lh.googleusercontent.com/oVU0RN1WtvgwP7nOTqh_3FrujZAiqNZHOMs7J17noHCvd5tORZFKZv8iSpZpIpY3EBey6Jk8NgdLv113-gERLw=w720-rw",
+					"https://play-lh.googleusercontent.com/0J2aU5OQN-4jHW4ru30g1njc-E-U4rbZqf1VD83dzPnEEaB_XxDb1KinHwDEeEOJ2FYuZKN8Y3pBRz4HAk4-G9Y=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.parchisi",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "spades-yarsa",
+			"title": "Spades",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Card"
+			],
+			"tags": [
+				"Trick-taking",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Enjoy classic Spades card game by bringing your sharpest tricks to the table.",
+			"description": "Classic partnership trick-taking Spades against bots, built by the team behind Yarsa's Callbreak.",
+			"popularity": "50K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/zLNpE0bCfhZqgXaWp-ODbUWQn_xJciY7OqajyyM6k_X2p85grSAdpRnOSGDkcQhr5rhFMIrOxeqmT8Z5g4szLJ8",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/qOtYFeWf9ay7jmGZ6t5nTPZ6MR3RFBuTI-gFpmCVgqrktOX1vp1z_kq9FlajjIcAa1G154drRdhaatu0mFrX=w720-rw",
+					"https://play-lh.googleusercontent.com/8jMUYxvTMeLpqqeOIYlYmK1hJGYkweap4KRoEkj_YVbPASzAd0p3soUKoqww9Zb9GtQY8n2laDo2vLuF5YVc=w720-rw",
+					"https://play-lh.googleusercontent.com/0p4ge1HDsstJDWXF2wvXlJdwRxjjcjMp0vc5JR4D_17sSvuZw9X6tJGKqJ7ez7sfRHWQSTDrt2130KtbVQs8=w720-rw",
+					"https://play-lh.googleusercontent.com/SuFlMvYx9xHby7I47NY55Db3XRmY68BaTZq3kCVhbos1V4lmIkDdKqvCD1c5U65HaOTu3q09vLd-2qjqz81wj38=w720-rw",
+					"https://play-lh.googleusercontent.com/_yjZ1VAsrKxCn4PSTG-Xxpljtc3Pnf2AVgITffzUHd5WGZBuiPn3ZgAABb1-VJZtlQwj_TMxGRxJE6b0qZigQQ=w720-rw",
+					"https://play-lh.googleusercontent.com/aVrJVC3UxeefP7MGuBmW8SCMmnHhZQEMBcF0Fl2-gCPtblDn8nqSmWMQbC0m93bZDNx2XOZ53VB79WBMOy1Vago=w720-rw"
+				],
+				"youtube": "MF6RtOCHvsw"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.spades",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "real-car-parking",
+			"title": "Real Car Parking",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Simulation",
+				"Puzzle"
+			],
+			"tags": [
+				"Driving",
+				"Parking"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Real Car Parking is a real-world parking game with many exciting levels.",
+			"description": "A lightweight 3D parking trainer with customisable steering and driver-side controls.",
+			"popularity": "100K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/s3JDbroBXCh_SjsMy0f4qwNtf1J1KzAWkZ6YiZSEoJ-Qtet2jI5BBLGdPPjXaB5rxAXH6wH66OfzlMdBy9qb",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/_B56t2j2zaUs--Kmb8uXpDnbRQa52aBwuJzuKfSYtWWvgWE_nis2GGCE0WPwBEHsvgX38rbPntQDiVI5qd0pbQ=w720-rw",
+					"https://play-lh.googleusercontent.com/6VeCdqnj2JaEvSAiXBJE3yqrjjLtRFsT1G1EBnroEaRY58sV8lPPCwBI4PR67rIJKSW1dCFMEVQnG1jpkKWtA8g=w720-rw",
+					"https://play-lh.googleusercontent.com/sHUXf_Wen2GJMnCqJMBwbIEuubzpBCJy7MBopU1yxEEHuad7V-RgOq-CPO1hf9NWZdEwnc-OxR7lkhDPIsk4=w720-rw",
+					"https://play-lh.googleusercontent.com/_XkmstuhK0xiZyytlJTwje_uaCtmvOr1OHVesDei7l_Pljt19-upYcE_5FHiwas2O3tZc7g0jA559yMfZQLoZQ=w720-rw",
+					"https://play-lh.googleusercontent.com/pxEptUIKpD8XUxkiX8DXcZPxcfyPjvipBkP5INP0LGMfv1sHpK5QOT07hqQ_9ecLBA2zagUSvPmPhGzw68OcvA=w720-rw",
+					"https://play-lh.googleusercontent.com/_Z32jnsBrbaTTARls9h1UyFXjiAwgjc_J8JtWr5VkHmL8BnpsnlqwfbteGqcQ6VGZy4R2M9IGSeQfX2YGvtl9g=w720-rw"
+				],
+				"youtube": "jj8tvaKDcG8"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.carparking",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "indian-driving-school-3d",
+			"title": "Indian Driving School 3D",
+			"developer": "Yarsa Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Simulation",
+				"Educational"
+			],
+			"tags": [
+				"Driving",
+				"Licence test"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Prepare for Indian License",
+			"description": "A driving-licence simulator for India that mixes practice tracks with written test questions.",
+			"popularity": "100K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/w66EI6hyElqaEH6bvHs0K9DQ7aDeP4lowAA5rRSGqM0DT8kJnRpOK_bly7lpStOOpzAwF1k2GeZTSxHlIhKW5LY",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/CeJOrBV1I06a0qrRrtmBLUex4qypN0KdNP9PZlWsB-xcNzRHMcYRN_o2N6oNMPJg6MS0mCUn7OTuF4Edhi_fDRk=w720-rw",
+					"https://play-lh.googleusercontent.com/PbN3ZHLFp-ZGZ9_pItIso25qnY4_kY_yPopQsVlo1SOL9a9XMRA2S2vVSl69NnqYmT6BbFTRgA33m8E_5PdQ=w720-rw",
+					"https://play-lh.googleusercontent.com/ZiAAyIzjToIXA-Bt94N88D4q9bd4-bVLsDy_yPsFBhTj-Dx7kK75ToCh3JL0aEo1DmAZ9D1p_FFE4F_HC5Ws=w720-rw",
+					"https://play-lh.googleusercontent.com/t7OlOPDXMLhcMfmHl7av5-zr-9O2Y2F3DKOPrjVdiQgGnRSez0_z0uF9DK0l7Cy6PonfJeKqXsiRFextySq9wA=w720-rw",
+					"https://play-lh.googleusercontent.com/HllTmbQpx4_yuLc_oUXONlZ7mZvzb2vOHmCODI4b6B19CClymdauzrovSsJQxi6hGVViQy4X9SzVOjS0XGTa5Bo=w720-rw",
+					"https://play-lh.googleusercontent.com/8yGDiHxBjLdLK3hgqecbGk4KwKc-d0U9hCj1WUuP0odIZLn8E3hA46UY_IPkGIf-gJmtOKApcj1tGwWm0rld=w720-rw"
+				],
+				"youtube": "LkRIbluasf0"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.yarsa.games.indiandrivingschool",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "ludo-cards-royale",
+			"title": "Ludo Cards Royale",
+			"developer": "Bhoos Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Board",
+				"Card",
+				"Strategy"
+			],
+			"tags": [
+				"Ludo"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Play Ludo with Cards. Choose your deck wisely, as strategy wins over luck.",
+			"description": "Ludo with no dice: you move tokens by playing cards, so tactics replace luck.",
+			"popularity": "500+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/ADJnjlhybEW3nMFT-tEzTPogurJb0Ql9Vg0kzSQSdYQbfaQ3-9WedYOaFW2Mf8BwiqdAKAq4podBc5UjAbzt",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/6qbCAJa3fJKWoclX-8VBcils7hhRiyQvKs47r4HyS9cCXV_AMhDm9ahtDojI5vqaGHfcP84L9wHUHfyL6iZdFv0=w720-rw",
+					"https://play-lh.googleusercontent.com/oDE6ZBz-XVnQWwap_mGjQi0HI22kzaeM1ROS0ncAu3h5au6moiu_l7lQjXtnWJLDlY8TSVIdtJp_q5Y1y8WKoa4=w720-rw",
+					"https://play-lh.googleusercontent.com/PuofYqbMDY0beplZAI7MhvAHnZpx0Oowmanjy25zphMIOKJFNiTNAAEx3sba7vYHNgh91DO19YrQtTaZvLL6Rw=w720-rw",
+					"https://play-lh.googleusercontent.com/XxapAkYbyFjYvO5gXL9dcBFDRwSLyVipoFoO29VX_WegB0FqNZXIXPRPCtzgxc92mKgicrBZi7ug0qN5VxI1og=w720-rw",
+					"https://play-lh.googleusercontent.com/mIiZFAbmbgqd9zyV7AnXPH6HnkVYZqEHLcXURTTD89XvSgAxGQ1hg5kgh1u1EueaW_qcm1lbchklJn8NJrDmVw=w720-rw",
+					"https://play-lh.googleusercontent.com/0p38JjrV1nckpp5VmQ2qiTri2grWcF_AgHqKcbiu5gfjFwIAdrtMnpnmC0cLR6wYbPgmrrYeodVWbsX0sHKKJQ=w720-rw"
+				],
+				"youtube": "NOoFuUNU7-s"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.bhoos.ludocards",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "patience-solitaire-bhoos",
+			"title": "Patience: Solitaire",
+			"developer": "Bhoos Games",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Card"
+			],
+			"tags": [
+				"Solitaire",
+				"Klondike",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Play the most relaxing Classic Solitaire (Solitare) card game, offline anytime.",
+			"description": "Bhoos's clean, ad-supported Klondike solitaire.",
+			"popularity": "500+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/aIelP6j2BoV9vraZ_t5SQqQrfITx7UZ6eKa21_qoul_pxEtH_V0SD75_XgbEnQU-yiGuNLW7sckNYLI-zWIujfc",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/3tG0sOlvA4qjPe3jxa8AZj40w1JRxjN2APHdsSAcRoocELwW_xsGqX3RomT3LY-7wEARye_OCi-7l3VZAjkL9w=w720-rw",
+					"https://play-lh.googleusercontent.com/AWHNdrOI44Bhj2mKcX56_UdDA1cxCelJm-guQQDKcZUIss4UK1EchuHNO2fWYarSp1Qz9T-h9-JZK83tRpd7=w720-rw",
+					"https://play-lh.googleusercontent.com/PlVnndYGwnhxtBLkjhK1gZBDk1rzBTLYgmjw3gcqxbBZE4n9DK_wLfchbvp9vx4pWi-X9J_15pEzgWghc3F45g=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.bhoos.solitaire",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "spades-life",
+			"title": "Spades Life",
+			"developer": "Teslatech",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Card"
+			],
+			"tags": [
+				"Trick-taking",
+				"Multiplayer"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Play Spades a trick taking game! Card games with offline & with AI Bots",
+			"description": "Trick-taking Spades with smart AI, offline play and online multiplayer, from the makers of Callbreak.com.",
+			"popularity": "10K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/OUJFcXDvRCwCv5CMCfiS3vboAVaw9MALwSaMVizYZt7L0i0xVd-i7HLjsDIDPsCuay99Pngu3UyPlTIfq1cPmg",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/J1S-6QSh1w0uqU-IGjmVImCTvQWyHcGiymIB3ShNwiRfTeATI8wvmd4fIg2CpyJa8z8ggbNrlHaWLgBfaoaxRg=w720-rw",
+					"https://play-lh.googleusercontent.com/J_KNaFhm2ViAu0hEBtk7lMTuckm4Qf84ie7ykWD5QcwdhS4EQnZF2xw5TMZyTnZKzRlahMJvXnj2kq7S8saL=w720-rw",
+					"https://play-lh.googleusercontent.com/TJj00VDGuKcicVtWMlCdEf9Hx59fQ0xSz_zLMZYc4aYeFqEUwkLA7h3PvL1mM81jSzhOnDXH9Y4gH7xWK7af0g=w720-rw",
+					"https://play-lh.googleusercontent.com/hAklJvndlRzH_KvIpTVONkSXznzHmngMg5tgKrDuVDapYsJIjTkw9wxHopSzUJropmggqk1GYxLoyFxX9RNRNg=w720-rw",
+					"https://play-lh.googleusercontent.com/FEJwDIxDxzhng75zRtQjECqqVdzKMXAodSJ3Aeu1sdyIxHEDkUaI7XwE8_sHdCNOWZJvQYWth16hAVWNGsRGSw=w720-rw",
+					"https://play-lh.googleusercontent.com/G5kZlVNmiHmxliQz2opsGF60DLI3yK2sJEIXJcPc88EZ3JyaeBS6HH3yIjn6UOnHJFVLkXPBhsvq7dXzaD7P4g=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=io.teslatech.spades",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "call-break-plus-plus",
+			"title": "Call Break++",
+			"developer": "Neoclassic Tech",
+			"developerUrl": "https://neoclassictech.com/",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Card"
+			],
+			"tags": [
+				"Callbreak",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Call Break is a card game similar to Spades, it's popular in Nepal and India.",
+			"description": "A long-running Callbreak game where you bid and play against three AI opponents.",
+			"popularity": "5M+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/NoflBxlAVaswUtrO33LOdfCuHZPU7TviG5BMfLTzsfqn4fLPgR719ZUdUC7Hv7h9OO5dwNQ-S8usG5CRj0t54A",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/Qtw0QjeUbl2qTo4AbfLE-AgdVs6sSfUla1c0gCkH5vUJ6pWvX9IY-1UHktQ1iOe33NxdmcO5gCR_qYmtc6DgmwM=w720-rw",
+					"https://play-lh.googleusercontent.com/rZZ4cQM68NO6f3BNFhIy0EQ5xOV8AbP5PsmLG6AVucbFlRdSE--pOHlX9I9uCYFKegGgOF1GRaObu45ntm-P=w720-rw",
+					"https://play-lh.googleusercontent.com/bdyTcFMeQezJjWWSmuhJPCcy7AWAuo6CmgQoSfo8afA8gNcSsekJ4mMn5aOFlponOdXWN0lgEKmE-RBCDxUilWo=w720-rw",
+					"https://play-lh.googleusercontent.com/bNWuDNgb2FKJGJiJT9xVRDcgVA86jDbqi7MiriSD93GPtvXfiJQ5jxOmZmKiOOP6RSqgZc3DOdBFVoI7nnnBxA=w720-rw",
+					"https://play-lh.googleusercontent.com/h8GBEX0YDmAfB4VT7vRFcGzoq0iChKi4lIyKBtugqkJocPPvJx8E6Teq-yAJrenIJm9a070ofOW-N3PU3-o1=w720-rw",
+					"https://play-lh.googleusercontent.com/wKfOuqo4l3v_9nQmgmbjPeiNf3U8hNqJ8zcmIOyn8BV2f-DFr2h-awpO9OrX6jbXSyAkc2K8rjdABfhAkX8J5A=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.js.callbreak",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "spades-classic",
+			"title": "Spades Classic",
+			"developer": "Neoclassic Tech",
+			"developerUrl": "https://neoclassictech.com/",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Card"
+			],
+			"tags": [
+				"Trick-taking",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Popular classic spades card game with minimal design and essential features.",
+			"description": "Partnership Spades against AI from the Ludo Neo-Classic team.",
+			"popularity": "10K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/61WGg5vlNnTgPsnTnxxC5iYG6SWW6Fa28ud2fzUj0xPOhd8w24niRc9jlm0DQ-jeE29uhod8M0Lr1Y2mOW3v",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/F3DzKlDSTDuGhcWwa6zJqJ3NpxnCN4wlsclyb7amaVKqQozCHfjIC667XAzRIF7sO8g7RcE0Htbhmawhk51RM5o=w720-rw",
+					"https://play-lh.googleusercontent.com/ReGvAS3v4e2pLeI7qpnH5_RR9QypiNFSLYiKqHLeiqNO-fSxliQ1iAQtO2CJNGvXFLPCDio5MzeHHD8766LN=w720-rw",
+					"https://play-lh.googleusercontent.com/9sh5OcyPuWUuojUOu_AbFW1QHMKZIdqjKkkywO6Si2JvRgYlBPZjSDwKIqv_qW1HoUIR8apL__frXsr9Gp9sIik=w720-rw",
+					"https://play-lh.googleusercontent.com/toFjnZTS8s5oelyUtr9ZJrTLPDfteRcxvERvUwINr8YsE8Q0vZhBZidfTN_lLSQ-OUAAOoiCB2KukEHahto5EQ=w720-rw",
+					"https://play-lh.googleusercontent.com/ZDC1FMQeg3R-feOddYxYeO_5xSyCeG-OUfP2Jxp_3bN9z_V1ASPbB5auFs_aq6pRqX6SYuQFnte8qQw94DZ43fs=w720-rw",
+					"https://play-lh.googleusercontent.com/zeIR9WDbND0g0iWNZsWdeB2Qwhonydq75BgxuacoIP1DCh9Gev87Y2b17-CuM5R3glQZc92cWDhiZu_b_dYZ=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.js.spades",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "call-break-ace",
+			"title": "Call Break – Ace",
+			"developer": "TechnoGuff",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Card"
+			],
+			"tags": [
+				"Callbreak",
+				"Multiplayer"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Play the classic Call Break (Lakdi) card game! Now with live online multiplayer.",
+			"description": "Callbreak with live online multiplayer from the developer of the BaghChal app.",
+			"popularity": "1M+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/BPrI0g7RZEI3SflMVX7kK8ZGNs_Zv14UJSLMfbtdvGzcQrfVxPgkHlYFH9Skc9mtvgL0bfUd1XT4KkUCu6_nS5w",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/5BQFcsqAw51aFCqUrXmkrIIpp5ADiRw-LoqCKybxq2p-JRRaDmiSgSQlpGle5G23Us3IWSLE_TuX5GwGLRZ5og=w720-rw",
+					"https://play-lh.googleusercontent.com/ZEmr4YD_H5WqXXUJ64Lzfl6Ump0U8buTqNXpfT5Fm5VXezo0DnySHoKvcOa0cJKSO6JXcjKzVqe87-T3i5d3kg=w720-rw",
+					"https://play-lh.googleusercontent.com/4nX1jfXQ6u76hcjJ9KDYIsBHwarM-PS23ZiiLz1UjbtHeZXULEz20qdNJievUPkkhnShefKzuo7rHfcnNlqg6Q=w720-rw",
+					"https://play-lh.googleusercontent.com/5FB_qIEn0y6FvL_QqOgCx6vvP7r_iK91-598VXiW6S0k1MCXG3ZaaCTugmXBJqtk7gIadjIYiD7Cmg6pO-CS1g=w720-rw",
+					"https://play-lh.googleusercontent.com/OlhmUZdXO5n0Zv5od26sFSKcIeGdiq7cRGRgzKPAkIiGIHSO7JoFQHenkNs3WcosfsVLXlYkgssaGQryN28TXQ=w720-rw",
+					"https://play-lh.googleusercontent.com/W2F5yCLqnl0PInbuFPWWarP7IITvh7wNdyGDCpJlD6VCNr4tsN4GdiLg5rqEwPr0WH6iT7KBiHOWlbC-OoaoUQ=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.technoguff.callbreak",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "high-chet",
+			"title": "High Chet",
+			"developer": "Khya Games",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Arcade",
+				"Casual"
+			],
+			"tags": [
+				"Kite fighting",
+				"Dashain"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Master the art of kite flying",
+			"description": "A hyper-casual kite-fighting game where you cut rival kites' strings in a sky full of kites.",
+			"nepalConnection": "\"Chet!\" is the shout when a kite string is cut, from the Dashain kite-flying season.",
+			"popularity": "500K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/YOrFy64SHlPY0KedLVdTDBxAg9-f9xgMJxYXRzCYW9pnr7FUBAY1liS3T9HRDulu371PoFuQ6BwYQHQR_7esaR8",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/2yo0L9BfLRzzII-IpcF2U3qiVqoL1zH5oJT566TznXvWWcZ7EYcigWZ_2mN5fjj025MjXLjhoglrRL7VakhF=w720-rw",
+					"https://play-lh.googleusercontent.com/w-n4vRrHY5AJ6tAnXoDzvUubFWOEiSgyibQqEUcg2wUAsKuQl3f4UT3UhUY-qlqhLWT4lBi4h-WOwyrgr0SaLQ=w720-rw",
+					"https://play-lh.googleusercontent.com/yzjC-31K_nM_ARU4aTE28x4BrefBsdGqWJoPM3EKxSbxObLVdVSHxCdyAk9rFrOIkVjwYGL-o-J1pKcdYpAO=w720-rw",
+					"https://play-lh.googleusercontent.com/mVZmGwSPWEIDwF0Ot1OVh0ZPK2ZgcunPzGY8VWHjQTYMZHvFXZx8HRlRjG7YP1T2sRqLM1Glicy2wuNb-j6o-wk=w720-rw",
+					"https://play-lh.googleusercontent.com/BWMY-Y59XN_HbdOUNBXFvShoW6n13nHKlpROBdsTBA30prGkn0P_nVM_FeneSHNOzdTE53WLUnH7myz6ChVdXjg=w720-rw",
+					"https://play-lh.googleusercontent.com/Kv0JdOgNlLTK9fNAoAUmsB2-BQUbhYgDa5Naih5I1MwzZ-MbPWndLbmeCB_DHLU91E6qYQ6DhUTgkEfbov4Rlg=w720-rw"
+				],
+				"youtube": "QXSQ1D3MdIQ"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.KhyaGames.HighChetKiteGame",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "bus-game-nepal",
+			"title": "Bus Game Nepal",
+			"developer": "Dark Matter Game Production",
+			"developerUrl": "https://darkmattergame.net/",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android",
+				"ios"
+			],
+			"genres": [
+				"Simulation"
+			],
+			"tags": [
+				"Driving",
+				"Bus",
+				"Kathmandu"
+			],
+			"price": "free",
+			"priceLabel": "Free (beta)",
+			"status": "early-access",
+			"added": "2026-12-18",
+			"tagline": "Drive a Nepali bus through Nepal's roads and scenic routes.",
+			"description": "Drive real Nepali buses on Kathmandu's Ring Road and the hill road to Dakshinkali.",
+			"nepalConnection": "Real Nepali buses on Kathmandu's Ring Road and the hill road to Dakshinkali.",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/SEs7eNR5IcuN6wpk4QhaNmkIVjvWBUHy4nmVkQRCVxgkwlLzBk8iv0lVYvKi0tpYELIhwRO_i3s9ElFPboQq"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.Darkmatter.BusGame",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "sprite-ninja",
+			"title": "Sprite Ninja: Ninja Hattori",
+			"developer": "Dark Matter Game Production",
+			"developerUrl": "https://darkmattergame.net/",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Arcade",
+				"Platformer"
+			],
+			"tags": [
+				"Endless runner",
+				"Licensed"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Ninja Hattori endless runner : dash, jump & slice through epic ninja challenges!",
+			"description": "An endless runner starring Ninja Hattori, dashing across floating treehouses to escape a ranger.",
+			"popularity": "500K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/bYJn8DlxBagz_DKuAdL7R4aaf3Me-43P_3RF0ziz95y83pKGiY5b53yCHfcLSt7HhF5IPEq3NCqLzF91MqyItA",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/YyQ2Ogy1wKHCxJxqyKe2HbGrJl41LSkF0YRr1bQIxNbWWYCuVMOPdCeQY1yXueLC5C9Wi1h8SiJeKExWV6JkTA=w720-rw",
+					"https://play-lh.googleusercontent.com/bUxV6pVriZWfEs4VBc3Gcz8nhVqgoE1fZVKeqEJQDupeTZoTzKeqr5ZfMDCpLvFDMM1vwPWOYF5TWWykyLAD7Q=w720-rw",
+					"https://play-lh.googleusercontent.com/UU7komi1yO97AJlNZMg33-cG2g0Iwzc9UCW_xCPUlMtS04sTKfeqZ2sVBH9muJtuo014iLxgbRWlDh-KEeHDig=w720-rw",
+					"https://play-lh.googleusercontent.com/YfwBf_bw9DHAxBLzIAJT9oFw8BehMs3h6EzrpChQcunxQ661WphA2gjJUgwUM6ZgP-2XXi6YDcFi8cpLn7Zu=w720-rw",
+					"https://play-lh.googleusercontent.com/pjWuGSKidkGRN1xACXnYNwdhuNnb3XbCdKzegc5kdUXjyrVuRN7FiUfQIqNVl1vP7ecbqSdb-KyoUDPzy2LXpg=w720-rw"
+				],
+				"youtube": "w4-kNdUYQQA"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.DarkMatterGames.SpriteNInja",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "changa-chett",
+			"title": "Changa Chett: Kite Fight",
+			"developer": "Pinological",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Action",
+				"Arcade"
+			],
+			"tags": [
+				"Kite fighting",
+				"Dashain"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Feel the sky of Dashain! Authentic Nepali rooftop kite fighting on your phone.",
+			"description": "Rooftop Dashain kite battles over Kathmandu, Boudhanath and Swayambhu: steer, dive and slash rival strings.",
+			"nepalConnection": "Dashain rooftop kite battles over Kathmandu, Boudhanath and Swayambhu.",
+			"popularity": "100+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/vxnuKnZnoshtGK1b-M27nRSw62nYwp1JyRJ419RQj-zyYzJEiFIT7-OeyjOqpZlJ0MkIXWLLA431o7ci9iXRUQ",
+				"coverSource": "https://img.itch.zone/aW1nLzMwOTc5NDAxLnBuZw==/original/6w%2BHFW.png",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/1tkfiy-hf5rf4fkRHRozH0iLyxq_u3w7dIERgZvU7jk_ZJUCfWSX0tm2SqQGlGzNWHH64mkE9Oyc5_XlHN8R=w720-rw",
+					"https://play-lh.googleusercontent.com/phC2nFnUkkHNEFqDN7aT-nU1yz2hhIqpLjFyrp5O1DDpevutqH-yvwGQ38GB8KPUZ-lsKIkeIkn9lu3HsMGBICo=w720-rw",
+					"https://play-lh.googleusercontent.com/UKrq_aegFQTB3rzyaDCjp7FCHL9OIipHYPEum7PMQb56_On7K0cGowPEXuvj3A2rwqN1Z9syDhjGNQd-Ps5IfQ=w720-rw",
+					"https://play-lh.googleusercontent.com/R1FPbHcRyh40HoPTulZ1SWQug7BDG7yipB92zpdIzWHgH665ThRDIbDcI4ai67DTLE2LkZAW-B2PTvwnW52Gqjg=w720-rw",
+					"https://play-lh.googleusercontent.com/KbA82ow7Dui3-evtWZRRw7nO9FLaSfQfhuAOY_lyZzuOHlrn13HOF0ZEv-ylT1aemy6bFNnTg8p3UszRrD4w=w720-rw",
+					"https://play-lh.googleusercontent.com/oXNVV-pO7CChvK9ysrSGgBpiXPCskDnBoEjL3Ts5Bee8T1arSzP_PybYEHqVKMUAAQ6l70mhBKxZbCxbpznJ=w720-rw"
+				],
+				"youtube": "ghWcwAZ1LA0"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.pinological.changachett",
+					"price": "Free"
+				},
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://pinological.itch.io/changa-chett"
+				}
+			]
+		},
+		{
+			"slug": "durga-aau-aau",
+			"title": "Durga Aau Aau",
+			"developer": "Code Artist",
+			"developerUrl": "https://waanni.com/welcome-to-the-official-durga-aau-aau-game-webpage/",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android",
+				"web"
+			],
+			"genres": [
+				"Racing",
+				"Arcade"
+			],
+			"tags": [
+				"Hill climb",
+				"Meme",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Honk to boost! The funniest Nepali hill climb arcade game. Play offline!",
+			"description": "A meme-fuelled hill-climb racer where Durga's car is boosted by its horn instead of nitro.",
+			"nepalConnection": "Built on the viral Nepali \"Durga Aau Aau\" meme.",
+			"popularity": "1K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/sp92Eovx9_P0NlGcDoaxBOgzZkHPgVL4JIQPmWSl2AZu2VxsCG3Rs-PcNnAiEVNV5q4AnjceLQCX_ccig_wyQg",
+				"coverSource": "https://img.itch.zone/aW1nLzIxNTY5NTAwLnBuZw==/original/pkwI4p.png",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/EH6RXHEre97X5iVcfM2GGqsgoM8g6d4lU568AF9yxwMBUkRwGI6-34V21hvVmO0eIFr51-i0aqgVo9lLLAJJFg=w720-rw",
+					"https://play-lh.googleusercontent.com/y3LCVfWlRp9--wnAKwO0WQlH4ZVyWGKu7Lsj9t2O5pJa8ZoSTSphPql3AiZDskIirSwQrZtSpiiRaiLqXVDD=w720-rw",
+					"https://play-lh.googleusercontent.com/vIJA3dc18VCiVlmMmHhOXBNOfgGeKvA6j8sT8lRZINGRtQ208BQlk44BaEkJkvqGImgI2Xf6s3xbVB1w6Lax2o0=w720-rw",
+					"https://play-lh.googleusercontent.com/mBntAzq4jmPp-gn55AlyJsQrE4S7dBLc0FMlsoym_FvCga24Vr9XmKRJHFhUCilXSOKMQMn84CoWwg4WH_aT-C8=w720-rw",
+					"https://play-lh.googleusercontent.com/sk47OQkUH00bVICfSXqOhooF4PJtdgikNfPmNDxp3Nhf1vG-MmyAxfh3PDO2RJJeBMb2P35Mqh4PzzHpvj-0cg=w720-rw",
+					"https://play-lh.googleusercontent.com/fJ1a3qLbt1bSzDsIaSo5KrZ-JcvHAM5V9hkoMuvhZVJ1xyDjn5JLDYli4DLjaz538x7x8fnJVRmDvXkJAOTPtA=w720-rw"
+				],
+				"youtube": "4yyPbCrrxTM"
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://code-artist.itch.io/durga-aau-aau-game"
+				}
+			]
+		},
+		{
+			"slug": "nepali-ropai-race",
+			"title": "Nepali Ropai Race",
+			"developer": "Pixelvora Labs",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Arcade",
+				"Casual"
+			],
+			"tags": [
+				"Farming",
+				"Festival",
+				"Multiplayer"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Race to plant rice in Nepali Gau! Play online multiplayer with friends.",
+			"description": "An arcade race through muddy terraced paddies, planting rice for Asar 15 (Dhan Ropai Diwas).",
+			"nepalConnection": "Planting rice in terraced paddies for Asar 15, Dhan Ropai Diwas.",
+			"popularity": "50+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/HUX2dmWm8TedVdVOsay3gpa8T_Zw5ejapadZPRDoUFhCGY2igikUaWYqiwFp2E2nOKtSiSDJdZ8ooClssd3h5BY"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.ropairace.game",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "nepalaya-runner",
+			"title": "Nepalaya Runner: Wonder Nepal",
+			"developer": "Mukunda Kandel",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Arcade"
+			],
+			"tags": [
+				"Endless runner",
+				"3D"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Run across Everest, Pokhara & Chitwan in 3D! Dodge wildlife & explore Nepal.",
+			"description": "A 3D endless runner across Nepali landscapes, from Chitwan's jungles to the high Himalaya.",
+			"nepalConnection": "Runs through Chitwan, Pokhara and the Everest region.",
+			"popularity": "100+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/iKHbRYjCBmNlTO-umfAtPAMw7PFRh7Z1F-4dcpFF68H-1cvnf0dRBbqCNyRBsTY9YO_9lMGiIJqHpFTDqsD3"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.himalayanrunner.game",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "truck-simulator-nepal",
+			"title": "Truck Simulator Nepal",
+			"developer": "Abhizen Games",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Simulation"
+			],
+			"tags": [
+				"Driving",
+				"Truck"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Truck Simulator Nepal: Enjoy a Nepali-themed truck game with realistic driving.",
+			"description": "A relaxed truck driver with Nepali-styled trucks on scenic roads.",
+			"nepalConnection": "Nepali-decorated trucks on Nepal-styled roads.",
+			"popularity": "10K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/tpd0ghP_Xn96W_5bipF8TH21Bh78IRDtU0uhp0J8M0eSu93YKBwLiWejp_Wk09PvlRzuSJUWIyE5k6aMxvfCvg",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/ZONeCmsRDjP_26GmE3HawK9dsOmjZfEcLMMCCChINmuT0XQnER0CPzfK_IFUiD4gZERGi5B72nxmojSLGAyio7I=w720-rw",
+					"https://play-lh.googleusercontent.com/umyVMk3OanXbnfaUKQTHfdcySXDRNGvBBQOHBVoAdEiotMDWlNiBys6YDbF8lsaUza-X9G9T0yy1ooq4euSfWg=w720-rw",
+					"https://play-lh.googleusercontent.com/_VX7GJAS85jNff7izCKMDEhA0CRT_3_ZI5YuvUrw8omwkYNWrDzlPVNQmWsin7qLm-PGBtycgDjJrpDhOwFAow=w720-rw",
+					"https://play-lh.googleusercontent.com/1jLt5tZwvdJ6CD7xAhVvpycN5Uu-ZCFj6BAaKlq0BD1QRUts8IMgrvokLdoJlp5-818E-CjjHIfs4yITXhNmuQ=w720-rw",
+					"https://play-lh.googleusercontent.com/r0l0hZ3huP8dFih6VYlqqxrOB43FacCoIHg7g2AO3yn9Jletqw1bonjMFqBSu8jTDSEnsmjkDWUDsM77TNl4GQ=w720-rw",
+					"https://play-lh.googleusercontent.com/ZYlEHRZC1XfL9y8teeRgdMA75ffuqI7SruopcZx6q-z8dLKTzYYAax7FXiMOOk-b4vIIiE2XPi0USuOAyDbmQQ=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.AbhizenGames.TruckSimulatorNepal",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "nepal-bus-simulator",
+			"title": "Nepal Bus Simulator",
+			"developer": "Abhizen Games",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Simulation"
+			],
+			"tags": [
+				"Driving",
+				"Bus"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Nepal Bus Simulator: Enjoy realistic Nepali bus driving. More updates soon!",
+			"description": "Drive a Nepali-decorated bus through a detailed city at your own pace.",
+			"nepalConnection": "Nepali-decorated buses in a Nepali city.",
+			"popularity": "50K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/UKOg3jdSVPJU17C8w0npizjrg5W479B-iB1rCANx-JnVbFR--Y-Pi82Pbt5ZJ1nM_DUNfDUXY5GIGCcsJ_ib",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/ScKrPF9wFdWQb5vNBN5OqFYY3tJIfk1vKW0Kyc0pwnvnX8LjiBRsgkxYmji5OOMHNOPD21q9nMpQlw-bR9h9=w720-rw",
+					"https://play-lh.googleusercontent.com/Ob7nInaUzg5QcQwKWvn3tt8Xf0byn6BVEqoRxiIOBrQjbA6QvMQtY_S3A04KJQltr6DAGoA-WVttkCrTqnVgsyA=w720-rw",
+					"https://play-lh.googleusercontent.com/gKXEW6L5v5PrLQieMGTBmr_I7QWyK4sTXi5Ampe1YJKOl5U1G2Pt4PcZIfsUJ45MBw-FnaBjTp0xhn9aLcm3FfI=w720-rw",
+					"https://play-lh.googleusercontent.com/VdjFPqy0wd_vYbBgqiNFX2i3ohHcTpa-R0_a0dkQLYG_eyfcrCqRgUOaLu-_4wmd-rqeUp-FRxCyDrq-iYjTpg=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.AbhizenGames.NepalBusSimulator",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "dhumbal-siriri",
+			"title": "Dhumbal – Nepali Card Game",
+			"developer": "Siriri Creative",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Card"
+			],
+			"tags": [
+				"Dhumbal",
+				"Jhyap",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Beat Ximeki Aunty, Mama, Sasuro & 5 smart bots in offline Dhumbal (Jhyap)!",
+			"description": "Offline Dhumbal (Jhyap): keep your hand total low and call Jhyap before anyone else.",
+			"nepalConnection": "Dhumbal (Jhyap), a Nepali card game, with family characters as bots.",
+			"popularity": "10+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/e_y8-UxaEV-yz06UupM-BccQJ1jKsLGX8RzAlaaeSidJY_2U2CoHnOamJa86E0XUZuhUvWRByt5WgduXspulJg",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/rrst7KOjfPtSAHmL3x6pmbPWS_5FntO1qo_SrO3A0fH2q4ECYDyXfzn6YbEZptCioVGCf-RK1LpJ1GgNueB9=w720-rw",
+					"https://play-lh.googleusercontent.com/mMg3pa2oFS91JxrNcfRdRBC2Q21KMKygQSNWKjp7owa13FrIHaR77lWsjSgN9JfxHG_IDoGPqjHF2ck7l4uZ=w720-rw",
+					"https://play-lh.googleusercontent.com/p299yGAESN_e6E3uQ6QX8lh7CBC8SGpKA1G-qXl2j_JEp57I97kbI3t6uXL12UWJaRyRtHKNgoiRuQPEtwNiaw=w720-rw",
+					"https://play-lh.googleusercontent.com/IL-3ts5I0xM0nknFB1_zn1Q2b5gJ7TnnM8G0_xfR0I7KGLvhzOxqaPyzNDlbVEGoWBsg5YWn2XDMTVAt-G725w=w720-rw",
+					"https://play-lh.googleusercontent.com/Flh2Meyr1m1lMqduvpaPxtPAn7iQJQ0-RRjDQ3ypzbVJQg50OAINM67AKgcPW6OErVlX1e7jufqr-PhI_50KHqI=w720-rw",
+					"https://play-lh.googleusercontent.com/BiOQDfpDQwISkyTnt8LPbxlgIajUOq0dLGGhhxItONPGdkucllAMT1VKaEJ3lKfXiuFOuhXAh7wM2bwiDswgIqM=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.dhumbal.game",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "callbreak-nepali-card-game",
+			"title": "Callbreak: Nepali Card Game",
+			"developer": "White Tiger Digital Solutions",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Card"
+			],
+			"tags": [
+				"Callbreak",
+				"Multiplayer"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Play Callbreak online with friends or offline vs robots. Nepal's own tash game.",
+			"description": "Instant online Callbreak with friends, or offline against bots, styled as a Dashain/Tihar family game.",
+			"nepalConnection": "Callbreak, the tash game played at Dashain and Tihar.",
+			"popularity": "10K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/o2M-IAYGnuQarVIL41ahhpkE6YTqO1qmgo7SHuaz-BtbfD1e2NqDzPSFIUEsY_keqPvMkWkJkoYJafEDE6Syp9c",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/zFITKr0511Z86lLIhm45HtbHSS9CXFQyY2ev6PwRfsjgRyh0yxxaLvVl5WLX8ztddOiW6sLK1uwQY5SnW5jRBw=w720-rw",
+					"https://play-lh.googleusercontent.com/BVfO_QOQz6J3yNc2zDlz6EvweJb-DEDFvKqtXpAT3AWjn_DbN7WDAQ4244cWXAE14KOrcnRV8dHJJKmFpeEAFw=w720-rw",
+					"https://play-lh.googleusercontent.com/1nQk82CZF6lLiDY-qrzhfM1YFtVznRlP9g6jM2rXM17usu9zjY0DCn3F3VJg4VY3wSmjHi9WqJx7bPvcY18trDo=w720-rw",
+					"https://play-lh.googleusercontent.com/0niw15Zty55UlKDD-wcQmu2pi4K3exdy9o-Ww1s-ogO5A0pG9bSMLQrNbMGbx8wml3sCIzsug1eeA09jxH0Onm4=w720-rw",
+					"https://play-lh.googleusercontent.com/fq1LfGveDOuGPBUGOJ_4x1Jw4UjIfIQUIYqmYKIjK_is9hF5ocxKm4xPBM6VIvGAiSzWdQoMF0eUAy37ns2zRSM=w720-rw",
+					"https://play-lh.googleusercontent.com/cICwaPwFibS9mmsIAu5plPttDmQUgVzftlflxMfCA3f1U5EcSnHz8bClEgtehRbWATa768dyHDyzib73snUsCg=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.wtdigitalsolutions.callbreak",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "shabdle",
+			"title": "Shabdle",
+			"developer": "White Tiger Digital Solutions",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Word",
+				"Puzzle"
+			],
+			"tags": [
+				"Daily puzzle",
+				"Nepali language"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Guess the Nepali word of the day in six tries. A new akshara puzzle daily.",
+			"description": "A daily Wordle-style puzzle with one Nepali word a day and six tries to find it.",
+			"nepalConnection": "A daily Nepali word puzzle in Devanagari.",
+			"popularity": "10+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/0hvHfUPix26rW7LwHtiYO-Bnvz2Z4rsh6qbna2Ov387jfIGSrSTLwS7pLYbofaIB6wsXef2fwhQg2V38qL9j",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/PtWvGpDpxc9KTfgDtG6LkUbfyr4jDLmD6O-XtePOC-bai2NgGrcoRTWgPkkqLWSFcAj0kDfRj8n1ZEM2COGt6g=w720-rw",
+					"https://play-lh.googleusercontent.com/v5GTIAky3_6roEeHhaNqTel4ZcsVkjnElRAd7ZEY85qpMqSIf2UpI549S8yqZD4Jv2uLdmtSn2aGOoYo-6Ymuw=w720-rw",
+					"https://play-lh.googleusercontent.com/WdsfT9bI2NuvNJ74-Hs6eermsYy_Id3R-vXEpGHRvYwt4HeLPNUciDW9vectsAq4YoR_ezwcj_-ieSwqoqs4gHY=w720-rw",
+					"https://play-lh.googleusercontent.com/VysByc-EeHRpqPDKzoJGFp7pH5YcIC3xRx6e7NjnajCaELnU9d2LXkthXlQDtfW8YBZaLAerFsqoW3CN5KH80I8=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.wtdigitalsolutions.shabdle",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "sabda-khoj",
+			"title": "Sabda Khoj",
+			"developer": "Navush Tech",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Word",
+				"Puzzle"
+			],
+			"tags": [
+				"Nepali language"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Sabda Khoj Game is a pure Nepali Word Puzzle Game with letters to make words.",
+			"description": "A level-based Nepali crossword-style game where you build words from given letters.",
+			"nepalConnection": "A word puzzle in Nepali, built from Devanagari letters.",
+			"popularity": "10K+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/7cnR_zqdnSb6pxvXVAaSXSMDSsPX54YpmUq8x1fwGJDY-JFRzA2r9DxC1VlTDhi1a_xb7Oxef7BnZ04u-h-S54o",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/oIkR4btXmLOOfScnynHt6BSGt04p-SQ3l62z0BDBrxmFowQEIZxiy8ZWRjFddkXq7FEs1QZEVZG3u9cQRTRy=w720-rw",
+					"https://play-lh.googleusercontent.com/UlsEocVhCAfIH8imHet2bSM39jd0z-ApYO12I_K-Z1FUW9TxokGpzK0OlPq28vK6uj_UukqZVi7rUUvOgvIWYA=w720-rw",
+					"https://play-lh.googleusercontent.com/GqI5W8vX0gIt7acr92RmJh9cvCQCqKLbaNwxFZUvdrzXugkNm6QHHunRxXaKzVGAKbOhsC9bB9eaC7vXwBj5QQ=w720-rw",
+					"https://play-lh.googleusercontent.com/OxXDUXRzCbf3y3ELb1-IpEk1DHeXOI3dGma2zjba1u41QsP0AxhzZgs6BKsnQmzxA-o_AYD9jhjWpd--C0F6xg=w720-rw",
+					"https://play-lh.googleusercontent.com/Yf4uOlzwvtFYeamQEZ4xm1uRHB8dMoXp_O5isyUxofsMG5bLtnYNSyE6Mlfmm30eqoNIWIcjaQB7-D2u7i518g=w720-rw",
+					"https://play-lh.googleusercontent.com/sYvm7Er9i52N5l3ISkC-4dohrWFOHza19N5VNplieFcpStSVeMFdlQMrLclN-D3Y3QDo_VfP34AM4lZK0dfpPg=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.sabdakhoj.app",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "adkalbaji",
+			"title": "AdkalBaji",
+			"developer": "Damek Studios",
+			"developerUrl": "https://damekstudios.com/adkalbaji",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Word",
+				"Casual"
+			],
+			"tags": [
+				"Party",
+				"Charades",
+				"Nepali language"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Heads up word guessing party game for friends - Nepali & Global modes! 🇳🇵",
+			"description": "A Heads Up!-style forehead guessing game with a dedicated Nepali word mode.",
+			"nepalConnection": "A guessing game with a Nepali word mode.",
+			"popularity": "50+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/cvyEJH3DfyCECIUJUsAg3ZPDFgx1-sQPYcScD5qMDz4nHCcgYsVNE2uIrNEUTjgSZHp4gKPvxzlv8FvoyhJS",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/IFMBxJov46Lqs27-K0amR5O_EaBRuIayXujrxVrJLVk2cX6gSrfqBc86dBYsUGFvAMRlkG1-B3DVQd9oZNLgkhk=w720-rw",
+					"https://play-lh.googleusercontent.com/WQiuVaUT8U_g1wo7CqgPt1NSdKkkbsurbnevqS-_sGBUrVA1W4MELcyMBoQC5JNEd9BIbwWznwscjjTGhrqM7g=w720-rw",
+					"https://play-lh.googleusercontent.com/hZGHLC7Xf8ltpNBt0-Qg0C1XN51L6vY6Q7jfTq9BZhPsPFX41fmeDaEJjA22kijegryvAF1eqLVRbXff3h0uhQ=w720-rw",
+					"https://play-lh.googleusercontent.com/kVXkAF0-kMoJRiXp6KwOwXZaggyhxLnY4ZNkrhm1sS1Z5FwObWtrKeEPrx0aLvMyufwMfbi1_ZPxQL73yDQk4g=w720-rw"
+				]
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.DamekStudios.AdkalBaji",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "tripharu-explorer-annapurna",
+			"title": "Tripharu Explorer: Annapurna",
+			"developer": "Skybase Innovations",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Adventure"
+			],
+			"tags": [
+				"Pixel art",
+				"Cozy",
+				"Trekking"
+			],
+			"price": "free",
+			"priceLabel": "Name your own price",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Trek Nepal's Annapurna in a cozy pixel-art adventure, from Pokhara's lakeside to Annapurna Base Camp.",
+			"description": "A cozy pixel-art trek from Pokhara and Phewa Lake to Annapurna Base Camp, with permits, teahouses and altitude to manage.",
+			"nepalConnection": "A trek from Pokhara and Phewa Lake to Annapurna Base Camp, with permits, teahouses and altitude.",
+			"media": {
+				"coverSource": "https://img.itch.zone/aW1nLzMwODcxODk4LnBuZw==/original/lvGoDG.png",
+				"screenshots": [
+					"https://img.itch.zone/aW1hZ2UvMzk3MDMzOS8zMDg3MTkwOS5wbmc=/original/g%2Bm%2Bpm.png",
+					"https://img.itch.zone/aW1hZ2UvMzk3MDMzOS8zMDg3MTkxMS5wbmc=/original/tm%2F11n.png",
+					"https://img.itch.zone/aW1hZ2UvMzk3MDMzOS8zMDg3MTkwOC5wbmc=/original/GlPAx7.png",
+					"https://img.itch.zone/aW1hZ2UvMzk3MDMzOS8zMDg3MTkxMC5wbmc=/original/FDdJdB.png",
+					"https://img.itch.zone/aW1hZ2UvMzk3MDMzOS8zMDg3MTkxMy5wbmc=/original/XUddVW.png",
+					"https://img.itch.zone/aW1hZ2UvMzk3MDMzOS8zMDg3MTkxMi5wbmc=/original/o09Uf3.png"
+				]
+			},
+			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://skybaseinnovations.itch.io/tripharu-explorer-annapurna"
+				}
+			]
 		}
 	]
 }
