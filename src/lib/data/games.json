@@ -4565,6 +4565,103 @@
 					"price": "Free"
 				}
 			]
+		},
+		{
+			"slug": "bull-gone-wild",
+			"title": "Bull Gone Wild",
+			"developer": "Nepxel Studio",
+			"developerUrl": "https://store.steampowered.com/developer/nepxelstudio",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Action",
+				"Casual",
+				"Simulation"
+			],
+			"tags": [
+				"Physics",
+				"Destruction",
+				"Indie"
+			],
+			"price": "paid",
+			"priceLabel": "$3.99",
+			"status": "released",
+			"releaseDate": "Dec 7, 2026",
+			"added": "2026-12-19",
+			"tagline": "Play as a bull: build momentum, chain attacks and slam into enemies as everything explodes into chaos.",
+			"description": "Play as a bull where you build momentum, chain attacks and slam into enemies while everything around you explodes into chaos. It is all about feeling powerful and out of control in a good way, turning every fight into something loud, messy and fun. Made by Nepali developer Bibek Pandey of Nepxel Studio.",
+			"notes": "Submitted by the developer via GitHub (issue #10).",
+			"media": {
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/972ebcea6afa1152224af5be44814a5a2d06f132/header.jpg",
+				"screenshots": [
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/cf1297e9ad5a08ac028894f4d6478f3840caa89d/ss_cf1297e9ad5a08ac028894f4d6478f3840caa89d.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/7863885c20abb47a186e9ac888459d3697e39bb9/ss_7863885c20abb47a186e9ac888459d3697e39bb9.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/1dd93f69555d0a28c8ee209a01deaee870ce4242/ss_1dd93f69555d0a28c8ee209a01deaee870ce4242.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/be4584df3e8e22576106959d1dfc420132684e0b/ss_be4584df3e8e22576106959d1dfc420132684e0b.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/06846c446a29e240c3a2a7da37cdf64e7811834b/ss_06846c446a29e240c3a2a7da37cdf64e7811834b.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/08a85b491a3e2b75dc061c05d2d625df7260f04f/ss_08a85b491a3e2b75dc061c05d2d625df7260f04f.1920x1080.jpg"
+				]
+			},
+			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/3770340/",
+					"price": "$3.99"
+				}
+			]
+		},
+		{
+			"slug": "caller-of-the-crows",
+			"title": "Caller of the Crows",
+			"developer": "Nepxel Studio",
+			"developerUrl": "https://store.steampowered.com/developer/nepxelstudio",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Action",
+				"Horror"
+			],
+			"tags": [
+				"Survival",
+				"Flamethrower",
+				"Indie"
+			],
+			"price": "paid",
+			"priceLabel": "$3.99",
+			"status": "released",
+			"releaseDate": "Dec 18, 2025",
+			"added": "2026-12-19",
+			"tagline": "Roam cornfields with a flamethrower, burning scarecrows to claim the land for your crows.",
+			"description": "A horror survival game where you roam cornfields with a flamethrower, burning scarecrows to claim the land for your crows. Set everything on fire, stay one step ahead and clear the way so your crows can enjoy the sweet corn. The scarecrows, guardians of the field, will not go down easy. Made by Nepali developer Bibek Pandey of Nepxel Studio.",
+			"notes": "Submitted by the developer via GitHub (issue #11).",
+			"media": {
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/e30e04f931802c70ee82286e624fb5dfca2ed8df/header.jpg",
+				"screenshots": [
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/7538aa3193e10711593a3943ab6a4843b7a443d7/ss_7538aa3193e10711593a3943ab6a4843b7a443d7.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/19b3e1fcbb6a886ca1ea814d6b8042f79ca90828/ss_19b3e1fcbb6a886ca1ea814d6b8042f79ca90828.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/9aa950fc3d8a5d1711f184360bef3a471b93c9cb/ss_9aa950fc3d8a5d1711f184360bef3a471b93c9cb.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/2c44f25bfd3578f091a9b171567af53b714372cd/ss_2c44f25bfd3578f091a9b171567af53b714372cd.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/c0f6a0902074755a13ac57cd0dea33d1ec9ae195/ss_c0f6a0902074755a13ac57cd0dea33d1ec9ae195.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/d3c7d86d6360bdd001037ec1e750978e5aab2f3e/ss_d3c7d86d6360bdd001037ec1e750978e5aab2f3e.1920x1080.jpg"
+				]
+			},
+			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/3502860/",
+					"price": "$3.99"
+				}
+			]
 		}
 	]
 }
