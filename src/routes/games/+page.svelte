@@ -272,7 +272,7 @@
 			<p class="mt-1 text-muted">
 				Know one we're missing? <a
 					target="_blank"
-					rel="noopener noreferrer"
+					rel="noopener"
 					class="font-semibold text-crimson hover:underline"
 					href={SITE.submitUrl}
 				>

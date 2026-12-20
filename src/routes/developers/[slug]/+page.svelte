@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Collection from '#lib/components/Collection.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
-	import { SITE, coverOf, developerDescription, platformLabels } from '#lib/games.ts';
+	import { SITE, coverOf, developerDescription, outbound, platformLabels } from '#lib/games.ts';
 
 	let { data } = $props();
 	const d = $derived(data.developer);
@@ -40,8 +40,8 @@
 		{#if d.url}
 			<a
 				target="_blank"
-				rel="noopener noreferrer"
-				href={d.url}
+				rel="noopener"
+				href={outbound(d.url, d.slug)}
 				class="rounded-full border-2 border-ink px-4 py-1.5 font-semibold hover:bg-ink hover:text-bg"
 			>
 				Website ↗

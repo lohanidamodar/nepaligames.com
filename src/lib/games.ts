@@ -210,3 +210,32 @@ export function developerDescription(d: Developer) {
 	const lead = d.about ? `${d.about} ` : '';
 	return `${lead}${n} by ${d.name}${where} on ${d.platforms.map((p) => platformLabels[p]).join(', ')}.`;
 }
+
+// Reference sites gain nothing from campaign tags, so their links stay clean.
+const untagged =
+	/(^|\.)(wikipedia\.org|fandom\.com|mobygames\.com|strategywiki\.org|youtube\.com|github\.com|apps\.apple\.com)$/;
+
+/**
+ * An outbound link tagged so the destination can see the visit came from here.
+ * Google Play only credits installs through its own `referrer` parameter;
+ * Steam, itch.io and studio sites read standard UTM tags. The App Store needs
+ * a provider token from App Store Connect, so its links are left as they are.
+ * Only used for rendered links: the JSON and Markdown data keep clean URLs.
+ */
+export function outbound(url: string, campaign = 'directory') {
+	let u: URL;
+	try {
+		u = new URL(url);
+	} catch {
+		return url;
+	}
+	if (untagged.test(u.hostname)) return url;
+	const utm = { utm_source: 'nepaligames.com', utm_medium: 'referral', utm_campaign: campaign };
+	if (u.hostname === 'play.google.com') {
+		if (!u.searchParams.has('referrer'))
+			u.searchParams.set('referrer', new URLSearchParams(utm).toString());
+	} else {
+		for (const [k, v] of Object.entries(utm)) if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+	}
+	return u.toString();
+}

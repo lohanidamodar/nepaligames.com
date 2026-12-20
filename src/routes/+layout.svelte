@@ -48,7 +48,7 @@
 		</nav>
 		<a
 			target="_blank"
-			rel="noopener noreferrer"
+			rel="noopener"
 			href={SITE.submitUrl}
 			class="ml-auto inline-flex rounded-full bg-crimson px-3 py-1.5 text-sm font-semibold text-crimson-ink hover:opacity-90 sm:px-4 sm:py-2 sm:text-base md:ml-0"
 		>
@@ -103,12 +103,12 @@
 			<p class="font-semibold">Contribute</p>
 			<ul class="mt-2 space-y-1 text-muted">
 				<li>
-					<a target="_blank" rel="noopener noreferrer" class="hover:text-ink" href={SITE.submitUrl}>
+					<a target="_blank" rel="noopener" class="hover:text-ink" href={SITE.submitUrl}>
 						Submit your game
 					</a>
 				</li>
 				<li>
-					<a target="_blank" rel="noopener noreferrer" class="hover:text-ink" href={SITE.repo}>
+					<a target="_blank" rel="noopener" class="hover:text-ink" href={SITE.repo}>
 						Source on GitHub
 					</a>
 				</li>

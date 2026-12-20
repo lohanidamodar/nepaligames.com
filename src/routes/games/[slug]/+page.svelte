@@ -6,6 +6,7 @@
 	import {
 		coverOf,
 		devSlug,
+		outbound,
 		originLabels,
 		otherLinks,
 		platformLabels,
@@ -141,8 +142,8 @@
 						<li>
 							<a
 								target="_blank"
-								rel="noopener noreferrer"
-								href={l.url}
+								rel="noopener"
+								href={outbound(l.url, game.slug)}
 								class="flex items-center justify-between gap-3 rounded-full bg-ink px-5 py-3 font-semibold text-bg hover:opacity-90 sm:justify-start"
 							>
 								<span>{storeIcon[l.type] ?? l.label}</span>
@@ -163,8 +164,8 @@
 							<li>
 								<a
 									target="_blank"
-									rel="noopener noreferrer"
-									href={l.url}
+									rel="noopener"
+									href={outbound(l.url, game.slug)}
 									class="flex items-center justify-between gap-3 rounded-full border-2 border-ink px-5 py-2.5 font-semibold text-ink hover:bg-ink hover:text-bg sm:justify-start"
 								>
 									{l.label} <span aria-hidden="true">↗</span>
@@ -185,8 +186,8 @@
 							</a>
 							{#if game.developerUrl}<a
 									target="_blank"
-									rel="noopener noreferrer"
-									href={game.developerUrl}
+									rel="noopener"
+									href={outbound(game.developerUrl, game.slug)}
 									class="ml-2 text-sm font-normal text-muted hover:text-ink"
 								>
 									Website ↗
@@ -302,8 +303,8 @@
 							<li>
 								<a
 									target="_blank"
-									rel="noopener noreferrer"
-									href={l.url}
+									rel="noopener"
+									href={outbound(l.url, game.slug)}
 									class="font-semibold text-crimson hover:underline"
 								>
 									{l.label} ↗
@@ -316,7 +317,7 @@
 			<p class="text-sm text-muted">
 				Something wrong or out of date? <a
 					target="_blank"
-					rel="noopener noreferrer"
+					rel="noopener"
 					class="underline hover:text-ink"
 					href="https://github.com/lohanidamodar/nepaligames.com/issues/new?title={encodeURIComponent(
 						`Update: ${game.title}`

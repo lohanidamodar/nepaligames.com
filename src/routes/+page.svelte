@@ -171,7 +171,7 @@
 		</p>
 		<a
 			target="_blank"
-			rel="noopener noreferrer"
+			rel="noopener"
 			href={SITE.submitUrl}
 			class="relative mt-6 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-blue hover:bg-white/90 dark:bg-crimson dark:text-crimson-ink"
 		>
