@@ -5,6 +5,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import {
 		coverOf,
+		devSlug,
 		originLabels,
 		otherLinks,
 		platformLabels,
@@ -179,14 +180,17 @@
 					<div class="col-span-2">
 						<dt class="text-muted">Developer</dt>
 						<dd class="font-semibold">
+							<a href="/developers/{devSlug(game.developer)}" class="text-crimson hover:underline">
+								{game.developer}
+							</a>
 							{#if game.developerUrl}<a
 									target="_blank"
 									rel="noopener noreferrer"
 									href={game.developerUrl}
-									class="text-crimson hover:underline"
+									class="ml-2 text-sm font-normal text-muted hover:text-ink"
 								>
-									{game.developer}
-								</a>{:else}{game.developer}{/if}
+									Website ↗
+								</a>{/if}
 						</dd>
 					</div>
 				{/if}

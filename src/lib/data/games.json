@@ -374,7 +374,7 @@
 		{
 			"slug": "ludo-neo-classic",
 			"title": "Ludo Neo-Classic",
-			"developer": "Jeevan Shrestha (Neoclassic Tech)",
+			"developer": "Neoclassic Tech",
 			"publisher": "Neoclassic Tech",
 			"releaseDate": "2016",
 			"origin": [
@@ -402,7 +402,7 @@
 			"tagline": "The most versatile/customizable/multi variants Ludo game available for mobile.",
 			"description": "A digital version of the classic Ludo board game with Nepali rules and design. It’s one of the first popular Nepali-made mobile games.",
 			"nepalConnection": "Digital version of Ludo with Nepali rules and design.",
-			"notes": "One of the first popular Nepali-made mobile games.",
+			"notes": "One of the first popular Nepali-made mobile games. Made by Jeevan Shrestha at Neoclassic Tech.",
 			"popularity": "10M+ downloads",
 			"media": {
 				"iconSource": "https://play-lh.googleusercontent.com/IMhZU_rXMlH0yddszIKJ7Q202Pnps2mz9gzn2RqcJuTANy9nLwhh8IZXtisb4xx_1dVd4VC52qyOt1QDUeOul7Q=s256-rw",
@@ -1289,7 +1289,7 @@
 		{
 			"slug": "marriage-bhoos",
 			"title": "Marriage",
-			"developer": "Bhoos",
+			"developer": "Bhoos Games",
 			"releaseDate": "Oct 2016",
 			"origin": [
 				"made-in-nepal"
@@ -1342,7 +1342,7 @@
 		{
 			"slug": "call-break-bhoos",
 			"title": "Call Break",
-			"developer": "Bhoos",
+			"developer": "Bhoos Games",
 			"releaseDate": "2019",
 			"origin": [
 				"made-in-nepal"
@@ -1395,7 +1395,7 @@
 		{
 			"slug": "ludo-legend",
 			"title": "Ludo Legend",
-			"developer": "Bhoos",
+			"developer": "Bhoos Games",
 			"releaseDate": "2023",
 			"origin": [
 				"made-in-nepal"
@@ -1446,7 +1446,7 @@
 		{
 			"slug": "carrom",
 			"title": "Carrom",
-			"developer": "Bhoos",
+			"developer": "Bhoos Games",
 			"origin": [
 				"made-in-nepal"
 			],
@@ -1853,7 +1853,7 @@
 		{
 			"slug": "far-cry-4",
 			"title": "Far Cry 4",
-			"developer": "Ubisoft Montreal (main), Ubisoft Toronto, Ubisoft Shanghai, Ubisoft Kiev",
+			"developer": "Ubisoft Montreal",
 			"publisher": "Ubisoft",
 			"releaseDate": "Nov 18, 2014 (NA)",
 			"origin": [
@@ -1883,7 +1883,7 @@
 			"status": "released",
 			"description": "An open-world action-adventure game set in the fictional Himalayan country of Kyrat, heavily inspired by Nepal and its civil war. Players navigate diverse environments and explore a mystical dreamland called Shangri-La.",
 			"nepalConnection": "Set in the fictional Himalayan country of Kyrat, heavily inspired by the Nepalese Civil War. Features diverse environments (forests, rivers, mountains) and a mystical dreamland (Shangri-La).",
-			"notes": "Protagonist Ajay Ghale is Kyrati-American; story involves civil war.",
+			"notes": "Protagonist Ajay Ghale is Kyrati-American; story involves civil war. Co-developed with Ubisoft Toronto, Ubisoft Shanghai and Ubisoft Kiev.",
 			"media": {
 				"youtube": "7JFOLJv4s6Y",
 				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/731cff7e53820cb83436f93bfa86e493f6a0af45/header.jpg"
@@ -1957,7 +1957,7 @@
 		{
 			"slug": "tomb-raider-legend",
 			"title": "Tomb Raider: Legend",
-			"developer": "Crystal Dynamics (main), Nixxes Software, Buzz Monkey Software, Human Soft, Fathammer, Sixela Productions (ports)",
+			"developer": "Crystal Dynamics",
 			"publisher": "Eidos Interactive, Square Enix Europe (PS3)",
 			"releaseDate": "Apr 2006 (main)",
 			"origin": [
@@ -1992,7 +1992,7 @@
 			"status": "released",
 			"description": "Lara Croft’s globe-trotting adventure that includes a chapter set in Nepal’s Himalayas. In the climax of the game, Lara returns to a Nepalese mountain monastery to recover an artifact tied to her past.",
 			"nepalConnection": "Features a significant level set in Nepal, including a crashed plane wreckage, ice caves, and a monastery.",
-			"notes": "Lara Croft searches for the Ghalali Key in Nepal.",
+			"notes": "Lara Croft searches for the Ghalali Key in Nepal. Ports by Nixxes Software, Buzz Monkey Software, Human Soft, Fathammer and Sixela Productions.",
 			"media": {
 				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7000/header.jpg?t=1729009388",
 				"screenshots": [
@@ -4477,7 +4477,7 @@
 			"slug": "khelharu",
 			"title": "Khelharu",
 			"titleNe": "खेलहरू",
-			"developer": "Damodar Lohani",
+			"developer": "PopupBits (Damodar Lohani)",
 			"developerUrl": "https://www.khelharu.com/",
 			"origin": [
 				"made-in-nepal",
@@ -4514,6 +4514,152 @@
 					"label": "Play on khelharu.com",
 					"url": "https://www.khelharu.com/",
 					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "jumprift",
+			"title": "JumpRift",
+			"developer": "Ket Games",
+			"developerUrl": "https://ket-games.github.io/games/jumprift/",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"android"
+			],
+			"genres": [
+				"Platformer",
+				"Casual"
+			],
+			"tags": [
+				"3D",
+				"Floating islands",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free on Android",
+			"status": "released",
+			"added": "2026-12-18",
+			"tagline": "Jump across floating islands, dodge moving obstacles and master precise jumps.",
+			"description": "A 3D platformer across floating islands, with moving and rotating platforms, precise jumps over gaps and checkpoints along the way. Play it in Day Mode, with bright colourful islands, or in Night Mode, with glowing obstacles and lit paths through darker skies.",
+			"popularity": "10+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/Aq6RUdgM0IgmWF5orYmFdpZQCDpeg69tz0drUEpSksxZe5cDELrKcXUGFSWLAQzviMo6wkjELEVU6Feoogv15g",
+				"coverSource": "https://i.ytimg.com/vi/QXFPKIZ9TkU/maxresdefault.jpg",
+				"screenshots": [
+					"https://play-lh.googleusercontent.com/2cbzWhMERgENEEbwWZaDOU6b9H_PtIEGpI50ByUbeKS2iq5H0JzZRoF4w2UX2PH0AqoGDK6xmOpn1BslNukP=w720-rw",
+					"https://play-lh.googleusercontent.com/nfmdnLbuWTaAOiXV2IRe4xpoWK0E68dOZMr9GYbQGS1SovpdxiB3bdNKl25vvuUuVfnCbypg5II8XgPsK0jhcPI=w720-rw",
+					"https://play-lh.googleusercontent.com/QU_eLsCy5lggYmfPrS6kjyusCbq1kk-JU68pR_Y2Ku8kRUc-NKGqUnWHpDHjiH9BG-KfAcDzGpELXJJDSvM7aw=w720-rw",
+					"https://play-lh.googleusercontent.com/KBNWE_j0Ix3M13AyacVkkOb8CnCey2e8UcEYcGLtfMj1ntEfzuUmVu55fEm1s9RbQq5vbZKS2V6CO8b47XztrA=w720-rw",
+					"https://play-lh.googleusercontent.com/r9HKOTv2NRD5VEZgnQzRAzXTOaXkcnXRjb36Dn26oRdHPnqhzmjzQrfHgm4BnQx2EWD5kymoSDOQyzqXooJXOMk=w720-rw",
+					"https://play-lh.googleusercontent.com/LZy95Fy-qDe3ERonaZSxXsiNhBA7bJ0ha0oNwkEIZ39auvY7P9jrAxir-x4k0mkmynl3vOavxcPoeTNYXxkN_rg=w720-rw"
+				],
+				"youtube": "QXFPKIZ9TkU"
+			},
+			"links": [
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.ketgames.jumprift",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"slug": "bull-gone-wild",
+			"title": "Bull Gone Wild",
+			"developer": "Nepxel Studio",
+			"developerUrl": "https://store.steampowered.com/developer/nepxelstudio",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Action",
+				"Casual",
+				"Simulation"
+			],
+			"tags": [
+				"Physics",
+				"Destruction",
+				"Indie"
+			],
+			"price": "paid",
+			"priceLabel": "$3.99",
+			"status": "released",
+			"releaseDate": "Dec 7, 2026",
+			"added": "2026-12-19",
+			"tagline": "Play as a bull: build momentum, chain attacks and slam into enemies as everything explodes into chaos.",
+			"description": "Play as a bull where you build momentum, chain attacks and slam into enemies while everything around you explodes into chaos. It is all about feeling powerful and out of control in a good way, turning every fight into something loud, messy and fun. Made by Nepali developer Bibek Pandey of Nepxel Studio.",
+			"notes": "Submitted by the developer via GitHub (issue #10).",
+			"media": {
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/972ebcea6afa1152224af5be44814a5a2d06f132/header.jpg",
+				"screenshots": [
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/cf1297e9ad5a08ac028894f4d6478f3840caa89d/ss_cf1297e9ad5a08ac028894f4d6478f3840caa89d.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/7863885c20abb47a186e9ac888459d3697e39bb9/ss_7863885c20abb47a186e9ac888459d3697e39bb9.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/1dd93f69555d0a28c8ee209a01deaee870ce4242/ss_1dd93f69555d0a28c8ee209a01deaee870ce4242.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/be4584df3e8e22576106959d1dfc420132684e0b/ss_be4584df3e8e22576106959d1dfc420132684e0b.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/06846c446a29e240c3a2a7da37cdf64e7811834b/ss_06846c446a29e240c3a2a7da37cdf64e7811834b.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/08a85b491a3e2b75dc061c05d2d625df7260f04f/ss_08a85b491a3e2b75dc061c05d2d625df7260f04f.1920x1080.jpg"
+				]
+			},
+			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/3770340/",
+					"price": "$3.99"
+				}
+			]
+		},
+		{
+			"slug": "caller-of-the-crows",
+			"title": "Caller of the Crows",
+			"developer": "Nepxel Studio",
+			"developerUrl": "https://store.steampowered.com/developer/nepxelstudio",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"windows"
+			],
+			"genres": [
+				"Action",
+				"Horror"
+			],
+			"tags": [
+				"Survival",
+				"Flamethrower",
+				"Indie"
+			],
+			"price": "paid",
+			"priceLabel": "$3.99",
+			"status": "released",
+			"releaseDate": "Dec 18, 2025",
+			"added": "2026-12-19",
+			"tagline": "Roam cornfields with a flamethrower, burning scarecrows to claim the land for your crows.",
+			"description": "A horror survival game where you roam cornfields with a flamethrower, burning scarecrows to claim the land for your crows. Set everything on fire, stay one step ahead and clear the way so your crows can enjoy the sweet corn. The scarecrows, guardians of the field, will not go down easy. Made by Nepali developer Bibek Pandey of Nepxel Studio.",
+			"notes": "Submitted by the developer via GitHub (issue #11).",
+			"media": {
+				"coverSource": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/e30e04f931802c70ee82286e624fb5dfca2ed8df/header.jpg",
+				"screenshots": [
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/7538aa3193e10711593a3943ab6a4843b7a443d7/ss_7538aa3193e10711593a3943ab6a4843b7a443d7.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/19b3e1fcbb6a886ca1ea814d6b8042f79ca90828/ss_19b3e1fcbb6a886ca1ea814d6b8042f79ca90828.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/9aa950fc3d8a5d1711f184360bef3a471b93c9cb/ss_9aa950fc3d8a5d1711f184360bef3a471b93c9cb.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/2c44f25bfd3578f091a9b171567af53b714372cd/ss_2c44f25bfd3578f091a9b171567af53b714372cd.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/c0f6a0902074755a13ac57cd0dea33d1ec9ae195/ss_c0f6a0902074755a13ac57cd0dea33d1ec9ae195.1920x1080.jpg",
+					"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3502860/d3c7d86d6360bdd001037ec1e750978e5aab2f3e/ss_d3c7d86d6360bdd001037ec1e750978e5aab2f3e.1920x1080.jpg"
+				]
+			},
+			"links": [
+				{
+					"type": "steam",
+					"label": "Steam",
+					"url": "https://store.steampowered.com/app/3502860/",
+					"price": "$3.99"
 				}
 			]
 		}

@@ -1,5 +1,15 @@
 // llms.txt (https://llmstxt.org): a Markdown map of the site for LLM tools.
-import { SITE, games, originLabels, platformLabels, stats, summary } from '#lib/games.ts';
+import {
+	SITE,
+	allPlatforms,
+	developers,
+	games,
+	originLabels,
+	originPages,
+	platformLabels,
+	stats,
+	summary
+} from '#lib/games.ts';
 
 export const prerender = true;
 
@@ -17,8 +27,26 @@ ${SITE.name} (${SITE.nameNe}) is an open, community-maintained directory of ${st
 - [Home](${SITE.url}/index.md): featured and newest games
 - [All games](${SITE.url}/games.md): every game, grouped by made in Nepal and about Nepal
 - [Everything in one file](${SITE.url}/llms-full.txt): every game page as Markdown
-- [JSON data](${SITE.url}/api/games.json): the full game list as JSON
+- [Made in Nepal](${SITE.url}${originPages['made-in-nepal'].path}.md): games built in Nepal
+- [About Nepal](${SITE.url}${originPages['about-nepal'].path}.md): games set in or about Nepal
+- [Studios](${SITE.url}/developers.md): every studio and developer, with their games
 - [Submit a game](${SITE.submitUrl})
+
+## Platforms
+
+${allPlatforms.map((p) => `- [${platformLabels[p]}](${SITE.url}/platforms/${p}.md)`).join('\n')}
+
+## Data for agents
+
+- [Games JSON](${SITE.url}/api/games.json): every game with store links, prices, platforms, images, screenshots and trailers
+- [Studios JSON](${SITE.url}/api/developers.json): every studio with its games
+- [Sitemap](${SITE.url}/sitemap.xml)
+
+All data is public and free to use with a link back. Every HTML page links to its Markdown version with <link rel="alternate" type="text/markdown">, and carries schema.org JSON-LD (VideoGame, Organization, CollectionPage, BreadcrumbList).
+
+## Studios
+
+${developers.map((d) => `- [${d.name}](${SITE.url}/developers/${d.slug}.md): ${d.games.length} ${d.games.length === 1 ? 'game' : 'games'}${d.location ? `, ${d.location}` : ''}`).join('\n')}
 
 ## Games
 

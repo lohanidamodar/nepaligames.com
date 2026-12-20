@@ -1,4 +1,4 @@
-import { SITE, coverOf, platformLabels, summary } from '#lib/games.ts';
+import { SITE, coverOf, devSlug, platformLabels, summary } from '#lib/games.ts';
 import type { Game } from '#lib/types.ts';
 
 /** Serialise JSON-LD for a <script> tag without letting "</script>" escape it. */
@@ -30,8 +30,10 @@ export function videoGameLd(game: Game) {
 					? {
 							author: {
 								'@type': 'Organization',
+								'@id': `${SITE.url}/developers/${devSlug(game.developer)}#org`,
 								name: game.developer,
-								...(game.developerUrl ? { url: game.developerUrl } : {})
+								url: `${SITE.url}/developers/${devSlug(game.developer)}`,
+								...(game.developerUrl ? { sameAs: game.developerUrl } : {})
 							}
 						}
 					: {}),

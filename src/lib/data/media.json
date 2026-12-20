@@ -369,5 +369,18 @@
 	"khelharu": {
 		"cover": true,
 		"og": true
+	},
+	"jumprift": {
+		"cover": true,
+		"icon": true,
+		"og": true
+	},
+	"bull-gone-wild": {
+		"cover": true,
+		"og": true
+	},
+	"caller-of-the-crows": {
+		"cover": true,
+		"og": true
 	}
 }
