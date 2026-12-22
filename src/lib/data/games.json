@@ -55,6 +55,59 @@
 			"featured": true
 		},
 		{
+			"slug": "gaun",
+			"title": "Gaun",
+			"titleNe": "गाउँ",
+			"tagline": "Build a cozy village on a hillside in Nepal, one house at a time.",
+			"description": "A cozy village builder set on a misty hillside in Nepal. You get three pieces at a time, such as a hill house, a field or a momo stall: pick one and find it a good spot. People move in, lamps light up and the mist lifts from more of the hill. Partway through the year you choose what the village is known for, and its festival ends the year. The free demo runs in your browser on a phone, tablet or computer, with no sign-up, no ads and no way to lose.",
+			"platforms": [
+				"web"
+			],
+			"genres": [
+				"Simulation",
+				"Casual"
+			],
+			"tags": [
+				"Village builder",
+				"City builder",
+				"Cozy",
+				"Sandbox",
+				"Low-poly",
+				"Family"
+			],
+			"price": "free",
+			"priceLabel": "Free demo",
+			"status": "released",
+			"releaseDate": "Dec 2026",
+			"added": "2026-12-23",
+			"nepalConnection": "Gaun is the Nepali word for village. Hill houses, pagodas, stupas, rice terraces and momo stalls share a Nepali hillside, and each year ends with a festival.",
+			"media": {
+				"coverSource": "scripts/media-src/gaun.jpg",
+				"screenshots": [
+					"https://www.popupbits.com/images/games/gaun/shot-01.webp",
+					"https://www.popupbits.com/images/games/gaun/shot-02.webp",
+					"https://www.popupbits.com/images/games/gaun/shot-03.webp",
+					"https://www.popupbits.com/images/games/gaun/shot-04.webp",
+					"https://www.popupbits.com/images/games/gaun/shot-05.webp"
+				]
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play in your browser",
+					"url": "https://gaun.dlohani.com.np/",
+					"price": "Free demo"
+				}
+			],
+			"developerUrl": "https://www.popupbits.com/games/gaun",
+			"developer": "PopupBits (Damodar Lohani)",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"featured": true
+		},
+		{
 			"slug": "ox-rush",
 			"title": "Ox Rush: Nepali Ox Racing",
 			"tagline": "Combat ox racing in the mud: stand on the plough, yell Hai!, and race your oxen across a Nepali festival.",
