@@ -386,5 +386,30 @@
 	"gaun": {
 		"cover": true,
 		"og": true
+	},
+	"trishuli-rafting": {
+		"cover": true,
+		"og": true
+	},
+	"bridge-fall": {
+		"cover": true,
+		"og": true
+	},
+	"escape-or-break": {
+		"cover": true,
+		"og": true
+	},
+	"himalayan-volt-gp": {
+		"cover": true,
+		"og": true
+	},
+	"baghchal-tech": {
+		"cover": true,
+		"icon": true,
+		"og": true
+	},
+	"yatra-kathmandu": {
+		"cover": true,
+		"og": true
 	}
 }

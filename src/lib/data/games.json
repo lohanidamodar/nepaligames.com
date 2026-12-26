@@ -4715,6 +4715,258 @@
 					"price": "$3.99"
 				}
 			]
+		},
+		{
+			"added": "2026-12-27",
+			"slug": "trishuli-rafting",
+			"title": "Trishuli Rafting",
+			"developer": "Pradeep Gautam (NepalDoc)",
+			"developerUrl": "https://www.nepaldoc.com/games/",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"web"
+			],
+			"genres": [
+				"Racing",
+				"Casual"
+			],
+			"tags": [
+				"3D",
+				"Rafting",
+				"Rivers"
+			],
+			"price": "free",
+			"priceLabel": "Free in your browser",
+			"status": "released",
+			"tagline": "A free 3D river-rafting race down Nepal's Trishuli River, right in your browser.",
+			"description": "Ride the rapids and race three rivals to the finish in a 3D rafting race. The course runs down six rivers, from the Lende Khola, Chhochen and Kerung through the Bhote Koshi into the Trishuli's famous rapids, finishing on the calm Narayani at Devghat, with crocodiles, a friendly rhino and even dinosaurs on the banks.",
+			"nepalConnection": "A run down the Bhote Koshi and Trishuli rivers to Devghat.",
+			"notes": "Submitted by the developer via GitHub (issue #13). Plays in English and Nepali, with no install or account.",
+			"media": {
+				"coverSource": "scripts/media-src/trishuli-rafting.jpg"
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play on NepalDoc",
+					"url": "https://www.nepaldoc.com/games/trisuli-rafting/",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"added": "2026-12-27",
+			"slug": "bridge-fall",
+			"title": "Bridge Fall",
+			"developer": "Pradeep Gautam (NepalDoc)",
+			"developerUrl": "https://www.nepaldoc.com/games/",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"web"
+			],
+			"genres": [
+				"Word",
+				"Puzzle",
+				"Educational"
+			],
+			"tags": [
+				"Health",
+				"Hangman",
+				"Nepali language"
+			],
+			"price": "free",
+			"priceLabel": "Free in your browser",
+			"status": "released",
+			"tagline": "Guess the health word letter by letter to walk a traveller across a Himalayan suspension bridge.",
+			"description": "A free health word game. Guess the hidden word letter by letter to walk a traveller across a suspension bridge; every wrong letter collapses a deck behind him. Words come from health and medicine, with clues and a look-up link to learn more.",
+			"nepalConnection": "Set on a Himalayan suspension bridge, with words in English and Nepali.",
+			"notes": "Submitted by the developer via GitHub (issue #14). Plays in English and Nepali, with no install or account.",
+			"media": {
+				"coverSource": "scripts/media-src/bridge-fall.jpg"
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play on NepalDoc",
+					"url": "https://www.nepaldoc.com/games/bridge-fall/",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"added": "2026-12-27",
+			"slug": "escape-or-break",
+			"title": "Escape or Break",
+			"developer": "Pradeep Gautam (NepalDoc)",
+			"developerUrl": "https://www.nepaldoc.com/games/",
+			"origin": [
+				"made-in-nepal"
+			],
+			"platforms": [
+				"web"
+			],
+			"genres": [
+				"Arcade",
+				"Casual"
+			],
+			"tags": [
+				"3D",
+				"Prototype"
+			],
+			"price": "free",
+			"priceLabel": "Free in your browser",
+			"status": "in-development",
+			"tagline": "Thread the good bottles and pots through the right-size tubes, and keep everything off the robot.",
+			"description": "A free browser arcade game. Thread the good bottles and pots through the right-size tubes, let the fizzy ones smash, and keep everything off the robot: three hits and the shift is over. The page calls it a playable prototype.",
+			"notes": "Submitted by the developer via GitHub (issue #15). Plays in English and Nepali, with no install or account.",
+			"media": {
+				"coverSource": "scripts/media-src/escape-or-break.jpg"
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play on NepalDoc",
+					"url": "https://www.nepaldoc.com/games/escape-or-break/",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"added": "2026-12-27",
+			"slug": "himalayan-volt-gp",
+			"title": "Mini Racing: Himalayan Volt GP",
+			"developer": "Pradeep Gautam (NepalDoc)",
+			"developerUrl": "https://www.nepaldoc.com/games/",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"web"
+			],
+			"genres": [
+				"Racing",
+				"Arcade"
+			],
+			"tags": [
+				"3D",
+				"Cars",
+				"Drifting"
+			],
+			"price": "free",
+			"priceLabel": "Free in your browser",
+			"status": "released",
+			"tagline": "A free 3D electric car race on a circuit from Kathmandu Valley to the Himalayan foothills.",
+			"description": "Race three laps against five rival cars on a Himalayan valley circuit, past temple streets, a pagoda in every town and a river gorge. Pick from six cars and four drivers, each with a special ability, drift, hit boost pads and take to the air with a flying-car ability. Plays on a phone or a computer.",
+			"nepalConnection": "The circuit runs from Kathmandu's temple streets up to the Himalayan foothills.",
+			"notes": "Submitted by the developer via GitHub (issue #16). Plays in English and Nepali, with no install or account.",
+			"media": {
+				"coverSource": "scripts/media-src/mini-racing.jpg"
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play on NepalDoc",
+					"url": "https://www.nepaldoc.com/games/mini-racing/",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"added": "2026-12-27",
+			"slug": "baghchal-tech",
+			"title": "BaghChal (बाघचाल)",
+			"developer": "Bipin Paudel",
+			"developerUrl": "https://baghchal.tech/",
+			"publisher": "Aaryabarta Panchangam",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"android",
+				"web"
+			],
+			"genres": [
+				"Board",
+				"Strategy"
+			],
+			"tags": [
+				"Tigers and goats",
+				"Traditional",
+				"Offline"
+			],
+			"price": "free",
+			"priceLabel": "Free",
+			"status": "released",
+			"tagline": "Play Bagh-Chal, Nepal's classic tiger-and-goat strategy game, against the computer or a friend.",
+			"description": "A digital version of Nepal's traditional Tigers and Goats board game, for Android and the web. Play against the computer or a friend on one device, with audio-guided tiger and goat characters that teach the rules to beginners.",
+			"nepalConnection": "Bagh-Chal is a traditional Nepali board game: four tigers hunt twenty goats.",
+			"notes": "Submitted by the developer via GitHub (issue #12). Published on Google Play by Aaryabarta Panchangam.",
+			"popularity": "50+ downloads on Google Play",
+			"media": {
+				"iconSource": "https://play-lh.googleusercontent.com/pcsb/AEecphb5TEckBw2BynmDI6HGBkuyCKB-MCs_XgE-GtTUUjvwn8y5XkNph9UwhAbuQF1ptmLzHBHClhDuLaVz05eQfnDo6gwVhi8",
+				"coverSource": "https://baghchal.tech/assets/bagchal.png",
+				"youtube": "9Q19Zn_8pvs"
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play on baghchal.tech",
+					"url": "https://baghchal.tech/",
+					"price": "Free"
+				},
+				{
+					"type": "google_play",
+					"label": "Google Play",
+					"url": "https://play.google.com/store/apps/details?id=com.sajilo.baghchal",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"added": "2026-12-27",
+			"slug": "yatra-kathmandu",
+			"title": "Yatra: Kathmandu",
+			"titleNe": "यात्रा",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"web"
+			],
+			"genres": [
+				"Simulation",
+				"Open world"
+			],
+			"tags": [
+				"Motorcycle",
+				"Kathmandu",
+				"3D"
+			],
+			"price": "free",
+			"priceLabel": "Free in your browser",
+			"status": "released",
+			"tagline": "Ride a Bullet motorbike through the real streets of Kathmandu, free in your browser.",
+			"description": "A motorcycle game on the real street map of Kathmandu and Patan, around the Ring Road and up to Kirtipur. Find 39 famous places, among them Swayambhu, Boudhanath, Pashupatinath, Basantapur, Patan Durbar Square, Thamel, Asan and Dharahara, or search for your own street. Get off and walk, greet people with a namaste, eat momo and pani puri, deliver food, pull a wheelie or take a selfie in front of a temple, in the morning, golden hour or dusk. Plays on a computer or a phone held sideways.",
+			"nepalConnection": "Kathmandu and Patan's real streets and landmarks, from Swayambhu to Thamel.",
+			"media": {
+				"coverSource": "https://yatrakathmandu.com/share.jpg?v=2"
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play on yatrakathmandu.com",
+					"url": "https://yatrakathmandu.com/",
+					"price": "Free"
+				}
+			]
 		}
 	]
 }
