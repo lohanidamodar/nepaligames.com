@@ -15,7 +15,11 @@ export const SITE = {
 
 const media = mediaData as Record<string, MediaEntry>;
 
-export const games: Game[] = (data.games as Game[]).slice();
+/** Low-priority games go after the rest, everywhere a list keeps data order. */
+export const isLow = (g: Game) => g.priority === 'low';
+export const games: Game[] = (data.games as Game[])
+	.slice()
+	.sort((a, b) => Number(isLow(a)) - Number(isLow(b)));
 
 export const platformLabels: Record<Platform, string> = {
 	android: 'Android',
@@ -75,7 +79,7 @@ export const featuredGames = games.filter((g) => g.featured);
 export const newGames = games
 	.slice()
 	.sort((a, b) => b.added.localeCompare(a.added))
-	.filter((g) => g.added > '2025-12-31')
+	.filter((g) => g.added > '2025-12-31' && !isLow(g))
 	.slice(0, 8);
 
 export const stats = {

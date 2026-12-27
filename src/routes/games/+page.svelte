@@ -10,12 +10,13 @@
 		allGenres,
 		allPlatforms,
 		games,
+		isLow,
 		originLabels,
 		platformLabels,
 		priceLabels
 	} from '#lib/games.ts';
 	import { ldScript } from '#lib/jsonld.ts';
-	import type { Origin, Platform } from '#lib/types.ts';
+	import type { Game, Origin, Platform } from '#lib/types.ts';
 
 	// The page is prerendered with every game; filters come from the URL once
 	// the page is running in the browser, so links like ?platform=ios work.
@@ -74,9 +75,10 @@
 				(!genre || g.genres.includes(genre)) &&
 				(!price || g.price === price)
 		);
-		if (sort === 'new') return list.sort((a, b) => b.added.localeCompare(a.added));
+		const low = (a: Game, b: Game) => Number(isLow(a)) - Number(isLow(b));
+		if (sort === 'new') return list.sort((a, b) => low(a, b) || b.added.localeCompare(a.added));
 		if (sort === 'az') return list.sort((a, b) => a.title.localeCompare(b.title));
-		return list.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+		return list.sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || low(a, b));
 	});
 
 	const active = $derived(!!(q || origin || platforms.length || genre || price));

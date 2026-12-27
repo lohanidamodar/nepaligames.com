@@ -38,6 +38,8 @@ export interface Game {
 	nepalConnection?: string;
 	notes?: string;
 	popularity?: string;
+	/** "low" lists the game after the rest and keeps it out of the New section. */
+	priority?: 'low';
 	media?: {
 		iconSource?: string;
 		coverSource?: string;
