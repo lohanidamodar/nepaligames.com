@@ -108,6 +108,49 @@
 			"featured": true
 		},
 		{
+			"slug": "salt-caravan",
+			"title": "Salt Caravan",
+			"developer": "PopupBits (Damodar Lohani)",
+			"developerUrl": "https://www.popupbits.com",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"web"
+			],
+			"genres": [
+				"Simulation",
+				"Casual"
+			],
+			"tags": [
+				"3D",
+				"Trading",
+				"Yaks",
+				"Himalaya",
+				"Cozy"
+			],
+			"price": "free",
+			"priceLabel": "Free in your browser",
+			"status": "released",
+			"added": "2026-12-27",
+			"featured": true,
+			"tagline": "Lead a yak train over a Himalayan pass, trade salt, and bring your ruined village back to life.",
+			"description": "Rake salt at the lake, walk it over the pass with your yaks and sell it in the towns, trading for barley, wool and turquoise. Every coin buys more yaks, bigger bags, helpers or the next house of your village, until you raise the great stupa. Start with one yak and end with a long, loud train with bells, carts and a dog. There is no fighting and no way to lose; rebuilding the village takes about forty minutes to an hour, and you can keep trading after. Free in the browser on a phone, tablet or computer, with no install, account, ads or purchases.",
+			"nepalConnection": "Inspired by the centuries-old salt trade, when traders carried salt down from Tibet by yak and took barley and rice back up over the Himalayan passes.",
+			"media": {
+				"coverSource": "https://caravan.dlohani.com.np/share.jpg"
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play in your browser",
+					"url": "https://caravan.dlohani.com.np/",
+					"price": "Free"
+				}
+			]
+		},
+		{
 			"slug": "ox-rush",
 			"title": "Ox Rush: Nepali Ox Racing",
 			"tagline": "Combat ox racing in the mud: stand on the plough, yell Hai!, and race your oxen across a Nepali festival.",
