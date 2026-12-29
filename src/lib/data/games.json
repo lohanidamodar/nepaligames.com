@@ -59,8 +59,9 @@
 			"title": "Gaun",
 			"titleNe": "गाउँ",
 			"tagline": "Build a cozy village on a hillside in Nepal, one house at a time.",
-			"description": "A cozy village builder set on a misty hillside in Nepal. You get three pieces at a time, such as a hill house, a field or a momo stall: pick one and find it a good spot. People move in, lamps light up and the mist lifts from more of the hill. Partway through the year you choose what the village is known for, and its festival ends the year. The free demo runs in your browser on a phone, tablet or computer, with no sign-up, no ads and no way to lose.",
+			"description": "A cozy village builder set on a misty hillside in Nepal. You get three pieces at a time, such as a hill house, a field or a momo stall: pick one and find it a good spot. People move in, lamps light up and the mist lifts from more of the hill. Partway through the year you choose what the village is known for, and its festival ends the year. The full game is on itch.io for Windows. The free demo, one hill and one year, runs in your browser on a phone, tablet or computer, with no sign-up, no ads and no way to lose.",
 			"platforms": [
+				"windows",
 				"web"
 			],
 			"genres": [
@@ -75,8 +76,8 @@
 				"Low-poly",
 				"Family"
 			],
-			"price": "free",
-			"priceLabel": "Free demo",
+			"price": "paid",
+			"priceLabel": "$3.99 on Windows, free browser demo",
 			"status": "released",
 			"releaseDate": "Dec 2026",
 			"added": "2026-12-23",
@@ -84,14 +85,23 @@
 			"media": {
 				"coverSource": "scripts/media-src/gaun.jpg",
 				"screenshots": [
-					"https://www.popupbits.com/images/games/gaun/shot-01.webp",
-					"https://www.popupbits.com/images/games/gaun/shot-02.webp",
-					"https://www.popupbits.com/images/games/gaun/shot-03.webp",
-					"https://www.popupbits.com/images/games/gaun/shot-04.webp",
-					"https://www.popupbits.com/images/games/gaun/shot-05.webp"
+					"https://img.itch.zone/aW1hZ2UvNTcxNDI4NS8zNTI2MDM5MS5qcGc=/original/JST28z.jpg",
+					"https://img.itch.zone/aW1hZ2UvNTcxNDI4NS8zNTI2MDM5Ny5qcGc=/original/%2FO9P%2BB.jpg",
+					"https://img.itch.zone/aW1hZ2UvNTcxNDI4NS8zNTI2MDQwNC5qcGc=/original/gYNSn6.jpg",
+					"https://img.itch.zone/aW1hZ2UvNTcxNDI4NS8zNTI2MDQxMi5qcGc=/original/KR4cdF.jpg",
+					"https://img.itch.zone/aW1hZ2UvNTcxNDI4NS8zNTI2MDQ1MS5qcGc=/original/MaJOi1.jpg",
+					"https://img.itch.zone/aW1hZ2UvNTcxNDI4NS8zNTI2MDQ1Ni5qcGc=/original/CC%2Fgcx.jpg",
+					"https://img.itch.zone/aW1hZ2UvNTcxNDI4NS8zNTI2MDQ2Mi5qcGc=/original/VDFKMG.jpg",
+					"https://img.itch.zone/aW1hZ2UvNTcxNDI4NS8zNTI2MDQ2OS5qcGc=/original/eldmQB.jpg"
 				]
 			},
 			"links": [
+				{
+					"type": "itch",
+					"label": "itch.io",
+					"url": "https://lohanidamodar.itch.io/gaun",
+					"price": "$3.99, free demo"
+				},
 				{
 					"type": "web",
 					"label": "Play in your browser",
