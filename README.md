@@ -1,28 +1,35 @@
 # Nepali Games 🇳🇵
 
-A SvelteKit website to showcase games made in Nepal, by Nepali developers, or featuring Nepal as a setting.
+Where Nepali game developers launch their games, and players find, vote for and discuss them.
 
 ![Nepali Games Homepage](https://github.com/user-attachments/assets/d50ee857-c13a-41e5-af42-ca5c16df1fec)
 
-## About
-
-This website celebrates the growing gaming culture of Nepal by showcasing:
-
-- **Made in Nepal**: Games developed in Nepal or by Nepali developers
-- **About Nepal**: Games featuring Nepal as a setting or with significant Nepali content
-
 ## Features
 
-- Games made in Nepal and games about Nepal, with cover art, screenshots, trailers and store links
-- Search and filters: platform, genre, free/paid, made in Nepal / about Nepal
-- Featured and new sections, a detail page per game, dark and light themes
-- SEO: per-game Open Graph cards, `VideoGame` JSON-LD, sitemap and robots
-- Agent-friendly Markdown: every page has a `.md` twin (`/games/<slug>.md`, `/games.md`, `/index.md`), plus `/llms.txt`, `/llms-full.txt` and `/api/games.json`
+- Launch board grouped by day, week and month (Nepal time), and a leaderboard by votes
+- Votes and comments, with sign-in by emailed code
+- `/submit` for makers, `/account` to follow a submission, `/admin` for reviewers
+- Only games made by Nepali developers launch and rank. Games set in Nepal but made elsewhere stay at `/about-nepal`
+- SEO: Open Graph cards, `VideoGame` JSON-LD, sitemap and robots
+- Agent-friendly Markdown: `/games/<slug>.md`, `/games.md`, `/index.md`, plus `/llms.txt`, `/llms-full.txt` and `/api/games.json`
 
 ## Tech stack
 
-SvelteKit 3 (Svelte 5 runes), Vite 8, Tailwind CSS 4, TypeScript. Every page is
-prerendered with `@sveltejs/adapter-static`.
+SvelteKit 3 (Svelte 5 runes), Tailwind CSS 4 and TypeScript, server-rendered on
+Appwrite Sites. Appwrite holds accounts, launches, votes, comments and covers.
+
+## How the data works
+
+`appwrite.config.json` defines the backend (project `nepaligames`, Singapore).
+No table is open to the public: the browser talks to the SvelteKit server, and
+only the server talks to the database.
+
+- Games in `src/lib/data/games.json` get their text from that file. A row in
+  `launches` is made on their first vote or comment, and only holds counts.
+- Games submitted on the site live entirely in `launches`, with
+  `state` = `pending`, `live` or `rejected`.
+- `votes` has a unique index on user and game, so nobody votes twice.
+- `throttles` holds rate-limit counters.
 
 ## Development
 
@@ -33,24 +40,45 @@ npm install
 npm run dev      # http://localhost:5173
 npm run check    # type check
 npm run lint     # prettier + eslint
-npm run build    # static site in .svelte-kit/cloudflare
+npm test         # unit tests
+npm run build    # Node server in ./build
 ```
 
+Votes, comments and sign-in need an API key in `.env.local`. This one lasts an hour:
+
+```bash
+appwrite project create-ephemeral-key --duration 3600 --show-secrets \
+  --scopes sessions.write --scopes rows.read --scopes rows.write \
+  --scopes files.read --scopes files.write
+```
+
+```
+APPWRITE_API_KEY=...
+ADMIN_EMAILS=you@example.com
+```
+
+Without a key the catalogue still works, with every count at zero.
+
 ## Adding a game
+
+Makers use `/submit`. To add one to the catalogue by hand:
 
 1. Add an entry to `src/lib/data/games.json` (see `src/lib/types.ts` for every field).
 2. Run `npm run media` to download its cover and icon as WebP and render its
    Open Graph card (`static/media/<slug>/`, `static/og/<slug>.jpg`).
 3. Open a pull request.
 
-Or [submit a game](https://github.com/lohanidamodar/nepaligames.com/issues/new?template=submit-game.yml)
-through the issue form.
-
 ## Deployment
 
-Cloudflare Pages (project `nepaligames`) builds every push: `main` goes to
-https://nepaligames.com, other branches get a preview URL. The build runs
-`npm run build` and serves `.svelte-kit/cloudflare`; `.node-version` pins Node.
+```bash
+appwrite push table && appwrite push bucket   # backend changes
+appwrite push site --site-id web --activate   # the site
+```
+
+Appwrite Sites gives the server a short-lived key with each request, limited to
+the site's scopes: `sessions.write`, `rows.read`, `rows.write`, `files.read`,
+`files.write`. The site has two variables: `ADMIN_EMAILS`, the reviewers, and
+`BODY_SIZE_LIMIT=6M`, for cover uploads.
 
 ## License
 

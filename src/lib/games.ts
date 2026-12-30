@@ -8,9 +8,9 @@ export const SITE = {
 	nameNe: 'नेपाली खेल',
 	url: 'https://nepaligames.com',
 	description:
-		'Discover games made in Nepal and games about Nepal: mobile, PC, web and console, with store links, screenshots and trailers.',
+		'Discover, play and vote for games made by Nepali developers. New launches every week on mobile, PC, web and console.',
 	repo: 'https://github.com/lohanidamodar/nepaligames.com',
-	submitUrl: 'https://github.com/lohanidamodar/nepaligames.com/issues/new?template=submit-game.yml'
+	submitUrl: 'https://nepaligames.com/submit'
 };
 
 const media = mediaData as Record<string, MediaEntry>;
@@ -20,6 +20,10 @@ export const isLow = (g: Game) => g.priority === 'low';
 export const games: Game[] = (data.games as Game[])
 	.slice()
 	.sort((a, b) => Number(isLow(a)) - Number(isLow(b)));
+
+/** Only games made by Nepali developers launch, collect votes and rank. */
+export const isNepaliMade = (g: Game) => g.origin.includes('made-in-nepal');
+export const nepaliGames = games.filter(isNepaliMade);
 
 export const platformLabels: Record<Platform, string> = {
 	android: 'Android',
@@ -55,7 +59,13 @@ export function getGame(slug: string): Game | undefined {
 	return games.find((g) => g.slug === slug);
 }
 
-export function coverOf(game: Game) {
+export function coverOf(game: Game): {
+	cover?: string;
+	coverSmall?: string;
+	icon?: string;
+	og?: string;
+} {
+	if (game.art) return game.art;
 	const m = media[game.slug] ?? {};
 	return {
 		cover: m.cover ? `/media/${game.slug}/cover.webp` : undefined,
@@ -66,10 +76,10 @@ export function coverOf(game: Game) {
 }
 
 export const allPlatforms = (Object.keys(platformLabels) as Platform[]).filter((p) =>
-	games.some((g) => g.platforms.includes(p))
+	nepaliGames.some((g) => g.platforms.includes(p))
 );
 
-export const allGenres = [...new Set(games.flatMap((g) => g.genres))].sort((a, b) =>
+export const allGenres = [...new Set(nepaliGames.flatMap((g) => g.genres))].sort((a, b) =>
 	a.localeCompare(b)
 );
 
@@ -203,16 +213,14 @@ export const originPages: Record<Origin, { path: string; title: string; descript
 
 export const gamesFor = {
 	origin: (o: Origin) => games.filter((g) => g.origin.includes(o)),
-	platform: (p: Platform) => games.filter((g) => g.platforms.includes(p))
+	platform: (p: Platform) => nepaliGames.filter((g) => g.platforms.includes(p))
 };
 
-export function platformPage(p: Platform) {
-	const list = gamesFor.platform(p);
-	const made = list.filter((g) => g.origin.includes('made-in-nepal')).length;
+export function platformPage(p: Platform, count = gamesFor.platform(p).length) {
 	return {
 		path: `/platforms/${p}`,
 		title: `Nepali games on ${platformLabels[p]}`,
-		description: `${list.length} games from or about Nepal on ${platformLabels[p]}, ${made} of them made in Nepal, with store links, screenshots and trailers.`
+		description: `${count} games by Nepali developers on ${platformLabels[p]}, with store links, screenshots and trailers.`
 	};
 }
 

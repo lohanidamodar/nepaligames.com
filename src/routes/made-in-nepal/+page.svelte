@@ -10,5 +10,5 @@
 	description={p.description}
 	path={p.path}
 	games={gamesFor.origin('made-in-nepal')}
-	filterHref="/games?origin=made-in-nepal"
+	filterHref="/games"
 />

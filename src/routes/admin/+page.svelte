@@ -1,0 +1,91 @@
+<script lang="ts">
+	import { enhance } from '$app/forms';
+	import Seo from '#lib/components/Seo.svelte';
+	import { platformLabels } from '#lib/games.ts';
+
+	let { data } = $props();
+	const titles = { pending: 'Waiting for review', live: 'Live', rejected: 'Not accepted' };
+</script>
+
+<Seo title="Review submissions" />
+
+<div class="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
+	<h1 class="text-4xl font-bold">Review submissions</h1>
+	{#each data.lists as list (list.state)}
+		<section class="mt-10" aria-labelledby={list.state}>
+			<h2 id={list.state} class="text-2xl font-bold">{titles[list.state]} ({list.items.length})</h2>
+			<ul class="mt-2 divide-y divide-line">
+				{#each list.items as { id, game, makerName, note } (id)}
+					<li class="grid gap-5 py-6 sm:grid-cols-[14rem_1fr]">
+						{#if game.art}
+							<img
+								src={game.art.coverSmall}
+								alt=""
+								width="480"
+								height="270"
+								loading="lazy"
+								class="aspect-video w-full rounded-xl object-cover"
+							/>
+						{/if}
+						<div class="min-w-0">
+							<h3 class="text-xl font-bold">{game.title}</h3>
+							<p class="text-muted">
+								{game.developer}, submitted by {makerName}. {game.platforms
+									.map((p) => platformLabels[p])
+									.join(', ')}. {game.genres.join(', ')}.
+							</p>
+							<p class="mt-2 font-semibold">{game.tagline}</p>
+							<p class="mt-2 break-words whitespace-pre-line">{game.description}</p>
+							<p class="mt-2"><strong>Made by Nepalis:</strong> {game.nepalConnection}</p>
+							<ul class="mt-2">
+								{#each game.links as l (l.url)}
+									<li>
+										<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+										<a
+											href={l.url}
+											target="_blank"
+											rel="noopener nofollow"
+											class="break-all text-crimson underline"
+										>
+											{l.url}
+										</a>
+									</li>
+								{/each}
+							</ul>
+							<form method="post" use:enhance class="mt-4 flex flex-wrap items-end gap-3">
+								<input type="hidden" name="id" value={id} />
+								<label class="min-w-48 flex-1 text-sm font-semibold">
+									Note to the maker (optional)
+									<input
+										name="note"
+										maxlength="500"
+										value={note ?? ''}
+										class="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2 font-normal"
+									/>
+								</label>
+								{#if list.state !== 'live'}
+									<button
+										formaction="?/approve"
+										class="rounded-full bg-crimson px-5 py-2 font-semibold text-crimson-ink"
+									>
+										Launch
+									</button>
+								{/if}
+								{#if list.state !== 'rejected'}
+									<button
+										formaction="?/reject"
+										class="rounded-full border-2 border-ink px-5 py-1.5 font-semibold"
+									>
+										{list.state === 'live' ? 'Take down' : 'Turn down'}
+									</button>
+								{/if}
+							</form>
+						</div>
+					</li>
+				{:else}
+					<li class="py-4 text-muted">Nothing here.</li>
+				{/each}
+			</ul>
+		</section>
+	{/each}
+</div>

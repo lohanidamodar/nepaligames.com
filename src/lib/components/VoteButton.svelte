@@ -1,0 +1,76 @@
+<script lang="ts">
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+
+	let {
+		slug,
+		title,
+		votes,
+		voted,
+		wide = false
+	}: { slug: string; title: string; votes: number; voted: boolean; wide?: boolean } = $props();
+
+	// Both follow the server, but move ahead of it while a vote is being saved.
+	let count = $derived(votes);
+	let on = $derived(voted);
+	let busy = $state(false);
+	let failed = $state('');
+
+	async function toggle() {
+		if (!page.data.viewer) {
+			await goto(`/signin?next=${encodeURIComponent(page.url.pathname)}`);
+			return;
+		}
+		if (busy) return;
+		const before = { count, on };
+		busy = true;
+		failed = '';
+		on = !on;
+		count += on ? 1 : -1;
+		try {
+			const res = await fetch('/api/vote', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ slug, on })
+			});
+			if (!res.ok)
+				throw new Error(res.status === 429 ? 'Slow down a little.' : 'Your vote was not saved.');
+			count = (await res.json()).votes;
+		} catch (e) {
+			({ count, on } = before);
+			failed = e instanceof TypeError ? 'You seem to be offline.' : (e as Error).message;
+		} finally {
+			busy = false;
+		}
+	}
+</script>
+
+<div class="relative z-10 shrink-0">
+	<button
+		type="button"
+		onclick={toggle}
+		aria-pressed={on}
+		aria-label="Vote for {title}, {count} {count === 1 ? 'vote' : 'votes'}"
+		class={[
+			'flex items-center justify-center rounded-2xl border-2 font-bold transition-colors',
+			wide ? 'w-full gap-3 px-6 py-3 text-lg' : 'h-16 w-14 flex-col gap-0.5',
+			on
+				? 'border-crimson bg-crimson text-crimson-ink'
+				: 'border-line bg-surface text-ink hover:border-crimson hover:text-crimson'
+		]}
+	>
+		<svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
+			<path d="M12 5 3.5 17.5h17z" />
+		</svg>
+		{#if wide}<span>{on ? 'Voted' : 'Vote'}</span>{/if}
+		<span class="tabular-nums">{count}</span>
+	</button>
+	{#if failed}
+		<p
+			role="alert"
+			class="absolute top-full right-0 mt-1 w-44 rounded-lg bg-ink px-3 py-2 text-sm text-bg"
+		>
+			{failed}
+		</p>
+	{/if}
+</div>

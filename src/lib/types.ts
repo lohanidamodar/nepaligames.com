@@ -47,10 +47,40 @@ export interface Game {
 		youtube?: string;
 	};
 	links: GameLink[];
+	/** Art hosted on Appwrite, for games submitted on the site. */
+	art?: { cover: string; coverSmall: string; og: string };
 }
 
 export interface MediaEntry {
 	cover?: boolean;
 	icon?: boolean;
 	og?: boolean;
+}
+
+/** The signed-in person, as sent to the browser. */
+export interface Viewer {
+	id: string;
+	name: string;
+	email: string;
+	admin: boolean;
+}
+
+/** A game on the launch board, with its community numbers. */
+export interface Launch {
+	game: Game;
+	launchedAt: string;
+	votes: number;
+	comments: number;
+	/** User ID of the maker, for games submitted on the site. */
+	submittedBy?: string;
+	makerName?: string;
+}
+
+export interface Comment {
+	id: string;
+	userId: string;
+	userName: string;
+	body: string;
+	maker: boolean;
+	createdAt: string;
 }

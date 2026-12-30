@@ -1,0 +1,382 @@
+import { ID, Query, type Models } from 'node-appwrite';
+import { error, type RequestEvent } from '@sveltejs/kit';
+import { getGame, isNepaliMade, nepaliGames } from '#lib/games.ts';
+import { imageType, slugify, type Submission } from '#lib/submission.ts';
+import type { Comment, Game, GameLink, Launch, Platform, Price, Status } from '#lib/types.ts';
+import { nepalDay } from '#lib/launches.ts';
+import { COVERS, DB, ENDPOINT, PROJECT, admin, hasCode } from './appwrite.ts';
+
+/**
+ * Games in src/lib/data/games.json get their text from there; their row, made
+ * on the first vote or comment, only counts. Games submitted on the site
+ * (`community`) live entirely in their row.
+ */
+export interface LaunchRow extends Models.Row {
+	slug: string;
+	state: 'pending' | 'live' | 'rejected';
+	community: boolean;
+	launchedAt: string | null;
+	votes: number;
+	comments: number;
+	title: string | null;
+	developer: string | null;
+	developerUrl: string | null;
+	tagline: string | null;
+	description: string | null;
+	nepalConnection: string | null;
+	platforms: string[] | null;
+	genres: string[] | null;
+	price: string | null;
+	releaseStatus: string | null;
+	links: string | null;
+	youtube: string | null;
+	coverId: string | null;
+	submittedBy: string | null;
+	makerName: string | null;
+	reviewNote: string | null;
+}
+interface VoteRow extends Models.Row {
+	slug: string;
+	userId: string;
+}
+interface CommentRow extends VoteRow {
+	userName: string;
+	body: string;
+	maker: boolean;
+}
+
+type Event = Pick<RequestEvent, 'request'>;
+const LAUNCHES = { databaseId: DB, tableId: 'launches' };
+const VOTES = { databaseId: DB, tableId: 'votes' };
+const COMMENTS = { databaseId: DB, tableId: 'comments' };
+const PAGE = 100;
+
+const preview = (id: string, w: number, h: number, output: string) =>
+	`${ENDPOINT}/storage/buckets/${COVERS}/files/${id}/preview?width=${w}&height=${h}&output=${output}&quality=80&project=${PROJECT}`;
+
+export function gameFromRow(row: LaunchRow): Game {
+	const paid = row.price === 'paid';
+	return {
+		slug: row.slug,
+		title: row.title ?? row.slug,
+		developer: row.developer ?? undefined,
+		developerUrl: row.developerUrl || undefined,
+		origin: ['made-in-nepal'],
+		platforms: (row.platforms ?? []) as Platform[],
+		genres: row.genres ?? [],
+		price: (paid ? 'paid' : 'free') satisfies Price,
+		status: (row.releaseStatus ?? 'released') as Status,
+		added: nepalDay(row.launchedAt ?? row.$createdAt),
+		tagline: row.tagline ?? undefined,
+		description: row.description ?? '',
+		nepalConnection: row.nepalConnection || undefined,
+		media: { youtube: row.youtube || undefined },
+		links: JSON.parse(row.links || '[]') as GameLink[],
+		art: row.coverId
+			? {
+					cover: preview(row.coverId, 960, 540, 'webp'),
+					coverSmall: preview(row.coverId, 480, 270, 'webp'),
+					og: preview(row.coverId, 1200, 630, 'jpg')
+				}
+			: undefined
+	};
+}
+
+async function all<T extends Models.Row>(
+	event: Event,
+	table: typeof LAUNCHES,
+	queries: string[],
+	max = 5000
+): Promise<T[]> {
+	const { tables } = admin(event);
+	const rows: T[] = [];
+	for (;;) {
+		const page = await tables.listRows<T>({
+			...table,
+			queries: [
+				...queries,
+				Query.limit(PAGE),
+				...(rows.length ? [Query.cursorAfter(rows[rows.length - 1].$id)] : [])
+			],
+			total: false
+		});
+		rows.push(...page.rows);
+		if (page.rows.length < PAGE || rows.length >= max) return rows;
+	}
+}
+
+// The board is the same for everyone, so instances keep it for a few seconds.
+const TTL = 15_000;
+let cache: { at: number; board: Promise<Launch[]> } | undefined;
+const changed = () => (cache = undefined);
+
+const plain = (game: Game): Launch => ({
+	game,
+	launchedAt: `${game.added}T00:00:00.000+05:45`,
+	votes: 0,
+	comments: 0
+});
+
+async function load(event: Event): Promise<Launch[]> {
+	const rows = await all<LaunchRow>(event, LAUNCHES, [Query.equal('state', 'live')]);
+	const counts = new Map(rows.map((r) => [r.slug, r]));
+	return [
+		...nepaliGames.map((game) => {
+			const row = counts.get(game.slug);
+			return { ...plain(game), votes: row?.votes ?? 0, comments: row?.comments ?? 0 };
+		}),
+		...rows
+			// Once a submitted game is also in games.json, that entry wins.
+			.filter((r) => r.community && !getGame(r.slug))
+			.map((r) => ({
+				game: gameFromRow(r),
+				launchedAt: r.launchedAt ?? r.$createdAt,
+				votes: r.votes,
+				comments: r.comments,
+				submittedBy: r.submittedBy ?? undefined,
+				makerName: r.makerName ?? undefined
+			}))
+	];
+}
+
+/** Every launched game. If Appwrite is unreachable the catalogue still shows, without counts. */
+export async function board(event: Event): Promise<Launch[]> {
+	if (!cache || Date.now() - cache.at > TTL) {
+		const fresh = load(event);
+		cache = { at: Date.now(), board: fresh };
+		fresh.catch(() => {
+			if (cache?.board === fresh) changed();
+		});
+	}
+	try {
+		return await cache.board;
+	} catch (e) {
+		console.error('Could not load the board:', e);
+		return nepaliGames.map(plain);
+	}
+}
+
+export const findLaunch = async (event: Event, slug: string) =>
+	(await board(event)).find((l) => l.game.slug === slug);
+
+export async function votedSlugs(event: RequestEvent): Promise<string[]> {
+	const { viewer } = event.locals;
+	if (!viewer) return [];
+	try {
+		const rows = await all<VoteRow>(event, VOTES, [Query.equal('userId', viewer.id)]);
+		return rows.map((r) => r.slug);
+	} catch (e) {
+		console.error('Could not load votes:', e);
+		return [];
+	}
+}
+
+async function rowBySlug(event: Event, slug: string) {
+	const { rows } = await admin(event).tables.listRows<LaunchRow>({
+		...LAUNCHES,
+		queries: [Query.equal('slug', slug), Query.limit(1)],
+		total: false
+	});
+	return rows.at(0);
+}
+
+/** The live row for a game, made on demand for games in games.json. */
+async function liveRow(event: Event, slug: string): Promise<LaunchRow> {
+	const row = await rowBySlug(event, slug);
+	if (row?.state === 'live') return row;
+	const game = getGame(slug);
+	if (row || !game || !isNepaliMade(game)) error(404, 'Game not found');
+	try {
+		const created = await admin(event).tables.createRow({
+			...LAUNCHES,
+			rowId: ID.unique(),
+			data: { slug, state: 'live', community: false, title: game.title.slice(0, 80) }
+		});
+		return created as unknown as LaunchRow;
+	} catch (e) {
+		// Someone else voted first at the same moment.
+		if (!hasCode(e, 409)) throw e;
+		return (await rowBySlug(event, slug))!;
+	}
+}
+
+/**
+ * Sets a game's total from the rows themselves. Adding or subtracting one would
+ * drift, since two deletes of the same row at once both succeed.
+ */
+async function recount(event: Event, launch: LaunchRow, column: 'votes' | 'comments') {
+	const { tables } = admin(event);
+	const { total } = await tables.listRows({
+		...(column === 'votes' ? VOTES : COMMENTS),
+		queries: [Query.equal('slug', launch.slug), Query.limit(1)],
+		total: true
+	});
+	await tables.updateRow({ ...LAUNCHES, rowId: launch.$id, data: { [column]: total } });
+	changed();
+	return total;
+}
+
+/** Sets whether this person has voted for a game. Returns the new total. */
+export async function setVote(event: Event, slug: string, userId: string, on: boolean) {
+	const { tables } = admin(event);
+	const launch = await liveRow(event, slug);
+	const { rows } = await tables.listRows<VoteRow>({
+		...VOTES,
+		queries: [Query.equal('userId', userId), Query.equal('slug', slug), Query.limit(1)],
+		total: false
+	});
+	const existing = rows.at(0);
+	if (!!existing === on) return launch.votes;
+	try {
+		// The unique index on (userId, slug) is what stops a double vote.
+		if (on) await tables.createRow({ ...VOTES, rowId: ID.unique(), data: { slug, userId } });
+		else await tables.deleteRow({ ...VOTES, rowId: existing!.$id });
+	} catch (e) {
+		// A second click got there first.
+		if (!hasCode(e, 409) && !hasCode(e, 404)) throw e;
+	}
+	return recount(event, launch, 'votes');
+}
+
+export async function commentsFor(event: Event, slug: string): Promise<Comment[]> {
+	try {
+		const { rows } = await admin(event).tables.listRows<CommentRow>({
+			...COMMENTS,
+			queries: [Query.equal('slug', slug), Query.orderDesc('$createdAt'), Query.limit(200)],
+			total: false
+		});
+		return rows.map((r) => ({
+			id: r.$id,
+			userId: r.userId,
+			userName: r.userName,
+			body: r.body,
+			maker: r.maker,
+			createdAt: r.$createdAt
+		}));
+	} catch (e) {
+		console.error('Could not load comments:', e);
+		return [];
+	}
+}
+
+export async function addComment(
+	event: Event,
+	slug: string,
+	user: { id: string; name: string },
+	body: string
+) {
+	const launch = await liveRow(event, slug);
+	await admin(event).tables.createRow({
+		...COMMENTS,
+		rowId: ID.unique(),
+		data: {
+			slug,
+			userId: user.id,
+			userName: user.name.slice(0, 60),
+			body,
+			maker: launch.submittedBy === user.id
+		}
+	});
+	await recount(event, launch, 'comments');
+}
+
+export async function deleteComment(
+	event: Event,
+	slug: string,
+	id: string,
+	user: { id: string; admin: boolean }
+) {
+	const { tables } = admin(event);
+	let row: CommentRow;
+	try {
+		row = await tables.getRow<CommentRow>({ ...COMMENTS, rowId: id });
+		if (row.slug !== slug) error(404, 'Comment not found');
+		if (row.userId !== user.id && !user.admin) error(403, 'This is not your comment');
+		await tables.deleteRow({ ...COMMENTS, rowId: id });
+	} catch (e) {
+		if (hasCode(e, 404) || hasCode(e, 400)) error(404, 'Comment not found');
+		throw e;
+	}
+	const launch = await rowBySlug(event, slug);
+	if (launch) await recount(event, launch, 'comments');
+}
+
+export const MAX_COVER = 4_000_000;
+
+/** Saves a submission for review and returns its slug. */
+export async function submit(
+	event: Event,
+	user: { id: string; name: string },
+	s: Submission,
+	cover: { bytes: Uint8Array<ArrayBuffer>; type: NonNullable<ReturnType<typeof imageType>> }
+) {
+	const { tables, storage } = admin(event);
+	const file = await storage.createFile({
+		bucketId: COVERS,
+		fileId: ID.unique(),
+		file: new File([cover.bytes], `cover.${cover.type}`, {
+			type: cover.type === 'jpg' ? 'image/jpeg' : `image/${cover.type}`
+		})
+	});
+	const { links, ...fields } = s;
+	const root = slugify(s.title) || 'game';
+	try {
+		for (let i = 1; ; i++) {
+			const slug = i === 1 ? root : `${root}-${i}`;
+			if (getGame(slug)) continue;
+			try {
+				await tables.createRow({
+					...LAUNCHES,
+					rowId: ID.unique(),
+					data: {
+						...fields,
+						slug,
+						state: 'pending',
+						community: true,
+						links: JSON.stringify(links),
+						coverId: file.$id,
+						submittedBy: user.id,
+						makerName: user.name.slice(0, 60)
+					}
+				});
+				return slug;
+			} catch (e) {
+				if (!hasCode(e, 409) || i > 20) throw e;
+			}
+		}
+	} catch (e) {
+		await storage.deleteFile({ bucketId: COVERS, fileId: file.$id }).catch(() => {});
+		throw e;
+	}
+}
+
+export const submissionsBy = (event: Event, userId: string) =>
+	all<LaunchRow>(event, LAUNCHES, [
+		Query.equal('submittedBy', userId),
+		Query.orderDesc('$createdAt')
+	]);
+
+export const submissionsIn = (event: Event, state: LaunchRow['state']) =>
+	all<LaunchRow>(
+		event,
+		LAUNCHES,
+		[Query.equal('state', state), Query.equal('community', true), Query.orderDesc('$createdAt')],
+		200
+	);
+
+/** Launches or turns down a submission. A game keeps its first launch date. */
+export async function review(event: Event, id: string, state: 'live' | 'rejected', note: string) {
+	const { tables } = admin(event);
+	const row = await tables.getRow<LaunchRow>({ ...LAUNCHES, rowId: id });
+	if (!row.community) error(400, 'This game is part of the catalogue');
+	await tables.updateRow({
+		...LAUNCHES,
+		rowId: id,
+		data: {
+			state,
+			reviewNote: note || null,
+			...(state === 'live' && !row.launchedAt ? { launchedAt: new Date().toISOString() } : {})
+		}
+	});
+	changed();
+}

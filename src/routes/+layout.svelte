@@ -4,12 +4,12 @@
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { SITE } from '#lib/games.ts';
 
-	let { children } = $props();
+	let { data, children } = $props();
 
 	const nav = [
-		{ href: '/games', label: 'Games' },
-		{ href: '/made-in-nepal', label: 'Made in Nepal' },
-		{ href: '/about-nepal', label: 'About Nepal' },
+		{ href: '/', label: 'Launches' },
+		{ href: '/leaderboard', label: 'Leaderboard' },
+		{ href: '/games', label: 'All games' },
 		{ href: '/developers', label: 'Studios' }
 	];
 </script>
@@ -47,14 +47,23 @@
 			</ul>
 		</nav>
 		<a
-			target="_blank"
-			rel="noopener"
-			href={SITE.submitUrl}
+			href="/submit"
 			class="ml-auto inline-flex rounded-full bg-crimson px-3 py-1.5 text-sm font-semibold text-crimson-ink hover:opacity-90 sm:px-4 sm:py-2 sm:text-base md:ml-0"
 		>
-			Submit a game
+			Launch<span class="hidden sm:inline">&nbsp;a game</span>
 		</a>
-		<div class="ml-auto sm:ml-0"><ThemeToggle /></div>
+		{#if data.viewer}
+			<a
+				href="/account"
+				aria-label="Your account, {data.viewer.name}"
+				class="grid size-10 shrink-0 place-items-center rounded-full bg-blue font-bold text-bg"
+			>
+				{[...data.viewer.name][0]?.toUpperCase()}
+			</a>
+		{:else}
+			<a href="/signin" class="shrink-0 font-semibold hover:text-crimson">Sign in</a>
+		{/if}
+		<ThemeToggle />
 	</div>
 	<nav
 		aria-label="Main (mobile)"
@@ -84,15 +93,15 @@
 		<div>
 			<p class="font-display text-2xl font-bold">{SITE.name}</p>
 			<p class="mt-2 max-w-sm text-muted">
-				An open directory of games made in Nepal and games set in Nepal. Community maintained.
+				Where Nepali game developers launch their games, and players find and vote for them.
 			</p>
 		</div>
 		<div>
 			<p class="font-semibold">Browse</p>
 			<ul class="mt-2 space-y-1 text-muted">
 				<li><a class="hover:text-ink" href="/games">All games</a></li>
-				<li><a class="hover:text-ink" href="/made-in-nepal">Made in Nepal</a></li>
-				<li><a class="hover:text-ink" href="/about-nepal">About Nepal</a></li>
+				<li><a class="hover:text-ink" href="/leaderboard">Leaderboard</a></li>
+				<li><a class="hover:text-ink" href="/about-nepal">Games set in Nepal</a></li>
 				<li><a class="hover:text-ink" href="/developers">Studios</a></li>
 				<li><a class="hover:text-ink" href="/platforms/android">Android games</a></li>
 				<li><a class="hover:text-ink" href="/platforms/windows">PC games</a></li>
@@ -103,9 +112,7 @@
 			<p class="font-semibold">Contribute</p>
 			<ul class="mt-2 space-y-1 text-muted">
 				<li>
-					<a target="_blank" rel="noopener" class="hover:text-ink" href={SITE.submitUrl}>
-						Submit your game
-					</a>
+					<a class="hover:text-ink" href="/submit">Launch your game</a>
 				</li>
 				<li>
 					<a target="_blank" rel="noopener" class="hover:text-ink" href={SITE.repo}>

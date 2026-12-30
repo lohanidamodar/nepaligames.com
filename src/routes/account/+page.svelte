@@ -1,0 +1,53 @@
+<script lang="ts">
+	import { enhance } from '$app/forms';
+	import Seo from '#lib/components/Seo.svelte';
+
+	let { data } = $props();
+	const states = { pending: 'In review', live: 'Live', rejected: 'Not accepted' };
+</script>
+
+<Seo title="Your account" />
+
+<div class="mx-auto max-w-2xl px-4 pt-10 sm:px-6">
+	<h1 class="text-4xl font-bold">{data.viewer?.name}</h1>
+	<p class="mt-1 text-muted">{data.viewer?.email}</p>
+	<div class="mt-4 flex flex-wrap items-center gap-4">
+		{#if data.viewer?.admin}
+			<a href="/admin" class="font-semibold text-crimson hover:underline">Review submissions</a>
+		{/if}
+		<form method="post" action="?/signout" use:enhance>
+			<button class="font-semibold text-muted underline hover:text-ink">Sign out</button>
+		</form>
+	</div>
+
+	{#if data.submitted}
+		<p role="status" class="mt-8 rounded-2xl bg-marigold-soft p-5 text-ink">
+			Thank you. We review every game by hand, and yours goes on the launch board once it is
+			approved.
+		</p>
+	{/if}
+
+	<h2 class="mt-10 text-2xl font-bold">Your games</h2>
+	{#if data.submissions.length}
+		<ul class="mt-3 divide-y divide-line">
+			{#each data.submissions as s (s.slug)}
+				<li class="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4">
+					{#if s.state === 'live'}
+						<a href="/games/{s.slug}" class="text-lg font-bold hover:text-crimson">{s.title}</a>
+					{:else}
+						<span class="text-lg font-bold">{s.title}</span>
+					{/if}
+					<span class="ml-auto font-semibold text-muted">
+						{states[s.state]}{s.state === 'live' ? `, ${s.votes} votes` : ''}
+					</span>
+					{#if s.note}<p class="w-full text-muted">{s.note}</p>{/if}
+				</li>
+			{/each}
+		</ul>
+	{:else}
+		<p class="mt-3 text-muted">
+			You have not submitted a game.
+			<a href="/submit" class="font-semibold text-crimson hover:underline">Launch one</a>.
+		</p>
+	{/if}
+</div>

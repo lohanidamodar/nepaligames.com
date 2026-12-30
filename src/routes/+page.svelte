@@ -1,23 +1,21 @@
 <script lang="ts">
 	import FeaturedSlider from '#lib/components/FeaturedSlider.svelte';
-	import GameCard from '#lib/components/GameCard.svelte';
+	import LaunchItem from '#lib/components/LaunchItem.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import {
 		SITE,
 		allPlatforms,
 		featuredGames,
-		games,
-		newGames,
-		originLabels,
-		platformLabels,
-		stats
+		gamesFor,
+		isNepaliMade,
+		platformLabels
 	} from '#lib/games.ts';
 	import { ldScript } from '#lib/jsonld.ts';
 
-	const counts = Object.fromEntries(
-		allPlatforms.map((p) => [p, games.filter((g) => g.platforms.includes(p)).length])
-	);
+	let { data } = $props();
+	const voted = $derived(new Set(data.voted));
+	const featured = featuredGames.filter(isNepaliMade);
 
 	const ld = ldScript({
 		'@context': 'https://schema.org',
@@ -40,142 +38,111 @@
 	{@html ld}
 </svelte:head>
 
-<!-- Hero -->
 <section class="relative overflow-hidden border-b border-line">
 	<div
-		class="pointer-events-none absolute -top-10 right-[-2rem] font-display text-[13rem] leading-none font-bold text-crimson/[0.07] select-none sm:text-[20rem] lg:text-[26rem]"
+		class="pointer-events-none absolute -top-6 right-[-1rem] font-display text-[10rem] leading-none font-bold text-crimson/[0.07] select-none sm:text-[16rem]"
 		aria-hidden="true"
 		lang="ne"
 	>
 		खेल
 	</div>
-	<svg
-		class="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full text-surface-2 sm:h-36"
-		viewBox="0 0 1200 140"
-		preserveAspectRatio="none"
-		aria-hidden="true"
-	>
-		<path
-			d="M0 140 L0 110 L120 70 L190 95 L300 30 L380 80 L470 50 L560 100 L650 20 L740 85 L830 60 L930 100 L1030 45 L1120 90 L1200 70 L1200 140 Z"
-			fill="currentColor"
-		/>
-	</svg>
-	<div class="relative mx-auto max-w-7xl px-4 pt-14 pb-28 sm:px-6 sm:pt-20 sm:pb-40">
-		<p class="font-semibold tracking-wide text-crimson uppercase">
-			{stats.total} games · {stats.developers} studios and makers
-		</p>
-		<h1 class="mt-3 max-w-4xl text-5xl font-bold sm:text-7xl">
-			Games made in Nepal, <span class="text-crimson">and games about&nbsp;it.</span>
+	<div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+		<h1 class="max-w-3xl text-4xl font-bold sm:text-6xl">
+			The best new games, <span class="text-crimson">made by Nepalis.</span>
 		</h1>
-		<p class="mt-5 max-w-2xl text-lg text-muted sm:text-xl">
-			From Call Break and Baghchal to a momo shop in Kathmandu and an ox race through the mud. Find
-			them on Android, iOS, PC, the web and console.
+		<p class="mt-4 max-w-2xl text-lg text-muted">
+			Nepali developers launch their games here. Play them, vote for the ones you love, and tell the
+			makers what you think.
 		</p>
-		<form action="/games" method="get" role="search" class="mt-8 flex max-w-xl gap-2">
-			<label for="hero-search" class="sr-only">Search games</label>
-			<input
-				id="hero-search"
-				name="q"
-				type="search"
-				placeholder="Search games, studios, genres…"
-				class="min-w-0 flex-1 rounded-full border border-line bg-surface px-5 py-3 text-ink placeholder:text-muted"
-			/>
-			<button class="rounded-full bg-ink px-6 py-3 font-semibold text-bg hover:opacity-90">
-				Search
-			</button>
-		</form>
-		<div class="mt-6 flex flex-wrap gap-2">
+		<div class="mt-6 flex flex-wrap gap-3">
 			<a
-				href="/made-in-nepal"
-				class="rounded-full bg-crimson px-4 py-2 font-semibold text-crimson-ink hover:opacity-90"
+				href="/submit"
+				class="rounded-full bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90"
 			>
-				{originLabels['made-in-nepal']} · {stats.madeInNepal}
+				Launch your game
 			</a>
 			<a
-				href="/about-nepal"
-				class="rounded-full border border-blue/40 px-4 py-2 font-semibold text-blue hover:bg-blue/10"
+				href="/games"
+				class="rounded-full border-2 border-ink px-6 py-2.5 font-semibold hover:bg-ink hover:text-bg"
 			>
-				{originLabels['about-nepal']} · {stats.aboutNepal}
+				Browse all {data.total} games
 			</a>
 		</div>
 	</div>
 </section>
 
-<!-- Featured -->
-{#if featuredGames.length}
-	<section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6" aria-labelledby="featured">
-		<div class="flex items-end justify-between gap-4">
-			<h2 id="featured" class="text-3xl font-bold sm:text-4xl">Featured</h2>
-			<a href="/games" class="font-semibold text-crimson hover:underline">See all games →</a>
-		</div>
-		<div class="mt-6">
-			<FeaturedSlider games={featuredGames} />
-		</div>
-	</section>
-{/if}
-
-<!-- New -->
-<section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6" aria-labelledby="new">
-	<div class="flex items-end justify-between gap-4">
-		<div>
-			<h2 id="new" class="text-3xl font-bold sm:text-4xl">New on Nepali Games</h2>
-			<p class="mt-1 text-muted">The latest additions to the directory.</p>
-		</div>
-	</div>
-	<ul
-		class="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4"
-	>
-		{#each newGames as game (game.slug)}
-			<li class="w-[78%] shrink-0 snap-start sm:w-auto"><GameCard {game} /></li>
+<div class="mx-auto grid max-w-7xl gap-12 px-4 pt-10 sm:px-6 lg:grid-cols-[1fr_20rem]">
+	<div class="min-w-0 space-y-12">
+		{#each data.groups as group (group.id)}
+			<section aria-labelledby={group.id}>
+				<h2 id={group.id} class="text-2xl font-bold sm:text-3xl">{group.title}</h2>
+				<ol class="mt-2 divide-y divide-line">
+					{#each group.launches as launch (launch.game.slug)}
+						<li><LaunchItem {launch} voted={voted.has(launch.game.slug)} /></li>
+					{/each}
+				</ol>
+			</section>
+		{:else}
+			<section class="rounded-2xl border border-dashed border-line p-10 text-center">
+				<h2 class="text-2xl font-bold">No launches this month yet</h2>
+				<p class="mt-2 text-muted">
+					<a href="/submit" class="font-semibold text-crimson hover:underline">Launch yours</a> and take
+					the top spot.
+				</p>
+			</section>
 		{/each}
-	</ul>
-</section>
-
-<!-- Platforms -->
-<section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6" aria-labelledby="platforms">
-	<h2 id="platforms" class="text-3xl font-bold sm:text-4xl">Browse by platform</h2>
-	<ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-		{#each allPlatforms as p (p)}
-			<li>
-				<a
-					href="/platforms/{p}"
-					class="flex h-full flex-col gap-2 rounded-2xl border border-line bg-surface p-4 hover:border-crimson hover:shadow-md"
-				>
-					<PlatformIcon platform={p} class="size-7 text-crimson" />
-					<span class="font-semibold">{platformLabels[p]}</span>
-					<span class="text-sm text-muted">{counts[p]} games</span>
-				</a>
-			</li>
-		{/each}
-	</ul>
-</section>
-
-<!-- Submit -->
-<section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
-	<div
-		class="relative overflow-hidden rounded-3xl bg-blue px-6 py-10 text-white sm:px-12 sm:py-14 dark:bg-surface-2"
-	>
-		<div
-			class="pointer-events-none absolute -right-6 -bottom-16 font-display text-[10rem] leading-none font-bold text-white/10 select-none"
-			aria-hidden="true"
-			lang="ne"
-		>
-			खेल्नुहोस्
-		</div>
-		<h2 class="relative text-3xl font-bold sm:text-4xl dark:text-ink">
-			Made a game? Put it on the map.
-		</h2>
-		<p class="relative mt-3 max-w-xl text-white/85 dark:text-muted">
-			If you're a Nepali developer, or your game is set in Nepal, submit it. Listing is free; all we
-			need is a store or download link.
-		</p>
-		<a
-			target="_blank"
-			rel="noopener"
-			href={SITE.submitUrl}
-			class="relative mt-6 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-blue hover:bg-white/90 dark:bg-crimson dark:text-crimson-ink"
-		>
-			Submit your game
+		<a href="/leaderboard" class="inline-block font-semibold text-crimson hover:underline">
+			See the leaderboard →
 		</a>
 	</div>
-</section>
+
+	<aside class="space-y-10">
+		{#if data.top.length}
+			<section aria-labelledby="top">
+				<h2 id="top" class="text-xl font-bold">All-time favourites</h2>
+				<ol class="mt-3 space-y-2">
+					{#each data.top as l, i (l.game.slug)}
+						<li class="flex items-baseline gap-3">
+							<span class="w-5 text-right font-display text-lg font-bold text-crimson">
+								{i + 1}
+							</span>
+							<a
+								href="/games/{l.game.slug}"
+								class="min-w-0 flex-1 font-semibold hover:text-crimson"
+							>
+								{l.game.title}
+							</a>
+							<span class="text-sm text-muted tabular-nums">
+								{l.votes}
+								{l.votes === 1 ? 'vote' : 'votes'}
+							</span>
+						</li>
+					{/each}
+				</ol>
+			</section>
+		{/if}
+		<section aria-labelledby="platforms">
+			<h2 id="platforms" class="text-xl font-bold">Browse by platform</h2>
+			<ul class="mt-3 grid grid-cols-2 gap-x-4 lg:grid-cols-1">
+				{#each allPlatforms as p (p)}
+					<li>
+						<a href="/platforms/{p}" class="flex items-center gap-3 py-2 hover:text-crimson">
+							<PlatformIcon platform={p} class="size-5 text-crimson" />
+							<span class="font-semibold">{platformLabels[p]}</span>
+							<span class="ml-auto text-sm text-muted tabular-nums">
+								{gamesFor.platform(p).length}
+							</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	</aside>
+</div>
+
+{#if featured.length}
+	<section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6" aria-labelledby="featured">
+		<h2 id="featured" class="text-3xl font-bold sm:text-4xl">Featured</h2>
+		<div class="mt-6"><FeaturedSlider games={featured} /></div>
+	</section>
+{/if}

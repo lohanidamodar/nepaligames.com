@@ -1,11 +1,14 @@
 <script lang="ts">
+	import Comments from '#lib/components/Comments.svelte';
 	import GameArt from '#lib/components/GameArt.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import VoteButton from '#lib/components/VoteButton.svelte';
 	import {
 		coverOf,
 		devSlug,
+		getDeveloper,
 		outbound,
 		originLabels,
 		otherLinks,
@@ -16,8 +19,9 @@
 		summary
 	} from '#lib/games.ts';
 	import { ldScript, videoGameLd } from '#lib/jsonld.ts';
+	import { formatDay } from '#lib/launches.ts';
 
-	let { data } = $props();
+	let { data, form } = $props();
 	const game = $derived(data.game);
 	const art = $derived(coverOf(game));
 	const shots = $derived(game.media?.screenshots ?? []);
@@ -105,7 +109,7 @@
 			<div class="flex flex-wrap gap-2 text-sm font-semibold">
 				{#each game.origin as o (o)}
 					<a
-						href="/games?origin={o}"
+						href="/{o}"
 						class={[
 							'rounded-full px-3 py-1',
 							o === 'made-in-nepal' ? 'bg-crimson text-crimson-ink' : 'bg-blue/15 text-blue'
@@ -136,6 +140,23 @@
 				</div>
 			</div>
 			{#if game.tagline}<p class="mt-4 text-xl text-muted">{game.tagline}</p>{/if}
+
+			{#if data.launch}
+				<div class="mt-6">
+					<VoteButton
+						slug={game.slug}
+						title={game.title}
+						votes={data.launch.votes}
+						voted={data.voted}
+						wide
+					/>
+					<p class="mt-2 text-sm text-muted">
+						Launched here on {formatDay(data.launch.launchedAt)}{data.launch.makerName
+							? ` by ${data.launch.makerName}`
+							: ''}
+					</p>
+				</div>
+			{/if}
 
 			{#if storeLinks(game).length}
 				<ul class="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -182,9 +203,14 @@
 					<div class="col-span-2">
 						<dt class="text-muted">Developer</dt>
 						<dd class="font-semibold">
-							<a href="/developers/{devSlug(game.developer)}" class="text-crimson hover:underline">
-								{game.developer}
-							</a>
+							{#if getDeveloper(devSlug(game.developer))}
+								<a
+									href="/developers/{devSlug(game.developer)}"
+									class="text-crimson hover:underline"
+								>
+									{game.developer}
+								</a>
+							{:else}{game.developer}{/if}
 							{#if game.developerUrl}<a
 									target="_blank"
 									rel="noopener"
@@ -329,6 +355,8 @@
 			</p>
 		</aside>
 	</div>
+
+	{#if data.launch}<Comments comments={data.comments} {form} />{/if}
 
 	{#if data.related.length}
 		<section class="mt-16" aria-labelledby="related">

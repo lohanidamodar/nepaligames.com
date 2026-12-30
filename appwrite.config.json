@@ -1,0 +1,390 @@
+{
+	"projectId": "nepaligames",
+	"projectName": "Nepali Games",
+	"endpoint": "https://sgp.cloud.appwrite.io/v1",
+	"tablesDB": [
+		{
+			"$id": "main",
+			"name": "Nepali Games",
+			"enabled": true
+		}
+	],
+	"tables": [
+		{
+			"$id": "launches",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Launches",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "slug",
+					"type": "varchar",
+					"size": 80,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "state",
+					"type": "varchar",
+					"size": 16,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "community",
+					"type": "boolean",
+					"required": false,
+					"array": false,
+					"default": false
+				},
+				{
+					"key": "launchedAt",
+					"type": "datetime",
+					"required": false,
+					"array": false,
+					"format": "",
+					"default": null
+				},
+				{
+					"key": "votes",
+					"type": "integer",
+					"required": false,
+					"array": false,
+					"min": 0,
+					"max": 1000000000,
+					"default": 0
+				},
+				{
+					"key": "comments",
+					"type": "integer",
+					"required": false,
+					"array": false,
+					"min": 0,
+					"max": 1000000000,
+					"default": 0
+				},
+				{
+					"key": "title",
+					"type": "varchar",
+					"size": 80,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "developer",
+					"type": "varchar",
+					"size": 80,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "developerUrl",
+					"type": "varchar",
+					"size": 500,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "tagline",
+					"type": "varchar",
+					"size": 140,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "description",
+					"type": "text",
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "nepalConnection",
+					"type": "varchar",
+					"size": 500,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "platforms",
+					"type": "varchar",
+					"size": 16,
+					"required": false,
+					"array": true,
+					"default": null
+				},
+				{
+					"key": "genres",
+					"type": "varchar",
+					"size": 32,
+					"required": false,
+					"array": true,
+					"default": null
+				},
+				{
+					"key": "price",
+					"type": "varchar",
+					"size": 16,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "releaseStatus",
+					"type": "varchar",
+					"size": 24,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "links",
+					"type": "text",
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "youtube",
+					"type": "varchar",
+					"size": 16,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "coverId",
+					"type": "varchar",
+					"size": 36,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "submittedBy",
+					"type": "varchar",
+					"size": 36,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "makerName",
+					"type": "varchar",
+					"size": 60,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "reviewNote",
+					"type": "varchar",
+					"size": 500,
+					"required": false,
+					"array": false,
+					"default": null
+				}
+			],
+			"indexes": [
+				{
+					"key": "slug",
+					"type": "unique",
+					"columns": ["slug"],
+					"orders": ["ASC"]
+				},
+				{
+					"key": "state_launched",
+					"type": "key",
+					"columns": ["state", "launchedAt"],
+					"orders": ["ASC", "DESC"]
+				},
+				{
+					"key": "submittedBy",
+					"type": "key",
+					"columns": ["submittedBy"],
+					"orders": ["ASC"]
+				}
+			]
+		},
+		{
+			"$id": "votes",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Votes",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "slug",
+					"type": "varchar",
+					"size": 80,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				}
+			],
+			"indexes": [
+				{
+					"key": "user_slug",
+					"type": "unique",
+					"columns": ["userId", "slug"],
+					"orders": ["ASC", "ASC"]
+				},
+				{
+					"key": "slug",
+					"type": "key",
+					"columns": ["slug"],
+					"orders": ["ASC"]
+				}
+			]
+		},
+		{
+			"$id": "comments",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Comments",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "slug",
+					"type": "varchar",
+					"size": 80,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userName",
+					"type": "varchar",
+					"size": 60,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "body",
+					"type": "varchar",
+					"size": 2000,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "maker",
+					"type": "boolean",
+					"required": false,
+					"array": false,
+					"default": false
+				}
+			],
+			"indexes": [
+				{
+					"key": "slug",
+					"type": "key",
+					"columns": ["slug"],
+					"orders": ["ASC"]
+				},
+				{
+					"key": "userId",
+					"type": "key",
+					"columns": ["userId"],
+					"orders": ["ASC"]
+				}
+			]
+		},
+		{
+			"$id": "throttles",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Throttles",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "hits",
+					"type": "integer",
+					"required": false,
+					"array": false,
+					"min": 0,
+					"max": 1000000000,
+					"default": 0
+				},
+				{
+					"key": "expiresAt",
+					"type": "datetime",
+					"required": true,
+					"array": false,
+					"format": "",
+					"default": null
+				}
+			],
+			"indexes": [
+				{
+					"key": "expiresAt",
+					"type": "key",
+					"columns": ["expiresAt"],
+					"orders": ["ASC"]
+				}
+			]
+		}
+	],
+	"buckets": [
+		{
+			"$id": "covers",
+			"$permissions": ["read(\"any\")"],
+			"name": "Covers",
+			"enabled": true,
+			"fileSecurity": false,
+			"maximumFileSize": 5000000,
+			"allowedFileExtensions": ["jpg", "jpeg", "png", "webp"],
+			"compression": "none",
+			"encryption": true,
+			"antivirus": true,
+			"transformations": true
+		}
+	],
+	"sites": [
+		{
+			"$id": "web",
+			"name": "nepaligames.com",
+			"enabled": true,
+			"logging": true,
+			"framework": "sveltekit",
+			"adapter": "ssr",
+			"timeout": 30,
+			"installCommand": "npm ci",
+			"buildCommand": "npm run build",
+			"outputDirectory": "./build",
+			"buildRuntime": "node-26",
+			"fallbackFile": "",
+			"path": ".",
+			"scopes": ["sessions.write", "rows.read", "rows.write", "files.read", "files.write"]
+		}
+	]
+}

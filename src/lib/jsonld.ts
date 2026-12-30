@@ -8,7 +8,7 @@ export const ldScript = (data: unknown) =>
 export function videoGameLd(game: Game) {
 	const { cover, icon, og } = coverOf(game);
 	const url = `${SITE.url}/games/${game.slug}`;
-	const image = [cover, icon, og].filter(Boolean).map((p) => `${SITE.url}${p}`);
+	const image = [cover, icon, og].filter(Boolean).map((p) => new URL(p!, SITE.url).href);
 	const stores = game.links.filter((l) =>
 		['google_play', 'apple_app_store', 'steam', 'itch'].includes(l.type)
 	);

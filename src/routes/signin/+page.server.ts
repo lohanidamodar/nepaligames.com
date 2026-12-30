@@ -1,0 +1,67 @@
+import { fail, redirect } from '@sveltejs/kit';
+import { AppwriteException, ID } from 'node-appwrite';
+import { accountFor, admin } from '#lib/server/appwrite.ts';
+import { SESSION_COOKIE, cookieOptions, safeNext } from '#lib/server/auth.ts';
+import { allow, ipOf } from '#lib/server/throttle.ts';
+import type { Actions, PageServerLoad } from './$types';
+
+export const load: PageServerLoad = ({ locals, url }) => {
+	const next = safeNext(url.searchParams.get('next'));
+	if (locals.viewer) redirect(303, next);
+	return { next };
+};
+
+export const actions: Actions = {
+	send: async (event) => {
+		const form = await event.request.formData();
+		const email = String(form.get('email') ?? '')
+			.trim()
+			.toLowerCase();
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254)
+			return fail(400, { email, error: 'Enter your email address.' });
+		// Both limits matter: one protects an inbox, the other our sending reputation.
+		const allowed =
+			(await allow(event, 'code-ip', ipOf(event), 20)) &&
+			(await allow(event, 'code-email', email, 5));
+		if (!allowed) return fail(429, { email, error: 'Too many codes sent. Try again in an hour.' });
+		try {
+			const token = await admin(event).account.createEmailToken({ userId: ID.unique(), email });
+			return { email, tokenId: token.$id };
+		} catch (e) {
+			console.error('Could not send a sign-in code:', e);
+			return fail(502, { email, error: 'We could not send the code. Try again in a minute.' });
+		}
+	},
+	verify: async (event) => {
+		const form = await event.request.formData();
+		const email = String(form.get('email') ?? '');
+		const tokenId = String(form.get('tokenId') ?? '');
+		const code = String(form.get('code') ?? '').replace(/[\s-]/g, '');
+		const name = String(form.get('name') ?? '')
+			.replace(/\s+/g, ' ')
+			.trim()
+			.slice(0, 60);
+		if (!tokenId) return fail(400, { email, error: 'Ask for a new code.' });
+		if (!code) return fail(400, { email, tokenId, name, error: 'Enter the code from the email.' });
+		const allowed =
+			(await allow(event, 'verify-token', tokenId, 8)) &&
+			(await allow(event, 'verify-ip', ipOf(event), 60));
+		if (!allowed) return fail(429, { email, error: 'Too many tries. Ask for a new code.' });
+		let session;
+		try {
+			session = await admin(event).account.createSession({ tokenId, secret: code });
+		} catch (e) {
+			if (e instanceof AppwriteException && e.code < 500)
+				return fail(400, { email, tokenId, name, error: 'That code is wrong or has expired.' });
+			throw e;
+		}
+		event.cookies.set(SESSION_COOKIE, session.secret, {
+			...cookieOptions(event),
+			expires: new Date(session.expire)
+		});
+		const account = accountFor(session.secret);
+		const user = await account.get();
+		if (name || !user.name) await account.updateName({ name: name || email.split('@')[0] });
+		redirect(303, safeNext(event.url.searchParams.get('next')));
+	}
+};

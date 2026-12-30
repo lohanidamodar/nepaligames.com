@@ -1,0 +1,66 @@
+import { error, fail, redirect } from '@sveltejs/kit';
+import { games, getGame } from '#lib/games.ts';
+import { requireViewer } from '#lib/server/auth.ts';
+import { addComment, board, commentsFor, deleteComment, votedSlugs } from '#lib/server/launches.ts';
+import { allow } from '#lib/server/throttle.ts';
+import type { Actions, PageServerLoad } from './$types';
+
+export const load: PageServerLoad = async (event) => {
+	const { slug } = event.params;
+	const launches = await board(event);
+	const launch = launches.find((l) => l.game.slug === slug);
+	// Games about Nepal from elsewhere keep their page, without votes or comments.
+	const game = launch?.game ?? getGame(slug);
+	if (!game) error(404, 'Game not found');
+
+	const pool = launch ? launches.map((l) => l.game) : games;
+	const related = pool
+		.filter((g) => g.slug !== game.slug)
+		.map((g) => ({
+			g,
+			score:
+				(g.developer && g.developer === game.developer ? 3 : 0) +
+				g.genres.filter((x) => game.genres.includes(x)).length +
+				g.origin.filter((x) => game.origin.includes(x)).length
+		}))
+		.sort((a, b) => b.score - a.score)
+		.slice(0, 4)
+		.map((x) => x.g);
+
+	if (!launch) return { game, related, launch: null, comments: [], voted: false };
+	const [comments, voted] = await Promise.all([commentsFor(event, slug), votedSlugs(event)]);
+	return {
+		game,
+		related,
+		launch: {
+			votes: launch.votes,
+			launchedAt: launch.launchedAt,
+			makerName: launch.makerName
+		},
+		comments,
+		voted: voted.includes(slug)
+	};
+};
+
+export const actions: Actions = {
+	comment: async (event) => {
+		const viewer = requireViewer(event);
+		const body = String((await event.request.formData()).get('body') ?? '')
+			.replace(/\r\n/g, '\n')
+			.replace(/\n{3,}/g, '\n\n')
+			.trim();
+		if (body.length < 2) return fail(400, { body, error: 'Write something first.' });
+		if (body.length > 2000)
+			return fail(400, { body, error: 'Keep comments under 2,000 characters.' });
+		if (!(await allow(event, 'comment', viewer.id, 20)))
+			return fail(429, { body, error: 'You are commenting very fast. Try again later.' });
+		await addComment(event, event.params.slug, viewer, body);
+		redirect(303, `/games/${event.params.slug}#comments`);
+	},
+	remove: async (event) => {
+		const viewer = requireViewer(event);
+		const id = String((await event.request.formData()).get('id') ?? '');
+		await deleteComment(event, event.params.slug, id, viewer);
+		redirect(303, `/games/${event.params.slug}#comments`);
+	}
+};

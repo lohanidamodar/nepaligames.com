@@ -1,7 +1,7 @@
 {
 	"name": "nepaligames.com",
 	"version": "2.0.0",
-	"description": "A website to showcase Nepali games and games about Nepal",
+	"description": "Where Nepali game developers launch their games",
 	"private": true,
 	"type": "module",
 	"engines": {
@@ -12,6 +12,7 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "node --test \"test/*.test.ts\"",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"media": "node scripts/fetch-media.mjs"
@@ -22,7 +23,6 @@
 		"@fontsource-variable/anek-devanagari": "^5.3.1",
 		"@fontsource/mukta": "^5.3.1",
 		"@sveltejs/adapter-node": "^6.0.7",
-		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
@@ -43,5 +43,8 @@
 	},
 	"imports": {
 		"#lib/*": "./src/lib/*"
+	},
+	"dependencies": {
+		"node-appwrite": "^33.1.0"
 	}
 }

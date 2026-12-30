@@ -52,7 +52,7 @@ export function gameMarkdown(game: Game): string {
 	if (game.publisher) lines.push(`- Publisher: ${game.publisher}`);
 	if (game.releaseDate) lines.push(`- Released: ${game.releaseDate}`);
 	if (game.popularity) lines.push(`- Popularity: ${game.popularity}`);
-	if (cover || icon) lines.push(`- Image: ${SITE.url}${cover ?? icon}`);
+	if (cover || icon) lines.push(`- Image: ${new URL((cover ?? icon)!, SITE.url).href}`);
 
 	lines.push('', '## About', '', game.description);
 	if (game.nepalConnection) lines.push('', '## Connection to Nepal', '', game.nepalConnection);
