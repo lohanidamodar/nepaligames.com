@@ -108,7 +108,15 @@ export function summary(game: Game, max = 160) {
 
 export function storeLinks(game: Game) {
 	return game.links.filter((l) =>
-		['google_play', 'apple_app_store', 'steam', 'itch', 'playstation_store', 'web'].includes(l.type)
+		[
+			'google_play',
+			'apple_app_store',
+			'steam',
+			'itch',
+			'playstation_store',
+			'roblox',
+			'web'
+		].includes(l.type)
 	);
 }
 

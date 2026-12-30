@@ -33,6 +33,7 @@
 		steam: 'Buy on Steam',
 		itch: 'Get it on itch.io',
 		playstation_store: 'PlayStation Store',
+		roblox: 'Play on Roblox',
 		web: 'Play in your browser'
 	};
 </script>

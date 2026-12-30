@@ -4978,6 +4978,144 @@
 					"price": "Free"
 				}
 			]
+		},
+		{
+			"added": "2026-12-30",
+			"slug": "ring-rush",
+			"title": "Ring Rush",
+			"titleNe": "चक्रपथ",
+			"developer": "Saurav Sharma",
+			"developerUrl": "https://saurav.io/",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"web"
+			],
+			"genres": [
+				"Racing",
+				"Arcade"
+			],
+			"tags": [
+				"Motorcycle",
+				"Multiplayer",
+				"Kathmandu",
+				"3D"
+			],
+			"price": "free",
+			"priceLabel": "Free in your browser",
+			"status": "released",
+			"tagline": "Race motorbikes with friends around Kathmandu's real Ring Road, free in your browser.",
+			"description": "A multiplayer motorbike race on the 27 km Kathmandu Ring Road, mapped from OpenStreetMap. Kick rivals, burn nitro, grab the Dhaka topi and outrun the traffic police, or pay the fine if they catch you. Ride solo or with friends, and set a full-loop time for the global leaderboard. There is nothing to download.",
+			"nepalConnection": "Kathmandu's Ring Road (चक्रपथ) with its shops and traffic police, from a Nepali developer.",
+			"notes": "Submitted by the developer via GitHub (issue #18).",
+			"media": {
+				"coverSource": "https://ringrush.saurav.io/ring-rush.jpg?v=2"
+			},
+			"links": [
+				{
+					"type": "web",
+					"label": "Play on ringrush.saurav.io",
+					"url": "https://ringrush.saurav.io/",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"added": "2026-12-30",
+			"slug": "the-balen-city",
+			"title": "The Balen City",
+			"developer": "NepX Universe",
+			"developerUrl": "https://www.roblox.com/communities/481373678",
+			"releaseDate": "2026",
+			"origin": [
+				"made-in-nepal",
+				"about-nepal"
+			],
+			"platforms": [
+				"windows",
+				"macos",
+				"android",
+				"ios"
+			],
+			"platformNotes": [
+				"Roblox"
+			],
+			"genres": [
+				"Simulation",
+				"Casual"
+			],
+			"tags": [
+				"Roblox",
+				"Roleplay",
+				"Multiplayer"
+			],
+			"price": "free",
+			"priceLabel": "Free, with optional Robux purchases",
+			"status": "released",
+			"tagline": "A Nepali roleplay and hangout city on Roblox.",
+			"description": "A roleplay and donation game on Roblox for up to 28 players a server. Pick a role, drive cars, use props and tools, and claim a booth where players can support each other with Robux.",
+			"nepalConnection": "Made by NepX Universe, a Roblox community run by a Nepali developer.",
+			"notes": "Submitted via GitHub (issue #59). Needs a free Roblox account.",
+			"media": {
+				"coverSource": "scripts/media-src/the-balen-city.jpg"
+			},
+			"links": [
+				{
+					"type": "roblox",
+					"label": "Play on Roblox",
+					"url": "https://www.roblox.com/games/78061856431889/The-Balen-City",
+					"price": "Free"
+				}
+			]
+		},
+		{
+			"added": "2026-12-30",
+			"slug": "nepal-reverie",
+			"title": "Nepal Reverie",
+			"developer": "DS Studios",
+			"developerUrl": "https://nepal-reverie.vercel.app/",
+			"origin": [
+				"about-nepal"
+			],
+			"platforms": [
+				"web",
+				"windows",
+				"macos"
+			],
+			"genres": [
+				"Adventure",
+				"Simulation"
+			],
+			"tags": [
+				"Exploration",
+				"Driving",
+				"Mustang",
+				"3D"
+			],
+			"price": "unknown",
+			"priceLabel": "Not announced; the browser playtest is free",
+			"status": "in-development",
+			"tagline": "A quiet road trip from Phewa Lake to Lo Manthang.",
+			"description": "A 3D exploration game in development. Paddle across Phewa Lake in Pokhara, drive the gravel roads through the Kali Gandaki gorge to Upper Mustang, and stop when a view catches you. It is not playable by the public yet: you can watch the gameplay film and join the waitlist for a free browser playtest. Mac and Windows downloads are planned.",
+			"nepalConnection": "Set on the road from Pokhara to Lo Manthang, through Kagbeni, Chele and Muktinath.",
+			"notes": "Submitted via GitHub (issue #17).",
+			"media": {
+				"coverSource": "https://nepal-reverie.vercel.app/phewa-share.jpg"
+			},
+			"links": [
+				{
+					"type": "official_website",
+					"label": "Trailer and playtest waitlist",
+					"url": "https://nepal-reverie.vercel.app/"
+				},
+				{
+					"type": "devlog",
+					"label": "Devlog on itch.io",
+					"url": "https://nepalreverie.itch.io/nepal-reverie"
+				}
+			]
 		}
 	]
 }
