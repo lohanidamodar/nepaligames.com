@@ -161,7 +161,7 @@
 								target="_blank"
 								rel="noopener"
 								href={outbound(l.url, game.slug)}
-								class="btn w-full btn-main px-5 py-3 sm:justify-start"
+								class="btn w-full btn-main px-5 py-3"
 							>
 								<span>{storeText(l)}</span>
 								{#if l.price}<span class="rounded-full bg-bg/15 px-2 py-0.5 text-sm">
@@ -183,7 +183,7 @@
 									target="_blank"
 									rel="noopener"
 									href={outbound(l.url, game.slug)}
-									class="flex items-center justify-between gap-3 rounded-xl border-2 border-ink px-5 py-2.5 font-semibold text-ink hover:bg-ink hover:text-bg sm:justify-start"
+									class="flex items-center justify-between gap-3 rounded-xl border-2 border-ink px-5 py-2.5 font-semibold text-ink hover:bg-ink hover:text-bg"
 								>
 									{l.label} <span aria-hidden="true">↗</span>
 								</a>
