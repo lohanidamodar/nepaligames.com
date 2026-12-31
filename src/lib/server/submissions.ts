@@ -1,6 +1,7 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import type { Submission } from '#lib/submission.ts';
-import { submissionsBy, submit, type Cover } from './launches.ts';
+import type { Picture } from './images.ts';
+import { submissionsBy, submit } from './launches.ts';
 import { allow } from './throttle.ts';
 
 /** Sends a game for review. The form and the agent endpoint share these limits. */
@@ -8,7 +9,7 @@ export async function sendGame(
 	event: RequestEvent,
 	user: { id: string; name: string },
 	game: Submission,
-	cover?: Cover
+	cover?: Picture
 ): Promise<{ slug: string } | { stop: string }> {
 	const waiting = (await submissionsBy(event, user.id)).filter((r) => r.state === 'pending');
 	if (waiting.length >= 3)

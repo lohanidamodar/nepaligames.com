@@ -1,9 +1,10 @@
 import { ID, Query, type Models } from 'node-appwrite';
 import { error, type RequestEvent } from '@sveltejs/kit';
 import { games, getGame, isNepaliMade, nepaliGames } from '#lib/games.ts';
-import { imageType, slugify, toSubmission, type Submission } from '#lib/submission.ts';
+import { slugify, toSubmission, type Submission } from '#lib/submission.ts';
 import type { Comment, Game, GameLink, Launch, Platform, Price, Status } from '#lib/types.ts';
 import { nepalDay } from '#lib/launches.ts';
+import type { Picture } from './images.ts';
 import { COVERS, DB, ENDPOINT, PROJECT, admin, hasCode } from './appwrite.ts';
 
 /**
@@ -367,24 +368,7 @@ export async function deleteComment(
 	if (launch) await recount(event, launch, 'comments');
 }
 
-export const MAX_COVER = 4_000_000;
-
-export interface Cover {
-	bytes: Uint8Array<ArrayBuffer>;
-	type: NonNullable<ReturnType<typeof imageType>>;
-}
-
-/** The uploaded cover, or what is wrong with it. Undefined if none was chosen. */
-export async function readCover(form: FormData): Promise<Cover | string | undefined> {
-	const file = form.get('cover');
-	if (!(file instanceof File) || !file.size) return undefined;
-	if (file.size > MAX_COVER) return 'The image must be under 4 MB.';
-	const bytes = new Uint8Array(await file.arrayBuffer());
-	const type = imageType(bytes);
-	return type ? { bytes, type } : 'Use a JPG, PNG or WebP image.';
-}
-
-async function saveCover(event: Event, { bytes, type }: Cover) {
+async function saveCover(event: Event, { bytes, type }: Picture) {
 	const file = await admin(event).storage.createFile({
 		bucketId: COVERS,
 		fileId: ID.unique(),
@@ -406,7 +390,7 @@ export async function submit(
 	event: Event,
 	user: { id: string; name: string },
 	s: Submission,
-	cover?: Cover
+	cover?: Picture
 ) {
 	const { tables } = admin(event);
 	const coverId = cover && (await saveCover(event, cover));
@@ -571,7 +555,7 @@ export async function saveEdit(
 	row: LaunchRow,
 	user: { admin: boolean },
 	fields: Submission,
-	cover?: Cover
+	cover?: Picture
 ): Promise<'live' | 'waiting'> {
 	const { tables } = admin(event);
 	const at = { ...LAUNCHES, rowId: row.$id };
@@ -619,7 +603,7 @@ export async function discardEdit(event: Event, slug: string, userId: string) {
 }
 
 /** Sets the cover of a game that is still waiting for review. */
-export async function setCover(event: Event, slug: string, userId: string, cover: Cover) {
+export async function setCover(event: Event, slug: string, userId: string, cover: Picture) {
 	const row = await rowBySlug(event, slug);
 	if (!row || row.submittedBy !== userId) error(404, 'You have no game with this slug');
 	if (row.state !== 'pending')

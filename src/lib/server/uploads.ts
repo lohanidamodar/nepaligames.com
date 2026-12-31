@@ -35,9 +35,9 @@ export async function uploadLink(event: Event, userId: string, slug: string) {
 		url: `${SITE.url}/api/games/${slug}/cover?ticket=${ticket}`,
 		// Without an image type, SvelteKit takes the upload for a cross-site form and refuses it.
 		headers: { 'Content-Type': 'image/png, image/jpeg or image/webp, to match the file' },
-		body: 'The image file itself: PNG, JPG or WebP, under 4 MB',
+		body: 'The image file itself: PNG, JPG or WebP, 16:9, at least 960 × 540, under 4 MB',
 		example: 'curl -T cover.png -H "Content-Type: image/png" "<url>"',
-		works_for: `${MINUTES} minutes, once`
+		works_for: `${MINUTES} minutes, until one cover is saved`
 	};
 }
 

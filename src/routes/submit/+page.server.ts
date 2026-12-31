@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { requireVerified } from '#lib/server/auth.ts';
-import { readCover } from '#lib/server/launches.ts';
+import { chosen, toCover } from '#lib/server/images.ts';
 import { sendGame } from '#lib/server/submissions.ts';
 import { parseSubmission, typedValues } from '#lib/submission.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -14,7 +14,7 @@ export const actions: Actions = {
 		const viewer = requireVerified(event);
 		const form = await event.request.formData();
 		const { value, errors } = parseSubmission(form);
-		const cover = await readCover(form);
+		const cover = await chosen(form, toCover);
 		if (!cover) errors.cover = 'Add a cover image.';
 		else if (typeof cover === 'string') errors.cover = cover;
 

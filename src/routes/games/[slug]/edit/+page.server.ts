@@ -1,6 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { requireVerified } from '#lib/server/auth.ts';
-import { currentText, draftOf, editable, readCover, saveEdit } from '#lib/server/launches.ts';
+import { chosen, toCover } from '#lib/server/images.ts';
+import { currentText, draftOf, editable, saveEdit } from '#lib/server/launches.ts';
 import { allow } from '#lib/server/throttle.ts';
 import { changes, formValues, parseSubmission, typedValues } from '#lib/submission.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -23,7 +24,7 @@ export const actions: Actions = {
 		const form = await event.request.formData();
 		const current = currentText(row);
 		const { value, errors } = parseSubmission(form, current);
-		const cover = await readCover(form);
+		const cover = await chosen(form, toCover);
 		if (typeof cover === 'string') errors.cover = cover;
 		const values = typedValues(form, value);
 		if (typeof cover === 'string' || Object.keys(errors).length)

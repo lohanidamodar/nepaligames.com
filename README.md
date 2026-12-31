@@ -46,6 +46,8 @@ only the server talks to the database.
   (`src/lib/server/mcp.ts`), `admin` for the superadmin's (`mcp-admin.ts`). Only
   a superadmin can connect one for now. Set `AGENTS_OPEN` in `src/lib/guide.ts`
   to true to let makers in and show the pages about it.
+- Covers must be 16:9 and at least 960 × 540. `src/lib/server/images.ts` shrinks each
+  one to at most 1920 × 1080 and saves it as WebP; profile photos fit in 800 × 800.
 - `uploads` holds single-use tickets for agents to upload a cover with.
 - `throttles` holds rate-limit counters.
 

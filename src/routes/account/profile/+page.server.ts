@@ -2,7 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import { parseProfile, profileValues } from '#lib/profile.ts';
 import { accountFor, hasCode, photoFor } from '#lib/server/appwrite.ts';
 import { SESSION_COOKIE, requireViewer } from '#lib/server/auth.ts';
-import { readCover } from '#lib/server/launches.ts';
+import { chosen, toPhoto } from '#lib/server/images.ts';
 import { profileOf, saveProfile } from '#lib/server/profiles.ts';
 import { allow } from '#lib/server/throttle.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -22,7 +22,7 @@ export const actions: Actions = {
 		const session = event.cookies.get(SESSION_COOKIE)!;
 		const form = await event.request.formData();
 		const { value, errors, values } = parseProfile(form);
-		const photo = await readCover(form);
+		const photo = await chosen(form, toPhoto);
 		if (typeof photo === 'string') errors.cover = photo;
 		if (typeof photo === 'string' || Object.keys(errors).length)
 			return fail(400, { values, errors });

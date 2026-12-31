@@ -4,6 +4,7 @@
 	import { platformLabels, statusLabels } from '#lib/games.ts';
 	import { genreOptions, platformOptions, statusOptions } from '#lib/options.ts';
 	import { COVER } from '#lib/guide.ts';
+	import { MAX_IMAGE, coverProblem } from '#lib/images.ts';
 	import type { Platform } from '#lib/types.ts';
 	import type { FormValues } from '#lib/submission.ts';
 
@@ -13,8 +14,10 @@
 		editing = false
 	}: { errors?: Record<string, string>; values?: FormValues; editing?: boolean } = $props();
 	let busy = $state(false);
-	let preview = $state<{ src: string; advice: string }>();
-	async function showCover(file?: File) {
+	let preview = $state<{ src: string; advice: string; bad: boolean }>();
+	async function showCover(box: HTMLInputElement) {
+		const file = box.files?.[0];
+		box.setCustomValidity('');
 		if (preview) URL.revokeObjectURL(preview.src);
 		preview = undefined;
 		if (!file) return;
@@ -25,18 +28,20 @@
 			await image.decode();
 		} catch {
 			URL.revokeObjectURL(src);
+			box.setCustomValidity('This image is damaged. Save it again.');
+			box.reportValidity();
 			return;
 		}
-		const { naturalWidth: w, naturalHeight: h } = image;
-		const advice =
-			file.size > 4_000_000
+		// Someone may have chosen another file while this one was opening.
+		if (box.files?.[0] !== file) return URL.revokeObjectURL(src);
+		const { naturalWidth: width, naturalHeight: height } = image;
+		const problem =
+			file.size > MAX_IMAGE
 				? 'This file is over 4 MB. Save it as a JPG or WebP to make it smaller.'
-				: Math.abs(w / h - 16 / 9) > 0.1
-					? `This image is ${w} × ${h}. It is not 16:9, so its edges will be cut off as shown.`
-					: w < 960
-						? `This image is ${w} × ${h}. A larger one will look sharper.`
-						: `${w} × ${h}. Looks good.`;
-		preview = { src, advice };
+				: coverProblem({ width, height });
+		// Stops the form here, before a slow upload that would be refused.
+		box.setCustomValidity(problem ?? '');
+		preview = { src, advice: problem ?? `${width} × ${height}. Looks good.`, bad: !!problem };
 	}
 
 	// One empty box to start with. What people type stays here if the form comes back with errors.
@@ -203,7 +208,8 @@
 	<label class="block font-semibold">
 		{editing ? 'New cover image (optional)' : 'Cover image'}
 		<span class="block font-normal text-muted">
-			{COVER.width} × {COVER.height} pixels, wide 16:9. JPG, PNG or WebP, under 4 MB.
+			{COVER.width} × {COVER.height} pixels, wide 16:9. JPG, PNG or WebP, under 4 MB. Other shapes are
+			not accepted.
 			<a href="/covers" target="_blank" class="font-semibold text-crimson hover:underline">
 				See examples and a prompt for AI
 			</a>.
@@ -216,7 +222,7 @@
 			aria-invalid={!!errors.cover}
 			aria-describedby={errors.cover ? 'cover-error' : undefined}
 			class={input}
-			onchange={(e) => showCover(e.currentTarget.files?.[0])}
+			onchange={(e) => showCover(e.currentTarget)}
 		/>
 		{#if preview}
 			<span class="mt-3 flex flex-wrap items-end gap-4">
@@ -230,7 +236,12 @@
 					alt="Your cover as lists show it"
 					class="size-20 rounded-2xl object-cover"
 				/>
-				<span class="min-w-48 flex-1 font-normal text-muted" aria-live="polite">
+				<span
+					class="min-w-48 flex-1 {preview.bad
+						? 'font-semibold text-crimson'
+						: 'font-normal text-muted'}"
+					aria-live="polite"
+				>
 					{preview.advice}
 				</span>
 			</span>

@@ -1,6 +1,7 @@
 import { SITE } from '#lib/games.ts';
+import { COVER } from '#lib/images.ts';
 
-export const COVER = { width: 1280, height: 720, safe: 640, edge: 40 };
+export { COVER };
 
 /** For an image model, or an agent that can work in the game's own project. */
 export const coverPrompt = `Make a cover image for my game, for ${SITE.url}.

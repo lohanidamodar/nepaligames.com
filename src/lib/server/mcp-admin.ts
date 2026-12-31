@@ -4,7 +4,8 @@ import { z } from 'zod';
 import { SITE } from '#lib/games.ts';
 import { reasonLabels } from '#lib/reports.ts';
 import { gameOf } from './launches.ts';
-import { refuse, say } from './mcp.ts';
+import { checkGame } from './check.ts';
+import { changeGame, entry, refuse, say } from './mcp.ts';
 import {
 	brief,
 	claimView,
@@ -12,7 +13,8 @@ import {
 	desk,
 	editOf,
 	recentComments,
-	reportGroups
+	reportGroups,
+	requireAdmin
 } from './moderation.ts';
 import { belongings, filters, people, person, type Filter } from './people.ts';
 
@@ -20,7 +22,7 @@ const look = { readOnlyHint: true, openWorldHint: false };
 const decide = { readOnlyHint: false, destructiveHint: true, openWorldHint: false };
 const confirmed = z
 	.literal(true)
-	.describe('True only if the superadmin has told you to do exactly this');
+	.describe('True only if the superadmin asked for exactly this, or said yes to it');
 
 /** The panel's own decisions, for a superadmin's agent. The endpoint has checked who they are. */
 export function addAdminTools(server: McpServer, event: RequestEvent) {
@@ -99,6 +101,52 @@ export function addAdminTools(server: McpServer, event: RequestEvent) {
 					})
 					.slice(0, 50);
 			})
+	);
+
+	server.registerTool(
+		'check_submission',
+		{
+			title: 'Check a game',
+			description:
+				"Check a game before deciding: whether its links and trailer open, platforms without a link, the size of its cover, and games that may be the same. Checks the maker's edit if one is waiting. It changes nothing.",
+			inputSchema: { slug: z.string().max(80).describe('From whats_waiting or find_games') },
+			annotations: { readOnlyHint: true, openWorldHint: true }
+		},
+		({ slug }) =>
+			attempt(async () => (await checkGame(event, slug)) ?? 'There is no game with this slug.')
+	);
+
+	server.registerTool(
+		'edit_any_game',
+		{
+			title: "Correct any game's details",
+			description:
+				'Change any game, whoever made it. Send only the fields that change; a list replaces the old list. A live game changes at once. A game that was taken down goes back in the queue. The cover is changed in the panel.',
+			inputSchema: {
+				slug: z.string().max(80),
+				...z.object(entry).omit({ status: true, confirmed_by_user: true }).partial().shape,
+				status: entry.status.unwrap().optional(),
+				confirmed
+			},
+			annotations: decide
+		},
+		async ({ slug, confirmed: yes, ...changed }) => {
+			const row = await gameRow(slug);
+			if (!row) return refuse('There is no game with this slug.');
+			// Saving would publish the maker's edit along with this one.
+			if (row.state === 'live' && row.draft)
+				return refuse("The maker's own edit is waiting. Decide that first with decide_edit.");
+			const id = requireAdmin(event).id;
+			return attempt(async () => {
+				const done = await changeGame(
+					event,
+					row,
+					{ id, admin: true },
+					{ ...changed, confirmed_by_user: yes }
+				);
+				return done.stop ?? { slug, ...done, page: `${SITE.url}/games/${slug}` };
+			});
+		}
 	);
 
 	server.registerTool(
