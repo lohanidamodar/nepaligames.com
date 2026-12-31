@@ -119,10 +119,6 @@ The admin panel opens only for accounts with the `superadmin` label:
 appwrite users update-labels --user-id <id> --labels superadmin
 ```
 
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
-
 ## Languages
 
 English lives at the plain addresses and Nepali under `/ne`. Pages wrap their
@@ -135,3 +131,21 @@ terms and the privacy policy are in English only.
 
 A trailer is a public video on YouTube or Vimeo. The database column is still
 called `youtube`; `src/lib/trailer.ts` says how both are kept in it.
+
+## Changelog
+
+`/changelog` and its feed `/changelog.xml` are built from `src/lib/changelog.ts`.
+Add an entry at the top, in English and Nepali, when something changes that
+players or makers will notice.
+
+## License
+
+Copyright (C) 2025-2026 Damodar Lohani.
+
+The code is available under the [GNU Affero General Public License v3.0](LICENSE).
+If you run a changed version as a public site, you must offer its users the
+source of your version.
+
+The license covers the code only. The Nepali Games name and logo are not
+included. Game titles, descriptions, covers, icons and screenshots belong to
+their makers.

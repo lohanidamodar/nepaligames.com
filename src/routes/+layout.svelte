@@ -152,6 +152,7 @@
 						</li>
 					{/if}
 					<li><a class="hover:text-ink" href={to('/about')}>{tr('About and questions')}</a></li>
+					<li><a class="hover:text-ink" href={to('/changelog')}>{tr('Changelog')}</a></li>
 					<li>
 						<a target="_blank" rel="noopener" class="hover:text-ink" href={SITE.repo}>
 							{tr('Source on GitHub')}

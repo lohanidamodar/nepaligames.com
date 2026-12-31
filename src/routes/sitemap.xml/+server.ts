@@ -30,7 +30,7 @@ export const GET: RequestHandler = async (event) => {
 	const latest = games.reduce((m, g) => (g.added > m ? g.added : m), '2025-01-01');
 	const urls = [
 		`<url><loc>${SITE.url}/</loc><lastmod>${latest}</lastmod><priority>1.0</priority></url>`,
-		...['about', 'covers', ...(AGENTS_OPEN ? ['agents'] : []), 'terms', 'privacy'].map(
+		...['about', 'changelog', 'covers', ...(AGENTS_OPEN ? ['agents'] : []), 'terms', 'privacy'].map(
 			(p) => `<url><loc>${SITE.url}/${p}</loc></url>`
 		),
 		`<url><loc>${SITE.url}/leaderboard</loc><priority>0.9</priority></url>`,

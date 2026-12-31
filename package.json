@@ -18,7 +18,7 @@
 		"media": "node scripts/fetch-media.mjs",
 		"seed": "node scripts/seed-launches.mjs"
 	},
-	"license": "MIT",
+	"license": "AGPL-3.0-only",
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@fontsource-variable/anek-devanagari": "^5.3.1",

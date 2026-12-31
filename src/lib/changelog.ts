@@ -1,0 +1,129 @@
+interface Words {
+	title: string;
+	text: string;
+	points?: string[];
+}
+
+export interface Change {
+	/** Its place on the page: /changelog#play. Never change it once published. */
+	id: string;
+	date: string;
+	href?: string;
+	en: Words;
+	ne: Words;
+}
+
+/** What is new on the site, for players and makers. Newest first. */
+export const changelog: Change[] = [
+	{
+		id: 'play',
+		date: '2026-12-31',
+		href: '/games?play=browser',
+		en: {
+			title: 'Play browser games straight from the lists',
+			text: 'Games that run in the browser now have a Play button that opens the game itself.',
+			points: [
+				'Demos say “Play demo”, so you know what you are opening.',
+				'“Play in browser” on the games page shows only these games.',
+				'Makers can mark any link as a demo, for the browser or for download.'
+			]
+		},
+		ne: {
+			title: 'ब्राउजरका खेल सूचीबाटै खेल्नुहोस्',
+			text: 'ब्राउजरमा चल्ने खेलमा अब सिधै खेल खोल्ने “खेल्नुहोस्” बटन छ।',
+			points: [
+				'डेमोमा “डेमो खेल्नुहोस्” लेखिएको हुन्छ, त्यसैले के खुल्दै छ थाहा हुन्छ।',
+				'खेलहरूको पृष्ठमा “ब्राउजरमा खेल्ने” छान्दा यस्ता खेल मात्र देखिन्छन्।',
+				'निर्माताले ब्राउजर वा डाउनलोडको कुनै पनि लिंकलाई डेमो भनेर चिन्ह लगाउन सक्छन्।'
+			]
+		}
+	},
+	{
+		id: 'charts',
+		date: '2026-12-31',
+		href: '/account',
+		en: {
+			title: 'Charts for makers',
+			text: 'Your account now shows how people find your games: page views, clicks on your links, votes and comments over time.'
+		},
+		ne: {
+			title: 'निर्माताका लागि चार्ट',
+			text: 'मानिसहरूले तपाईंका खेल कसरी भेट्टाउँछन् भन्ने अब तपाईंको खातामा देखिन्छ: पृष्ठ हेराइ, लिंकमा क्लिक, भोट र टिप्पणी।'
+		}
+	},
+	{
+		id: 'vote-anywhere',
+		date: '2026-12-31',
+		href: '/games',
+		en: {
+			title: 'Vote from any list',
+			text: 'Every launched game has a vote button on its card, so you no longer need to open its page first.'
+		},
+		ne: {
+			title: 'जुनसुकै सूचीबाट भोट दिनुहोस्',
+			text: 'सार्वजनिक भएका हरेक खेलको कार्डमै भोट बटन छ। अब पहिले खेलको पृष्ठ खोल्नु पर्दैन।'
+		}
+	},
+	{
+		id: 'nepali',
+		date: '2026-12-31',
+		href: '/',
+		en: {
+			title: 'The site in Nepali',
+			text: 'Read Nepali Games in Nepali or English. Switch between them at the top of any page.'
+		},
+		ne: {
+			title: 'साइट अब नेपालीमा',
+			text: 'Nepali Games नेपाली वा अंग्रेजीमा पढ्नुहोस्। जुनसुकै पृष्ठको माथिबाट भाषा बदल्न सकिन्छ।'
+		}
+	},
+	{
+		id: 'trailers',
+		date: '2026-12-31',
+		en: {
+			title: 'Trailers',
+			text: 'Watch a game’s trailer without leaving the site. Makers can add one from YouTube or Vimeo.'
+		},
+		ne: {
+			title: 'ट्रेलर',
+			text: 'साइट नछोडी खेलको ट्रेलर हेर्नुहोस्। निर्माताले YouTube वा Vimeo बाट ट्रेलर थप्न सक्छन्।'
+		}
+	},
+	{
+		id: 'new-look',
+		date: '2026-12-31',
+		en: {
+			title: 'A new look, and page addresses for makers',
+			text: 'The site has a cleaner design in light and dark, with search on every page. Makers can choose their own page address.'
+		},
+		ne: {
+			title: 'नयाँ रूप, र निर्माताका लागि आफ्नै पृष्ठ ठेगाना',
+			text: 'उज्यालो र अँध्यारो दुवै रूपमा साइट अझ सफा भएको छ, र हरेक पृष्ठमा खोज्न सकिन्छ। निर्माताले आफ्नो पृष्ठको ठेगाना आफैँ छान्न सक्छन्।'
+		}
+	},
+	{
+		id: 'google',
+		date: '2026-12-31',
+		en: {
+			title: 'Sign in with Google',
+			text: 'Continue with Google to vote, comment or launch a game. Signing in with an emailed code still works.'
+		},
+		ne: {
+			title: 'Google बाट साइन इन',
+			text: 'भोट दिन, टिप्पणी गर्न वा खेल सार्वजनिक गर्न Google बाट साइन इन गर्नुहोस्। इमेलमा आउने कोडबाट पनि पहिलेजस्तै साइन इन गर्न सकिन्छ।'
+		}
+	},
+	{
+		id: 'launch-board',
+		date: '2026-12-30',
+		href: '/submit',
+		en: {
+			title: 'Launch your game here',
+			text: 'Nepali Games is now a launch board. Nepali makers launch their games, and players vote for them and discuss them.'
+		},
+		ne: {
+			title: 'आफ्नो खेल यहीँ सार्वजनिक गर्नुहोस्',
+			text: 'Nepali Games अब खेल सार्वजनिक गर्ने ठाउँ हो। नेपाली निर्माताले खेल ल्याउँछन्, खेलाडीले भोट दिन्छन् र छलफल गर्छन्।'
+		}
+	}
+];
