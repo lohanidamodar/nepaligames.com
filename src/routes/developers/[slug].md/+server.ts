@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { developerDescription, developers, getDeveloper } from '#lib/games.ts';
+import { developerDescription } from '#lib/games.ts';
+import { developers, getDeveloper } from '#lib/server/catalogue.ts';
 import { listMarkdown, markdownResponse } from '#lib/markdown.ts';
 import type { EntryGenerator, RequestHandler } from './$types';
 

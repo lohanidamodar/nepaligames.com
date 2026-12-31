@@ -6,14 +6,13 @@ import type { Game } from '#lib/types.ts';
 import type { RequestHandler } from './$types';
 import {
 	SITE,
-	allPlatforms,
-	developers,
 	isNepaliMade,
 	originLabels,
 	originPages,
 	platformLabels,
 	summary
 } from '#lib/games.ts';
+import { allPlatforms, developers } from '#lib/server/catalogue.ts';
 
 export const GET: RequestHandler = async (event) => {
 	const games = await everyGame(event);

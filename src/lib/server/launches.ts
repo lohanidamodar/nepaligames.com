@@ -1,6 +1,7 @@
 import { ID, Query, type Models } from 'node-appwrite';
 import { error, type RequestEvent } from '@sveltejs/kit';
-import { games, getGame, isNepaliMade, nepaliGames } from '#lib/games.ts';
+import { isNepaliMade } from '#lib/games.ts';
+import { games, getGame, nepaliGames } from '#lib/server/catalogue.ts';
 import { slugify, toSubmission, type Submission } from '#lib/submission.ts';
 import type { Comment, Game, GameLink, Launch, Platform, Price, Status } from '#lib/types.ts';
 import { nepalDay } from '#lib/launches.ts';

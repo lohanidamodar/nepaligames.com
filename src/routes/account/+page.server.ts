@@ -1,8 +1,9 @@
+import { lean } from '#lib/games.ts';
 import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { inLang } from '#lib/lang.ts';
 import { accountFor } from '#lib/server/appwrite.ts';
 import { SESSION_COOKIE, cookieOptions, requireViewer } from '#lib/server/auth.ts';
-import { getGame } from '#lib/games.ts';
+import { getGame } from '#lib/server/catalogue.ts';
 import {
 	board,
 	cancelClaim,
@@ -51,7 +52,7 @@ export const load: PageServerLoad = async (event) => {
 			votes: Object.fromEntries(launches.map((l) => [l.game.slug, l.votes])),
 			voted
 		},
-		voted: launches.filter((l) => voted.includes(l.game.slug)).map((l) => l.game),
+		voted: launches.filter((l) => voted.includes(l.game.slug)).map((l) => lean(l.game)),
 		claims: claims
 			.filter((c) => c.state !== 'approved')
 			.map((c) => ({ slug: c.slug, title: getGame(c.slug)?.title ?? c.slug, state: c.state }))

@@ -1,5 +1,6 @@
 import { isPeriod, periods, ranked } from '#lib/launches.ts';
 import { board, votedSlugs } from '#lib/server/launches.ts';
+import { lean } from '#lib/games.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
@@ -10,6 +11,8 @@ export const load: PageServerLoad = async (event) => {
 		voted,
 		period,
 		periods: Object.entries(periods).map(([id, p]) => ({ id, label: p.label })),
-		launches: ranked(launches, period).slice(0, 50)
+		launches: ranked(launches, period)
+			.slice(0, 50)
+			.map((l) => ({ ...l, game: lean(l.game) }))
 	};
 };

@@ -1,4 +1,5 @@
-import { gamesFor, originPages } from '#lib/games.ts';
+import { originPages } from '#lib/games.ts';
+import { gamesFor } from '#lib/server/catalogue.ts';
 import { listMarkdown, markdownResponse } from '#lib/markdown.ts';
 
 export const prerender = true;

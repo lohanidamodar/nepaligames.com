@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getGame } from '#lib/games.ts';
+import { getGame } from '#lib/server/catalogue.ts';
 import { gameOf } from '#lib/server/launches.ts';
 import { brief, claimView, desk, deskActions, editOf, reportView } from '#lib/server/moderation.ts';
 import { commentsById } from '#lib/server/reports.ts';

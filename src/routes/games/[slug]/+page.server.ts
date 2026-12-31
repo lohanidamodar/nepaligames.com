@@ -1,6 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
+import { devSlug, lean } from '#lib/games.ts';
 import { inLang } from '#lib/lang.ts';
-import { games } from '#lib/games.ts';
+import { games, getDeveloper } from '#lib/server/catalogue.ts';
 import { requireVerified, requireViewer } from '#lib/server/auth.ts';
 import {
 	addComment,
@@ -37,13 +38,15 @@ export const load: PageServerLoad = async (event) => {
 		}))
 		.sort((a, b) => b.score - a.score)
 		.slice(0, 4)
-		.map((x) => x.g);
+		.map((x) => lean(x.g));
 
+	const studio = game.developer ? getDeveloper(devSlug(game.developer))?.nepali : undefined;
 	const votes = await ballot(event);
 	if (!launch)
 		return {
 			game,
 			related,
+			studio,
 			launch: null,
 			comments: [],
 			voted: false,
@@ -52,7 +55,8 @@ export const load: PageServerLoad = async (event) => {
 		};
 	const { viewer } = event.locals;
 	const [comments, claimed] = await Promise.all([
-		commentsFor(event, slug),
+		// The count says when there is nothing to ask for. Members may have just written one.
+		viewer || launch.comments ? commentsFor(event, slug) : [],
 		viewer && !launch.submittedBy
 			? claimState(event, slug, viewer.id).catch(() => undefined)
 			: undefined
@@ -60,6 +64,7 @@ export const load: PageServerLoad = async (event) => {
 	return {
 		game,
 		related,
+		studio,
 		launch: {
 			votes: launch.votes,
 			comments: launch.comments,

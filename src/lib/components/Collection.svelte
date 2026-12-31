@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { num, to, tr } from '#lib/tr.ts';
 	import type { Snippet } from 'svelte';
+	import { page } from '$app/state';
+	import MoreLink from '#lib/components/MoreLink.svelte';
 	import Danda from '#lib/components/Danda.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -36,6 +38,8 @@
 		children?: Snippet;
 	} = $props();
 
+	const STEP = 24;
+	const show = $derived(Math.max(STEP, Math.trunc(Number(page.url.searchParams.get('show'))) || 0));
 	const trail = $derived([
 		{ name: SITE.name, href: '/' },
 		...crumbs,
@@ -120,8 +124,9 @@
 		{/if}
 	</div>
 	<ul class="mt-4 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-		{#each games as game, i (game.slug)}
+		{#each games.slice(0, show) as game, i (game.slug)}
 			<li><GameCard {game} eager={i < 4} /></li>
 		{/each}
 	</ul>
+	<MoreLink href="?show={show + STEP}" left={games.length - show} />
 </div>

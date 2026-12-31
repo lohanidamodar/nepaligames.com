@@ -2,37 +2,43 @@
 	import { num, to, tr } from '#lib/tr.ts';
 	import PageHead from '#lib/components/PageHead.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { SITE, coverOf, developers, initials } from '#lib/games.ts';
+	import { SITE, initials } from '#lib/games.ts';
 	import { ldScript } from '#lib/jsonld.ts';
 
-	const nepali = developers.filter((d) => d.nepali);
-	const elsewhere = developers.filter((d) => !d.nepali);
-	const description = tr(
-		'{n} studios and developers in Nepal, and {m} studios abroad that made games about Nepal.',
-		{ n: nepali.length, m: elsewhere.length }
+	let { data } = $props();
+	const developers = $derived(data.developers);
+	const nepali = $derived(developers.filter((d) => d.nepali));
+	const elsewhere = $derived(developers.filter((d) => !d.nepali));
+	const description = $derived(
+		tr('{n} studios and developers in Nepal, and {m} studios abroad that made games about Nepal.', {
+			n: nepali.length,
+			m: elsewhere.length
+		})
 	);
 
-	const ld = ldScript({
-		'@context': 'https://schema.org',
-		'@type': 'CollectionPage',
-		name: tr('Game studios'),
-		description,
-		url: `${SITE.url}/developers`,
-		mainEntity: {
-			'@type': 'ItemList',
-			numberOfItems: developers.length,
-			itemListElement: developers.map((d, i) => ({
-				'@type': 'ListItem',
-				position: i + 1,
-				url: `${SITE.url}/developers/${d.slug}`,
-				name: d.name
-			}))
-		}
-	});
-	const groups = [
+	const ld = $derived(
+		ldScript({
+			'@context': 'https://schema.org',
+			'@type': 'CollectionPage',
+			name: tr('Game studios'),
+			description,
+			url: `${SITE.url}/developers`,
+			mainEntity: {
+				'@type': 'ItemList',
+				numberOfItems: developers.length,
+				itemListElement: developers.map((d, i) => ({
+					'@type': 'ListItem',
+					position: i + 1,
+					url: `${SITE.url}/developers/${d.slug}`,
+					name: d.name
+				}))
+			}
+		})
+	);
+	const groups = $derived([
 		{ id: 'nepal', title: tr('Studios in Nepal'), list: nepali },
 		{ id: 'abroad', title: tr('Studios abroad with games about Nepal'), list: elsewhere }
-	];
+	]);
 </script>
 
 <Seo title={tr('Game studios')} {description} markdown="/developers.md" />
@@ -49,13 +55,12 @@
 			<h2 id={group.id} class="text-2xl font-normal">{group.title}</h2>
 			<ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 				{#each group.list as d (d.slug)}
-					{@const art = d.games.map((g) => coverOf(g)).find((a) => a.icon || a.coverSmall)}
 					<li
 						class="relative flex min-w-0 items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-ink/40"
 					>
-						{#if art?.icon || art?.coverSmall}
+						{#if d.image}
 							<img
-								src={art.icon ?? art.coverSmall}
+								src={d.image}
 								alt=""
 								loading="lazy"
 								width="56"
@@ -79,10 +84,8 @@
 								</a>
 							</h3>
 							<p class="truncate text-sm text-muted">
-								{num(d.games.length)}
-								{d.games.length === 1 ? tr('game') : tr('games')}{d.location
-									? ` · ${d.location}`
-									: ''}
+								{num(d.count)}
+								{d.count === 1 ? tr('game') : tr('games')}{d.location ? ` · ${d.location}` : ''}
 							</p>
 						</div>
 					</li>

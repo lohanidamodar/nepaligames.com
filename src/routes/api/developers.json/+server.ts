@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { SITE, developers } from '#lib/games.ts';
+import { SITE } from '#lib/games.ts';
+import { developers } from '#lib/server/catalogue.ts';
 
 export const prerender = true;
 

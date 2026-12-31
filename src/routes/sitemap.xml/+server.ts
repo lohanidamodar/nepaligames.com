@@ -1,13 +1,6 @@
 import { AGENTS_OPEN } from '#lib/guide.ts';
-import {
-	SITE,
-	allPlatforms,
-	coverOf,
-	developers,
-	games as catalogue,
-	isNepaliMade,
-	originPages
-} from '#lib/games.ts';
+import { SITE, coverOf, isNepaliMade, originPages } from '#lib/games.ts';
+import { allPlatforms, developers, games as catalogue } from '#lib/server/catalogue.ts';
 import { withLang, type Lang } from '#lib/lang.ts';
 import { handlesOf } from '#lib/server/handles.ts';
 import { board } from '#lib/server/launches.ts';

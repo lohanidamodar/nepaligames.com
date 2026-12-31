@@ -23,6 +23,9 @@
 	let box: HTMLInputElement;
 	const shown = $derived(open && !!typed.trim() && !!answered);
 
+	/** Answers we already have, for people who delete and type again. */
+	const known: Record<string, Hit[]> = Object.create(null);
+
 	$effect(() => {
 		const q = typed.trim();
 		at = -1;
@@ -31,17 +34,24 @@
 			answered = '';
 			return;
 		}
+		const before = known[q.toLowerCase()];
+		if (before) {
+			hits = before;
+			answered = q;
+			return;
+		}
 		const stop = new AbortController();
 		const timer = setTimeout(async () => {
 			try {
 				const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: stop.signal });
 				if (!res.ok) return;
 				hits = await res.json();
+				known[q.toLowerCase()] = hits;
 				answered = q;
 			} catch {
 				/* offline, or typed on: Enter still opens the full search */
 			}
-		}, 120);
+		}, 200);
 		return () => {
 			clearTimeout(timer);
 			stop.abort();

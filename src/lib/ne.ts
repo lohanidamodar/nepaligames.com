@@ -652,7 +652,8 @@ export const words: Words['words'] = {
 	'Show as a table': 'तालिकामा हेर्नुहोस्',
 	Day: 'दिन',
 	'{label} by day': 'दिनअनुसार {label}',
-	'Today so far': 'आज अहिलेसम्म'
+	'Today so far': 'आज अहिलेसम्म',
+	'Show more games ({n} left)': 'थप खेल देखाउनुहोस् (बाँकी {n})'
 };
 
 export const patterns: Words['patterns'] = [

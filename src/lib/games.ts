@@ -1,6 +1,4 @@
-import data from '#lib/data/games.json';
 import mediaData from '#lib/data/media.json';
-import devData from '#lib/data/developers.json';
 import type { Game, MediaEntry, Origin, Platform, Price, Status } from '#lib/types.ts';
 
 export const SITE = {
@@ -26,13 +24,9 @@ export const filmOf = (game: Game, trailer: string) => ({
 
 /** Low-priority games go after the rest, everywhere a list keeps data order. */
 export const isLow = (g: Game) => g.priority === 'low';
-export const games: Game[] = (data.games as Game[])
-	.slice()
-	.sort((a, b) => Number(isLow(a)) - Number(isLow(b)));
 
 /** Only games made by Nepali developers launch, collect votes and rank. */
 export const isNepaliMade = (g: Game) => g.origin.includes('made-in-nepal');
-export const nepaliGames = games.filter(isNepaliMade);
 
 export const platformLabels: Record<Platform, string> = {
 	android: 'Android',
@@ -64,10 +58,6 @@ export const statusLabels: Record<Status, string> = {
 	unavailable: 'No longer available'
 };
 
-export function getGame(slug: string): Game | undefined {
-	return games.find((g) => g.slug === slug);
-}
-
 export function coverOf(game: Game): {
 	cover?: string;
 	coverSmall?: string;
@@ -84,30 +74,6 @@ export function coverOf(game: Game): {
 	};
 }
 
-export const allPlatforms = (Object.keys(platformLabels) as Platform[]).filter((p) =>
-	nepaliGames.some((g) => g.platforms.includes(p))
-);
-
-export const allGenres = [...new Set(nepaliGames.flatMap((g) => g.genres))].sort((a, b) =>
-	a.localeCompare(b)
-);
-
-export const featuredGames = games.filter((g) => g.featured);
-
-/** Newest additions first. */
-export const newGames = games
-	.slice()
-	.sort((a, b) => b.added.localeCompare(a.added))
-	.filter((g) => g.added > '2025-12-31' && !isLow(g))
-	.slice(0, 8);
-
-export const stats = {
-	total: games.length,
-	madeInNepal: games.filter((g) => g.origin.includes('made-in-nepal')).length,
-	aboutNepal: games.filter((g) => g.origin.includes('about-nepal')).length,
-	developers: new Set(games.map((g) => g.developer).filter(Boolean)).size
-};
-
 export function initials(title: string) {
 	return title
 		.replace(/[^\p{L}\p{N} ]/gu, '')
@@ -118,6 +84,29 @@ export function initials(title: string) {
 		.join('')
 		.toUpperCase();
 }
+
+/** What a card, a list and a search need of a game. The rest stays on the server. */
+export const lean = (g: Game): Game => ({
+	slug: g.slug,
+	title: g.title,
+	origin: g.origin,
+	platforms: g.platforms,
+	genres: g.genres,
+	price: g.price,
+	status: g.status,
+	added: g.added,
+	description: g.tagline ? '' : summary(g),
+	links: [],
+	...(g.titleNe && { titleNe: g.titleNe }),
+	...(g.developer && { developer: g.developer }),
+	...(g.publisher && { publisher: g.publisher }),
+	...(g.tagline && { tagline: g.tagline }),
+	...(g.tags && { tags: g.tags }),
+	...(g.featured && { featured: true }),
+	...(g.priority && { priority: g.priority }),
+	...(g.media?.youtube && { media: { youtube: g.media.youtube } }),
+	...(g.art && { art: g.art })
+});
 
 /** Short one-line summary for cards and meta descriptions. */
 export function summary(game: Game, max = 160) {
@@ -156,8 +145,6 @@ export type Developer = {
 	platforms: Platform[];
 };
 
-const devInfo = devData as Record<string, { url?: string; location?: string; about?: string }>;
-
 /** URL slug for a developer: the name before any parenthesis, e.g. "PopupBits (Damodar Lohani)" → "popupbits". */
 export function devSlug(name: string) {
 	return name
@@ -166,43 +153,6 @@ export function devSlug(name: string) {
 		.normalize('NFKD')
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-|-$/g, '');
-}
-
-function siteOf(list: Game[]) {
-	// Fall back to the site most of the developer's games link to.
-	const origins = list
-		.map((g) => g.developerUrl)
-		.filter((u): u is string => !!u)
-		.map((u) => new URL(u).origin + '/');
-	return origins.sort(
-		(a, b) => origins.filter((x) => x === b).length - origins.filter((x) => x === a).length
-	)[0];
-}
-
-export const developers: Developer[] = Object.values(
-	games.reduce<Record<string, Game[]>>((acc, g) => {
-		if (g.developer) (acc[g.developer] ??= []).push(g);
-		return acc;
-	}, {})
-)
-	.map((list) => {
-		const name = list[0].developer!;
-		const info = devInfo[name] ?? {};
-		return {
-			slug: devSlug(name),
-			name,
-			url: info.url ?? siteOf(list),
-			location: info.location,
-			about: info.about,
-			nepali: list.some((g) => g.origin.includes('made-in-nepal')),
-			games: list,
-			platforms: allPlatforms.filter((p) => list.some((g) => g.platforms.includes(p)))
-		};
-	})
-	.sort((a, b) => b.games.length - a.games.length || a.name.localeCompare(b.name));
-
-export function getDeveloper(slug: string) {
-	return developers.find((d) => d.slug === slug);
 }
 
 /** Landing pages for each origin and platform, prerendered with their full game lists. */
@@ -220,19 +170,6 @@ export const originPages: Record<Origin, { path: string; title: string; descript
 			'Games set in Nepal or drawing on its culture, from Himalayan levels in Far Cry 4 and Uncharted 2 to Nepali festivals, food and folk games.'
 	}
 };
-
-export const gamesFor = {
-	origin: (o: Origin) => games.filter((g) => g.origin.includes(o)),
-	platform: (p: Platform) => nepaliGames.filter((g) => g.platforms.includes(p))
-};
-
-export function platformPage(p: Platform, count = gamesFor.platform(p).length) {
-	return {
-		path: `/platforms/${p}`,
-		title: `Nepali games on ${platformLabels[p]}`,
-		description: `${count} games by Nepali developers on ${platformLabels[p]}, with store links, screenshots and trailers.`
-	};
-}
 
 export function developerDescription(d: Developer) {
 	const n = `${d.games.length} ${d.games.length === 1 ? 'game' : 'games'}`;

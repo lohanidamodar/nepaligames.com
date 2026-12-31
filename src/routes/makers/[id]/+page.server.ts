@@ -1,4 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
+import { lean } from '#lib/games.ts';
 import { inLang } from '#lib/lang.ts';
 import { cleanHandle } from '#lib/handle.ts';
 import { handleOf, handleOwner } from '#lib/server/handles.ts';
@@ -33,7 +34,7 @@ export const load: PageServerLoad = async (event) => {
 		website: saved?.website,
 		links: saved?.links ?? [],
 		votes: launches.reduce((n, l) => n + l.votes, 0),
-		games: launches.map((l) => l.game),
+		games: launches.map((l) => lean(l.game)),
 		ballot: votes
 	};
 };

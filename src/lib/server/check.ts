@@ -1,5 +1,6 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import { SITE, coverOf, games, platformLabels } from '#lib/games.ts';
+import { SITE, coverOf, platformLabels } from '#lib/games.ts';
+import { games } from '#lib/server/catalogue.ts';
 import { duplicatesOf } from '#lib/duplicates.ts';
 import { coverProblem, imageSize } from '#lib/images.ts';
 import { formValues, toSubmission } from '#lib/submission.ts';

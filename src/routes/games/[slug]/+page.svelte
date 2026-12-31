@@ -14,7 +14,6 @@
 		coverOf,
 		devSlug,
 		filmOf,
-		getDeveloper,
 		outbound,
 		originLabels,
 		otherLinks,
@@ -196,7 +195,7 @@
 					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
 						<dt class="text-muted">{tr('Developer')}</dt>
 						<dd class="text-right font-medium">
-							{#if getDeveloper(devSlug(game.developer))}
+							{#if data.studio !== undefined}
 								<a
 									href={to(`/developers/${devSlug(game.developer)}`)}
 									class="text-crimson hover:underline"

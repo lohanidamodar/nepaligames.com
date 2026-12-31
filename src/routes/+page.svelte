@@ -8,20 +8,12 @@
 	import PlayTrailer from '#lib/components/PlayTrailer.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import {
-		SITE,
-		allPlatforms,
-		featuredGames,
-		filmOf,
-		gamesFor,
-		isNepaliMade,
-		platformLabels
-	} from '#lib/games.ts';
+	import { SITE, filmOf, platformLabels } from '#lib/games.ts';
 	import { launchListLd, ldScript } from '#lib/jsonld.ts';
 
 	let { data } = $props();
 	const voted = $derived(new Set(data.voted));
-	const featured = featuredGames.filter(isNepaliMade);
+	const featured = $derived(data.featured);
 
 	const ld = $derived(
 		ldScript({
@@ -76,11 +68,11 @@
 			</p>
 			<div class="mx-auto mt-7 max-w-xl"><GameSearch large /></div>
 			<ul class="mt-4 flex flex-wrap justify-center gap-1.5" aria-label={tr('Browse by platform')}>
-				{#each allPlatforms as p (p)}
+				{#each data.platforms as { id: p, count } (p)}
 					<li>
 						<a href={to(`/platforms/${p}`)} class="pill">
 							<PlatformIcon platform={p} class="size-3.5" />{tr(platformLabels[p])}
-							<span class="tabular-nums opacity-70">{num(gamesFor.platform(p).length)}</span>
+							<span class="tabular-nums opacity-70">{num(count)}</span>
 						</a>
 					</li>
 				{/each}

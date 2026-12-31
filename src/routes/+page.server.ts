@@ -1,9 +1,12 @@
 import { byVotes, daysSince } from '#lib/launches.ts';
 import { board, votedSlugs } from '#lib/server/launches.ts';
+import { isNepaliMade, lean } from '#lib/games.ts';
+import { allPlatforms, featuredGames, gamesFor } from '#lib/server/catalogue.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
-	const [launches, voted] = await Promise.all([board(event), votedSlugs(event)]);
+	const [all, voted] = await Promise.all([board(event), votedSlugs(event)]);
+	const launches = all.map((l) => ({ ...l, game: lean(l.game) }));
 	const between = (from: number, to: number) =>
 		launches
 			.filter((l) => {
@@ -13,6 +16,8 @@ export const load: PageServerLoad = async (event) => {
 			.sort(byVotes);
 	return {
 		voted,
+		featured: featuredGames.filter(isNepaliMade).map(lean),
+		platforms: allPlatforms.map((id) => ({ id, count: gamesFor.platform(id).length })),
 		total: launches.length,
 		groups: [
 			{ id: 'today', title: 'Launched today', launches: between(-1, 1) },

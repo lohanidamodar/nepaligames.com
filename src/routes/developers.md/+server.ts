@@ -1,4 +1,5 @@
-import { SITE, developers } from '#lib/games.ts';
+import { SITE } from '#lib/games.ts';
+import { developers } from '#lib/server/catalogue.ts';
 import { markdownResponse } from '#lib/markdown.ts';
 
 export const prerender = true;

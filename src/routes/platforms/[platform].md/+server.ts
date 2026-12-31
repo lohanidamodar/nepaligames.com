@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { allPlatforms, platformPage } from '#lib/games.ts';
+import { allPlatforms, platformPage } from '#lib/server/catalogue.ts';
 import { listMarkdown, markdownResponse } from '#lib/markdown.ts';
 import { board } from '#lib/server/launches.ts';
 import type { Platform } from '#lib/types.ts';

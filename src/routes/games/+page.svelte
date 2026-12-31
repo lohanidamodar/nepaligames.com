@@ -2,12 +2,13 @@
 	import { num, to, tr } from '#lib/tr.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import MoreLink from '#lib/components/MoreLink.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
 	import Icon from '#lib/components/admin/Icon.svelte';
 	import PageHead from '#lib/components/PageHead.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { SITE, allGenres, allPlatforms, isLow, platformLabels, priceLabels } from '#lib/games.ts';
+	import { SITE, isLow, platformLabels, priceLabels } from '#lib/games.ts';
 	import { ldScript } from '#lib/jsonld.ts';
 	import type { Game, Platform } from '#lib/types.ts';
 
@@ -25,8 +26,21 @@
 	// Follows the URL, but can be typed into ahead of it.
 	let query = $derived(q);
 
+	/** More games show as links are followed, so it works without scripts too. */
+	const STEP = 24;
+	const show = $derived(Math.max(STEP, Math.trunc(Number(params.get('show'))) || 0));
+	const more = $derived(
+		'?' +
+			[...params]
+				.filter(([k]) => k !== 'show')
+				.concat([['show', String(show + STEP)]])
+				.map((pair) => pair.map(encodeURIComponent).join('='))
+				.join('&')
+	);
+
 	function update(changes: Record<string, string | string[] | null>) {
 		const url = new URL(page.url.href);
+		url.searchParams.delete('show');
 		for (const [k, v] of Object.entries(changes)) {
 			url.searchParams.delete(k);
 			if (Array.isArray(v)) v.forEach((x) => url.searchParams.append(k, x));
@@ -165,7 +179,7 @@
 		<div id="game-filters" class={['mt-7 space-y-7 lg:block', showFilters ? 'block' : 'hidden']}>
 			{@render group(
 				tr('Platform'),
-				allPlatforms.map((p) => ({
+				data.platforms.map((p) => ({
 					key: p,
 					label: tr(platformLabels[p]),
 					platform: p,
@@ -184,7 +198,7 @@
 			)}
 			{@render group(
 				tr('Genre'),
-				allGenres.map((g) => ({
+				data.genres.map((g) => ({
 					key: g,
 					label: tr(g),
 					on: genre === g,
@@ -227,10 +241,11 @@
 
 		{#if filtered.length}
 			<ul class="mt-4 grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-				{#each filtered as game, i (game.slug)}
+				{#each filtered.slice(0, show) as game, i (game.slug)}
 					<li><GameCard {game} eager={i < 4} /></li>
 				{/each}
 			</ul>
+			<MoreLink href={more} left={filtered.length - show} />
 		{:else}
 			<div class="mt-6 rounded-2xl border border-dashed border-line p-10 text-center">
 				<p class="text-lg font-medium">{tr('No games match those filters.')}</p>
