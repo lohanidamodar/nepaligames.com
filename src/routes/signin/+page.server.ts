@@ -37,12 +37,8 @@ export const actions: Actions = {
 		const email = String(form.get('email') ?? '');
 		const tokenId = String(form.get('tokenId') ?? '');
 		const code = String(form.get('code') ?? '').replace(/[\s-]/g, '');
-		const name = String(form.get('name') ?? '')
-			.replace(/\s+/g, ' ')
-			.trim()
-			.slice(0, 60);
 		if (!tokenId) return fail(400, { email, error: 'Ask for a new code.' });
-		if (!code) return fail(400, { email, tokenId, name, error: 'Enter the code from the email.' });
+		if (!code) return fail(400, { email, tokenId, error: 'Enter the code from the email.' });
 		const allowed =
 			(await allow(event, 'verify-token', tokenId, 8)) &&
 			(await allow(event, 'verify-ip', ipOf(event), 60));
@@ -52,16 +48,15 @@ export const actions: Actions = {
 			session = await admin(event).account.createSession({ tokenId, secret: code });
 		} catch (e) {
 			if (e instanceof AppwriteException && e.code < 500)
-				return fail(400, { email, tokenId, name, error: 'That code is wrong or has expired.' });
+				return fail(400, { email, tokenId, error: 'That code is wrong or has expired.' });
 			throw e;
 		}
 		event.cookies.set(SESSION_COOKIE, session.secret, {
 			...cookieOptions(event),
 			expires: new Date(session.expire)
 		});
-		const account = accountFor(session.secret);
-		const user = await account.get();
-		if (name || !user.name) await account.updateName({ name: name || email.split('@')[0] });
-		redirect(303, safeNext(event.url.searchParams.get('next')));
+		const next = safeNext(event.url.searchParams.get('next'));
+		const user = await accountFor(session.secret).get();
+		redirect(303, user.name ? next : `/welcome?next=${encodeURIComponent(next)}`);
 	}
 };

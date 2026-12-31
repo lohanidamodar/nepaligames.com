@@ -61,6 +61,8 @@ export interface MediaEntry {
 export interface Viewer {
 	id: string;
 	name: string;
+	/** False until they have chosen a name themselves. */
+	named: boolean;
 	email: string;
 	admin: boolean;
 }

@@ -20,6 +20,7 @@ export async function viewerFrom(event: RequestEvent): Promise<Viewer | null> {
 		return {
 			id: user.$id,
 			name: user.name || 'Player',
+			named: !!user.name,
 			email: user.email,
 			// Only an address the person has proved they own can grant access.
 			admin: user.emailVerification && ADMIN_EMAILS.includes(user.email.toLowerCase())

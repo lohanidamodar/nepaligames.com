@@ -15,6 +15,9 @@
 		{#if data.viewer?.admin}
 			<a href="/admin" class="font-semibold text-crimson hover:underline">Review submissions</a>
 		{/if}
+		<a href="/welcome?next=/account" class="font-semibold text-muted underline hover:text-ink">
+			Change name
+		</a>
 		<form method="post" action="?/signout" use:enhance>
 			<button class="font-semibold text-muted underline hover:text-ink">Sign out</button>
 		</form>

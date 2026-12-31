@@ -3,9 +3,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data, form: result } = $props();
-	const form = $derived(
-		result as { email?: string; tokenId?: string; name?: string; error?: string } | null
-	);
+	const form = $derived(result as { email?: string; tokenId?: string; error?: string } | null);
 	let busy = $state(false);
 	const next = $derived(`&next=${encodeURIComponent(data.next)}`);
 	const wait = () => {
@@ -41,17 +39,6 @@
 					required
 					autofocus
 					class="{input} text-2xl tracking-[0.3em]"
-				/>
-			</label>
-			<label class="block font-semibold">
-				Display name
-				<span class="font-normal text-muted">(shown on your comments)</span>
-				<input
-					name="name"
-					maxlength="60"
-					autocomplete="nickname"
-					value={form.name ?? ''}
-					class={input}
 				/>
 			</label>
 			{#if form.error}<p role="alert" class="font-semibold text-crimson">{form.error}</p>{/if}
