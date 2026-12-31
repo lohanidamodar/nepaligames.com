@@ -30,7 +30,9 @@ export const load: PageServerLoad = async (event) => {
 	// Nobody may show this page inside theirs and trick a person into clicking.
 	event.setHeaders({
 		'content-security-policy': "frame-ancestors 'none'",
-		'referrer-policy': 'no-referrer'
+		// Keeps this address from other sites. `no-referrer` would also blank the Origin of
+		// the form below, and SvelteKit then refuses it as cross-site.
+		'referrer-policy': 'same-origin'
 	});
 	const viewer = requireViewer(event);
 	if (!mayConnect(viewer)) return { closed: true as const };
