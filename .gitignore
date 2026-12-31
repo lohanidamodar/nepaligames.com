@@ -26,3 +26,15 @@ dist-ssr
 # SvelteKit
 .svelte-kit
 build/
+
+# Keys and private data. This repository is public.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+.appwrite/
