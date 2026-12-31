@@ -2,7 +2,7 @@ import { redirect } from '@sveltejs/kit';
 import { accountFor } from '#lib/server/appwrite.ts';
 import { SESSION_COOKIE, cookieOptions, requireViewer } from '#lib/server/auth.ts';
 import { getGame } from '#lib/games.ts';
-import { claimsBy, submissionsBy } from '#lib/server/launches.ts';
+import { claimsBy, gameOf, submissionsBy } from '#lib/server/launches.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
@@ -12,10 +12,12 @@ export const load: PageServerLoad = async (event) => {
 		claimsBy(event, viewer.id)
 	]);
 	return {
+		edited: event.url.searchParams.has('edited'),
 		submitted: event.url.searchParams.has('submitted'),
 		submissions: rows.map((r) => ({
 			slug: r.slug,
-			title: r.title ?? r.slug,
+			title: gameOf(r).title,
+			waiting: !!r.draft,
 			state: r.state,
 			note: r.reviewNote,
 			votes: r.votes

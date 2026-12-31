@@ -1,5 +1,5 @@
-import { genreOptions, platformOptions } from '#lib/options.ts';
-import type { GameLink, Platform, Price, Status } from '#lib/types.ts';
+import { genreOptions, platformOptions, statusOptions } from '#lib/options.ts';
+import type { Game, GameLink, Platform, Price, Status } from '#lib/types.ts';
 
 export interface Submission {
 	title: string;
@@ -63,10 +63,73 @@ export function youtubeId(value: string): string | undefined {
 	return id && /^[\w-]{11}$/.test(id) ? id : undefined;
 }
 
+/** A game's current text, as the form shows it. */
+export const toSubmission = (game: Game): Submission => ({
+	title: game.title,
+	developer: game.developer ?? '',
+	// In the form the parser writes, so an untouched address is not a change.
+	developerUrl: webUrl(game.developerUrl ?? '')?.href ?? '',
+	tagline: game.tagline ?? '',
+	description: game.description,
+	nepalConnection: game.nepalConnection ?? '',
+	platforms: game.platforms,
+	genres: game.genres,
+	price: game.price === 'paid' ? 'paid' : 'free',
+	releaseStatus: game.status,
+	links: game.links,
+	youtube: game.media?.youtube ?? ''
+});
+
+/** What the form fields hold for a submission. */
+export const formValues = (s: Submission) => ({
+	...s,
+	links: s.links.map((l) => l.url).join('\n'),
+	youtube: s.youtube ? `https://youtu.be/${s.youtube}` : ''
+});
+export type FormValues = ReturnType<typeof formValues>;
+
+/** The same, but with addresses exactly as they were typed, to show next to an error. */
+export const typedValues = (form: FormData, s: Submission): FormValues => ({
+	...s,
+	links: String(form.get('links') ?? ''),
+	youtube: String(form.get('youtube') ?? ''),
+	developerUrl: String(form.get('developerUrl') ?? '')
+});
+
+const fieldLabels: Record<keyof Submission, string> = {
+	title: 'Title',
+	developer: 'Developer',
+	developerUrl: 'Developer website',
+	tagline: 'Tagline',
+	description: 'Description',
+	nepalConnection: 'Who made it',
+	platforms: 'Platforms',
+	genres: 'Genres',
+	price: 'Price',
+	releaseStatus: 'Status',
+	links: 'Links',
+	youtube: 'Trailer'
+};
+
+/** The fields that differ, for a reviewer to compare. */
+export function changes(before: Submission, after: Submission) {
+	const a = formValues(before);
+	const b = formValues(after);
+	// Order means nothing in a list of platforms or genres.
+	const show = (v: string | string[]) => (Array.isArray(v) ? [...v].sort().join(', ') : v);
+	return (Object.keys(fieldLabels) as (keyof Submission)[])
+		.map((key) => ({ label: fieldLabels[key], before: show(a[key]), after: show(b[key]) }))
+		.filter((c) => c.before !== c.after);
+}
+
 /** Real sentences have several different words; keyboard mashing does not. */
 const words = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{M}\p{N}]{2,}/gu) ?? []).size;
 
-export function parseSubmission(form: FormData): {
+export function parseSubmission(
+	form: FormData,
+	/** The game's current links, whose labels and prices are kept. */
+	known: GameLink[] = []
+): {
 	value: Submission;
 	errors: Record<string, string>;
 } {
@@ -96,13 +159,13 @@ export function parseSubmission(form: FormData): {
 
 	const price: Price = form.get('price') === 'paid' ? 'paid' : 'free';
 	const status = text(form, 'releaseStatus') as Status;
-	const releaseStatus = (['released', 'early-access', 'coming-soon'] as Status[]).includes(status)
-		? status
-		: 'released';
+	const releaseStatus = statusOptions.includes(status) ? status : 'released';
 
 	const lines = text(form, 'links').split(/\s+/).filter(Boolean);
 	const urls = lines.map(webUrl);
-	const links = urls.filter((u) => !!u).map(toLink);
+	const links = urls
+		.filter((u) => !!u)
+		.map((u) => known.find((l) => webUrl(l.url)?.href === u.href) ?? toLink(u));
 	if (!lines.length) errors.links = 'Add at least one link where people can get the game.';
 	else if (urls.some((u) => !u))
 		errors.links = `“${lines[urls.findIndex((u) => !u)].slice(0, 60)}” is not a web address.`;

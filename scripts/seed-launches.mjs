@@ -1,6 +1,7 @@
 // Copies the Nepali-made games in src/lib/data/games.json into the Appwrite
 // `launches` table. Safe to run again: it updates text and dates, and never
-// touches votes, comments or games submitted on the site.
+// touches votes, comments, games submitted on the site or games their maker
+// has edited.
 //
 //   npm run seed    # needs APPWRITE_API_KEY with rows.read and rows.write
 import fs from 'node:fs/promises';
@@ -30,7 +31,7 @@ for (let last; ;) {
 const totals = { added: 0, updated: 0, skipped: 0 };
 async function save(game) {
 	const row = existing.get(game.slug);
-	if (row?.community) {
+	if (row?.community || row?.edited) {
 		totals.skipped++;
 		return;
 	}

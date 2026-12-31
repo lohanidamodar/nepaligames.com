@@ -51,7 +51,8 @@ export const load: PageServerLoad = async (event) => {
 			votes: launch.votes,
 			launchedAt: launch.launchedAt,
 			makerName: launch.makerName,
-			claimable: !launch.submittedBy
+			claimable: !launch.submittedBy,
+			editable: !!viewer && (viewer.admin || viewer.id === launch.submittedBy)
 		},
 		comments,
 		voted: voted.includes(slug),

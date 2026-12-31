@@ -192,6 +192,20 @@
 					"required": false,
 					"array": false,
 					"default": null
+				},
+				{
+					"key": "edited",
+					"type": "boolean",
+					"required": false,
+					"array": false,
+					"default": false
+				},
+				{
+					"key": "draft",
+					"type": "text",
+					"required": false,
+					"array": false,
+					"default": null
 				}
 			],
 			"indexes": [

@@ -1,7 +1,7 @@
 import { ID, Query, type Models } from 'node-appwrite';
 import { error, type RequestEvent } from '@sveltejs/kit';
 import { getGame, isNepaliMade, nepaliGames } from '#lib/games.ts';
-import { imageType, slugify, type Submission } from '#lib/submission.ts';
+import { imageType, slugify, toSubmission, type Submission } from '#lib/submission.ts';
 import type { Comment, Game, GameLink, Launch, Platform, Price, Status } from '#lib/types.ts';
 import { nepalDay } from '#lib/launches.ts';
 import { COVERS, DB, ENDPOINT, PROJECT, admin, hasCode } from './appwrite.ts';
@@ -34,6 +34,17 @@ export interface LaunchRow extends Models.Row {
 	submittedBy: string | null;
 	makerName: string | null;
 	reviewNote: string | null;
+	/** Its maker has changed a games.json game, so the row's text wins. */
+	edited: boolean;
+	/** An edit waiting for review, as JSON. */
+	draft: string | null;
+}
+
+export interface Draft {
+	/** Names this exact edit, so a reviewer cannot approve one they have not seen. */
+	version: string;
+	fields: Submission;
+	coverId?: string;
 }
 interface VoteRow extends Models.Row {
 	slug: string;
@@ -62,6 +73,31 @@ const PAGE = 100;
 const preview = (id: string, w: number, h: number, output: string) =>
 	`${ENDPOINT}/storage/buckets/${COVERS}/files/${id}/preview?width=${w}&height=${h}&output=${output}&quality=80&project=${PROJECT}`;
 
+const artFrom = (id: string) => ({
+	cover: preview(id, 960, 540, 'webp'),
+	coverSmall: preview(id, 480, 270, 'webp'),
+	og: preview(id, 1200, 630, 'jpg')
+});
+
+export const draftOf = (row: LaunchRow) => (row.draft ? (JSON.parse(row.draft) as Draft) : null);
+
+/** The game a row stands for, whichever place its text lives in. */
+export function gameOf(row: LaunchRow): Game {
+	const listed = getGame(row.slug);
+	if (!listed) return gameFromRow(row);
+	if (!row.edited) return listed;
+	const own = gameFromRow(row);
+	return {
+		...listed,
+		...own,
+		// Things the form does not ask about stay as they were.
+		origin: listed.origin,
+		added: listed.added,
+		media: { ...listed.media, youtube: own.media?.youtube },
+		art: own.art
+	};
+}
+
 export function gameFromRow(row: LaunchRow): Game {
 	const paid = row.price === 'paid';
 	return {
@@ -80,13 +116,7 @@ export function gameFromRow(row: LaunchRow): Game {
 		nepalConnection: row.nepalConnection || undefined,
 		media: { youtube: row.youtube || undefined },
 		links: JSON.parse(row.links || '[]') as GameLink[],
-		art: row.coverId
-			? {
-					cover: preview(row.coverId, 960, 540, 'webp'),
-					coverSmall: preview(row.coverId, 480, 270, 'webp'),
-					og: preview(row.coverId, 1200, 630, 'jpg')
-				}
-			: undefined
+		art: row.coverId ? artFrom(row.coverId) : undefined
 	};
 }
 
@@ -132,7 +162,7 @@ async function load(event: Event): Promise<Launch[]> {
 		...nepaliGames.map((game) => {
 			const row = counts.get(game.slug);
 			return {
-				...plain(game),
+				...plain(row ? gameOf(row) : game),
 				votes: row?.votes ?? 0,
 				comments: row?.comments ?? 0,
 				submittedBy: row?.submittedBy ?? undefined,
@@ -317,21 +347,47 @@ export async function deleteComment(
 
 export const MAX_COVER = 4_000_000;
 
+export interface Cover {
+	bytes: Uint8Array<ArrayBuffer>;
+	type: NonNullable<ReturnType<typeof imageType>>;
+}
+
+/** The uploaded cover, or what is wrong with it. Undefined if none was chosen. */
+export async function readCover(form: FormData): Promise<Cover | string | undefined> {
+	const file = form.get('cover');
+	if (!(file instanceof File) || !file.size) return undefined;
+	if (file.size > MAX_COVER) return 'The image must be under 4 MB.';
+	const bytes = new Uint8Array(await file.arrayBuffer());
+	const type = imageType(bytes);
+	return type ? { bytes, type } : 'Use a JPG, PNG or WebP image.';
+}
+
+async function saveCover(event: Event, { bytes, type }: Cover) {
+	const file = await admin(event).storage.createFile({
+		bucketId: COVERS,
+		fileId: ID.unique(),
+		file: new File([bytes], `cover.${type}`, {
+			type: type === 'jpg' ? 'image/jpeg' : `image/${type}`
+		})
+	});
+	return file.$id;
+}
+
+const dropCover = (event: Event, fileId: string | null | undefined) =>
+	fileId &&
+	admin(event)
+		.storage.deleteFile({ bucketId: COVERS, fileId })
+		.catch(() => {});
+
 /** Saves a submission for review and returns its slug. */
 export async function submit(
 	event: Event,
 	user: { id: string; name: string },
 	s: Submission,
-	cover: { bytes: Uint8Array<ArrayBuffer>; type: NonNullable<ReturnType<typeof imageType>> }
+	cover: Cover
 ) {
-	const { tables, storage } = admin(event);
-	const file = await storage.createFile({
-		bucketId: COVERS,
-		fileId: ID.unique(),
-		file: new File([cover.bytes], `cover.${cover.type}`, {
-			type: cover.type === 'jpg' ? 'image/jpeg' : `image/${cover.type}`
-		})
-	});
+	const { tables } = admin(event);
+	const coverId = await saveCover(event, cover);
 	const { links, ...fields } = s;
 	const root = slugify(s.title) || 'game';
 	try {
@@ -348,7 +404,7 @@ export async function submit(
 						state: 'pending',
 						community: true,
 						links: JSON.stringify(links),
-						coverId: file.$id,
+						coverId,
 						submittedBy: user.id,
 						makerName: user.name.slice(0, 60)
 					}
@@ -359,7 +415,7 @@ export async function submit(
 			}
 		}
 	} catch (e) {
-		await storage.deleteFile({ bucketId: COVERS, fileId: file.$id }).catch(() => {});
+		await dropCover(event, coverId);
 		throw e;
 	}
 }
@@ -470,4 +526,94 @@ export async function decideClaim(event: Event, id: string, approve: boolean) {
 		rowId: id,
 		data: { state: approve ? 'approved' : 'rejected' }
 	});
+}
+
+/** The row behind a game's edit page, if this person may edit it. */
+export async function editable(
+	event: Event,
+	slug: string,
+	user: { id: string; admin: boolean }
+): Promise<LaunchRow> {
+	const row = (await rowBySlug(event, slug)) ?? (await liveRow(event, slug));
+	if (row.submittedBy !== user.id && !user.admin) error(403, 'This is not your game');
+	return row;
+}
+
+const columns = ({ links, ...fields }: Submission) => ({ ...fields, links: JSON.stringify(links) });
+
+/**
+ * Saves an edit. On a live game it waits for review, unless a reviewer made it.
+ * A game that is not live yet is changed at once and goes back in the queue.
+ */
+export async function saveEdit(
+	event: Event,
+	row: LaunchRow,
+	user: { admin: boolean },
+	fields: Submission,
+	cover?: Cover
+): Promise<'live' | 'waiting'> {
+	const { tables } = admin(event);
+	const at = { ...LAUNCHES, rowId: row.$id };
+	const old = draftOf(row);
+	const uploaded = cover && (await saveCover(event, cover));
+	// A second edit replaces the first, but keeps its new cover unless there is a newer one.
+	const coverId = uploaded ?? old?.coverId;
+	const direct = row.state !== 'live' || user.admin;
+	try {
+		if (direct) {
+			await tables.updateRow({
+				...at,
+				data: {
+					...columns(fields),
+					...(coverId ? { coverId } : {}),
+					edited: true,
+					draft: null,
+					...(row.state === 'live' ? {} : { state: 'pending' }),
+					reviewNote: null
+				}
+			});
+		} else {
+			const draft: Draft = { version: ID.unique(), fields, coverId };
+			await tables.updateRow({ ...at, data: { draft: JSON.stringify(draft), reviewNote: null } });
+		}
+	} catch (e) {
+		await dropCover(event, uploaded);
+		throw e;
+	}
+	if (uploaded) await dropCover(event, old?.coverId);
+	if (direct && coverId) await dropCover(event, row.coverId);
+	changed();
+	return direct && row.state === 'live' ? 'live' : 'waiting';
+}
+
+export const coverPreview = (id: string) => preview(id, 480, 270, 'webp');
+export const currentText = (row: LaunchRow) => toSubmission(gameOf(row));
+
+export async function decideEdit(
+	event: Event,
+	id: string,
+	version: string,
+	approve: boolean,
+	note: string
+) {
+	const { tables } = admin(event);
+	const row = await tables.getRow<LaunchRow>({ ...LAUNCHES, rowId: id });
+	const draft = draftOf(row);
+	if (draft?.version !== version)
+		error(409, 'This edit has changed since you opened the page. Go back and reload.');
+	await tables.updateRow({
+		...LAUNCHES,
+		rowId: id,
+		data: approve
+			? {
+					...columns(draft.fields),
+					...(draft.coverId ? { coverId: draft.coverId } : {}),
+					edited: true,
+					draft: null,
+					reviewNote: note || null
+				}
+			: { draft: null, reviewNote: note || 'Your last edit was not accepted.' }
+	});
+	await dropCover(event, approve ? draft.coverId && row.coverId : draft.coverId);
+	changed();
 }

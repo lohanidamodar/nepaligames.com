@@ -26,7 +26,10 @@ only the server talks to the database.
 
 - Games in `src/lib/data/games.json` get their text from that file. `npm run seed`
   copies the Nepali-made ones into `launches`, where their votes and comments are
-  counted. Run it after editing the file.
+  counted. Run it after editing the file. Once a maker edits such a game
+  (`edited`), its row wins and the file no longer changes it.
+- A maker's edit of a live game waits in `draft` until a reviewer publishes it.
+  Edits by reviewers go live at once.
 - Games submitted on the site live entirely in `launches`, with
   `state` = `pending`, `live` or `rejected`.
 - `votes` has a unique index on user and game, so nobody votes twice.

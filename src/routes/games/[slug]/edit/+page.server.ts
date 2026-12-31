@@ -1,0 +1,45 @@
+import { fail, redirect } from '@sveltejs/kit';
+import { requireViewer } from '#lib/server/auth.ts';
+import { currentText, draftOf, editable, readCover, saveEdit } from '#lib/server/launches.ts';
+import { allow } from '#lib/server/throttle.ts';
+import { changes, formValues, parseSubmission, typedValues } from '#lib/submission.ts';
+import type { Actions, PageServerLoad } from './$types';
+
+export const load: PageServerLoad = async (event) => {
+	const row = await editable(event, event.params.slug, requireViewer(event));
+	const draft = draftOf(row);
+	return {
+		title: currentText(row).title,
+		waiting: !!draft,
+		values: formValues(draft?.fields ?? currentText(row))
+	};
+};
+
+export const actions: Actions = {
+	default: async (event) => {
+		const viewer = requireViewer(event);
+		const row = await editable(event, event.params.slug, viewer);
+		const form = await event.request.formData();
+		const current = currentText(row);
+		const { value, errors } = parseSubmission(form, current.links);
+		const cover = await readCover(form);
+		if (typeof cover === 'string') errors.cover = cover;
+		const values = typedValues(form, value);
+		if (typeof cover === 'string' || Object.keys(errors).length)
+			return fail(400, { values, errors });
+
+		const again = draftOf(row);
+		if (!cover && !changes(again?.fields ?? current, value).length)
+			return fail(400, {
+				values,
+				errors: { form: 'You have not changed anything yet.' } as typeof errors
+			});
+		if (!(await allow(event, 'edit', viewer.id, 30, 60 * 24)))
+			return fail(429, {
+				values,
+				errors: { form: 'That is enough for today. Please come back tomorrow.' } as typeof errors
+			});
+		const result = await saveEdit(event, row, viewer, value, cover);
+		redirect(303, result === 'live' ? `/games/${row.slug}` : '/account?edited');
+	}
+};

@@ -1,17 +1,33 @@
 import { error, type RequestEvent } from '@sveltejs/kit';
-import { getGame } from '#lib/games.ts';
 import { requireViewer } from '#lib/server/auth.ts';
 import {
+	coverPreview,
+	currentText,
 	decideClaim,
-	gameFromRow,
+	decideEdit,
+	draftOf,
+	gameOf,
 	pendingClaims,
 	review,
-	submissionsIn
+	submissionsIn,
+	type LaunchRow
 } from '#lib/server/launches.ts';
+import { changes } from '#lib/submission.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 function requireAdmin(event: RequestEvent) {
 	if (!requireViewer(event).admin) error(403, 'This page is for reviewers');
+}
+
+function toEdit(row: LaunchRow) {
+	const draft = draftOf(row);
+	return (
+		draft && {
+			version: draft.version,
+			cover: draft.coverId && coverPreview(draft.coverId),
+			changes: changes(currentText(row), draft.fields)
+		}
+	);
 }
 
 export const load: PageServerLoad = async (event) => {
@@ -22,12 +38,13 @@ export const load: PageServerLoad = async (event) => {
 			state,
 			items: (await submissionsIn(event, state)).map((r) => ({
 				id: r.$id,
-				// Catalogue games are edited in games.json, not here.
+				// Catalogue games cannot be taken down here.
 				catalogue: !r.community,
 				votes: r.votes,
-				game: getGame(r.slug) ?? gameFromRow(r),
+				game: gameOf(r),
 				makerName: r.makerName,
-				note: r.reviewNote
+				note: r.reviewNote,
+				edit: toEdit(r)
 			}))
 		}))
 	);
@@ -62,9 +79,19 @@ const settle = (approve: boolean) => async (event: RequestEvent) => {
 	return { done: true };
 };
 
+const decideDraft = (approve: boolean) => async (event: RequestEvent) => {
+	requireAdmin(event);
+	const form = await event.request.formData();
+	const field = (key: string) => String(form.get(key) ?? '').trim();
+	await decideEdit(event, field('id'), field('version'), approve, field('note').slice(0, 500));
+	return { done: true };
+};
+
 export const actions: Actions = {
 	approve: decide('live'),
 	reject: decide('rejected'),
 	approveClaim: settle(true),
-	rejectClaim: settle(false)
+	rejectClaim: settle(false),
+	approveEdit: decideDraft(true),
+	rejectEdit: decideDraft(false)
 };

@@ -30,6 +30,12 @@
 		</p>
 	{/if}
 
+	{#if data.edited}
+		<p role="status" class="mt-8 rounded-2xl bg-marigold-soft p-5 text-ink">
+			Thank you. Your changes will show once we have checked them.
+		</p>
+	{/if}
+
 	<h2 class="mt-10 text-2xl font-bold">Your games</h2>
 	{#if data.submissions.length}
 		<ul class="mt-3 divide-y divide-line">
@@ -43,6 +49,14 @@
 					<span class="ml-auto font-semibold text-muted">
 						{states[s.state]}{s.state === 'live' ? `, ${s.votes} votes` : ''}
 					</span>
+					<a
+						href="/games/{s.slug}/edit"
+						class="font-semibold text-crimson hover:underline"
+						aria-label="Edit {s.title}"
+					>
+						Edit
+					</a>
+					{#if s.waiting}<p class="w-full text-muted">Your changes are being checked.</p>{/if}
 					{#if s.note}<p class="w-full text-muted">{s.note}</p>{/if}
 				</li>
 			{/each}

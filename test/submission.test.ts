@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import games from '../src/lib/data/games.json' with { type: 'json' };
+import type { Game } from '../src/lib/types.ts';
 import {
+	changes,
+	formValues,
 	imageType,
 	parseSubmission,
 	slugify,
 	toLink,
+	toSubmission,
 	webUrl,
 	youtubeId
 } from '../src/lib/submission.ts';
@@ -106,4 +111,24 @@ test('checks image bytes, not names', () => {
 	assert.equal(imageType(new Uint8Array([0xff, 0xd8, 0xff, 0])), 'jpg');
 	assert.equal(imageType(new TextEncoder().encode('RIFF0000WEBPVP8 ')), 'webp');
 	assert.equal(imageType(new TextEncoder().encode('<svg onload=alert(1)>')), undefined);
+});
+
+test('opening a catalogue game to edit and saving it changes nothing', () => {
+	for (const game of games.games as Game[]) {
+		if (!game.origin.includes('made-in-nepal')) continue;
+		const now = toSubmission(game);
+		const { nepali, ...fields } = { ...formValues(now), nepali: 'on' };
+		const { value } = parseSubmission(form({ ...fields, nepali }), now.links);
+		assert.deepEqual(changes(now, value), [], game.slug);
+		assert.deepEqual(value.links, now.links, game.slug);
+	}
+});
+
+test('lists what an edit changes', () => {
+	const now = parseSubmission(form()).value;
+	const next = parseSubmission(form({ title: 'Ring Rush 2', genres: ['Racing', 'Action'] })).value;
+	assert.deepEqual(changes(now, next), [
+		{ label: 'Title', before: 'Ring Rush', after: 'Ring Rush 2' },
+		{ label: 'Genres', before: 'Racing', after: 'Action, Racing' }
+	]);
 });

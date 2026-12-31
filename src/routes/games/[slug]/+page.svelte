@@ -156,6 +156,14 @@
 							? ` by ${data.launch.makerName}`
 							: ''}
 					</p>
+					{#if data.launch.editable}
+						<a
+							href="/games/{game.slug}/edit"
+							class="mt-2 inline-block text-sm font-semibold text-crimson hover:underline"
+						>
+							Edit this game
+						</a>
+					{/if}
 					{#if data.launch.claimable}<ClaimGame state={data.claim} {form} />{/if}
 				</div>
 			{/if}
