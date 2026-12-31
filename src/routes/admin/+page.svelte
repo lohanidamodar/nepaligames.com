@@ -1,10 +1,48 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import Thumb from '#lib/components/admin/Thumb.svelte';
-	import Avatar from '#lib/components/Avatar.svelte';
+	import PersonRow from '#lib/components/admin/PersonRow.svelte';
+	import ReportReview from '#lib/components/admin/ReportReview.svelte';
+	import Menu, { type MenuItem } from '#lib/components/Menu.svelte';
 	import { formatDay } from '#lib/launches.ts';
 
 	let { data } = $props();
+
+	const menu = (t: (typeof data.tasks)[number]): (MenuItem | false)[] => {
+		const { game, slug, claim } = { game: '', slug: '', claim: '', ...t.decide };
+		return [
+			{ label: 'Review', icon: 'search', href: t.href },
+			!!game && {
+				label: 'Launch',
+				icon: 'check',
+				action: '?/approve',
+				fields: { id: game, slug },
+				confirm: `Launch ${t.title}? Everyone can see it then.`
+			},
+			!!game && {
+				label: 'Turn down',
+				icon: 'block',
+				danger: true,
+				action: '?/reject',
+				fields: { id: game, slug },
+				confirm: `Turn down ${t.title}? To tell the maker why, review it instead.`
+			},
+			!!claim && {
+				label: 'Make them the maker',
+				icon: 'check',
+				action: '?/approveClaim',
+				fields: { id: claim },
+				confirm: `${t.detail}. Make them the maker of ${t.title}?`
+			},
+			!!claim && {
+				label: 'Turn down',
+				icon: 'block',
+				danger: true,
+				action: '?/rejectClaim',
+				fields: { id: claim }
+			}
+		];
+	};
 </script>
 
 <Seo noindex title="Admin" />
@@ -20,29 +58,46 @@
 	{/each}
 </dl>
 
+{#if data.reports.length}
+	<h2 class="mt-10 text-xl font-bold">Reports to decide</h2>
+	<div class="mt-4 grid gap-4 xl:grid-cols-2 xl:items-start">
+		{#each data.reports as g (g.key)}<ReportReview reports={g.items} game={g.game} />{/each}
+	</div>
+	{#if data.moreReports}
+		<a href="/admin/reports" class="mt-4 inline-block font-semibold text-crimson hover:underline">
+			See {data.moreReports} more
+		</a>
+	{/if}
+{/if}
+
 <h2 class="mt-10 text-xl font-bold">Waiting for you</h2>
-<p class="text-muted">Oldest first.</p>
 {#if data.tasks.length}
+	<p class="text-muted">Oldest first.</p>
 	<ul class="adm-card mt-4 divide-y divide-line">
 		{#each data.tasks as t (t.id)}
-			<li>
-				<!-- eslint-disable svelte/no-navigation-without-resolve -->
-				<a href={t.href} class="flex items-center gap-4 px-5 py-3 hover:bg-surface-2">
-					<Thumb src={t.image} title={t.title} />
-					<span class="min-w-0 flex-1">
-						<span class="block truncate font-semibold">{t.title}</span>
-						<span class="block truncate text-sm text-muted">{t.detail}</span>
-					</span>
-					<span class="shrink-0 text-right text-sm">
-						<span class="block font-semibold">{t.kind}</span>
-						<span class="block text-muted">{formatDay(t.date)}</span>
-					</span>
-				</a>
+			<li class="relative flex items-center gap-4 py-3 pr-3 pl-5 hover:bg-surface-2" data-row>
+				<Thumb src={t.image} title={t.title} />
+				<span class="min-w-0 flex-1">
+					<!-- eslint-disable svelte/no-navigation-without-resolve -->
+					<a href={t.href} class="block truncate font-semibold after:absolute after:inset-0">
+						{t.title}
+					</a>
+					<span class="block truncate text-sm text-muted">{t.detail}</span>
+				</span>
+				<span class="shrink-0 text-right text-sm">
+					<span class="block font-semibold">{t.kind}</span>
+					<span class="block text-muted">{formatDay(t.date)}</span>
+				</span>
+				<Menu label="Decide on {t.title}" items={menu(t)} />
 			</li>
 		{/each}
 	</ul>
 {:else}
-	<p class="adm-empty mt-4">Nothing is waiting. New games, edits and reports will show here.</p>
+	<p class="adm-empty mt-4">
+		{data.reports.length
+			? 'No games, edits or requests are waiting.'
+			: 'Nothing is waiting. New games, edits and reports will show here.'}
+	</p>
 {/if}
 
 <div class="mt-10 flex items-baseline justify-between gap-4">
@@ -50,16 +105,5 @@
 	<a href="/admin/people" class="font-semibold text-crimson hover:underline">See everyone</a>
 </div>
 <ul class="adm-card mt-4 divide-y divide-line">
-	{#each data.newest as p (p.id)}
-		<li>
-			<a href="/admin/people/{p.id}" class="flex items-center gap-4 px-5 py-3 hover:bg-surface-2">
-				<Avatar id={p.id} name={p.name || p.email} />
-				<span class="min-w-0 flex-1">
-					<span class="block truncate font-semibold">{p.name || 'No name yet'}</span>
-					<span class="block truncate text-sm text-muted">{p.email}</span>
-				</span>
-				<span class="shrink-0 text-sm text-muted">{formatDay(p.joined)}</span>
-			</a>
-		</li>
-	{/each}
+	{#each data.newest as p (p.id)}<PersonRow person={p} />{/each}
 </ul>

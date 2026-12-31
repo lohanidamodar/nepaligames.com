@@ -1,6 +1,6 @@
-import { requireAdmin } from '#lib/server/moderation.ts';
+import { deskActions, requireAdmin } from '#lib/server/moderation.ts';
 import { filters, people, type Filter } from '#lib/server/people.ts';
-import type { PageServerLoad } from './$types';
+import type { Actions, PageServerLoad } from './$types';
 
 const SIZE = 25;
 
@@ -21,3 +21,5 @@ export const load: PageServerLoad = async (event) => {
 		...(await people(event, q, filter, current, SIZE))
 	};
 };
+
+export const actions: Actions = deskActions;

@@ -23,6 +23,12 @@ Game: [name]
 What you do in it: [one or two sentences]
 Look and mood: [for example "warm pixel art, Kathmandu at dusk"]`;
 
+/**
+ * Whether makers and guests may use the MCP server. While this is false only a
+ * superadmin's key works, and no public page mentions it.
+ */
+export const AGENTS_OPEN: boolean = false;
+
 /** For an agent that is connected to /mcp. */
 export const submitPrompt = `Submit my game to Nepali Games with the nepali-games MCP server.
 

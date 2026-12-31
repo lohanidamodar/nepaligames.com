@@ -13,7 +13,8 @@
 		{ href: '/admin/requests', label: 'Ownership', icon: 'person', count: data.counts.requests },
 		{ href: '/admin/reports', label: 'Reports', icon: 'flag', count: data.counts.reports },
 		{ href: '/admin/comments', label: 'Comments', icon: 'comment' },
-		{ href: '/admin/people', label: 'People', icon: 'people' }
+		{ href: '/admin/people', label: 'People', icon: 'people' },
+		{ href: '/admin/agent', label: 'AI agent', icon: 'agent' }
 	]);
 	const path = $derived(page.url.pathname);
 	const here = (href: string) =>
@@ -79,15 +80,6 @@
 	</aside>
 	<main id="main" class="min-w-0 px-4 py-6 sm:px-8 sm:py-8">
 		<div class="mx-auto max-w-6xl">
-			{#if page.form?.done}
-				<p
-					role="status"
-					class="mb-6 flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 font-semibold"
-				>
-					<Icon name="check" />
-					{page.form.done}
-				</p>
-			{/if}
 			{@render children()}
 		</div>
 	</main>

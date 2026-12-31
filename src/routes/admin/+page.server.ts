@@ -1,7 +1,6 @@
-import { brief, desk } from '#lib/server/moderation.ts';
+import { brief, desk, deskActions, reportGroups } from '#lib/server/moderation.ts';
 import { headcount, people } from '#lib/server/people.ts';
-import { reasonLabels } from '#lib/reports.ts';
-import type { PageServerLoad } from './$types';
+import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
 	const [{ launches, claims, reports }, count, newest] = await Promise.all([
@@ -13,19 +12,8 @@ export const load: PageServerLoad = async (event) => {
 	const games = new Map(launches.map((l) => [l.slug, brief(l)]));
 	const named = (slug: string) => games.get(slug)?.title ?? slug;
 	const sum = (key: 'votes' | 'comments') => live.reduce((n, l) => n + l[key], 0);
-	const seen = new Set<string>();
+	const groups = await reportGroups(event, reports);
 	const tasks = [
-		...reports
-			.filter((r) => !seen.has(r.target) && seen.add(r.target))
-			.map((r) => ({
-				id: r.$id,
-				kind: 'Report',
-				title: r.commentId ? `A comment on ${named(r.slug)}` : named(r.slug),
-				detail: reasonLabels[r.reason] ?? r.reason,
-				date: r.$updatedAt,
-				href: '/admin/reports',
-				image: games.get(r.slug)?.image
-			})),
 		...launches
 			.filter((l) => l.state === 'pending')
 			.map((l) => ({
@@ -35,6 +23,7 @@ export const load: PageServerLoad = async (event) => {
 				detail: `Sent by ${l.makerName ?? 'someone'}`,
 				date: l.$updatedAt,
 				href: `/admin/games/${l.$id}`,
+				decide: { game: l.$id, slug: l.slug },
 				image: games.get(l.slug)?.image
 			})),
 		...launches
@@ -46,6 +35,7 @@ export const load: PageServerLoad = async (event) => {
 				detail: `Changed by ${l.makerName ?? 'its maker'}`,
 				date: l.$updatedAt,
 				href: '/admin/edits',
+				decide: undefined,
 				image: games.get(l.slug)?.image
 			})),
 		...claims.map((c) => ({
@@ -55,16 +45,19 @@ export const load: PageServerLoad = async (event) => {
 			detail: `${c.userName} says it is theirs`,
 			date: c.$updatedAt,
 			href: '/admin/requests',
+			decide: { claim: c.$id },
 			image: games.get(c.slug)?.image
 		}))
 	].sort((a, b) => a.date.localeCompare(b.date));
 	return {
 		tasks,
+		reports: groups.slice(0, 5),
+		moreReports: Math.max(0, groups.length - 5),
 		newest: newest.people,
 		totals: [
 			{ label: 'Live games', value: live.length },
 			{ label: 'Votes', value: sum('votes') },
-			{ label: 'Reports open', value: seen.size },
+			{ label: 'Reports open', value: groups.length },
 			{ label: 'Games with a maker', value: live.filter((l) => l.submittedBy).length },
 			{ label: 'Members', value: count.members },
 			{ label: 'Sign-ups this week', value: count.joined },
@@ -73,3 +66,5 @@ export const load: PageServerLoad = async (event) => {
 		]
 	};
 };
+
+export const actions: Actions = deskActions;

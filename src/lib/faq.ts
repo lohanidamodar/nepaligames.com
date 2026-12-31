@@ -1,3 +1,4 @@
+import { AGENTS_OPEN } from './guide.ts';
 import { SITE } from '#lib/games.ts';
 
 /** Shown on /about, and given to search engines as they are shown. */
@@ -16,7 +17,7 @@ export const faq = [
 	},
 	{
 		q: 'How do I launch my game?',
-		a: `Sign in with your email address and fill in the form at ${SITE.submitUrl}. You need a short description, a cover image and a link for each platform. You can also let an AI agent do it.`
+		a: `Sign in with your email address and fill in the form at ${SITE.submitUrl}. You need a short description, a cover image and a link for each platform.${AGENTS_OPEN ? ' You can also let an AI agent do it.' : ''}`
 	},
 	{
 		q: 'Who checks the games?',

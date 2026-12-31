@@ -4,9 +4,36 @@
 	import Pager from '#lib/components/admin/Pager.svelte';
 	import State from '#lib/components/admin/State.svelte';
 	import Thumb from '#lib/components/admin/Thumb.svelte';
+	import Menu, { type MenuItem } from '#lib/components/Menu.svelte';
+	import { SITE } from '#lib/games.ts';
 	import { formatDay } from '#lib/launches.ts';
 
 	let { data } = $props();
+	const menu = (g: (typeof data.games)[number]): (MenuItem | false | undefined)[] => {
+		const fields = { id: g.id, slug: g.slug };
+		return [
+			{ label: 'Open in a new tab', icon: 'out', href: `/admin/games/${g.id}`, newTab: true },
+			g.state === 'live' && { label: 'View page', icon: 'games', href: `/games/${g.slug}` },
+			{ label: 'Edit details', icon: 'edit', href: `/games/${g.slug}/edit` },
+			!!g.maker && { label: 'See the maker', icon: 'person', href: `/admin/people/${g.maker.id}` },
+			{ label: 'Copy link', icon: 'link', copy: `${SITE.url}/games/${g.slug}` },
+			g.state !== 'live' && {
+				label: 'Launch',
+				icon: 'check',
+				action: '?/approve',
+				fields,
+				confirm: `Launch ${g.title}? Everyone can see it then.`
+			},
+			g.state !== 'rejected' && {
+				label: g.state === 'live' ? 'Take down' : 'Turn down',
+				icon: 'block',
+				danger: true,
+				action: '?/reject',
+				fields,
+				confirm: `${g.state === 'live' ? `Take ${g.title} off the site` : `Turn down ${g.title}`}? To tell the maker why, open the game instead.`
+			}
+		];
+	};
 	const tab = (key: string) => {
 		const query = new URLSearchParams({
 			...(data.q ? { q: data.q } : {}),
@@ -57,11 +84,12 @@
 					<th class="hidden px-3 py-2.5 text-right font-semibold sm:table-cell">Votes</th>
 					<th class="hidden px-3 py-2.5 text-right font-semibold lg:table-cell">Comments</th>
 					<th class="hidden px-5 py-2.5 text-right font-semibold lg:table-cell">Date</th>
+					<th class="px-2 py-2.5"><span class="sr-only">Actions</span></th>
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-line">
 				{#each data.games as g (g.id)}
-					<tr class="relative hover:bg-surface-2">
+					<tr class="relative hover:bg-surface-2" data-row>
 						<td class="px-5 py-2.5">
 							<div class="flex items-center gap-3">
 								<Thumb src={g.image} title={g.title} />
@@ -85,6 +113,9 @@
 						<td class="hidden px-3 py-2.5 text-right tabular-nums lg:table-cell">{g.comments}</td>
 						<td class="hidden px-5 py-2.5 text-right whitespace-nowrap text-muted lg:table-cell">
 							{formatDay(g.date)}
+						</td>
+						<td class="px-2 py-2.5 text-right">
+							<Menu label="Manage {g.title}" items={menu(g)} />
 						</td>
 					</tr>
 				{/each}

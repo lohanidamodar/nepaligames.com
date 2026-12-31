@@ -2,6 +2,8 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import Menu from '#lib/components/Menu.svelte';
+	import ReportLink from '#lib/components/ReportLink.svelte';
 	import { formatDay } from '#lib/launches.ts';
 	import type { Comment } from '#lib/types.ts';
 
@@ -45,7 +47,7 @@
 	{/if}
 	<ul class="mt-4 divide-y divide-line">
 		{#each comments as c (c.id)}
-			<li class="flex gap-3 py-4">
+			<li class="flex gap-3 py-4" data-row>
 				<Avatar id={c.userId} name={c.userName} />
 				<div class="min-w-0 flex-1">
 					<div class="flex flex-wrap items-baseline gap-x-3">
@@ -58,24 +60,45 @@
 							<span class="font-bold">{c.userName}</span>
 						{/if}
 						<time datetime={c.createdAt} class="text-sm text-muted">{formatDay(c.createdAt)}</time>
-						{#if viewer && (viewer.id === c.userId || viewer.admin)}
+						{#if viewer?.id === c.userId}
 							<form method="post" action="?/remove" use:enhance class="ml-auto">
 								<input type="hidden" name="id" value={c.id} />
 								<button class="text-sm text-muted underline hover:text-ink">Delete</button>
 							</form>
-						{:else}
-							<a
-								href="/report?game={page.params.slug}&comment={c.id}"
-								rel="nofollow"
+						{:else if !viewer?.admin}
+							<ReportLink
+								slug={page.params.slug ?? ''}
+								comment={c.id}
+								label="Report the comment by {c.userName}"
 								class="ml-auto text-sm text-muted underline hover:text-ink"
-								aria-label="Report the comment by {c.userName}"
-							>
-								Report
-							</a>
+							/>
 						{/if}
 					</div>
 					<p class="mt-1 break-words whitespace-pre-line">{c.body}</p>
 				</div>
+				{#if viewer?.admin && viewer.id !== c.userId}
+					<Menu
+						label="Manage the comment by {c.userName}"
+						items={[
+							{ label: 'See this person', icon: 'person', href: `/admin/people/${c.userId}` },
+							{
+								label: 'Delete comment',
+								icon: 'trash',
+								danger: true,
+								action: '?/remove',
+								fields: { id: c.id }
+							},
+							{
+								label: 'Delete and block',
+								icon: 'block',
+								danger: true,
+								action: '?/deleteAndBlock',
+								fields: { comment: c.id, slug: page.params.slug ?? '' },
+								confirm: `Delete this comment and block ${c.userName}? They will not be able to sign in.`
+							}
+						]}
+					/>
+				{/if}
 			</li>
 		{/each}
 	</ul>

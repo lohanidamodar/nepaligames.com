@@ -40,9 +40,11 @@ only the server talks to the database.
   public at `/makers/<user id>` once they have a live game.
 - Reviewers can take down any game in `/admin`. For one in `games.json`, remove
   it there too: the studio list and the text versions of pages are built from it.
-- `tokens` holds one key per person for the MCP server at `/mcp`, by its hash.
-  Agents search games and submit them there, with the form's checks and limits
-  (`src/lib/server/mcp.ts`). To cut somebody off, delete their row.
+- `tokens` holds the keys for the MCP server at `/mcp`, by their hash. Only a
+  superadmin's key works for now; they make one at `/admin/agent`. It opens the
+  maker tools (`src/lib/server/mcp.ts`) and the admin tools (`mcp-admin.ts`).
+  Set `AGENTS_OPEN` in `src/lib/guide.ts` to true to let guests search and makers
+  submit, with the form's checks and limits, and to show the pages about it.
 - `throttles` holds rate-limit counters.
 
 ## Development

@@ -1,14 +1,7 @@
-import { fail, redirect, type RequestEvent } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import { board, gameOf } from '#lib/server/launches.ts';
-import { brief, requireAdmin } from '#lib/server/moderation.ts';
-import {
-	belongings,
-	clearComments,
-	deletePerson,
-	person,
-	setBlocked,
-	signOutEverywhere
-} from '#lib/server/people.ts';
+import { brief, deskActions, requireAdmin } from '#lib/server/moderation.ts';
+import { belongings, deletePerson, person } from '#lib/server/people.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
@@ -45,30 +38,8 @@ export const load: PageServerLoad = async (event) => {
 	};
 };
 
-const act =
-	(run: (event: RequestEvent, id: string) => Promise<string>) =>
-	async (event: RequestEvent<{ id: string }>) => {
-		requireAdmin(event);
-		return { done: await run(event, event.params.id) };
-	};
-
 export const actions: Actions = {
-	block: act(async (event, id) => {
-		await setBlocked(event, id, true);
-		return 'Blocked. They are signed out and cannot sign in.';
-	}),
-	unblock: act(async (event, id) => {
-		await setBlocked(event, id, false);
-		return 'Unblocked. They can sign in again.';
-	}),
-	signout: act(async (event, id) => {
-		await signOutEverywhere(event, id);
-		return 'Signed out on every device.';
-	}),
-	clear: act(async (event, id) => {
-		const n = await clearComments(event, id);
-		return `${n} ${n === 1 ? 'comment' : 'comments'} deleted.`;
-	}),
+	...deskActions,
 	delete: async (event) => {
 		requireAdmin(event);
 		const typed = String((await event.request.formData()).get('email') ?? '').trim();

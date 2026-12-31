@@ -1,9 +1,13 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import CopyBox from '#lib/components/CopyBox.svelte';
 	import { SITE, initials } from '#lib/games.ts';
+	import { AGENTS_OPEN } from '#lib/guide.ts';
 	import { formatDay } from '#lib/launches.ts';
 	import GameCard from '#lib/components/GameCard.svelte';
+	import Menu, { type MenuItem } from '#lib/components/Menu.svelte';
+	import ReportLink from '#lib/components/ReportLink.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import State from '#lib/components/admin/State.svelte';
 
@@ -18,6 +22,42 @@
 	]);
 	const badge = (slug: string, title: string) =>
 		`<a href="${SITE.url}/games/${slug}"><img src="${SITE.url}/badge/${slug}.svg" alt="Vote for ${title.replace(/["<>&]/g, '')} on Nepali Games" width="250" height="54"></a>`;
+	const menu = (g: (typeof games)[number]): (MenuItem | false)[] => {
+		const live = g.state === 'live';
+		const url = `${SITE.url}/games/${g.slug}`;
+		const act = { danger: true, fields: { slug: g.slug } };
+		return [
+			live && { label: 'View page', icon: 'out', href: `/games/${g.slug}` },
+			{ label: 'Edit details', icon: 'edit', href: `/games/${g.slug}/edit` },
+			live && { label: 'Copy link', icon: 'link', copy: url },
+			live && { label: 'Copy badge code', icon: 'code', copy: badge(g.slug, g.title) },
+			live && {
+				label: 'Share on Facebook',
+				icon: 'share',
+				href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+				newTab: true
+			},
+			g.edit && {
+				...act,
+				label: 'Discard my changes',
+				icon: 'undo',
+				action: '?/discardEdit',
+				confirm: `Throw away your waiting changes to ${g.title}?`
+			},
+			!live &&
+				g.community && {
+					...act,
+					label: g.state === 'pending' ? 'Withdraw game' : 'Delete game',
+					icon: 'trash',
+					action: '?/withdraw',
+					confirm: `Delete ${g.title} from Nepali Games? You cannot undo this.`
+				}
+		];
+	};
+	let search = $state('');
+	const found = $derived(
+		games.filter((g) => g.title.toLowerCase().includes(search.trim().toLowerCase()))
+	);
 	const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 </script>
 
@@ -33,7 +73,20 @@
 
 <div class="flex flex-wrap items-center gap-4">
 	<h1 class="text-3xl font-bold">Your games</h1>
-	{#if games.length}<a href="/submit" class="adm-btn adm-btn-main ml-auto">Launch a game</a>{/if}
+	{#if games.length}
+		<div class="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto">
+			{#if games.length > 5}
+				<input
+					type="search"
+					bind:value={search}
+					placeholder="Find a game"
+					aria-label="Find one of your games"
+					class="adm-input min-w-0 flex-1 sm:w-56"
+				/>
+			{/if}
+			<a href="/submit" class="adm-btn adm-btn-main">Launch a game</a>
+		</div>
+	{/if}
 </div>
 
 {#if games.length}
@@ -47,8 +100,8 @@
 	</dl>
 	<div class="mt-8 grid gap-10 lg:grid-cols-[1fr_19rem] lg:items-start">
 		<ul class="min-w-0 space-y-4">
-			{#each games as g (g.id)}
-				<li class="adm-card overflow-hidden">
+			{#each found as g (g.id)}
+				<li class="adm-card overflow-hidden" data-row>
 					<div class="flex flex-col gap-4 p-4 sm:flex-row">
 						{#if g.cover ?? g.image}
 							<img
@@ -83,6 +136,7 @@
 										{g.votes}<span class="sr-only">&nbsp;votes</span>
 									</p>
 								{:else}<State state={g.state} />{/if}
+								<Menu label="Manage {g.title}" items={menu(g)} />
 							</div>
 							{#if g.tagline}<p class="mt-1 line-clamp-2 text-muted">{g.tagline}</p>{/if}
 							<p class="mt-2 text-sm text-muted">
@@ -136,6 +190,8 @@
 						{/if}
 					</div>
 				</li>
+			{:else}
+				<li class="adm-empty">None of your games match “{search}”.</li>
 			{/each}
 		</ul>
 
@@ -147,7 +203,7 @@
 						{#each data.comments as c (c.id)}
 							<li class="flex gap-3">
 								<Avatar id={c.userId} name={c.userName} size={32} />
-								<div class="min-w-0">
+								<div class="min-w-0 flex-1">
 									<p class="text-sm">
 										<strong>{c.userName}</strong> on
 										<a href="/games/{c.slug}#comments" class="font-semibold hover:text-crimson">
@@ -155,6 +211,21 @@
 										</a>
 									</p>
 									<p class="break-words">{c.body}</p>
+									<p class="mt-1 flex gap-4 text-sm">
+										<a
+											href="/games/{c.slug}#comments"
+											class="font-semibold text-crimson hover:underline"
+											aria-label="Reply to {c.userName}"
+										>
+											Reply
+										</a>
+										<ReportLink
+											slug={c.slug}
+											comment={c.id}
+											label="Report the comment by {c.userName}"
+											class="text-muted underline hover:text-ink"
+										/>
+									</p>
 								</div>
 							</li>
 						{/each}
@@ -173,11 +244,15 @@
 					<a href="/account/profile" class="adm-btn mt-3">Complete your profile</a>
 				</section>
 			{/if}
-			<section aria-labelledby="agent">
-				<h2 id="agent" class="text-xl font-bold">Launch with an AI agent</h2>
-				<p class="mt-2 text-muted">It can write the entry and make the cover from your project.</p>
-				<a href="/agents" class="adm-btn mt-3">Set it up</a>
-			</section>
+			{#if AGENTS_OPEN}
+				<section aria-labelledby="agent">
+					<h2 id="agent" class="text-xl font-bold">Launch with an AI agent</h2>
+					<p class="mt-2 text-muted">
+						It can write the entry and make the cover from your project.
+					</p>
+					<a href="/agents" class="adm-btn mt-3">Set it up</a>
+				</section>
+			{/if}
 		</aside>
 	</div>
 {:else}
@@ -208,6 +283,12 @@
 				<span class="ml-auto text-muted">
 					{c.state === 'pending' ? 'Being checked' : 'Not confirmed'}
 				</span>
+				{#if c.state === 'pending'}
+					<form method="post" action="?/cancelClaim" use:enhance>
+						<input type="hidden" name="slug" value={c.slug} />
+						<button class="adm-btn" aria-label="Cancel the request for {c.title}">Cancel</button>
+					</form>
+				{/if}
 			</li>
 		{/each}
 	</ul>

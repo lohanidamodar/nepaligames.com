@@ -11,7 +11,4 @@ export const load: PageServerLoad = async (event) => {
 	};
 };
 
-export const actions: Actions = {
-	approveClaim: deskActions.approveClaim,
-	rejectClaim: deskActions.rejectClaim
-};
+export const actions: Actions = deskActions;

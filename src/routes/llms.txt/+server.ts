@@ -1,4 +1,5 @@
 // llms.txt (https://llmstxt.org): a Markdown map of the site for LLM tools.
+import { AGENTS_OPEN } from '#lib/guide.ts';
 import { textResponse } from '#lib/markdown.ts';
 import { everyGame } from '#lib/server/launches.ts';
 import type { Game } from '#lib/types.ts';
@@ -44,8 +45,7 @@ ${allPlatforms.map((p) => `- [${platformLabels[p]}](${SITE.url}/platforms/${p}.m
 
 ## Data for agents
 
-- MCP server: ${SITE.url}/mcp (streamable HTTP). Search and read games without a key; submit a game with the maker's key. [How to connect](${SITE.url}/agents)
-- [Games JSON](${SITE.url}/api/games.json): every game with store links, prices, platforms, images, screenshots and trailers
+${AGENTS_OPEN ? `- MCP server: ${SITE.url}/mcp (streamable HTTP). Search and read games without a key; submit a game with the maker's key. [How to connect](${SITE.url}/agents)\n` : ''}- [Games JSON](${SITE.url}/api/games.json): every game with store links, prices, platforms, images, screenshots and trailers
 - [Studios JSON](${SITE.url}/api/developers.json): every studio with its games
 - [Sitemap](${SITE.url}/sitemap.xml)
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { AGENTS_OPEN } from '#lib/guide.ts';
 	import GameForm from '#lib/components/GameForm.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 
@@ -16,11 +17,13 @@
 		For games made by Nepali developers, in Nepal or anywhere else. It is free. We check every game
 		by hand before it goes on the board.
 	</p>
-	<p class="mt-3">
-		In a hurry? <a href="/agents" class="font-semibold text-crimson hover:underline">
-			Let your AI agent fill this in
-		</a>.
-	</p>
+	{#if AGENTS_OPEN}
+		<p class="mt-3">
+			In a hurry? <a href="/agents" class="font-semibold text-crimson hover:underline">
+				Let your AI agent fill this in
+			</a>.
+		</p>
+	{/if}
 
 	<GameForm errors={form?.errors} values={form?.values} />
 </div>

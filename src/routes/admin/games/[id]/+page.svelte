@@ -42,10 +42,7 @@
 <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_18rem] lg:items-start">
 	<div class="min-w-0 space-y-6">
 		{#each data.reports as group (group[0].target)}
-			<section class="adm-card">
-				<h2 class="adm-head">Report about {group[0].comment ? 'a comment' : 'this game'}</h2>
-				<ReportReview reports={group} />
-			</section>
+			<ReportReview reports={group} game={data.brief} />
 		{/each}
 		{#if data.edit}
 			<section class="adm-card">
@@ -140,7 +137,9 @@
 					{#if data.brief.maker}
 						<span class="mt-1 flex items-center gap-2">
 							<Avatar id={data.brief.maker.id} name={data.brief.maker.name} size={28} />
-							{data.brief.maker.name}
+							<a href="/admin/people/{data.brief.maker.id}" class="hover:text-crimson">
+								{data.brief.maker.name}
+							</a>
 						</span>
 					{:else}None yet{/if}
 				</dd>

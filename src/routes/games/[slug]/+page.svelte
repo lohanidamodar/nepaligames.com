@@ -2,6 +2,7 @@
 	import Avatar from '#lib/components/Avatar.svelte';
 	import ClaimGame from '#lib/components/ClaimGame.svelte';
 	import Comments from '#lib/components/Comments.svelte';
+	import ReportLink from '#lib/components/ReportLink.svelte';
 	import GameArt from '#lib/components/GameArt.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
@@ -385,9 +386,12 @@
 	</div>
 
 	<p class="mt-10 text-sm">
-		<a href="/report?game={game.slug}" rel="nofollow" class="text-muted underline hover:text-ink">
-			Report a problem with this game
-		</a>
+		<ReportLink
+			slug={game.slug}
+			text="Report a problem with this game"
+			label="Report a problem with this game"
+			class="text-muted underline hover:text-ink"
+		/>
 	</p>
 
 	{#if data.launch}<Comments comments={data.comments} {form} />{/if}

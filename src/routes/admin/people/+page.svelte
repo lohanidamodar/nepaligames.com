@@ -1,9 +1,8 @@
 <script lang="ts">
-	import Avatar from '#lib/components/Avatar.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import Icon from '#lib/components/admin/Icon.svelte';
+	import PersonRow from '#lib/components/admin/PersonRow.svelte';
 	import Pager from '#lib/components/admin/Pager.svelte';
-	import { formatDay } from '#lib/launches.ts';
 
 	let { data } = $props();
 	const tab = (key: string) => {
@@ -55,25 +54,7 @@
 
 {#if data.people.length}
 	<ul class="adm-card mt-4 divide-y divide-line">
-		{#each data.people as p (p.id)}
-			<li>
-				<a href="/admin/people/{p.id}" class="flex items-center gap-4 px-5 py-3 hover:bg-surface-2">
-					<Avatar id={p.id} name={p.name || p.email} />
-					<span class="min-w-0 flex-1">
-						<span class="block truncate font-semibold">
-							{p.name || 'No name yet'}{p.superadmin ? ' (superadmin)' : ''}
-						</span>
-						<span class="block truncate text-sm text-muted">{p.email}</span>
-					</span>
-					<span class="shrink-0 text-right text-sm">
-						<span class="block">
-							{p.blocked ? 'Blocked' : p.verified ? 'Member' : 'Never signed in'}
-						</span>
-						<span class="block text-muted">joined {formatDay(p.joined)}</span>
-					</span>
-				</a>
-			</li>
-		{/each}
+		{#each data.people as p (p.id)}<PersonRow person={p} />{/each}
 	</ul>
 	<Pager current={data.current} total={data.total} size={data.size} />
 {:else}

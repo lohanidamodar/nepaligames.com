@@ -10,7 +10,4 @@ export const load: PageServerLoad = async (event) => ({
 		.sort((a, b) => a.date.localeCompare(b.date))
 });
 
-export const actions: Actions = {
-	approveEdit: deskActions.approveEdit,
-	rejectEdit: deskActions.rejectEdit
-};
+export const actions: Actions = deskActions;

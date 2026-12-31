@@ -643,14 +643,22 @@
 					"array": false,
 					"format": "",
 					"default": null
+				},
+				{
+					"key": "scope",
+					"type": "varchar",
+					"size": 10,
+					"required": false,
+					"array": false,
+					"default": "maker"
 				}
 			],
 			"indexes": [
 				{
-					"key": "user",
+					"key": "user_scope",
 					"type": "unique",
-					"columns": ["userId"],
-					"orders": ["ASC"]
+					"columns": ["userId", "scope"],
+					"orders": ["ASC", "ASC"]
 				}
 			]
 		}

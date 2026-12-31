@@ -16,7 +16,7 @@ import {
 	type VoteRow
 } from './launches.ts';
 import { dropProfile } from './profiles.ts';
-import { closeReports, dropReports } from './reports.ts';
+import { closeReports, dropReports, dropReportsOn } from './reports.ts';
 import { revokeKey } from './tokens.ts';
 
 const personView = (u: Models.User) => ({
@@ -139,44 +139,72 @@ async function recountAll(event: RequestEvent, jobs: Job[]) {
 	);
 }
 
+async function dropFiles(event: RequestEvent, ids: (string | null | undefined)[]) {
+	const { storage } = admin(event);
+	for (const fileId of ids)
+		if (fileId) await storage.deleteFile({ bucketId: COVERS, fileId }).catch(() => {});
+}
+
+/** Deletes a game someone launched here, with its votes, comments and reports. */
+async function eraseGame(event: RequestEvent, game: LaunchRow) {
+	const { tables } = admin(event);
+	const about = [Query.equal('slug', game.slug)];
+	await Promise.all([
+		...[VOTES, COMMENTS, CLAIMS].map((table) => tables.deleteRows({ ...table, queries: about })),
+		dropReportsOn(event, game.slug)
+	]);
+	await tables.deleteRow({ ...LAUNCHES, rowId: game.$id });
+	await dropFiles(event, [draftOf(game)?.coverId, game.coverId]);
+	changed();
+}
+
+/** Lets a maker delete a game of theirs that is not on the site. */
+export async function withdrawGame(event: RequestEvent, slug: string, userId: string) {
+	const game = (
+		await all<LaunchRow>(event, LAUNCHES, [
+			Query.equal('slug', slug),
+			Query.equal('submittedBy', userId)
+		])
+	).at(0);
+	if (!game) error(404, 'You have no game with this address');
+	if (game.state === 'live' || !game.community)
+		error(409, 'This game is on the site, so you cannot delete it here');
+	await eraseGame(event, game);
+}
+
 /**
  * Deletes an account and everything tied to it. Games the person launched here
  * go too; catalogue games stay and lose their maker. The account goes last, so
  * a run that failed half way can simply be started again.
  */
 export async function deletePerson(event: RequestEvent, userId: string) {
-	const { tables, storage, users } = admin(event);
+	const { tables, users } = admin(event);
 	await ordinary(event, userId);
 
 	const { games, votes, comments } = await belongings(event, userId);
 	const mine = [Query.equal('userId', userId)];
 	await Promise.all([
 		...[VOTES, COMMENTS, CLAIMS].map((table) => tables.deleteRows({ ...table, queries: mine })),
-		dropReports(event, userId, [
-			...comments.map((c) => c.$id),
-			...games.filter((g) => g.community).map((g) => g.slug)
-		]),
+		dropReports(
+			event,
+			userId,
+			comments.map((c) => c.$id)
+		),
 		revokeKey(event, userId),
 		dropProfile(event, userId)
 	]);
 
 	for (const game of games) {
-		const covers = [draftOf(game)?.coverId, game.community ? game.coverId : undefined];
 		if (game.community) {
-			const about = [Query.equal('slug', game.slug)];
-			await Promise.all(
-				[VOTES, COMMENTS, CLAIMS].map((table) => tables.deleteRows({ ...table, queries: about }))
-			);
-			await tables.deleteRow({ ...LAUNCHES, rowId: game.$id });
-		} else {
-			await tables.updateRow({
-				...LAUNCHES,
-				rowId: game.$id,
-				data: { submittedBy: null, makerName: null, draft: null, reviewNote: null }
-			});
+			await eraseGame(event, game);
+			continue;
 		}
-		for (const fileId of covers)
-			if (fileId) await storage.deleteFile({ bucketId: COVERS, fileId }).catch(() => {});
+		await tables.updateRow({
+			...LAUNCHES,
+			rowId: game.$id,
+			data: { submittedBy: null, makerName: null, draft: null, reviewNote: null }
+		});
+		await dropFiles(event, [draftOf(game)?.coverId]);
 	}
 
 	// Totals on other people's games have to follow.

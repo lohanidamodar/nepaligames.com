@@ -510,6 +510,17 @@ export async function claim(
 export const claimsBy = (event: Event, userId: string) =>
 	all<ClaimRow>(event, CLAIMS, [Query.equal('userId', userId)]);
 
+/** Takes back a request that has not been decided yet. */
+export const cancelClaim = (event: Event, slug: string, userId: string) =>
+	admin(event).tables.deleteRows({
+		...CLAIMS,
+		queries: [
+			Query.equal('userId', userId),
+			Query.equal('slug', slug),
+			Query.equal('state', 'pending')
+		]
+	});
+
 export async function decideClaim(event: Event, id: string, approve: boolean) {
 	const { tables } = admin(event);
 	const row = await tables.getRow<ClaimRow>({ ...CLAIMS, rowId: id });
@@ -594,6 +605,17 @@ export async function saveEdit(
 	if (direct && coverId) await dropCover(event, row.coverId);
 	changed();
 	return direct && row.state === 'live' ? 'live' : 'waiting';
+}
+
+/** Throws away an edit that is still waiting, leaving the live game as it is. */
+export async function discardEdit(event: Event, slug: string, userId: string) {
+	const row = await rowBySlug(event, slug);
+	if (!row || row.submittedBy !== userId) error(404, 'You have no game with this address');
+	const draft = draftOf(row);
+	if (!draft) return;
+	await admin(event).tables.updateRow({ ...LAUNCHES, rowId: row.$id, data: { draft: null } });
+	await dropCover(event, draft.coverId);
+	changed();
 }
 
 /** Sets the cover of a game that is still waiting for review. */

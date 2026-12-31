@@ -4,7 +4,7 @@
 </script>
 
 <ul class="list-disc space-y-1.5 pl-5">
-	<li>The account, name, photo, profile and agent key are deleted.</li>
+	<li>The account, name, photo and profile are deleted.</li>
 	<li>All votes, comments, reports and requests are deleted.</li>
 	{#if launched.length}
 		<li>

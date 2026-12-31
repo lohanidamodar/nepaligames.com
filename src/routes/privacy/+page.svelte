@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { AGENTS_OPEN } from '#lib/guide.ts';
 	import Legal from '#lib/components/Legal.svelte';
 	import { SITE } from '#lib/games.ts';
 </script>
@@ -28,10 +29,12 @@
 			<strong>Requests and reports:</strong> what you write when you say a game is yours or report a problem,
 			with your name and email address.
 		</li>
-		<li>
-			<strong>Agent keys, if you make one:</strong> a scrambled form of the key, with your name and email
-			address, and when it was last used.
-		</li>
+		{#if AGENTS_OPEN}
+			<li>
+				<strong>Agent keys, if you make one:</strong> a scrambled form of the key, with your name and
+				email address, and when it was last used.
+			</li>
+		{/if}
 		<li>
 			<strong>Limits against abuse:</strong> short-lived counters made from a scrambled form of your account
 			id, email or IP address.

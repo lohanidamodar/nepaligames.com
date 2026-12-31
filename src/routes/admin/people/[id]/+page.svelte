@@ -83,6 +83,7 @@
 						cancel();
 				}}
 			>
+				<input type="hidden" name="user" value={who.id} />
 				<button class="adm-btn adm-btn-danger">Delete all comments</button>
 			</form>
 		{/if}
@@ -114,6 +115,7 @@
 			{/if}
 		</p>
 		<form method="post" use:enhance class="adm-foot border-t-0">
+			<input type="hidden" name="user" value={who.id} />
 			{#if who.blocked}
 				<button formaction="?/unblock" class="adm-btn adm-btn-main">Unblock</button>
 			{:else}
@@ -124,7 +126,7 @@
 	</section>
 {/if}
 
-<section class="adm-card mt-6">
+<section id="delete" class="adm-card mt-6 scroll-mt-6">
 	<h2 class="adm-head">Delete this account</h2>
 	{#if who.superadmin}
 		<p class="px-5 py-4 text-muted">

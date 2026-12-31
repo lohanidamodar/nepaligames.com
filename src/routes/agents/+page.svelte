@@ -25,7 +25,9 @@
 		['get_game', 'Read everything about one game', false],
 		['submission_guide', 'Read the rules and the cover brief', false],
 		['submit_game', 'Send your game for review', true],
-		['my_games', 'See your games, votes and reviewer notes', true]
+		['update_game', 'Change your game; the edit is reviewed', true],
+		['my_games', 'See your games, votes and reviewer notes', true],
+		['latest_comments', 'Read what players say about your games', true]
 	] as const;
 </script>
 
@@ -60,8 +62,8 @@
 							: 'not used yet'}. It works until {formatDay(data.key.expiresAt)}. A new key replaces
 						it.
 					{:else}
-						Anyone with your key can send games in your name, so keep it private. It works for 90
-						days.
+						Anyone with your key can send and edit games in your name, so keep it private. It works
+						for 90 days.
 					{/if}
 				</p>
 				{#if form && 'error' in form}

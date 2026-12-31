@@ -1,9 +1,17 @@
-import { redirect } from '@sveltejs/kit';
+import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { accountFor } from '#lib/server/appwrite.ts';
 import { SESSION_COOKIE, cookieOptions, requireViewer } from '#lib/server/auth.ts';
 import { getGame } from '#lib/games.ts';
-import { board, claimsBy, submissionsBy, votedSlugs } from '#lib/server/launches.ts';
+import {
+	board,
+	cancelClaim,
+	claimsBy,
+	discardEdit,
+	submissionsBy,
+	votedSlugs
+} from '#lib/server/launches.ts';
 import { activity, makerCard } from '#lib/server/dashboard.ts';
+import { withdrawGame } from '#lib/server/people.ts';
 import { profileOf } from '#lib/server/profiles.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -37,7 +45,22 @@ export const load: PageServerLoad = async (event) => {
 	};
 };
 
+const slugOf = async (event: RequestEvent) =>
+	String((await event.request.formData()).get('slug') ?? '');
+
 export const actions: Actions = {
+	withdraw: async (event) => {
+		await withdrawGame(event, await slugOf(event), requireViewer(event).id);
+		return { done: 'Game deleted.' };
+	},
+	discardEdit: async (event) => {
+		await discardEdit(event, await slugOf(event), requireViewer(event).id);
+		return { done: 'Your changes are discarded. The page stays as it is.' };
+	},
+	cancelClaim: async (event) => {
+		await cancelClaim(event, await slugOf(event), requireViewer(event).id);
+		return { done: 'Request cancelled.' };
+	},
 	signout: async (event) => {
 		const session = event.cookies.get(SESSION_COOKIE);
 		if (session)

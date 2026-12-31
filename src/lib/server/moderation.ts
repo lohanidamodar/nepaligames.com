@@ -21,7 +21,15 @@ import {
 	type LaunchRow
 } from './launches.ts';
 import { admin } from './appwrite.ts';
-import { closeReports, openReports, type ReportRow } from './reports.ts';
+import { clearComments, setBlocked, signOutEverywhere } from './people.ts';
+import {
+	closeReports,
+	commentOn,
+	commentsById,
+	openReports,
+	reopenReport,
+	type ReportRow
+} from './reports.ts';
 
 export function requireAdmin(event: RequestEvent) {
 	const viewer = requireViewer(event);
@@ -96,6 +104,7 @@ export const reportView = (r: ReportRow, comment?: CommentRow) => ({
 	id: r.$id,
 	slug: r.slug,
 	target: r.target,
+	userId: r.userId,
 	userName: r.userName,
 	email: r.email,
 	reason: r.reason,
@@ -103,9 +112,34 @@ export const reportView = (r: ReportRow, comment?: CommentRow) => ({
 	state: r.state,
 	date: r.$updatedAt,
 	comment: r.commentId
-		? { id: r.commentId, body: comment?.body, userName: comment?.userName }
+		? {
+				id: r.commentId,
+				body: comment?.body,
+				userId: comment?.userId,
+				userName: comment?.userName
+			}
 		: undefined
 });
+
+/** Reports with what they are about. Open ones on the same thing are grouped. */
+export async function reportGroups(event: RequestEvent, rows: ReportRow[], closed = false) {
+	const { launches } = await desk(event);
+	const comments = await commentsById(event, [...new Set(rows.flatMap((r) => r.commentId ?? []))]);
+	const groups = new Map<string, ReturnType<typeof reportView>[]>();
+	for (const r of rows) {
+		const view = reportView(
+			r,
+			comments.find((c) => c.$id === r.commentId)
+		);
+		// A closed report stands alone, as each may have ended differently.
+		const key = closed ? r.$id : r.target;
+		groups.set(key, [...(groups.get(key) ?? []), view]);
+	}
+	return [...groups].map(([key, items]) => {
+		const row = launches.find((l) => l.slug === items[0].slug);
+		return { key, items, slug: items[0].slug, game: row && brief(row) };
+	});
+}
 
 export async function recentComments(event: RequestEvent, page: number, size: number) {
 	requireAdmin(event);
@@ -129,13 +163,6 @@ export async function recentComments(event: RequestEvent, page: number, size: nu
 }
 
 type Field = (key: string) => string;
-const act =
-	(run: (event: RequestEvent, field: Field) => Promise<string>) => async (event: RequestEvent) => {
-		requireAdmin(event);
-		const form = await event.request.formData();
-		return { done: await run(event, (key) => String(form.get(key) ?? '').trim()) };
-	};
-
 const note = (field: Field) => field('note').slice(0, 500);
 
 const dropComment = async (event: RequestEvent, field: Field) => {
@@ -144,40 +171,79 @@ const dropComment = async (event: RequestEvent, field: Field) => {
 	return 'Comment deleted.';
 };
 
-/** Form actions, picked from by each page of the panel. */
-export const deskActions = {
-	approve: act(async (event, field) => {
+/** Everything a superadmin can decide. The panel and the admin agent both come here. */
+export const decisions = {
+	approve: async (event, field) => {
 		await review(event, field('id'), 'live', note(field));
 		return 'The game is live.';
-	}),
-	reject: act(async (event, field) => {
+	},
+	reject: async (event, field) => {
 		await review(event, field('id'), 'rejected', note(field));
 		await closeReports(event, field('slug'), 'resolved');
 		return 'The game is off the site.';
-	}),
-	approveClaim: act(async (event, field) => {
+	},
+	approveClaim: async (event, field) => {
 		await decideClaim(event, field('id'), true);
 		return 'They are now the maker of this game.';
-	}),
-	rejectClaim: act(async (event, field) => {
+	},
+	rejectClaim: async (event, field) => {
 		await decideClaim(event, field('id'), false);
 		return 'Request turned down.';
-	}),
-	approveEdit: act(async (event, field) => {
+	},
+	approveEdit: async (event, field) => {
 		await decideEdit(event, field('id'), field('version'), true, note(field));
 		return 'Changes published.';
-	}),
-	rejectEdit: act(async (event, field) => {
+	},
+	rejectEdit: async (event, field) => {
 		await decideEdit(event, field('id'), field('version'), false, note(field));
 		return 'Changes turned down.';
-	}),
-	resolveReport: act(async (event, field) => {
+	},
+	resolveReport: async (event, field) => {
 		await closeReports(event, field('target'), 'resolved');
 		return 'Report marked as fixed.';
-	}),
-	dismissReport: act(async (event, field) => {
+	},
+	dismissReport: async (event, field) => {
 		await closeReports(event, field('target'), 'dismissed');
 		return 'Report dismissed.';
-	}),
-	deleteComment: act(dropComment)
-};
+	},
+	reopenReport: async (event, field) => {
+		await reopenReport(event, field('id'));
+		return 'Report opened again.';
+	},
+	deleteComment: dropComment,
+	deleteAndBlock: async (event, field) => {
+		// Blocking comes first: it refuses for a superadmin, and then nothing should happen.
+		const comment = await commentOn(event, field('slug'), field('comment'));
+		await setBlocked(event, comment.userId, true);
+		await dropComment(event, field);
+		return `Comment deleted, and ${comment.userName} is blocked.`;
+	},
+	block: async (event, field) => {
+		await setBlocked(event, field('user'), true);
+		return 'Blocked. They are signed out and cannot sign in.';
+	},
+	unblock: async (event, field) => {
+		await setBlocked(event, field('user'), false);
+		return 'Unblocked. They can sign in again.';
+	},
+	signout: async (event, field) => {
+		await signOutEverywhere(event, field('user'));
+		return 'Signed out on every device.';
+	},
+	clear: async (event, field) => {
+		const n = await clearComments(event, field('user'));
+		return `${n} ${n === 1 ? 'comment' : 'comments'} deleted.`;
+	}
+} satisfies Record<string, (event: RequestEvent, field: Field) => Promise<string>>;
+
+/** The same decisions as form actions, for every page of the panel. */
+export const deskActions = Object.fromEntries(
+	Object.entries(decisions).map(([name, run]) => [
+		name,
+		async (event: RequestEvent) => {
+			requireAdmin(event);
+			const form = await event.request.formData();
+			return { done: await run(event, (key) => String(form.get(key) ?? '').trim()) };
+		}
+	])
+) as Record<keyof typeof decisions, (event: RequestEvent) => Promise<{ done: string }>>;

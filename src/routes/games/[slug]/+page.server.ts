@@ -11,6 +11,8 @@ import {
 	votedSlugs,
 	unlaunched
 } from '#lib/server/launches.ts';
+import { deskActions } from '#lib/server/moderation.ts';
+import { closeReports } from '#lib/server/reports.ts';
 import { allow } from '#lib/server/throttle.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -97,6 +99,8 @@ export const actions: Actions = {
 		const viewer = requireViewer(event);
 		const id = String((await event.request.formData()).get('id') ?? '');
 		await deleteComment(event, event.params.slug, id, viewer);
-		redirect(303, `/games/${event.params.slug}#comments`);
-	}
+		if (viewer.admin) await closeReports(event, id, 'resolved');
+		return { done: 'Comment deleted.' };
+	},
+	deleteAndBlock: deskActions.deleteAndBlock
 };

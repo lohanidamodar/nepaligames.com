@@ -21,4 +21,4 @@ export const load: PageServerLoad = async (event) => {
 	};
 };
 
-export const actions: Actions = { deleteComment: deskActions.deleteComment };
+export const actions: Actions = deskActions;

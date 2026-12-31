@@ -2,8 +2,10 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import Toast from '#lib/components/Toast.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { SITE } from '#lib/games.ts';
+	import { AGENTS_OPEN } from '#lib/guide.ts';
 
 	let { data, children } = $props();
 
@@ -122,7 +124,9 @@
 						<a class="hover:text-ink" href="/submit">Launch your game</a>
 					</li>
 					<li><a class="hover:text-ink" href="/covers">Cover image guide</a></li>
-					<li><a class="hover:text-ink" href="/agents">Submit with an AI agent</a></li>
+					{#if AGENTS_OPEN}
+						<li><a class="hover:text-ink" href="/agents">Submit with an AI agent</a></li>
+					{/if}
 					<li><a class="hover:text-ink" href="/about">About and questions</a></li>
 					<li>
 						<a target="_blank" rel="noopener" class="hover:text-ink" href={SITE.repo}>
@@ -139,3 +143,5 @@
 		<div class="flag-rule"></div>
 	</footer>
 {/if}
+
+<Toast />

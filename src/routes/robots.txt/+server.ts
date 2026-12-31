@@ -1,3 +1,4 @@
+import { AGENTS_OPEN } from '#lib/guide.ts';
 import { SITE } from '#lib/games.ts';
 
 export const prerender = true;
@@ -29,7 +30,7 @@ export function GET() {
 			'# Markdown versions of every page for LLM tools:',
 			`# ${SITE.url}/llms.txt`,
 			`# ${SITE.url}/llms-full.txt`,
-			`# MCP server: ${SITE.url}/mcp`,
+			...(AGENTS_OPEN ? [`# MCP server: ${SITE.url}/mcp`] : []),
 			''
 		].join('\n'),
 		{ headers: { 'Content-Type': 'text/plain; charset=utf-8' } }

@@ -1,5 +1,5 @@
-import { brief, desk } from '#lib/server/moderation.ts';
-import type { PageServerLoad } from './$types';
+import { brief, desk, deskActions } from '#lib/server/moderation.ts';
+import type { Actions, PageServerLoad } from './$types';
 
 const SIZE = 25;
 const states = ['pending', 'live', 'rejected'] as const;
@@ -34,3 +34,5 @@ export const load: PageServerLoad = async (event) => {
 		size: SIZE
 	};
 };
+
+export const actions: Actions = deskActions;

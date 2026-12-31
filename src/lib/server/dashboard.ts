@@ -34,7 +34,8 @@ export function makerCard(row: LaunchRow, board: Launch[], recent: VoteRow[]) {
 		// A place means nothing until somebody has voted.
 		rank: row.state === 'live' && row.votes && place ? place : undefined,
 		week: recent.filter((v) => v.slug === row.slug).length,
-		missing
+		missing,
+		community: row.community
 	};
 }
 

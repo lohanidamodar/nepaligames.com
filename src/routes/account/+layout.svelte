@@ -2,12 +2,13 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import { AGENTS_OPEN } from '#lib/guide.ts';
 
 	let { data, children } = $props();
 	const tabs = [
 		{ href: '/account', label: 'Dashboard' },
 		{ href: '/account/profile', label: 'Profile' },
-		{ href: '/agents', label: 'AI agent' }
+		...(AGENTS_OPEN ? [{ href: '/agents', label: 'AI agent' }] : [])
 	];
 </script>
 

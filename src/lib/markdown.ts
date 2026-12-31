@@ -1,5 +1,6 @@
 // Markdown versions of the site's pages, built from the same data as the HTML,
 // for AI agents and LLM tools. Served at <page>.md and listed in /llms.txt.
+import { AGENTS_OPEN } from './guide.ts';
 import {
 	SITE,
 	coverOf,
@@ -112,7 +113,7 @@ export function homeMarkdown(games: Game[]): string {
 		'',
 		'## Submit a game',
 		'',
-		`Are you Nepali, and did you make a game? Submit it at ${SITE.submitUrl}, or with an AI agent: ${SITE.url}/agents`,
+		`Are you Nepali, and did you make a game? Submit it at ${SITE.submitUrl}${AGENTS_OPEN ? `, or with an AI agent: ${SITE.url}/agents` : ''}`,
 		''
 	].join('\n');
 }

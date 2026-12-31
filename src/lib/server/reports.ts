@@ -91,6 +91,14 @@ export async function closeReports(
 		});
 }
 
+/** Puts a closed report back in the queue. */
+export const reopenReport = (event: Event, id: string) =>
+	admin(event).tables.updateRow({ ...REPORTS, rowId: id, data: { state: 'open' } });
+
+/** Deletes every report about a game and its comments. */
+export const dropReportsOn = (event: Event, slug: string) =>
+	admin(event).tables.deleteRows({ ...REPORTS, queries: [Query.equal('slug', slug)] });
+
 /** Deletes what a person reported, and reports about things that are going with them. */
 export async function dropReports(event: Event, userId: string, targets: string[]) {
 	const { tables } = admin(event);
