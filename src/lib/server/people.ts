@@ -1,3 +1,4 @@
+import { dropPosts } from './devlogs.ts';
 import { Query, type Models } from 'node-appwrite';
 import { error, type RequestEvent } from '@sveltejs/kit';
 import { COVERS, admin, hasCode } from './appwrite.ts';
@@ -142,7 +143,8 @@ async function eraseGame(event: RequestEvent, game: LaunchRow) {
 	const about = [Query.equal('slug', game.slug)];
 	await Promise.all([
 		...[VOTES, COMMENTS, CLAIMS].map((table) => tables.deleteRows({ ...table, queries: about })),
-		dropReportsOn(event, game.slug)
+		dropReportsOn(event, game.slug),
+		dropPosts(event, 'slug', game.slug)
 	]);
 	await tables.deleteRow({ ...LAUNCHES, rowId: game.$id });
 	await dropFiles(event, [draftOf(game)?.coverId, game.coverId]);
@@ -174,15 +176,12 @@ export async function deletePerson(event: RequestEvent, userId: string) {
 
 	const { games, votes, comments } = await belongings(event, userId);
 	const mine = [Query.equal('userId', userId)];
+	const posts = await dropPosts(event, 'userId', userId);
 	await Promise.all([
 		...[VOTES, COMMENTS, CLAIMS, UPLOADS].map((table) =>
 			tables.deleteRows({ ...table, queries: mine })
 		),
-		dropReports(
-			event,
-			userId,
-			comments.map((c) => c.$id)
-		),
+		dropReports(event, userId, [...comments.map((c) => c.$id), ...posts]),
 		dropProfile(event, userId),
 		dropHandles(event, userId)
 	]);

@@ -59,10 +59,10 @@
 
 	<h2>Reports and copyright</h2>
 	<p>
-		To report a game or comment, use the report link beside it. If something here copies your work,
-		you can also write to <a href="mailto:{SITE.email}">{SITE.email}</a>. Tell us which page it is,
-		what work is yours and how to reach you. We will look into it and remove what should not be
-		here.
+		To report a game, devlog or comment, use the report link beside it. If something here copies
+		your work, you can also write to <a href="mailto:{SITE.email}">{SITE.email}</a>. Tell us which
+		page it is, what work is yours and how to reach you. We will look into it and remove what should
+		not be here.
 	</p>
 
 	<h2>Games by others</h2>

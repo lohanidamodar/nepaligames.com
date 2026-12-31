@@ -3,6 +3,7 @@ import { isHttpError, type RequestEvent } from '@sveltejs/kit';
 import { z } from 'zod';
 import { SITE } from '#lib/games.ts';
 import { reasonLabels } from '#lib/reports.ts';
+import { trailerOf } from '#lib/trailer.ts';
 import { gameOf } from './launches.ts';
 import { checkGame } from './check.ts';
 import { changeGame, entry, refuse, say } from './mcp.ts';
@@ -16,6 +17,7 @@ import {
 	reportGroups,
 	requireAdmin
 } from './moderation.ts';
+import { shot } from './devlogs.ts';
 import { uploadLink } from './uploads.ts';
 import { belongings, filters, people, person, type Filter } from './people.ts';
 
@@ -46,18 +48,29 @@ export function addAdminTools(server: McpServer, event: RequestEvent) {
 		{
 			title: "What's waiting",
 			description:
-				'Everything that needs a decision: open reports, new games, edits and ownership requests.',
+				'Everything that needs a decision: open reports, new games, edits, ownership requests and first devlogs.',
 			annotations: look
 		},
 		() =>
 			attempt(async () => {
-				const { launches, claims, reports } = await desk(event);
+				const { launches, claims, reports, posts } = await desk(event);
 				return {
+					devlogs: posts.map((p) => ({
+						id: p.$id,
+						version: p.$updatedAt,
+						game: p.slug,
+						by: p.userName,
+						title: p.title,
+						body: p.body,
+						pictures: (p.pictures ?? []).map((id) => shot(id, 960)),
+						video: p.youtube && trailerOf(p.youtube).watch
+					})),
 					reports: (await reportGroups(event, reports)).map((g) => ({
 						target: g.key,
 						game: g.slug,
-						about: g.items[0].comment ? 'comment' : 'game',
+						about: g.items[0].comment ? 'comment' : g.items[0].post ? 'devlog' : 'game',
 						comment: g.items[0].comment,
+						devlog: g.items[0].post,
 						reported: g.items.map((r) => ({
 							reason: reasonLabels[r.reason] ?? r.reason,
 							details: r.details,
@@ -76,6 +89,25 @@ export function addAdminTools(server: McpServer, event: RequestEvent) {
 					ownership_requests: claims.map(claimView)
 				};
 			})
+	);
+
+	server.registerTool(
+		'decide_devlog',
+		{
+			title: 'Decide on a devlog',
+			description:
+				'Publish a waiting devlog, or take one off the site. After a first approval, that maker’s next devlogs go live without review.',
+			inputSchema: {
+				id: z.string().max(36).describe('From whats_waiting'),
+				version: z.string().max(40).default('').describe('From whats_waiting. Needed to publish'),
+				approve: z.boolean(),
+				note: z.string().max(500).default('').describe('Shown to the maker'),
+				confirmed
+			},
+			annotations: decide
+		},
+		({ id, version, approve, note }) =>
+			apply(approve ? 'approvePost' : 'rejectPost', { id, version, note })
 	);
 
 	server.registerTool(

@@ -13,4 +13,9 @@ export const commentReasons = {
 	private: 'It shares someone’s private details',
 	other: 'Something else'
 };
+export const postReasons = {
+	...commentReasons,
+	stolen: gameReasons.stolen,
+	other: 'Something else'
+};
 export const reasonLabels: Record<string, string> = { ...gameReasons, ...commentReasons };

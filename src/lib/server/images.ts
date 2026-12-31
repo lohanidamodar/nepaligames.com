@@ -46,6 +46,27 @@ export async function toPhoto(bytes: Uint8Array<ArrayBuffer>): Promise<Picture |
 	return sizeProblem(imageSize(bytes)) ?? shrink({ bytes, type }, { width: 800, height: 800 });
 }
 
+/** Pictures in a devlog may have any shape too, but show larger. */
+async function toShot(bytes: Uint8Array<ArrayBuffer>): Promise<Picture | string> {
+	const type = imageType(bytes);
+	if (!type) return 'Use a JPG, PNG or WebP image.';
+	return sizeProblem(imageSize(bytes)) ?? shrink({ bytes, type }, { width: 1600, height: 1600 });
+}
+
+/** The pictures chosen in a form, or what is wrong with one of them. */
+export async function chosenShots(form: FormData, max: number): Promise<Picture[] | string> {
+	const files = form.getAll('pictures').filter((f) => f instanceof File && f.size > 0) as File[];
+	if (files.length > max) return 'A post can have up to 6 pictures.';
+	const shots: Picture[] = [];
+	for (const file of files) {
+		if (file.size > MAX_IMAGE) return 'Each picture must be under 4 MB.';
+		const shot = await toShot(new Uint8Array(await file.arrayBuffer()));
+		if (typeof shot === 'string') return shot;
+		shots.push(shot);
+	}
+	return shots;
+}
+
 /** The image chosen in a form, or what is wrong with it. Undefined if none was. */
 export async function chosen(form: FormData, make: typeof toCover) {
 	const file = form.get('cover');

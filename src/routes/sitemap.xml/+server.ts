@@ -3,6 +3,7 @@ import { SITE, coverOf, isNepaliMade, originPages } from '#lib/games.ts';
 import { allPlatforms, developers, games as catalogue } from '#lib/server/catalogue.ts';
 import { withLang, type Lang } from '#lib/lang.ts';
 import { handlesOf } from '#lib/server/handles.ts';
+import { published } from '#lib/server/devlogs.ts';
 import { board } from '#lib/server/launches.ts';
 import type { RequestHandler } from './$types';
 
@@ -12,7 +13,7 @@ const esc = (s: string) =>
 /** Each page in both languages, each pointing at the other. */
 function inBoth(entry: string) {
 	const path = /<loc>https:\/\/[^/<]+([^<]*)<\/loc>/.exec(entry)![1] || '/';
-	if (path === '/terms' || path === '/privacy') return [entry];
+	if (path === '/terms' || path === '/privacy' || path.startsWith('/devlogs/')) return [entry];
 	const at = (lang: Lang) => SITE.url + withLang(path, lang);
 	const links = (['en', 'ne'] as const)
 		.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${at(l)}"/>`)
@@ -25,7 +26,7 @@ function inBoth(entry: string) {
 export const GET: RequestHandler = async (event) => {
 	const launches = await board(event);
 	const makers = new Set(launches.flatMap((l) => l.submittedBy ?? []));
-	const handles = await handlesOf(event, [...makers]);
+	const [handles, posts] = await Promise.all([handlesOf(event, [...makers]), published(event)]);
 	const games = [...launches.map((l) => l.game), ...catalogue.filter((g) => !isNepaliMade(g))];
 	const latest = games.reduce((m, g) => (g.added > m ? g.added : m), '2025-01-01');
 	const urls = [
@@ -48,6 +49,11 @@ export const GET: RequestHandler = async (event) => {
 			const last = d.games.reduce((m, g) => (g.added > m ? g.added : m), '2025-01-01');
 			return `<url><loc>${SITE.url}/developers/${d.slug}</loc><lastmod>${last}</lastmod><priority>0.6</priority></url>`;
 		}),
+		...(posts.length ? [`<url><loc>${SITE.url}/devlogs</loc><priority>0.7</priority></url>`] : []),
+		...posts.map(
+			(p) =>
+				`<url><loc>${SITE.url}/devlogs/${p.id}</loc><lastmod>${p.date.slice(0, 10)}</lastmod></url>`
+		),
 		...[...makers].map((id) => `<url><loc>${SITE.url}/makers/${handles.get(id) ?? id}</loc></url>`),
 		...games.map((g) => {
 			const { cover, icon } = coverOf(g);

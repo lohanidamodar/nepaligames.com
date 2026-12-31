@@ -2,18 +2,30 @@
 	import { to, tr } from '#lib/tr.ts';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
-	import { commentReasons, gameReasons } from '#lib/reports.ts';
+	import { commentReasons, gameReasons, postReasons } from '#lib/reports.ts';
 
-	/** Reports a game or a comment without leaving the page. Without scripts it is a plain link. */
+	/** Reports a game, a devlog or a comment without leaving the page. Without scripts it is a plain link. */
 	let {
 		slug,
 		comment,
+		post,
 		label,
 		text = tr('Report'),
 		class: look = ''
-	}: { slug: string; comment?: string; label: string; text?: string; class?: string } = $props();
-	const href = $derived(to(`/report?game=${slug}${comment ? `&comment=${comment}` : ''}`));
-	const reasons = $derived(Object.entries(comment ? commentReasons : gameReasons));
+	}: {
+		slug: string;
+		comment?: string;
+		post?: string;
+		label: string;
+		text?: string;
+		class?: string;
+	} = $props();
+	const href = $derived(
+		to(`/report?game=${slug}${comment ? `&comment=${comment}` : post ? `&devlog=${post}` : ''}`)
+	);
+	const reasons = $derived(
+		Object.entries(comment ? commentReasons : post ? postReasons : gameReasons)
+	);
 
 	let dialog = $state<HTMLDialogElement>();
 	let open = $state(false);

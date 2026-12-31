@@ -8,7 +8,7 @@ const REPORTS = { databaseId: DB, tableId: 'reports' };
 export interface ReportRow extends Models.Row {
 	slug: string;
 	commentId: string | null;
-	/** The comment's id, or the game's slug. One report per person for each. */
+	/** The comment's or devlog's id, or the game's slug. One report per person for each. */
 	target: string;
 	userId: string;
 	userName: string;
@@ -17,6 +17,10 @@ export interface ReportRow extends Models.Row {
 	details: string | null;
 	state: 'open' | 'resolved' | 'dismissed';
 }
+
+/** The devlog a report is about, if it is about one. */
+export const postIn = (r: ReportRow) =>
+	!r.commentId && r.target !== r.slug ? r.target : undefined;
 
 export async function commentOn(event: Event, slug: string, id: string) {
 	const [comment] = await commentsById(event, [id]);
@@ -37,10 +41,10 @@ export async function commentsById(event: Event, ids: string[]): Promise<Comment
 export async function report(
 	event: Event,
 	user: { id: string; name: string; email: string },
-	about: { slug: string; commentId?: string; reason: string; details: string }
+	about: { slug: string; commentId?: string; postId?: string; reason: string; details: string }
 ) {
 	const { tables } = admin(event);
-	const target = about.commentId ?? about.slug;
+	const target = about.commentId ?? about.postId ?? about.slug;
 	const data = {
 		slug: about.slug,
 		commentId: about.commentId ?? null,

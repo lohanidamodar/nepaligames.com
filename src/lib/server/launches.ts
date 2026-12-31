@@ -375,7 +375,7 @@ export async function deleteComment(
 	if (launch) await recount(event, launch, 'comments');
 }
 
-async function saveCover(event: Event, { bytes, type }: Picture) {
+export async function saveCover(event: Event, { bytes, type }: Picture) {
 	const file = await admin(event).storage.createFile({
 		bucketId: COVERS,
 		fileId: ID.unique(),
@@ -386,7 +386,7 @@ async function saveCover(event: Event, { bytes, type }: Picture) {
 	return file.$id;
 }
 
-const dropCover = (event: Event, fileId: string | null | undefined) =>
+export const dropCover = (event: Event, fileId: string | null | undefined) =>
 	fileId &&
 	admin(event)
 		.storage.deleteFile({ bucketId: COVERS, fileId })

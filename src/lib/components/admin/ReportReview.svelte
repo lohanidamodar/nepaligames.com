@@ -17,6 +17,7 @@
 		state: string;
 		date: string;
 		comment?: { id: string; body?: string; userId?: string; userName?: string };
+		post?: { id: string; title?: string; state?: string; userId?: string; userName?: string };
 	}
 	/** Every report about the same thing, so one decision settles them. */
 	let {
@@ -26,6 +27,7 @@
 		$props();
 	const first = $derived(reports[0]);
 	const comment = $derived(first.comment);
+	const post = $derived(first.post);
 	const open = $derived(first.state === 'open');
 	const live = $derived(game?.state === 'live');
 	let busy = $state(false);
@@ -35,7 +37,7 @@
 	<div class="flex items-start gap-3 px-5 pt-4">
 		<div class="min-w-0 flex-1">
 			<h3 class="text-lg font-medium">
-				{comment ? 'Comment on' : 'Game:'}
+				{comment ? 'Comment on' : post ? 'Devlog on' : 'Game:'}
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 				<a
 					href={game ? `/admin/games/${game.id}` : `/games/${first.slug}`}
@@ -67,16 +69,30 @@
 			items={[
 				live && { label: 'See it on the site', icon: 'out', href: `/games/${first.slug}#comments` },
 				game && { label: 'Open the game', icon: 'games', href: `/admin/games/${game.id}` },
-				!comment && { label: 'Edit the game', icon: 'edit', href: `/games/${first.slug}/edit` },
+				!comment &&
+					!post && { label: 'Edit the game', icon: 'edit', href: `/games/${first.slug}/edit` },
 				!!comment?.userId && {
 					label: 'See who wrote it',
 					icon: 'person',
 					href: `/admin/people/${comment.userId}`
 				},
+				!!post?.userId && {
+					label: 'See who wrote it',
+					icon: 'person',
+					href: `/admin/people/${post.userId}`
+				},
 				{ label: 'See who reported it', icon: 'flag', href: `/admin/people/${first.userId}` }
 			]}
 		/>
 	</div>
+	{#if post}
+		<p class="mx-5 mt-3 rounded-lg bg-surface-2 px-4 py-3">
+			{#if post.title}
+				<a href="/devlogs/{post.id}" class="font-medium hover:text-crimson">{post.title}</a>
+				<span class="text-muted">by {post.userName}</span>
+			{:else}<span class="text-muted">This devlog has been deleted.</span>{/if}
+		</p>
+	{/if}
 	{#if comment}
 		<blockquote class="mx-5 mt-3 flex gap-3 rounded-lg bg-surface-2 px-4 py-3">
 			{#if comment.body && comment.userId}
@@ -127,7 +143,17 @@
 			<button formaction="?/resolveReport" class="adm-btn adm-btn-main" disabled={busy}>
 				Mark as fixed
 			</button>
-			{#if game && live && !comment}
+			{#if post?.state === 'live'}
+				<input type="hidden" name="id" value={post.id} />
+				<button
+					formaction="?/rejectPost"
+					class="adm-btn adm-btn-danger"
+					disabled={busy}
+					data-ask="Take this devlog off the site?"
+				>
+					Take devlog down
+				</button>
+			{:else if game && live && !comment && !post}
 				<input type="hidden" name="id" value={game.id} />
 				<button
 					formaction="?/reject"

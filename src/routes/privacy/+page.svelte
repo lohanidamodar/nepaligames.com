@@ -31,7 +31,7 @@
 			<strong>Profile, if you fill it in:</strong> your photo, page address, headline, bio, website and
 			links.
 		</li>
-		<li><strong>What you do here:</strong> your votes, comments, games and edits.</li>
+		<li><strong>What you do here:</strong> your votes, comments, games, devlogs and edits.</li>
 		<li>
 			<strong>Requests and reports:</strong> what you write when you say a game is yours or report a problem,
 			with your name and email address.
@@ -66,8 +66,8 @@
 	<h2>Who can see it</h2>
 	<ul>
 		<li>
-			<strong>Everyone:</strong> your name and photo on comments, the games you launch, vote totals, and
-			your maker page once you have a live game.
+			<strong>Everyone:</strong> your name and photo on comments, the games you launch, your devlogs,
+			vote totals, and your maker page once you have a live game.
 		</li>
 		<li>
 			<strong>Only our reviewers:</strong> your email address with a request or report, and who sent a

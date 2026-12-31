@@ -9,7 +9,7 @@ export const load: PageServerLoad = async (event) => {
 	const { searchParams } = event.url;
 	const days = rangeOf(searchParams.get('days'));
 	const game = searchParams.get('game') ?? undefined;
-	const [{ launches, claims, reports }, count, newest, charts] = await Promise.all([
+	const [{ launches, claims, reports, posts }, count, newest, charts] = await Promise.all([
 		desk(event),
 		headcount(event),
 		people(event, '', undefined, 1, 5),
@@ -53,6 +53,16 @@ export const load: PageServerLoad = async (event) => {
 			href: '/admin/requests',
 			decide: { claim: c.$id },
 			image: games.get(c.slug)?.image
+		})),
+		...posts.map((p) => ({
+			id: p.$id,
+			kind: 'Devlog',
+			title: p.title,
+			detail: `${p.userName} on ${named(p.slug)}`,
+			date: p.$updatedAt,
+			href: '/admin/devlogs',
+			decide: undefined,
+			image: games.get(p.slug)?.image
 		}))
 	].sort((a, b) => a.date.localeCompare(b.date));
 	return {

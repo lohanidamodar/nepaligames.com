@@ -14,6 +14,7 @@ import {
 } from '#lib/server/launches.ts';
 import { stats } from '#lib/server/stats.ts';
 import { rangeOf } from '#lib/stats.ts';
+import { dateOf, postsBy } from '#lib/server/devlogs.ts';
 import { activity, makerCard } from '#lib/server/dashboard.ts';
 import { withdrawGame } from '#lib/server/people.ts';
 import { profileOf } from '#lib/server/profiles.ts';
@@ -21,12 +22,13 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
 	const viewer = requireViewer(event);
-	const [rows, claims, launches, voted, profile] = await Promise.all([
+	const [rows, claims, launches, voted, profile, posts] = await Promise.all([
 		submissionsBy(event, viewer.id),
 		claimsBy(event, viewer.id),
 		board(event),
 		votedSlugs(event),
-		profileOf(event, viewer.id)
+		profileOf(event, viewer.id),
+		postsBy(event, viewer.id)
 	]);
 	const live = rows.filter((r) => r.state === 'live').map((r) => r.slug);
 	const days = rangeOf(event.url.searchParams.get('days'));
@@ -47,6 +49,14 @@ export const load: PageServerLoad = async (event) => {
 			.map((r) => makerCard(r, launches, votes))
 			.sort((a, b) => b.votes - a.votes || b.date.localeCompare(a.date)),
 		comments: comments.map((c) => ({ ...c, title: titles.get(c.slug) ?? c.slug })),
+		posts: posts.map((p) => ({
+			id: p.$id,
+			title: p.title,
+			game: titles.get(p.slug) ?? p.slug,
+			state: p.state,
+			note: p.reviewNote,
+			date: dateOf(p)
+		})),
 		hasProfile: !!(profile?.bio || profile?.headline),
 		ballot: {
 			votes: Object.fromEntries(launches.map((l) => [l.game.slug, l.votes])),

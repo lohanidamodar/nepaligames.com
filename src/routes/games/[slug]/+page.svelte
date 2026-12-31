@@ -3,6 +3,7 @@
 	import Avatar from '#lib/components/Avatar.svelte';
 	import ClaimGame from '#lib/components/ClaimGame.svelte';
 	import Comments from '#lib/components/Comments.svelte';
+	import PostCard from '#lib/components/PostCard.svelte';
 	import ReportLink from '#lib/components/ReportLink.svelte';
 	import GameArt from '#lib/components/GameArt.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
@@ -355,6 +356,37 @@
 					<p class="mt-3 text-base leading-relaxed whitespace-pre-line">{game.description}</p>
 					{#if game.notes}<p class="mt-4 text-muted">{game.notes}</p>{/if}
 				</section>
+				{#if data.posts.length || data.launch?.mine}
+					<section aria-labelledby="devlog">
+						<div class="flex flex-wrap items-center justify-between gap-3">
+							<h2 id="devlog" class="text-xl font-medium sm:text-2xl">{tr('Devlog')}</h2>
+							{#if data.launch?.mine}
+								<a href={to(`/devlogs/new?game=${game.slug}`)} class="btn">
+									{tr('Write a devlog')}
+								</a>
+							{/if}
+						</div>
+						{#if data.posts.length}
+							<ul class="mt-2 divide-y divide-line">
+								{#each data.posts as post (post.id)}
+									<li><PostCard {post} about={false} /></li>
+								{/each}
+							</ul>
+							{#if data.morePosts}
+								<a
+									href={to(`/devlogs?game=${game.slug}`)}
+									class="text-sm font-medium text-crimson hover:underline"
+								>
+									{tr('See every post')}
+								</a>
+							{/if}
+						{:else}
+							<p class="mt-2 text-muted">
+								{tr('Tell players what you are working on. Only you see this until you post.')}
+							</p>
+						{/if}
+					</section>
+				{/if}
 				<aside class="space-y-6">
 					{#if game.nepalConnection}
 						<section class="rounded-2xl border border-line bg-surface p-5" aria-labelledby="nepal">

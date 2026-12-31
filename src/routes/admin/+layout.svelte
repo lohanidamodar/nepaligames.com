@@ -20,6 +20,7 @@
 					icon: 'person',
 					count: data.counts.requests
 				},
+				{ href: '/admin/devlogs', label: 'Devlogs', icon: 'post', count: data.counts.devlogs },
 				{ href: '/admin/reports', label: 'Reports', icon: 'flag', count: data.counts.reports }
 			]
 		},

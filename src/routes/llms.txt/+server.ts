@@ -35,6 +35,7 @@ ${SITE.name} (${SITE.nameNe}) is a launch board and open directory of ${games.le
 - [Studios](${SITE.url}/developers.md): every studio and developer, with their games
 - [Leaderboard](${SITE.url}/leaderboard): the most voted games
 - [About](${SITE.url}/about): who can launch, how review and voting work
+- [Devlogs](${SITE.url}/devlogs): makers write about the games they are building
 - [Changelog](${SITE.url}/changelog): new features and changes on the site
 - [Submit a game](${SITE.submitUrl})
 - [Cover image guide](${SITE.url}/covers): size, safe area and a ready prompt

@@ -5,7 +5,7 @@
 
 <ul class="list-disc space-y-1.5 pl-5">
 	<li>{tr('The account, name, photo and profile are deleted.')}</li>
-	<li>{tr('All votes, comments, reports and requests are deleted.')}</li>
+	<li>{tr('All votes, comments, devlogs, reports and requests are deleted.')}</li>
 	{#if launched.length}
 		<li>
 			<strong>{list(launched)}</strong>

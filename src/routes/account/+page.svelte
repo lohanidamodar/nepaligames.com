@@ -202,6 +202,13 @@
 								{tr('Insights')}
 							</a>
 							<a href={to(`/games/${g.slug}#comments`)} class="adm-btn">{tr('Comments')}</a>
+							<a
+								href={to(`/devlogs/new?game=${g.slug}`)}
+								class="adm-btn"
+								aria-label={tr('Write a devlog about {title}', { title: g.title })}
+							>
+								{tr('Write a devlog')}
+							</a>
 							<details class="group contents">
 								<summary
 									class="adm-btn cursor-pointer list-none"
@@ -305,6 +312,31 @@
 			<a href={to('/games')} class="adm-btn mt-4">{tr('Find my game')}</a>
 		</div>
 	</div>
+{/if}
+
+{#if data.posts.length}
+	<h2 class="mt-12 text-2xl font-normal">{tr('Your devlogs')}</h2>
+	<ul class="adm-card mt-4 divide-y divide-line">
+		{#each data.posts as p (p.id)}
+			<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4">
+				<div class="min-w-0 flex-1">
+					<a href={to(`/devlogs/${p.id}`)} class="font-medium break-words hover:text-crimson">
+						{p.title}
+					</a>
+					<p class="text-sm text-muted">{p.game}, {day(p.date)}</p>
+					{#if p.note}<p class="text-sm break-words">{tr('From the reviewer:')} {p.note}</p>{/if}
+				</div>
+				<State state={p.state} />
+				<a
+					href={to(`/devlogs/${p.id}/edit`)}
+					class="adm-btn"
+					aria-label={tr('Edit {title}', { title: p.title })}
+				>
+					{tr('Edit')}
+				</a>
+			</li>
+		{/each}
+	</ul>
 {/if}
 
 {#if data.claims.length}

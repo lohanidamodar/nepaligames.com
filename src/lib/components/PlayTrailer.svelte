@@ -8,8 +8,14 @@
 	let {
 		film,
 		look = 'badge',
+		label = tr('Watch trailer'),
 		class: extra
-	}: { film: Film; look?: 'badge' | 'hero' | 'button'; class?: ClassValue } = $props();
+	}: {
+		film: Film;
+		look?: 'badge' | 'hero' | 'button';
+		label?: string;
+		class?: ClassValue;
+	} = $props();
 
 	function play(e: MouseEvent) {
 		if (e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -30,7 +36,9 @@
 	target="_blank"
 	rel="noopener"
 	onclick={play}
-	aria-label={tr('Play the {title} trailer', { title: film.title })}
+	aria-label={label === tr('Watch trailer')
+		? tr('Play the {title} trailer', { title: film.title })
+		: `${label}: ${film.title}`}
 	class={[
 		look === 'badge' &&
 			'z-10 inline-flex items-center gap-1 rounded-full bg-black/65 py-1 pr-2.5 pl-1.5 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:bg-brand',
@@ -49,10 +57,10 @@
 			{@render mark('ml-0.5 size-9')}
 		</span>
 		<span class="absolute bottom-3.5 left-4 text-sm font-medium text-white">
-			{tr('Watch trailer')}
+			{label}
 		</span>
 	{:else}
 		{@render mark('size-4')}
-		{look === 'badge' ? tr('Trailer') : tr('Watch trailer')}
+		{look === 'badge' ? tr('Trailer') : label}
 	{/if}
 </a>

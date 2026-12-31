@@ -16,6 +16,29 @@ export interface Change {
 /** What is new on the site, for players and makers. Newest first. */
 export const changelog: Change[] = [
 	{
+		id: 'devlogs',
+		date: '2026-12-31',
+		href: '/devlogs',
+		en: {
+			title: 'Devlogs',
+			text: 'Makers can now write about the games they are building, with pictures and video.',
+			points: [
+				'Posts show on the game’s page, the maker’s page and the Devlogs page.',
+				'You can write about a game that is not out yet, once it is listed here.',
+				'We read a maker’s first post before it goes live. After that, posts go live at once.'
+			]
+		},
+		ne: {
+			title: 'डेभलग',
+			text: 'निर्माताले अब आफूले बनाउँदै गरेका खेलबारे तस्बिर र भिडियोसहित लेख्न सक्छन्।',
+			points: [
+				'पोस्टहरू खेलको पृष्ठ, निर्माताको पृष्ठ र डेभलग पृष्ठमा देखिन्छन्।',
+				'यहाँ सूचीमा भएपछि, ननिस्किएको खेलबारे पनि लेख्न सकिन्छ।',
+				'निर्माताको पहिलो पोस्ट हामी पढेर मात्र सार्वजनिक गर्छौँ। त्यसपछिका पोस्ट तुरुन्तै देखिन्छन्।'
+			]
+		}
+	},
+	{
 		id: 'play',
 		date: '2026-12-31',
 		href: '/games?play=browser',

@@ -676,6 +676,115 @@
 					"orders": ["ASC"]
 				}
 			]
+		},
+		{
+			"$id": "devlogs",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Devlogs",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "slug",
+					"type": "varchar",
+					"size": 80,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userName",
+					"type": "varchar",
+					"size": 60,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "title",
+					"type": "varchar",
+					"size": 120,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "body",
+					"type": "text",
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "pictures",
+					"type": "varchar",
+					"size": 36,
+					"required": false,
+					"array": true,
+					"default": null
+				},
+				{
+					"key": "youtube",
+					"type": "varchar",
+					"size": 16,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "state",
+					"type": "varchar",
+					"size": 16,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "publishedAt",
+					"type": "datetime",
+					"required": false,
+					"array": false,
+					"format": "",
+					"default": null
+				},
+				{
+					"key": "reviewNote",
+					"type": "varchar",
+					"size": 500,
+					"required": false,
+					"array": false,
+					"default": null
+				}
+			],
+			"indexes": [
+				{
+					"key": "state_published",
+					"type": "key",
+					"columns": ["state", "publishedAt"],
+					"orders": ["ASC", "DESC"]
+				},
+				{
+					"key": "slug",
+					"type": "key",
+					"columns": ["slug"],
+					"orders": ["ASC"]
+				},
+				{
+					"key": "userId",
+					"type": "key",
+					"columns": ["userId"],
+					"orders": ["ASC"]
+				}
+			]
 		}
 	],
 	"buckets": [

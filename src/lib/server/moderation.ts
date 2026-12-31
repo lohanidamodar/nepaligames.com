@@ -21,12 +21,14 @@ import {
 	type LaunchRow
 } from './launches.ts';
 import { admin } from './appwrite.ts';
+import { decidePost, postsById, waitingPosts, type PostRow } from './devlogs.ts';
 import { clearComments, setBlocked, signOutEverywhere } from './people.ts';
 import {
 	closeReports,
 	commentOn,
 	commentsById,
 	openReports,
+	postIn,
 	reopenReport,
 	type ReportRow
 } from './reports.ts';
@@ -41,6 +43,7 @@ interface Desk {
 	launches: LaunchRow[];
 	claims: ClaimRow[];
 	reports: ReportRow[];
+	posts: PostRow[];
 }
 const desks = new WeakMap<Request, Promise<Desk>>();
 
@@ -52,8 +55,9 @@ export function desk(event: RequestEvent): Promise<Desk> {
 		found = Promise.all([
 			all<LaunchRow>(event, LAUNCHES, [Query.orderDesc('$createdAt')]),
 			all<ClaimRow>(event, CLAIMS, [Query.equal('state', 'pending')], 500),
-			openReports(event)
-		]).then(([launches, claims, reports]) => ({ launches, claims, reports }));
+			openReports(event),
+			waitingPosts(event)
+		]).then(([launches, claims, reports, posts]) => ({ launches, claims, reports, posts }));
 		desks.set(event.request, found);
 	}
 	return found;
@@ -100,7 +104,7 @@ export const claimView = (c: ClaimRow) => ({
 	date: c.$updatedAt
 });
 
-export const reportView = (r: ReportRow, comment?: CommentRow) => ({
+export const reportView = (r: ReportRow, comment?: CommentRow, post?: PostRow) => ({
 	id: r.$id,
 	slug: r.slug,
 	target: r.target,
@@ -118,18 +122,31 @@ export const reportView = (r: ReportRow, comment?: CommentRow) => ({
 				userId: comment?.userId,
 				userName: comment?.userName
 			}
+		: undefined,
+	post: postIn(r)
+		? {
+				id: r.target,
+				title: post?.title,
+				state: post?.state,
+				userId: post?.userId,
+				userName: post?.userName
+			}
 		: undefined
 });
 
 /** Reports with what they are about. Open ones on the same thing are grouped. */
 export async function reportGroups(event: RequestEvent, rows: ReportRow[], closed = false) {
 	const { launches } = await desk(event);
-	const comments = await commentsById(event, [...new Set(rows.flatMap((r) => r.commentId ?? []))]);
+	const [comments, posts] = await Promise.all([
+		commentsById(event, [...new Set(rows.flatMap((r) => r.commentId ?? []))]),
+		postsById(event, [...new Set(rows.flatMap((r) => postIn(r) ?? []))])
+	]);
 	const groups = new Map<string, ReturnType<typeof reportView>[]>();
 	for (const r of rows) {
 		const view = reportView(
 			r,
-			comments.find((c) => c.$id === r.commentId)
+			comments.find((c) => c.$id === r.commentId),
+			posts.find((p) => p.$id === r.target)
 		);
 		// A closed report stands alone, as each may have ended differently.
 		const key = closed ? r.$id : r.target;
@@ -197,6 +214,15 @@ export const decisions = {
 	rejectEdit: async (event, field) => {
 		await decideEdit(event, field('id'), field('version'), false, note(field));
 		return 'Changes turned down.';
+	},
+	approvePost: async (event, field) => {
+		await decidePost(event, field('id'), true, note(field), field('version'));
+		return 'The devlog is live.';
+	},
+	rejectPost: async (event, field) => {
+		await decidePost(event, field('id'), false, note(field));
+		await closeReports(event, field('id'), 'resolved');
+		return 'The devlog is off the site.';
 	},
 	resolveReport: async (event, field) => {
 		await closeReports(event, field('target'), 'resolved');

@@ -13,6 +13,7 @@ import {
 	deleteComment,
 	unlaunched
 } from '#lib/server/launches.ts';
+import { published } from '#lib/server/devlogs.ts';
 import { deskActions } from '#lib/server/moderation.ts';
 import { closeReports } from '#lib/server/reports.ts';
 import { allow } from '#lib/server/throttle.ts';
@@ -49,14 +50,17 @@ export const load: PageServerLoad = async (event) => {
 			studio,
 			launch: null,
 			comments: [],
+			posts: [],
+			morePosts: false,
 			voted: false,
 			claim: undefined,
 			ballot: votes
 		};
 	const { viewer } = event.locals;
-	const [comments, claimed] = await Promise.all([
+	const [comments, posts, claimed] = await Promise.all([
 		// The count says when there is nothing to ask for. Members may have just written one.
 		viewer || launch.comments ? commentsFor(event, slug) : [],
+		published(event, { slug }),
 		viewer && !launch.submittedBy
 			? claimState(event, slug, viewer.id).catch(() => undefined)
 			: undefined
@@ -72,9 +76,12 @@ export const load: PageServerLoad = async (event) => {
 			makerName: launch.makerName,
 			makerId: launch.submittedBy,
 			claimable: !launch.submittedBy,
+			mine: !!viewer && viewer.id === launch.submittedBy,
 			editable: !!viewer && (viewer.admin || viewer.id === launch.submittedBy)
 		},
 		comments,
+		posts: posts.slice(0, 3),
+		morePosts: posts.length > 3,
 		voted: votes.voted.includes(slug),
 		ballot: votes,
 		claim: claimed

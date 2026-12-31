@@ -2,6 +2,7 @@
 	import { num, to, tr } from '#lib/tr.ts';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
+	import PostCard from '#lib/components/PostCard.svelte';
 	import { SITE } from '#lib/games.ts';
 	import { ldScript } from '#lib/jsonld.ts';
 	import Seo from '#lib/components/Seo.svelte';
@@ -97,5 +98,12 @@
 				{tr('Launch one')}
 			</a>{tr('.')}
 		</p>
+	{/if}
+
+	{#if data.posts.length}
+		<h2 class="mt-12 text-xl font-medium sm:text-2xl">{tr('Devlogs')}</h2>
+		<ul class="mt-2 max-w-3xl divide-y divide-line">
+			{#each data.posts as post (post.id)}<li><PostCard {post} /></li>{/each}
+		</ul>
 	{/if}
 </div>
