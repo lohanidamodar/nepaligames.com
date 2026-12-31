@@ -35,11 +35,14 @@ export function admin(event: Pick<RequestEvent, 'request'>) {
 	};
 }
 
+/** A client that acts as the person who owns this session. */
+export const clientFor = (session: string) => base().setSession(session);
+
 /** The account API, acting as the person who owns this session. */
-export const accountFor = (session: string) => new Account(base().setSession(session));
+export const accountFor = (session: string) => new Account(clientFor(session));
 
 /** A person's own profile photo, acting as them. */
-export const photoFor = (session: string) => new Avatars(base().setSession(session));
+export const photoFor = (session: string) => new Avatars(clientFor(session));
 
 /** Whether an error is an Appwrite one with this HTTP status. */
 export const hasCode = (e: unknown, code: number) =>

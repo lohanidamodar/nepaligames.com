@@ -25,7 +25,7 @@ Look and mood: [for example "warm pixel art, Kathmandu at dusk"]`;
 
 /**
  * Whether makers and guests may use the MCP server. While this is false only a
- * superadmin's key works, and no public page mentions it.
+ * superadmin can connect one, and no public page mentions it.
  */
 export const AGENTS_OPEN: boolean = false;
 

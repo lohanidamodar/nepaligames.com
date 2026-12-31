@@ -40,11 +40,13 @@ only the server talks to the database.
   public at `/makers/<user id>` once they have a live game.
 - Reviewers can take down any game in `/admin`. For one in `games.json`, remove
   it there too: the studio list and the text versions of pages are built from it.
-- `tokens` holds the keys for the MCP server at `/mcp`, by their hash. Only a
-  superadmin's key works for now; they make one at `/admin/agent`. It opens the
-  maker tools (`src/lib/server/mcp.ts`) and the admin tools (`mcp-admin.ts`).
-  Set `AGENTS_OPEN` in `src/lib/guide.ts` to true to let guests search and makers
-  submit, with the form's checks and limits, and to show the pages about it.
+- The MCP server is at `/mcp`. Agents sign in through the project's OAuth2 server
+  (Auth, OAuth2 server in the Appwrite console), which sends people to
+  `/oauth/consent`. Scopes: `games.write` for the maker tools
+  (`src/lib/server/mcp.ts`), `admin` for the superadmin's (`mcp-admin.ts`). Only
+  a superadmin can connect one for now. Set `AGENTS_OPEN` in `src/lib/guide.ts`
+  to true to let makers in and show the pages about it.
+- `uploads` holds single-use tickets for agents to upload a cover with.
 - `throttles` holds rate-limit counters.
 
 ## Development

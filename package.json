@@ -47,6 +47,7 @@
 	},
 	"dependencies": {
 		"@modelcontextprotocol/sdk": "^1.32.3",
+		"jose": "^6.3.1",
 		"node-appwrite": "^33.1.0",
 		"zod": "^4.6.7"
 	}

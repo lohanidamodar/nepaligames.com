@@ -17,7 +17,7 @@ import {
 } from './launches.ts';
 import { dropProfile } from './profiles.ts';
 import { closeReports, dropReports, dropReportsOn } from './reports.ts';
-import { revokeKey } from './tokens.ts';
+import { UPLOADS } from './uploads.ts';
 
 const personView = (u: Models.User) => ({
 	id: u.$id,
@@ -98,17 +98,17 @@ async function ordinary(event: RequestEvent, userId: string) {
 		error(403, 'Remove the superadmin label in Appwrite before you do this');
 }
 
-/** A blocked person is signed out, cannot sign in, and loses their agent key. */
+/** A blocked person is signed out, cannot sign in, and their agents are shut out. */
 export async function setBlocked(event: RequestEvent, userId: string, blocked: boolean) {
 	await ordinary(event, userId);
 	const { users } = admin(event);
 	await users.updateStatus({ userId, status: !blocked });
-	if (blocked) await Promise.all([users.deleteSessions({ userId }), revokeKey(event, userId)]);
+	if (blocked) await users.deleteSessions({ userId });
 }
 
 export async function signOutEverywhere(event: RequestEvent, userId: string) {
 	await ordinary(event, userId);
-	await Promise.all([admin(event).users.deleteSessions({ userId }), revokeKey(event, userId)]);
+	await admin(event).users.deleteSessions({ userId });
 }
 
 export async function clearComments(event: RequestEvent, userId: string) {
@@ -184,13 +184,14 @@ export async function deletePerson(event: RequestEvent, userId: string) {
 	const { games, votes, comments } = await belongings(event, userId);
 	const mine = [Query.equal('userId', userId)];
 	await Promise.all([
-		...[VOTES, COMMENTS, CLAIMS].map((table) => tables.deleteRows({ ...table, queries: mine })),
+		...[VOTES, COMMENTS, CLAIMS, UPLOADS].map((table) =>
+			tables.deleteRows({ ...table, queries: mine })
+		),
 		dropReports(
 			event,
 			userId,
 			comments.map((c) => c.$id)
 		),
-		revokeKey(event, userId),
 		dropProfile(event, userId)
 	]);
 

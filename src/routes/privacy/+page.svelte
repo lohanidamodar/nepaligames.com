@@ -31,8 +31,7 @@
 		</li>
 		{#if AGENTS_OPEN}
 			<li>
-				<strong>Agent keys, if you make one:</strong> a scrambled form of the key, with your name and
-				email address, and when it was last used.
+				<strong>AI agents, if you connect any:</strong> which ones you let in, and what they may do.
 			</li>
 		{/if}
 		<li>

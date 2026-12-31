@@ -110,7 +110,7 @@
 			{#if who.blocked}
 				This person is blocked. Their games, votes and comments are still on the site.
 			{:else}
-				Blocking signs them out, stops them signing in and deletes their agent key. What they posted
+				Blocking signs them out, stops them signing in and shuts out their agents. What they posted
 				stays until you remove it. You can unblock them later.
 			{/if}
 		</p>

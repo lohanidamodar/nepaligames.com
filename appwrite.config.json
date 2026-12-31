@@ -661,6 +661,54 @@
 					"orders": ["ASC", "ASC"]
 				}
 			]
+		},
+		{
+			"$id": "uploads",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Cover uploads",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "slug",
+					"type": "varchar",
+					"size": 80,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "expiresAt",
+					"type": "datetime",
+					"required": true,
+					"array": false,
+					"format": "",
+					"default": null
+				}
+			],
+			"indexes": [
+				{
+					"key": "user",
+					"type": "key",
+					"columns": ["userId"],
+					"orders": ["ASC"]
+				},
+				{
+					"key": "expires",
+					"type": "key",
+					"columns": ["expiresAt"],
+					"orders": ["ASC"]
+				}
+			]
 		}
 	],
 	"buckets": [
