@@ -1,0 +1,74 @@
+<script lang="ts">
+	import Avatar from '#lib/components/Avatar.svelte';
+	import GameCard from '#lib/components/GameCard.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+
+	let { data } = $props();
+	const links = $derived([
+		...(data.website
+			? [{ url: data.website, label: new URL(data.website).hostname.replace(/^www\./, '') }]
+			: []),
+		...data.links
+	]);
+</script>
+
+<Seo
+	title={data.name}
+	description={data.headline || `Games made by ${data.name} on Nepali Games.`}
+	type="profile"
+/>
+
+<div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
+	<div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+		<Avatar id={data.id} name={data.name} size={112} />
+		<div class="min-w-0 flex-1">
+			<h1 class="text-4xl font-bold break-words sm:text-5xl">{data.name}</h1>
+			{#if data.headline}<p class="mt-2 text-xl text-muted">{data.headline}</p>{/if}
+			{#if data.bio}
+				<p class="mt-4 max-w-2xl break-words whitespace-pre-line">{data.bio}</p>
+			{/if}
+			{#if links.length}
+				<ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+					{#each links as l (l.url)}
+						<li>
+							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+							<a
+								href={l.url}
+								target="_blank"
+								rel="noopener nofollow me"
+								class="font-semibold text-crimson hover:underline"
+							>
+								{l.label}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+		{#if data.mine}
+			<a
+				href="/account/profile"
+				class="self-start rounded-full border-2 border-ink px-5 py-2 font-semibold hover:bg-surface-2"
+			>
+				Edit profile
+			</a>
+		{/if}
+	</div>
+
+	<h2 class="mt-12 text-2xl font-bold sm:text-3xl">Games</h2>
+	{#if data.games.length}
+		<p class="mt-1 text-muted">
+			{data.games.length}
+			{data.games.length === 1 ? 'game' : 'games'}, {data.votes}
+			{data.votes === 1 ? 'vote' : 'votes'}
+		</p>
+		<ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+			{#each data.games as g (g.slug)}<li><GameCard game={g} /></li>{/each}
+		</ul>
+	{:else}
+		<p class="mt-3 text-muted">
+			Only you can see this page until you have a live game.
+			<a href="/submit" class="font-semibold text-crimson hover:underline">Launch one</a>.
+		</p>
+	{/if}
+</div>

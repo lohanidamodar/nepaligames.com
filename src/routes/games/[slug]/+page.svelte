@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from '#lib/components/Avatar.svelte';
 	import ClaimGame from '#lib/components/ClaimGame.svelte';
 	import Comments from '#lib/components/Comments.svelte';
 	import GameArt from '#lib/components/GameArt.svelte';
@@ -152,10 +153,17 @@
 						wide
 					/>
 					<p class="mt-2 text-sm text-muted">
-						Launched here on {formatDay(data.launch.launchedAt)}{data.launch.makerName
-							? ` by ${data.launch.makerName}`
-							: ''}
+						Launched here on {formatDay(data.launch.launchedAt)}
 					</p>
+					{#if data.launch.makerId && data.launch.makerName}
+						<a
+							href="/makers/{data.launch.makerId}"
+							class="mt-2 flex w-fit items-center gap-2 font-semibold hover:text-crimson"
+						>
+							<Avatar id={data.launch.makerId} name={data.launch.makerName} size={32} />
+							Made by {data.launch.makerName}
+						</a>
+					{/if}
 					{#if data.launch.editable}
 						<a
 							href="/games/{game.slug}/edit"
@@ -365,6 +373,12 @@
 			</p>
 		</aside>
 	</div>
+
+	<p class="mt-10 text-sm">
+		<a href="/report?game={game.slug}" rel="nofollow" class="text-muted underline hover:text-ink">
+			Report a problem with this game
+		</a>
+	</p>
 
 	{#if data.launch}<Comments comments={data.comments} {form} />{/if}
 

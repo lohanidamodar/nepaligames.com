@@ -444,6 +444,157 @@
 					"orders": ["ASC"]
 				}
 			]
+		},
+		{
+			"$id": "reports",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Reports",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "slug",
+					"type": "varchar",
+					"size": 80,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "commentId",
+					"type": "varchar",
+					"size": 36,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "target",
+					"type": "varchar",
+					"size": 80,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userName",
+					"type": "varchar",
+					"size": 60,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "email",
+					"type": "varchar",
+					"size": 254,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "reason",
+					"type": "varchar",
+					"size": 32,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "details",
+					"type": "varchar",
+					"size": 1000,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "state",
+					"type": "varchar",
+					"size": 16,
+					"required": true,
+					"array": false,
+					"default": null
+				}
+			],
+			"indexes": [
+				{
+					"key": "user_target",
+					"type": "unique",
+					"columns": ["userId", "target"],
+					"orders": ["ASC", "ASC"]
+				},
+				{
+					"key": "state",
+					"type": "key",
+					"columns": ["state"],
+					"orders": ["ASC"]
+				},
+				{
+					"key": "target",
+					"type": "key",
+					"columns": ["target"],
+					"orders": ["ASC"]
+				}
+			]
+		},
+		{
+			"$id": "profiles",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Profiles",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "name",
+					"type": "varchar",
+					"size": 60,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "headline",
+					"type": "varchar",
+					"size": 120,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "bio",
+					"type": "text",
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "website",
+					"type": "varchar",
+					"size": 500,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "links",
+					"type": "text",
+					"required": false,
+					"array": false,
+					"default": null
+				}
+			],
+			"indexes": []
 		}
 	],
 	"buckets": [

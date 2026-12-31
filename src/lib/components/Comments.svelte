@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
+	import Avatar from '#lib/components/Avatar.svelte';
 	import { formatDay } from '#lib/launches.ts';
 	import type { Comment } from '#lib/types.ts';
 
@@ -44,23 +45,37 @@
 	{/if}
 	<ul class="mt-4 divide-y divide-line">
 		{#each comments as c (c.id)}
-			<li class="py-4">
-				<div class="flex flex-wrap items-baseline gap-x-3">
-					<span class="font-bold">{c.userName}</span>
-					{#if c.maker}
-						<span class="rounded-full bg-crimson px-2 text-sm font-semibold text-crimson-ink">
-							Maker
-						</span>
-					{/if}
-					<time datetime={c.createdAt} class="text-sm text-muted">{formatDay(c.createdAt)}</time>
-					{#if viewer && (viewer.id === c.userId || viewer.admin)}
-						<form method="post" action="?/remove" use:enhance class="ml-auto">
-							<input type="hidden" name="id" value={c.id} />
-							<button class="text-sm text-muted underline hover:text-ink">Delete</button>
-						</form>
-					{/if}
+			<li class="flex gap-3 py-4">
+				<Avatar id={c.userId} name={c.userName} />
+				<div class="min-w-0 flex-1">
+					<div class="flex flex-wrap items-baseline gap-x-3">
+						{#if c.maker}
+							<a href="/makers/{c.userId}" class="font-bold hover:text-crimson">{c.userName}</a>
+							<span class="rounded-full bg-crimson px-2 text-sm font-semibold text-crimson-ink">
+								Maker
+							</span>
+						{:else}
+							<span class="font-bold">{c.userName}</span>
+						{/if}
+						<time datetime={c.createdAt} class="text-sm text-muted">{formatDay(c.createdAt)}</time>
+						{#if viewer && (viewer.id === c.userId || viewer.admin)}
+							<form method="post" action="?/remove" use:enhance class="ml-auto">
+								<input type="hidden" name="id" value={c.id} />
+								<button class="text-sm text-muted underline hover:text-ink">Delete</button>
+							</form>
+						{:else}
+							<a
+								href="/report?game={page.params.slug}&comment={c.id}"
+								rel="nofollow"
+								class="ml-auto text-sm text-muted underline hover:text-ink"
+								aria-label="Report the comment by {c.userName}"
+							>
+								Report
+							</a>
+						{/if}
+					</div>
+					<p class="mt-1 break-words whitespace-pre-line">{c.body}</p>
 				</div>
-				<p class="mt-1 break-words whitespace-pre-line">{c.body}</p>
 			</li>
 		{/each}
 	</ul>

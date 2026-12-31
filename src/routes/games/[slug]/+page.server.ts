@@ -1,5 +1,5 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { games, getGame } from '#lib/games.ts';
+import { games } from '#lib/games.ts';
 import { requireViewer } from '#lib/server/auth.ts';
 import {
 	addComment,
@@ -8,7 +8,8 @@ import {
 	claimState,
 	commentsFor,
 	deleteComment,
-	votedSlugs
+	votedSlugs,
+	unlaunched
 } from '#lib/server/launches.ts';
 import { allow } from '#lib/server/throttle.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -18,7 +19,7 @@ export const load: PageServerLoad = async (event) => {
 	const launches = await board(event);
 	const launch = launches.find((l) => l.game.slug === slug);
 	// Games about Nepal from elsewhere keep their page, without votes or comments.
-	const game = launch?.game ?? getGame(slug);
+	const game = launch?.game ?? unlaunched(slug);
 	if (!game) error(404, 'Game not found');
 
 	const pool = launch ? launches.map((l) => l.game) : games;
@@ -51,6 +52,7 @@ export const load: PageServerLoad = async (event) => {
 			votes: launch.votes,
 			launchedAt: launch.launchedAt,
 			makerName: launch.makerName,
+			makerId: launch.submittedBy,
 			claimable: !launch.submittedBy,
 			editable: !!viewer && (viewer.admin || viewer.id === launch.submittedBy)
 		},

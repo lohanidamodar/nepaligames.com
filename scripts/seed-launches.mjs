@@ -1,6 +1,6 @@
 // Copies the Nepali-made games in src/lib/data/games.json into the Appwrite
 // `launches` table. Safe to run again: it updates text and dates, and never
-// touches votes, comments, games submitted on the site or games their maker
+// touches votes, take-downs, comments, games submitted on the site or games their maker
 // has edited.
 //
 //   npm run seed    # needs APPWRITE_API_KEY with rows.read and rows.write
@@ -37,7 +37,6 @@ async function save(game) {
 	}
 	const data = {
 		slug: game.slug,
-		state: 'live',
 		community: false,
 		launchedAt: `${game.added}T00:00:00.000+05:45`,
 		title: game.title,
@@ -54,7 +53,7 @@ async function save(game) {
 		youtube: game.media?.youtube ?? null
 	};
 	if (row) await tables.updateRow({ ...table, rowId: row.$id, data });
-	else await tables.createRow({ ...table, rowId: ID.unique(), data });
+	else await tables.createRow({ ...table, rowId: ID.unique(), data: { ...data, state: 'live' } });
 	totals[row ? 'updated' : 'added']++;
 }
 

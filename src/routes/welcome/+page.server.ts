@@ -4,7 +4,8 @@ import { SESSION_COOKIE, requireViewer, safeNext } from '#lib/server/auth.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = (event) => {
-	requireViewer(event);
+	// Later changes also have to reach their games and comments.
+	if (requireViewer(event).named) redirect(303, '/account/profile');
 	return { next: safeNext(event.url.searchParams.get('next')) };
 };
 

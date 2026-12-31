@@ -1,0 +1,93 @@
+<script lang="ts">
+	import { page } from '$app/state';
+	import Avatar from '#lib/components/Avatar.svelte';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+	import Icon, { type IconName } from '#lib/components/admin/Icon.svelte';
+
+	let { data, children } = $props();
+
+	const nav = $derived<{ href: string; label: string; icon: IconName; count?: number }[]>([
+		{ href: '/admin', label: 'Overview', icon: 'home' },
+		{ href: '/admin/games', label: 'Games', icon: 'games', count: data.counts.waiting },
+		{ href: '/admin/edits', label: 'Edits', icon: 'edit', count: data.counts.edits },
+		{ href: '/admin/requests', label: 'Ownership', icon: 'person', count: data.counts.requests },
+		{ href: '/admin/reports', label: 'Reports', icon: 'flag', count: data.counts.reports },
+		{ href: '/admin/comments', label: 'Comments', icon: 'comment' }
+	]);
+	const path = $derived(page.url.pathname);
+	const here = (href: string) =>
+		href === '/admin' ? path === href : path === href || path.startsWith(href + '/');
+</script>
+
+<div class="min-h-dvh text-base lg:grid lg:grid-cols-[15rem_1fr]">
+	<aside
+		class="border-b border-line bg-surface lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-r lg:border-b-0"
+	>
+		<div class="flex items-center gap-2.5 px-4 py-3 lg:py-5">
+			<img src="/favicon.svg" alt="" width="32" height="32" class="size-8" />
+			<p class="leading-tight">
+				<span class="block font-display text-lg font-bold">Nepali Games</span>
+				<span class="block text-sm text-muted">Admin</span>
+			</p>
+			<div class="ml-auto flex items-center gap-2 lg:hidden">
+				<a href="/" class="adm-btn">View site</a>
+				<ThemeToggle />
+			</div>
+		</div>
+		<nav aria-label="Admin" class="no-scrollbar overflow-x-auto px-2 pb-2 lg:flex-1">
+			<ul class="flex gap-1 lg:flex-col">
+				{#each nav as item (item.href)}
+					<li>
+						<!-- eslint-disable svelte/no-navigation-without-resolve -->
+						<a
+							href={item.href}
+							aria-current={here(item.href) ? 'page' : undefined}
+							class="flex items-center gap-2.5 rounded-lg px-3 py-2 font-semibold whitespace-nowrap text-muted hover:bg-surface-2 hover:text-ink aria-[current=page]:bg-surface-2 aria-[current=page]:text-ink"
+						>
+							<Icon name={item.icon} />
+							{item.label}
+							{#if item.count}
+								<span
+									class="ml-auto min-w-6 rounded-full bg-crimson px-1.5 text-center text-sm text-crimson-ink"
+								>
+									{item.count}<span class="sr-only">&nbsp;waiting</span>
+								</span>
+							{/if}
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</nav>
+		<div class="hidden border-t border-line p-3 lg:block">
+			<a
+				href="/"
+				class="flex items-center gap-2.5 rounded-lg px-2 py-2 font-semibold text-muted hover:bg-surface-2 hover:text-ink"
+			>
+				<Icon name="out" /> View site
+			</a>
+			<div class="mt-2 flex items-center gap-2.5 px-2">
+				{#if data.viewer}
+					<Avatar id={data.viewer.id} name={data.viewer.name} size={32} />
+					<a href="/account" class="min-w-0 flex-1 truncate font-semibold hover:text-crimson">
+						{data.viewer.name}
+					</a>
+				{/if}
+				<ThemeToggle />
+			</div>
+		</div>
+	</aside>
+	<main id="main" class="min-w-0 px-4 py-6 sm:px-8 sm:py-8">
+		<div class="mx-auto max-w-6xl">
+			{#if page.form?.done}
+				<p
+					role="status"
+					class="mb-6 flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 font-semibold"
+				>
+					<Icon name="check" />
+					{page.form.done}
+				</p>
+			{/if}
+			{@render children()}
+		</div>
+	</main>
+</div>

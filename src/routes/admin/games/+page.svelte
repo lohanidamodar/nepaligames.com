@@ -1,0 +1,99 @@
+<script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
+	import Icon from '#lib/components/admin/Icon.svelte';
+	import Pager from '#lib/components/admin/Pager.svelte';
+	import State from '#lib/components/admin/State.svelte';
+	import Thumb from '#lib/components/admin/Thumb.svelte';
+	import { formatDay } from '#lib/launches.ts';
+
+	let { data } = $props();
+	const tab = (key: string) => {
+		const query = new URLSearchParams({
+			...(data.q ? { q: data.q } : {}),
+			...(key ? { state: key } : {})
+		});
+		return `/admin/games?${query}`;
+	};
+</script>
+
+<Seo title="Games, admin" />
+
+<div class="flex flex-wrap items-center gap-4">
+	<h1 class="text-3xl font-bold">Games</h1>
+	<a href="/submit" class="adm-btn adm-btn-main ml-auto">Add a game</a>
+</div>
+
+<!-- eslint-disable svelte/no-navigation-without-resolve -->
+<div class="mt-6 flex flex-wrap items-center gap-4">
+	<nav aria-label="Filter by state" class="no-scrollbar flex gap-1 overflow-x-auto">
+		{#each data.tabs as t (t.key)}
+			<a href={tab(t.key)} aria-current={data.state === t.key ? 'page' : undefined} class="adm-tab">
+				{t.label} <span class="tabular-nums opacity-70">{t.count}</span>
+			</a>
+		{/each}
+	</nav>
+	<form role="search" class="relative w-full sm:ml-auto sm:w-72">
+		{#if data.state}<input type="hidden" name="state" value={data.state} />{/if}
+		<span class="absolute top-1/2 left-3 -translate-y-1/2 text-muted"><Icon name="search" /></span>
+		<input
+			type="search"
+			name="q"
+			value={data.q}
+			placeholder="Title, studio or maker"
+			aria-label="Search games"
+			class="adm-input pl-10"
+		/>
+	</form>
+</div>
+
+{#if data.games.length}
+	<div class="adm-card mt-4 overflow-x-auto">
+		<table class="w-full text-left">
+			<thead class="border-b border-line text-sm text-muted">
+				<tr>
+					<th class="px-5 py-2.5 font-semibold">Game</th>
+					<th class="px-3 py-2.5 font-semibold">State</th>
+					<th class="hidden px-3 py-2.5 font-semibold md:table-cell">Maker</th>
+					<th class="hidden px-3 py-2.5 text-right font-semibold sm:table-cell">Votes</th>
+					<th class="hidden px-3 py-2.5 text-right font-semibold lg:table-cell">Comments</th>
+					<th class="hidden px-5 py-2.5 text-right font-semibold lg:table-cell">Date</th>
+				</tr>
+			</thead>
+			<tbody class="divide-y divide-line">
+				{#each data.games as g (g.id)}
+					<tr class="relative hover:bg-surface-2">
+						<td class="px-5 py-2.5">
+							<div class="flex items-center gap-3">
+								<Thumb src={g.image} title={g.title} />
+								<div class="min-w-0">
+									<!-- The link covers its row, so the whole row can be clicked. -->
+									<a href="/admin/games/{g.id}" class="font-semibold after:absolute after:inset-0">
+										{g.title}
+									</a>
+									<p class="text-sm text-muted">{g.developer}</p>
+								</div>
+							</div>
+						</td>
+						<td class="px-3 py-2.5">
+							<State state={g.state} />
+							{#if g.edit}<span class="mt-1 block text-sm text-muted">Edit waiting</span>{/if}
+						</td>
+						<td class="hidden px-3 py-2.5 md:table-cell">
+							{#if g.maker}{g.maker.name}{:else}<span class="text-muted">None yet</span>{/if}
+						</td>
+						<td class="hidden px-3 py-2.5 text-right tabular-nums sm:table-cell">{g.votes}</td>
+						<td class="hidden px-3 py-2.5 text-right tabular-nums lg:table-cell">{g.comments}</td>
+						<td class="hidden px-5 py-2.5 text-right whitespace-nowrap text-muted lg:table-cell">
+							{formatDay(g.date)}
+						</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
+	<Pager current={data.current} total={data.total} size={data.size} />
+{:else}
+	<p class="adm-empty mt-4">
+		{data.q ? `No games match “${data.q}”.` : 'There are no games in this state.'}
+	</p>
+{/if}

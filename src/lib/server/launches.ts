@@ -50,7 +50,7 @@ interface VoteRow extends Models.Row {
 	slug: string;
 	userId: string;
 }
-interface CommentRow extends VoteRow {
+export interface CommentRow extends VoteRow {
 	userName: string;
 	body: string;
 	maker: boolean;
@@ -63,11 +63,11 @@ export interface ClaimRow extends VoteRow {
 	state: 'pending' | 'approved' | 'rejected';
 }
 
-type Event = Pick<RequestEvent, 'request'>;
-const LAUNCHES = { databaseId: DB, tableId: 'launches' };
+export type Event = Pick<RequestEvent, 'request'>;
+export const LAUNCHES = { databaseId: DB, tableId: 'launches' };
 const VOTES = { databaseId: DB, tableId: 'votes' };
-const COMMENTS = { databaseId: DB, tableId: 'comments' };
-const CLAIMS = { databaseId: DB, tableId: 'claims' };
+export const COMMENTS = { databaseId: DB, tableId: 'comments' };
+export const CLAIMS = { databaseId: DB, tableId: 'claims' };
 const PAGE = 100;
 
 const preview = (id: string, w: number, h: number, output: string) =>
@@ -120,7 +120,7 @@ export function gameFromRow(row: LaunchRow): Game {
 	};
 }
 
-async function all<T extends Models.Row>(
+export async function all<T extends Models.Row>(
 	event: Event,
 	table: typeof LAUNCHES,
 	queries: string[],
@@ -146,7 +146,7 @@ async function all<T extends Models.Row>(
 // The board is the same for everyone, so instances keep it for a few seconds.
 const TTL = 15_000;
 let cache: { at: number; board: Promise<Launch[]> } | undefined;
-const changed = () => (cache = undefined);
+export const changed = () => (cache = undefined);
 
 const plain = (game: Game): Launch => ({
 	game,
@@ -156,11 +156,15 @@ const plain = (game: Game): Launch => ({
 });
 
 async function load(event: Event): Promise<Launch[]> {
-	const rows = await all<LaunchRow>(event, LAUNCHES, [Query.equal('state', 'live')]);
+	const rows = await all<LaunchRow>(event, LAUNCHES, [
+		// Catalogue rows that are not live are games a reviewer has taken down.
+		Query.or([Query.equal('state', 'live'), Query.equal('community', false)])
+	]);
 	const counts = new Map(rows.map((r) => [r.slug, r]));
 	return [
-		...nepaliGames.map((game) => {
+		...nepaliGames.flatMap((game) => {
 			const row = counts.get(game.slug);
+			if (row && row.state !== 'live') return [];
 			return {
 				...plain(row ? gameOf(row) : game),
 				votes: row?.votes ?? 0,
@@ -171,7 +175,7 @@ async function load(event: Event): Promise<Launch[]> {
 		}),
 		...rows
 			// Once a submitted game is also in games.json, that entry wins.
-			.filter((r) => r.community && !getGame(r.slug))
+			.filter((r) => r.state === 'live' && r.community && !getGame(r.slug))
 			.map((r) => ({
 				game: gameFromRow(r),
 				launchedAt: r.launchedAt ?? r.$createdAt,
@@ -199,6 +203,12 @@ export async function board(event: Event): Promise<Launch[]> {
 		return nepaliGames.map(plain);
 	}
 }
+
+/** A game with a page but no launch: one about Nepal, made elsewhere. */
+export const unlaunched = (slug: string) => {
+	const game = getGame(slug);
+	return game && !isNepaliMade(game) ? game : undefined;
+};
 
 export const findLaunch = async (event: Event, slug: string) =>
 	(await board(event)).find((l) => l.game.slug === slug);
@@ -426,19 +436,10 @@ export const submissionsBy = (event: Event, userId: string) =>
 		Query.orderDesc('$createdAt')
 	]);
 
-export const submissionsIn = (event: Event, state: LaunchRow['state']) =>
-	all<LaunchRow>(
-		event,
-		LAUNCHES,
-		[Query.equal('state', state), Query.orderDesc('launchedAt'), Query.orderDesc('$createdAt')],
-		500
-	);
-
 /** Launches or turns down a submission. A game keeps its first launch date. */
 export async function review(event: Event, id: string, state: 'live' | 'rejected', note: string) {
 	const { tables } = admin(event);
 	const row = await tables.getRow<LaunchRow>({ ...LAUNCHES, rowId: id });
-	if (!row.community) error(400, 'This game is part of the catalogue');
 	await tables.updateRow({
 		...LAUNCHES,
 		rowId: id,
@@ -496,9 +497,6 @@ export async function claim(
 
 export const claimsBy = (event: Event, userId: string) =>
 	all<ClaimRow>(event, CLAIMS, [Query.equal('userId', userId)]);
-
-export const pendingClaims = (event: Event) =>
-	all<ClaimRow>(event, CLAIMS, [Query.equal('state', 'pending')], 200);
 
 export async function decideClaim(event: Event, id: string, approve: boolean) {
 	const { tables } = admin(event);

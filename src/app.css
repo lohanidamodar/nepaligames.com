@@ -123,3 +123,34 @@
 	background-position: right 0.9rem center;
 	background-size: 1rem;
 }
+
+/* The admin panel: denser than the site, with the same colours. */
+@layer components {
+	.adm-card {
+		@apply rounded-xl border border-line bg-surface;
+	}
+	.adm-head {
+		@apply flex flex-wrap items-baseline gap-x-2 border-b border-line px-5 py-3 text-lg font-bold;
+	}
+	.adm-foot {
+		@apply flex flex-wrap items-end gap-2 border-t border-line px-5 py-4;
+	}
+	.adm-empty {
+		@apply rounded-xl border border-dashed border-line px-5 py-10 text-center text-muted;
+	}
+	.adm-input {
+		@apply block w-full rounded-lg border border-line bg-bg px-3 py-2 font-normal text-ink placeholder:text-muted;
+	}
+	.adm-btn {
+		@apply inline-flex items-center justify-center rounded-lg border border-line bg-surface px-3.5 py-2 text-base leading-snug font-semibold whitespace-nowrap hover:bg-surface-2;
+	}
+	.adm-btn-main {
+		@apply border-transparent bg-crimson text-crimson-ink hover:bg-crimson hover:opacity-90;
+	}
+	.adm-btn-danger {
+		@apply border-crimson text-crimson;
+	}
+	.adm-tab {
+		@apply rounded-lg px-3 py-1.5 font-semibold whitespace-nowrap text-muted hover:bg-surface-2 hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-bg;
+	}
+}

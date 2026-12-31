@@ -40,6 +40,11 @@ export function safeNext(next: string | null | undefined) {
 
 export function requireViewer(event: RequestEvent): Viewer {
 	const { viewer } = event.locals;
-	if (!viewer) redirect(303, `/signin?next=${encodeURIComponent(event.url.pathname)}`);
+	if (!viewer) {
+		const { pathname, search } = event.url;
+		// The query of a form post names its action, which is no page to come back to.
+		const back = event.request.method === 'GET' ? pathname + search : pathname;
+		redirect(303, `/signin?next=${encodeURIComponent(back)}`);
+	}
 	return viewer;
 }

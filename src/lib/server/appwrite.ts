@@ -1,9 +1,10 @@
-import { Account, AppwriteException, Client, Storage, TablesDB } from 'node-appwrite';
+import { Account, AppwriteException, Avatars, Client, Storage, TablesDB } from 'node-appwrite';
 import type { RequestEvent } from '@sveltejs/kit';
 import { APPWRITE_API_KEY } from '$app/env/private';
+import { ENDPOINT, PROJECT } from '#lib/appwrite.ts';
 
-export const ENDPOINT = 'https://sgp.cloud.appwrite.io/v1';
-export const PROJECT = 'nepaligames';
+export { ENDPOINT, PROJECT };
+
 export const DB = 'main';
 export const COVERS = 'covers';
 
@@ -27,6 +28,9 @@ export function admin(event: Pick<RequestEvent, 'request'>) {
 
 /** The account API, acting as the person who owns this session. */
 export const accountFor = (session: string) => new Account(base().setSession(session));
+
+/** A person's own profile photo, acting as them. */
+export const photoFor = (session: string) => new Avatars(base().setSession(session));
 
 /** Whether an error is an Appwrite one with this HTTP status. */
 export const hasCode = (e: unknown, code: number) =>

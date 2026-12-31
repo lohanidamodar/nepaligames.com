@@ -35,6 +35,11 @@ only the server talks to the database.
 - `votes` has a unique index on user and game, so nobody votes twice.
 - `claims` holds “This is my game” requests. Approving one in `/admin` sets the
   game's `submittedBy` and `makerName`.
+- `reports` holds problems people report with games and comments, one per person
+  for each. `profiles` holds what makers write about themselves; the page is
+  public at `/makers/<user id>` once they have a live game.
+- Reviewers can take down any game in `/admin`. For one in `games.json`, remove
+  it there too: the studio list and the text versions of pages are built from it.
 - `throttles` holds rate-limit counters.
 
 ## Development

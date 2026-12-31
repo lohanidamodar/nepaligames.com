@@ -4,7 +4,7 @@ import {
 	coverOf,
 	developers,
 	games as catalogue,
-	getGame,
+	isNepaliMade,
 	originPages
 } from '#lib/games.ts';
 import { board } from '#lib/server/launches.ts';
@@ -14,8 +14,9 @@ const esc = (s: string) =>
 	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: RequestHandler = async (event) => {
-	const launched = (await board(event)).map((l) => l.game).filter((g) => !getGame(g.slug));
-	const games = [...catalogue, ...launched];
+	const launches = await board(event);
+	const makers = new Set(launches.flatMap((l) => l.submittedBy ?? []));
+	const games = [...launches.map((l) => l.game), ...catalogue.filter((g) => !isNepaliMade(g))];
 	const latest = games.reduce((m, g) => (g.added > m ? g.added : m), '2025-01-01');
 	const urls = [
 		`<url><loc>${SITE.url}/</loc><lastmod>${latest}</lastmod><priority>1.0</priority></url>`,
@@ -34,6 +35,7 @@ export const GET: RequestHandler = async (event) => {
 			const last = d.games.reduce((m, g) => (g.added > m ? g.added : m), '2025-01-01');
 			return `<url><loc>${SITE.url}/developers/${d.slug}</loc><lastmod>${last}</lastmod><priority>0.6</priority></url>`;
 		}),
+		...[...makers].map((id) => `<url><loc>${SITE.url}/makers/${id}</loc></url>`),
 		...games.map((g) => {
 			const { cover, icon } = coverOf(g);
 			const img = cover ?? icon;

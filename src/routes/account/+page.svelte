@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import Avatar from '#lib/components/Avatar.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data } = $props();
@@ -9,14 +10,20 @@
 <Seo title="Your account" />
 
 <div class="mx-auto max-w-2xl px-4 pt-10 sm:px-6">
-	<h1 class="text-4xl font-bold">{data.viewer?.name}</h1>
-	<p class="mt-1 text-muted">{data.viewer?.email}</p>
+	<div class="flex items-center gap-4">
+		{#if data.viewer}<Avatar id={data.viewer.id} name={data.viewer.name} size={72} />{/if}
+		<div class="min-w-0">
+			<h1 class="text-4xl font-bold break-words">{data.viewer?.name}</h1>
+			<p class="mt-1 break-words text-muted">{data.viewer?.email}</p>
+		</div>
+	</div>
 	<div class="mt-4 flex flex-wrap items-center gap-4">
 		{#if data.viewer?.admin}
-			<a href="/admin" class="font-semibold text-crimson hover:underline">Review submissions</a>
+			<a href="/admin" class="font-semibold text-crimson hover:underline">Admin panel</a>
 		{/if}
-		<a href="/welcome?next=/account" class="font-semibold text-muted underline hover:text-ink">
-			Change name
+		<a href="/account/profile" class="font-semibold text-crimson hover:underline">Edit profile</a>
+		<a href="/makers/{data.viewer?.id}" class="font-semibold text-muted underline hover:text-ink">
+			View my page
 		</a>
 		<form method="post" action="?/signout" use:enhance>
 			<button class="font-semibold text-muted underline hover:text-ink">Sign out</button>
