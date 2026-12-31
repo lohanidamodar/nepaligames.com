@@ -1,4 +1,5 @@
 <script lang="ts">
+	import StatsPanel from '#lib/components/StatsPanel.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import Icon from '#lib/components/admin/Icon.svelte';
 	import Thumb from '#lib/components/admin/Thumb.svelte';
@@ -64,6 +65,12 @@
 		</div>
 	{/each}
 </dl>
+
+{#if data.charts}
+	<div class="mt-8">
+		<StatsPanel stats={data.charts} days={data.days} game={data.game} games={data.games} />
+	</div>
+{/if}
 
 {#if data.reports.length}
 	<h2 class="mt-10 text-base font-medium">Reports to decide</h2>

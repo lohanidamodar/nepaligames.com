@@ -77,20 +77,10 @@ export async function belongings(event: RequestEvent, userId: string) {
 	return { games, votes, comments };
 }
 
-/** People counts for the overview. */
+/** How many people have signed in. */
 export async function headcount(event: RequestEvent) {
-	const week = new Date(Date.now() - 7 * 86_400_000).toISOString();
-	const { users } = admin(event);
-	const [members, joined, votes] = await Promise.all([
-		users.list({ queries: [filters.members.query, Query.limit(1)] }),
-		users.list({ queries: [Query.greaterThan('$createdAt', week), Query.limit(1)] }),
-		admin(event).tables.listRows({
-			...VOTES,
-			queries: [Query.greaterThan('$createdAt', week), Query.limit(1)],
-			total: true
-		})
-	]);
-	return { members: members.total, joined: joined.total, votes: votes.total };
+	const queries = [filters.members.query, Query.limit(1)];
+	return (await admin(event).users.list({ queries })).total;
 }
 
 /** Stops here for the site's owner, who must not lose access by a wrong click. */

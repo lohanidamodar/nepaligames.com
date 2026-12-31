@@ -639,7 +639,20 @@ export const words: Words['words'] = {
 	'Platform not found': 'प्लेटफर्म भेटिएन',
 	'This is not your game': 'यो तपाईंको खेल होइन',
 	'This is not your comment': 'यो तपाईंको प्रतिक्रिया होइन',
-	'This game already has a maker': 'यो खेलको निर्माता पहिले नै छ'
+	'This game already has a maker': 'यो खेलको निर्माता पहिले नै छ',
+	'How it is going': 'तपाईंका खेलको अवस्था',
+	'Show one game': 'एउटा खेल मात्र देखाउनुहोस्',
+	'{n} days': '{n} दिन',
+	'last {n} days': 'पछिल्लो {n} दिन',
+	'from {n}': 'पहिले {n}',
+	'Page views': 'पृष्ठ हेराइ',
+	'Link clicks': 'लिङ्क क्लिक',
+	'Nothing in these days yet.': 'यी दिनमा अहिलेसम्म केही छैन।',
+	'Top games': 'उत्कृष्ट खेल',
+	'Show as a table': 'तालिकामा हेर्नुहोस्',
+	Day: 'दिन',
+	'{label} by day': 'दिनअनुसार {label}',
+	'Today so far': 'आज अहिलेसम्म'
 };
 
 export const patterns: Words['patterns'] = [

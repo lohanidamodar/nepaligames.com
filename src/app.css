@@ -16,6 +16,7 @@
 	--muted: #62616b;
 	--line: #e9e9ed;
 	--crimson: #c8102e;
+	--chart: #c8102e;
 	--brand: #c8102e;
 	--brand-ink: #ffffff;
 	--rail: #fafafb;
@@ -37,6 +38,7 @@
 	--muted: #9d9ca7;
 	--line: #2a2a2f;
 	--crimson: #ff6b80;
+	--chart: #f2506a;
 	--brand: #dc1a3c;
 	--brand-ink: #ffffff;
 	--rail: #141416;
@@ -58,6 +60,7 @@
 	--color-muted: var(--muted);
 	--color-line: var(--line);
 	--color-crimson: var(--crimson);
+	--color-chart: var(--chart);
 	--color-brand: var(--brand);
 	--color-brand-ink: var(--brand-ink);
 	--color-rail: var(--rail);

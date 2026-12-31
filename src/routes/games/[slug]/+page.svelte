@@ -43,6 +43,18 @@
 		web: tr('Play in your browser')
 	};
 
+	/** Counts a visit or a click for the maker's charts. Nobody waits for it. */
+	const seen = (slug: string, what: 'views' | 'clicks') =>
+		fetch('/api/seen', {
+			method: 'POST',
+			headers: { 'content-type': 'application/json' },
+			body: JSON.stringify({ slug, what }),
+			keepalive: true
+		}).catch(() => {});
+	$effect(() => {
+		void seen(game.slug, 'views');
+	});
+
 	/** Names the platforms too, unless the store already says which it is. */
 	const storeText = (l: GameLink) => {
 		const on = list(linkPlatforms(l, game).map((p) => tr(platformLabels[p])));
@@ -126,6 +138,7 @@
 								target="_blank"
 								rel="noopener"
 								href={outbound(l.url, game.slug)}
+								onclick={() => seen(game.slug, 'clicks')}
 								class="btn w-full btn-main px-5 py-3"
 							>
 								<span>{storeText(l)}</span>
@@ -148,6 +161,7 @@
 									target="_blank"
 									rel="noopener"
 									href={outbound(l.url, game.slug)}
+									onclick={() => seen(game.slug, 'clicks')}
 									class="flex items-center justify-between gap-3 rounded-xl border-2 border-ink px-5 py-2.5 font-medium text-ink hover:bg-ink hover:text-bg"
 								>
 									{tr(l.label)} <span aria-hidden="true">↗</span>
@@ -316,6 +330,7 @@
 											target="_blank"
 											rel="noopener"
 											href={outbound(l.url, game.slug)}
+											onclick={() => seen(game.slug, 'clicks')}
 											class="font-medium text-crimson hover:underline"
 										>
 											{tr(l.label)} ↗

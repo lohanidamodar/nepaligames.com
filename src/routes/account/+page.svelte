@@ -9,6 +9,7 @@
 	import GameCard from '#lib/components/GameCard.svelte';
 	import Menu, { type MenuItem } from '#lib/components/Menu.svelte';
 	import ReportLink from '#lib/components/ReportLink.svelte';
+	import StatsPanel from '#lib/components/StatsPanel.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import State from '#lib/components/admin/State.svelte';
 
@@ -102,7 +103,12 @@
 			</div>
 		{/each}
 	</dl>
-	<div class="mt-8 grid gap-10 lg:grid-cols-[1fr_19rem] lg:items-start">
+	{#if data.charts}
+		<div class="mt-8">
+			<StatsPanel stats={data.charts} days={data.days} game={data.game} games={live} />
+		</div>
+	{/if}
+	<div class="mt-10 grid gap-10 lg:grid-cols-[1fr_19rem] lg:items-start">
 		<ul class="min-w-0 space-y-4">
 			{#each found as g (g.id)}
 				<li class="adm-card overflow-hidden" data-row>

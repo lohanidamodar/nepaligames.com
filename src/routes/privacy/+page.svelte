@@ -12,7 +12,7 @@
 >
 	<p>
 		Nepali Games (nepaligames.com) is run by PopupBits in Nepal. You can browse it without an
-		account. We show no ads, use no tracking or analytics scripts, and do not sell your data.
+		account. We show no ads, do not track you, use no outside analytics, and do not sell your data.
 	</p>
 
 	<h2>What we store</h2>
@@ -41,6 +41,10 @@
 				<strong>AI agents, if you connect any:</strong> which ones you let in, and what they may do.
 			</li>
 		{/if}
+		<li>
+			<strong>Daily totals for each game:</strong> how many times its page was opened and its links were
+			clicked, so makers can see how it is doing. We do not store who did it.
+		</li>
 		<li>
 			<strong>Limits against abuse:</strong> short-lived counters made from a scrambled form of your account
 			id, email or IP address.

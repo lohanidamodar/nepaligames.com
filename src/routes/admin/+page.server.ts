@@ -1,17 +1,22 @@
 import { brief, desk, deskActions, reportGroups } from '#lib/server/moderation.ts';
 import { headcount, people } from '#lib/server/people.ts';
+import { stats } from '#lib/server/stats.ts';
+import { rangeOf } from '#lib/stats.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
-	const [{ launches, claims, reports }, count, newest] = await Promise.all([
+	const { searchParams } = event.url;
+	const days = rangeOf(searchParams.get('days'));
+	const game = searchParams.get('game') ?? undefined;
+	const [{ launches, claims, reports }, count, newest, charts] = await Promise.all([
 		desk(event),
 		headcount(event),
-		people(event, '', undefined, 1, 5)
+		people(event, '', undefined, 1, 5),
+		stats(event, days, game ? [game] : undefined)
 	]);
 	const live = launches.filter((l) => l.state === 'live');
 	const games = new Map(launches.map((l) => [l.slug, brief(l)]));
 	const named = (slug: string) => games.get(slug)?.title ?? slug;
-	const sum = (key: 'votes' | 'comments') => live.reduce((n, l) => n + l[key], 0);
 	const groups = await reportGroups(event, reports);
 	const tasks = [
 		...launches
@@ -54,15 +59,17 @@ export const load: PageServerLoad = async (event) => {
 		reports: groups.slice(0, 5),
 		moreReports: Math.max(0, groups.length - 5),
 		newest: newest.people,
+		charts,
+		days,
+		game,
+		games: live
+			.map((l) => ({ slug: l.slug, title: named(l.slug) }))
+			.sort((a, b) => a.title.localeCompare(b.title)),
 		totals: [
 			{ label: 'Live games', value: live.length },
-			{ label: 'Votes', value: sum('votes') },
 			{ label: 'Reports open', value: groups.length },
 			{ label: 'Games with a maker', value: live.filter((l) => l.submittedBy).length },
-			{ label: 'Members', value: count.members },
-			{ label: 'Sign-ups this week', value: count.joined },
-			{ label: 'Votes this week', value: count.votes },
-			{ label: 'Comments', value: sum('comments') }
+			{ label: 'Members', value: count }
 		]
 	};
 };

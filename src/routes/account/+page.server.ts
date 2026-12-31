@@ -11,6 +11,8 @@ import {
 	submissionsBy,
 	votedSlugs
 } from '#lib/server/launches.ts';
+import { stats } from '#lib/server/stats.ts';
+import { rangeOf } from '#lib/stats.ts';
 import { activity, makerCard } from '#lib/server/dashboard.ts';
 import { withdrawGame } from '#lib/server/people.ts';
 import { profileOf } from '#lib/server/profiles.ts';
@@ -25,13 +27,19 @@ export const load: PageServerLoad = async (event) => {
 		votedSlugs(event),
 		profileOf(event, viewer.id)
 	]);
-	const { votes, comments } = await activity(
-		event,
-		viewer.id,
-		rows.filter((r) => r.state === 'live').map((r) => r.slug)
-	);
+	const live = rows.filter((r) => r.state === 'live').map((r) => r.slug);
+	const days = rangeOf(event.url.searchParams.get('days'));
+	// Only their own games: anyone else's numbers stay private.
+	const game = live.find((slug) => slug === event.url.searchParams.get('game'));
+	const [{ votes, comments }, charts] = await Promise.all([
+		activity(event, viewer.id, live),
+		stats(event, days, game ? [game] : live)
+	]);
 	const titles = new Map(launches.map((l) => [l.game.slug, l.game.title]));
 	return {
+		charts,
+		days,
+		game,
 		edited: event.url.searchParams.has('edited'),
 		submitted: event.url.searchParams.has('submitted'),
 		submissions: rows

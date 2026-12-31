@@ -31,6 +31,8 @@ export const tr = (text: string, values: Values = {}) =>
 export const to = (href: string) => (lang() === 'ne' ? withLang(href, 'ne') : href);
 
 export const num = (n: string | number) => (lang() === 'ne' ? neDigits(n) : String(n));
+/** A count, with separators: 1,234. */
+export const many = (n: number) => num(n.toLocaleString('en'));
 export const day = (date: string) => (lang() === 'ne' ? neDay(nepalDay(date)) : formatDay(date));
 export const list = (names: string[]) =>
 	lang() === 'ne'
