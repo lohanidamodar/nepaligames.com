@@ -1,7 +1,15 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { games, getGame } from '#lib/games.ts';
 import { requireViewer } from '#lib/server/auth.ts';
-import { addComment, board, commentsFor, deleteComment, votedSlugs } from '#lib/server/launches.ts';
+import {
+	addComment,
+	board,
+	claim,
+	claimState,
+	commentsFor,
+	deleteComment,
+	votedSlugs
+} from '#lib/server/launches.ts';
 import { allow } from '#lib/server/throttle.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -27,18 +35,27 @@ export const load: PageServerLoad = async (event) => {
 		.slice(0, 4)
 		.map((x) => x.g);
 
-	if (!launch) return { game, related, launch: null, comments: [], voted: false };
-	const [comments, voted] = await Promise.all([commentsFor(event, slug), votedSlugs(event)]);
+	if (!launch) return { game, related, launch: null, comments: [], voted: false, claim: undefined };
+	const { viewer } = event.locals;
+	const [comments, voted, claimed] = await Promise.all([
+		commentsFor(event, slug),
+		votedSlugs(event),
+		viewer && !launch.submittedBy
+			? claimState(event, slug, viewer.id).catch(() => undefined)
+			: undefined
+	]);
 	return {
 		game,
 		related,
 		launch: {
 			votes: launch.votes,
 			launchedAt: launch.launchedAt,
-			makerName: launch.makerName
+			makerName: launch.makerName,
+			claimable: !launch.submittedBy
 		},
 		comments,
-		voted: voted.includes(slug)
+		voted: voted.includes(slug),
+		claim: claimed
 	};
 };
 
@@ -56,6 +73,21 @@ export const actions: Actions = {
 			return fail(429, { body, error: 'You are commenting very fast. Try again later.' });
 		await addComment(event, event.params.slug, viewer, body);
 		redirect(303, `/games/${event.params.slug}#comments`);
+	},
+	claim: async (event) => {
+		const viewer = requireViewer(event);
+		const claimMessage = String((await event.request.formData()).get('message') ?? '').trim();
+		if (claimMessage.length < 15)
+			return fail(400, { claimMessage, claimError: 'Tell us how we can check this is your game.' });
+		if (claimMessage.length > 1000)
+			return fail(400, { claimMessage, claimError: 'Keep this under 1,000 characters.' });
+		if (!(await allow(event, 'claim', viewer.id, 20, 60 * 24)))
+			return fail(429, {
+				claimMessage,
+				claimError: 'Too many requests today. Try again tomorrow.'
+			});
+		await claim(event, event.params.slug, viewer, claimMessage);
+		redirect(303, `/games/${event.params.slug}`);
 	},
 	remove: async (event) => {
 		const viewer = requireViewer(event);

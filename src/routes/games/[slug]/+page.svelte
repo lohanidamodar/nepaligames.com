@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ClaimGame from '#lib/components/ClaimGame.svelte';
 	import Comments from '#lib/components/Comments.svelte';
 	import GameArt from '#lib/components/GameArt.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
@@ -155,6 +156,7 @@
 							? ` by ${data.launch.makerName}`
 							: ''}
 					</p>
+					{#if data.launch.claimable}<ClaimGame state={data.claim} {form} />{/if}
 				</div>
 			{/if}
 

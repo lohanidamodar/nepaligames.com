@@ -30,6 +30,8 @@ only the server talks to the database.
 - Games submitted on the site live entirely in `launches`, with
   `state` = `pending`, `live` or `rejected`.
 - `votes` has a unique index on user and game, so nobody votes twice.
+- `claims` holds “This is my game” requests. Approving one in `/admin` sets the
+  game's `submittedBy` and `makerName`.
 - `throttles` holds rate-limit counters.
 
 ## Development
@@ -72,9 +74,12 @@ Makers use `/submit`. To add one to the catalogue by hand:
 
 ## Deployment
 
+Appwrite builds and publishes every push to `main`. Backend changes in
+`appwrite.config.json` are pushed by hand, before the code that needs them:
+
 ```bash
-appwrite push table && appwrite push bucket   # backend changes
-appwrite push site --site-id web --activate   # the site
+appwrite push table
+appwrite push bucket
 ```
 
 Appwrite Sites gives the server a short-lived key with each request, limited to

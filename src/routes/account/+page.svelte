@@ -50,4 +50,18 @@
 			<a href="/submit" class="font-semibold text-crimson hover:underline">Launch one</a>.
 		</p>
 	{/if}
+
+	{#if data.claims.length}
+		<h2 class="mt-10 text-2xl font-bold">Games you asked for</h2>
+		<ul class="mt-3 divide-y divide-line">
+			{#each data.claims as c (c.slug)}
+				<li class="flex flex-wrap items-baseline gap-x-4 py-4">
+					<a href="/games/{c.slug}" class="text-lg font-bold hover:text-crimson">{c.title}</a>
+					<span class="ml-auto font-semibold text-muted">
+						{c.state === 'pending' ? 'Being checked' : 'Not confirmed'}
+					</span>
+				</li>
+			{/each}
+		</ul>
+	{/if}
 </div>

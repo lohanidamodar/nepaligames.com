@@ -11,6 +11,38 @@
 
 <div class="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
 	<h1 class="text-4xl font-bold">Review submissions</h1>
+	<section class="mt-10" aria-labelledby="claims">
+		<h2 id="claims" class="text-2xl font-bold">“This is my game” ({data.claims.length})</h2>
+		<ul class="mt-2 divide-y divide-line">
+			{#each data.claims as c (c.id)}
+				<li class="py-5">
+					<h3 class="text-xl font-bold">
+						<a href="/games/{c.slug}" class="hover:text-crimson">{c.title}</a>
+					</h3>
+					<p class="text-muted">Listed as made by {c.developer ?? 'an unknown developer'}.</p>
+					<p class="mt-2"><strong>{c.userName}</strong> ({c.email}) says:</p>
+					<p class="mt-1 break-words whitespace-pre-line">{c.message}</p>
+					<form method="post" use:enhance class="mt-3 flex flex-wrap gap-3">
+						<input type="hidden" name="id" value={c.id} />
+						<button
+							formaction="?/approveClaim"
+							class="rounded-full bg-crimson px-5 py-2 font-semibold text-crimson-ink"
+						>
+							It is theirs
+						</button>
+						<button
+							formaction="?/rejectClaim"
+							class="rounded-full border-2 border-ink px-5 py-1.5 font-semibold"
+						>
+							Turn down
+						</button>
+					</form>
+				</li>
+			{:else}
+				<li class="py-4 text-muted">Nothing here.</li>
+			{/each}
+		</ul>
+	</section>
 	{#each data.lists as list (list.state)}
 		<section class="mt-10" aria-labelledby={list.state}>
 			<h2 id={list.state} class="text-2xl font-bold">{titles[list.state]} ({list.items.length})</h2>

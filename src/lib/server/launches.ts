@@ -45,10 +45,18 @@ interface CommentRow extends VoteRow {
 	maker: boolean;
 }
 
+export interface ClaimRow extends VoteRow {
+	userName: string;
+	email: string;
+	message: string;
+	state: 'pending' | 'approved' | 'rejected';
+}
+
 type Event = Pick<RequestEvent, 'request'>;
 const LAUNCHES = { databaseId: DB, tableId: 'launches' };
 const VOTES = { databaseId: DB, tableId: 'votes' };
 const COMMENTS = { databaseId: DB, tableId: 'comments' };
+const CLAIMS = { databaseId: DB, tableId: 'claims' };
 const PAGE = 100;
 
 const preview = (id: string, w: number, h: number, output: string) =>
@@ -123,7 +131,13 @@ async function load(event: Event): Promise<Launch[]> {
 	return [
 		...nepaliGames.map((game) => {
 			const row = counts.get(game.slug);
-			return { ...plain(game), votes: row?.votes ?? 0, comments: row?.comments ?? 0 };
+			return {
+				...plain(game),
+				votes: row?.votes ?? 0,
+				comments: row?.comments ?? 0,
+				submittedBy: row?.submittedBy ?? undefined,
+				makerName: row?.makerName ?? undefined
+			};
 		}),
 		...rows
 			// Once a submitted game is also in games.json, that entry wins.
@@ -379,4 +393,81 @@ export async function review(event: Event, id: string, state: 'live' | 'rejected
 		}
 	});
 	changed();
+}
+
+async function claimBy(event: Event, slug: string, userId: string) {
+	const { rows } = await admin(event).tables.listRows<ClaimRow>({
+		...CLAIMS,
+		queries: [Query.equal('userId', userId), Query.equal('slug', slug), Query.limit(1)],
+		total: false
+	});
+	return rows.at(0);
+}
+
+export const claimState = async (event: Event, slug: string, userId: string) =>
+	(await claimBy(event, slug, userId))?.state;
+
+/** Asks the reviewers to make this person the maker of a game nobody has yet. */
+export async function claim(
+	event: Event,
+	slug: string,
+	user: { id: string; name: string; email: string },
+	message: string
+) {
+	const { tables } = admin(event);
+	const launch = await liveRow(event, slug);
+	if (launch.submittedBy) error(409, 'This game already has a maker');
+	const data = {
+		slug,
+		userId: user.id,
+		userName: user.name.slice(0, 60),
+		email: user.email,
+		message,
+		state: 'pending'
+	};
+	const existing = await claimBy(event, slug, user.id);
+	if (existing) {
+		await tables.updateRow({ ...CLAIMS, rowId: existing.$id, data });
+		return;
+	}
+	try {
+		await tables.createRow({ ...CLAIMS, rowId: ID.unique(), data });
+	} catch (e) {
+		// A double click: the first request is already saved.
+		if (!hasCode(e, 409)) throw e;
+	}
+}
+
+export const claimsBy = (event: Event, userId: string) =>
+	all<ClaimRow>(event, CLAIMS, [Query.equal('userId', userId)]);
+
+export const pendingClaims = (event: Event) =>
+	all<ClaimRow>(event, CLAIMS, [Query.equal('state', 'pending')], 200);
+
+export async function decideClaim(event: Event, id: string, approve: boolean) {
+	const { tables } = admin(event);
+	const row = await tables.getRow<ClaimRow>({ ...CLAIMS, rowId: id });
+	if (row.state !== 'pending') error(409, 'This request has already been decided');
+	if (approve) {
+		const launch = await liveRow(event, row.slug);
+		if (launch.submittedBy && launch.submittedBy !== row.userId)
+			error(409, 'This game already has a maker');
+		await tables.updateRow({
+			...LAUNCHES,
+			rowId: launch.$id,
+			data: { submittedBy: row.userId, makerName: row.userName }
+		});
+		// What they wrote before now counts as the maker speaking.
+		await tables.updateRows({
+			...COMMENTS,
+			data: { maker: true },
+			queries: [Query.equal('slug', row.slug), Query.equal('userId', row.userId)]
+		});
+		changed();
+	}
+	await tables.updateRow({
+		...CLAIMS,
+		rowId: id,
+		data: { state: approve ? 'approved' : 'rejected' }
+	});
 }

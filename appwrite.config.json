@@ -352,6 +352,84 @@
 					"orders": ["ASC"]
 				}
 			]
+		},
+		{
+			"$id": "claims",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Claims",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "slug",
+					"type": "varchar",
+					"size": 80,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userName",
+					"type": "varchar",
+					"size": 60,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "email",
+					"type": "varchar",
+					"size": 254,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "message",
+					"type": "varchar",
+					"size": 1000,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "state",
+					"type": "varchar",
+					"size": 16,
+					"required": true,
+					"array": false,
+					"default": null
+				}
+			],
+			"indexes": [
+				{
+					"key": "user_slug",
+					"type": "unique",
+					"columns": ["userId", "slug"],
+					"orders": ["ASC", "ASC"]
+				},
+				{
+					"key": "state",
+					"type": "key",
+					"columns": ["state"],
+					"orders": ["ASC"]
+				},
+				{
+					"key": "slug",
+					"type": "key",
+					"columns": ["slug"],
+					"orders": ["ASC"]
+				}
+			]
 		}
 	],
 	"buckets": [
