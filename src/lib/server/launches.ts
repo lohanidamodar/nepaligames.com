@@ -602,20 +602,23 @@ export async function discardEdit(event: Event, slug: string, userId: string) {
 	changed();
 }
 
-/** Sets the cover of a game that is still waiting for review. */
-export async function setCover(event: Event, slug: string, userId: string, cover: Picture) {
+/**
+ * Changes only the cover, under the same rules as any other edit: on a live game
+ * it waits for review, unless a reviewer sent it.
+ */
+export async function setCover(
+	event: Event,
+	slug: string,
+	user: { id: string; admin: boolean },
+	cover: Picture
+) {
 	const row = await rowBySlug(event, slug);
-	if (!row || row.submittedBy !== userId) error(404, 'You have no game with this slug');
-	if (row.state !== 'pending')
-		error(409, 'Only a game that is waiting for review can get a cover this way');
-	const coverId = await saveCover(event, cover);
-	try {
-		await admin(event).tables.updateRow({ ...LAUNCHES, rowId: row.$id, data: { coverId } });
-	} catch (e) {
-		await dropCover(event, coverId);
-		throw e;
-	}
-	await dropCover(event, row.coverId);
+	if (!row || (row.submittedBy !== user.id && !user.admin))
+		error(404, 'You have no game with this slug');
+	const draft = draftOf(row);
+	// Saving would publish the maker's edit along with this cover.
+	if (draft && user.admin) error(409, "The maker's own edit is waiting. Decide that first.");
+	return saveEdit(event, row, user, draft?.fields ?? currentText(row), cover);
 }
 
 export const coverPreview = (id: string) => preview(id, 480, 270, 'webp');

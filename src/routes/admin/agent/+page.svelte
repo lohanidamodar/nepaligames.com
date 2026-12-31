@@ -11,6 +11,7 @@
 		'Approve Ring Rush.',
 		'Take down Ring Rush and tell the maker the link is broken.',
 		'Remove iOS from Ring Rush.',
+		'Use cover.png as the new cover of Ring Rush.',
 		'Delete that comment and block its author.'
 	];
 </script>

@@ -16,6 +16,7 @@ import {
 	reportGroups,
 	requireAdmin
 } from './moderation.ts';
+import { uploadLink } from './uploads.ts';
 import { belongings, filters, people, person, type Filter } from './people.ts';
 
 const look = { readOnlyHint: true, openWorldHint: false };
@@ -121,7 +122,7 @@ export function addAdminTools(server: McpServer, event: RequestEvent) {
 		{
 			title: "Correct any game's details",
 			description:
-				'Change any game, whoever made it. Send only the fields that change; a list replaces the old list. A live game changes at once. A game that was taken down goes back in the queue. The cover is changed in the panel.',
+				'Change any game, whoever made it. Send only the fields that change; a list replaces the old list. A live game changes at once. A game that was taken down goes back in the queue. For the cover, use replace_cover.',
 			inputSchema: {
 				slug: z.string().max(80),
 				...z.object(entry).omit({ status: true, confirmed_by_user: true }).partial().shape,
@@ -146,6 +147,24 @@ export function addAdminTools(server: McpServer, event: RequestEvent) {
 				);
 				return done.stop ?? { slug, ...done, page: `${SITE.url}/games/${slug}` };
 			});
+		}
+	);
+
+	server.registerTool(
+		'replace_cover',
+		{
+			title: "Replace any game's cover",
+			description:
+				'Get an address to upload a new cover to, for any game, whoever made it. On a live game it shows at once and the old cover is gone for good. The brief is in submission_guide.',
+			inputSchema: { slug: z.string().max(80), confirmed },
+			annotations: decide
+		},
+		async ({ slug }) => {
+			const row = await gameRow(slug);
+			if (!row) return refuse('There is no game with this slug.');
+			if (row.draft)
+				return refuse("The maker's own edit is waiting. Decide that first with decide_edit.");
+			return attempt(() => uploadLink(event, requireAdmin(event).id, slug, true));
 		}
 	);
 

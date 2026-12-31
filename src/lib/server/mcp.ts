@@ -280,16 +280,13 @@ export function mcpServer(event: RequestEvent, person: Agent) {
 		{
 			title: 'Get a cover upload address',
 			description:
-				'A new address to upload a cover to, for a game of the user that is waiting for review. Use it if the one from submit_game has run out, or to replace the cover.',
+				"A new address to upload a cover to, for one of the user's own games. Use it if the one from submit_game has run out, or to replace the cover. On a live game the new cover waits for review, and the old one stays until then.",
 			inputSchema: { slug: z.string().max(80).describe('From my_games') },
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false }
 		},
 		async ({ slug }) => {
 			const row = (await submissionsBy(event, person.id)).find((r) => r.slug === slug);
-			if (row?.state !== 'pending')
-				return refuse(
-					`Only a game that is waiting for review can get a cover this way. For a live game, the user opens ${SITE.url}/games/${slug}/edit`
-				);
+			if (!row) return refuse('The user has no game with this slug. Call my_games to see them.');
 			return say(await uploadLink(event, person.id, slug));
 		}
 	);
@@ -316,7 +313,7 @@ export function mcpServer(event: RequestEvent, person: Agent) {
 			return say({
 				slug,
 				...done,
-				cover: `To change the cover, the user opens ${SITE.url}/games/${slug}/edit`
+				cover: 'To change the cover, call cover_upload_link.'
 			});
 		}
 	);

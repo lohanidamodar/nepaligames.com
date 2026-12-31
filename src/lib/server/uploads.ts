@@ -12,15 +12,18 @@ interface UploadRow extends Models.Row {
 	slug: string;
 	expiresAt: string;
 }
+/** Starts the tickets that act for a reviewer. It is part of what is hashed, so nobody can add it. */
+const REVIEWER = 'reviewer.';
+export const forReviewer = (ticket: string) => ticket.startsWith(REVIEWER);
 const rowIdOf = (ticket: string) => createHash('sha256').update(ticket).digest('hex').slice(0, 36);
 
 /**
  * An address that takes one cover for one game. Agents need it because a tool
  * call cannot carry a file, and they never see the token they sign in with.
  */
-export async function uploadLink(event: Event, userId: string, slug: string) {
+export async function uploadLink(event: Event, userId: string, slug: string, reviewer = false) {
 	const { tables } = admin(event);
-	const ticket = randomBytes(24).toString('base64url');
+	const ticket = (reviewer ? REVIEWER : '') + randomBytes(24).toString('base64url');
 	await tables.deleteRows({
 		...UPLOADS,
 		queries: [Query.lessThan('expiresAt', new Date().toISOString())]
