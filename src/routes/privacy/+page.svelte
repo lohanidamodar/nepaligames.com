@@ -1,0 +1,117 @@
+<script lang="ts">
+	import Legal from '#lib/components/Legal.svelte';
+	import { SITE } from '#lib/games.ts';
+</script>
+
+<Legal
+	title="Privacy policy"
+	description="What Nepali Games stores about you, who can see it, and how to have it deleted."
+	updated="31 December 2026"
+>
+	<p>
+		Nepali Games (nepaligames.com) is run by PopupBits in Nepal. You can browse it without an
+		account. We show no ads, use no tracking or analytics scripts, and do not sell your data.
+	</p>
+
+	<h2>What we store</h2>
+	<ul>
+		<li><strong>Account:</strong> your email address, your name and when you signed up.</li>
+		<li>
+			<strong>Sign-ins:</strong> the time, IP address, rough location (country), browser and device of
+			each session, to keep accounts safe.
+		</li>
+		<li>
+			<strong>Profile, if you fill it in:</strong> your photo, headline, bio, website and links.
+		</li>
+		<li><strong>What you do here:</strong> your votes, comments, games and edits.</li>
+		<li>
+			<strong>Requests and reports:</strong> what you write when you say a game is yours or report a problem,
+			with your name and email address.
+		</li>
+		<li>
+			<strong>Limits against abuse:</strong> short-lived counters made from a scrambled form of your account
+			id, email or IP address.
+		</li>
+	</ul>
+	<p>
+		Our hosting provider also keeps ordinary server logs, such as IP addresses and pages visited.
+	</p>
+
+	<h2>Why we use it</h2>
+	<p>
+		To sign you in, show your games and comments, count votes fairly, check who made a game, answer
+		you, and stop spam and abuse. We email you sign-in codes, and may write to you about your
+		account or games. We do not send marketing.
+	</p>
+
+	<h2>Who can see it</h2>
+	<ul>
+		<li>
+			<strong>Everyone:</strong> your name and photo on comments, the games you launch, vote totals, and
+			your maker page once you have a live game.
+		</li>
+		<li>
+			<strong>Only our reviewers:</strong> your email address with a request or report, and who sent a
+			report.
+		</li>
+		<li><strong>Only you, on the site:</strong> the list of games you voted for.</li>
+	</ul>
+	<p>We may also share data if the law requires it.</p>
+
+	<h2>Services we use</h2>
+	<ul>
+		<li>
+			<strong>Appwrite</strong> hosts the site and its data in Singapore, and sends our emails. So your
+			data is stored outside Nepal.
+		</li>
+		<li>
+			<strong>Gravatar and Libravatar:</strong> if you have no photo here, Appwrite may look for one there.
+			It sends a scrambled form of your email address, not the address itself.
+		</li>
+		<li>
+			<strong>YouTube:</strong> trailers load from YouTube only when you press play. Google then receives
+			your IP address and may store data in your browser.
+		</li>
+	</ul>
+	<p>
+		Links to stores and studios carry a tag that says the visit came from us. It does not say who
+		you are. Those sites have their own privacy policies.
+	</p>
+
+	<h2>Cookies</h2>
+	<p>
+		We set one cookie, <code>ng_session</code>, which keeps you signed in. If you pick the light or
+		dark theme, your browser remembers it. We use neither to follow you.
+	</p>
+
+	<h2>How long we keep it</h2>
+	<p>
+		We keep your data while you have an account. The counters against abuse are cleared regularly
+		after they expire. We may keep records of reports and removed content longer, if we need them to
+		deal with abuse or a legal claim.
+	</p>
+
+	<h2>Your choices</h2>
+	<ul>
+		<li>Change your name, photo and profile on <a href="/account/profile">your profile</a>.</li>
+		<li>Take back a vote or delete a comment on the game’s page.</li>
+		<li>
+			To get a copy of your data, or to delete your account, write to
+			<a href="mailto:{SITE.email}">{SITE.email}</a> from the email address you sign in with. We will
+			do it within 30 days.
+		</li>
+	</ul>
+
+	<h2>Children</h2>
+	<p>
+		Accounts are for people aged 13 and over. If a younger child has made one, write to us and we
+		will delete it.
+	</p>
+
+	<h2>Changes and contact</h2>
+	<p>
+		If we change this policy, we will change the date at the top. For questions, write to
+		<a href="mailto:{SITE.email}">{SITE.email}</a>. See also our
+		<a href="/terms">terms and conditions</a>.
+	</p>
+</Legal>

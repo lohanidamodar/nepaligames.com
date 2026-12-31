@@ -2,26 +2,26 @@ import { redirect } from '@sveltejs/kit';
 import { accountFor } from '#lib/server/appwrite.ts';
 import { SESSION_COOKIE, cookieOptions, requireViewer } from '#lib/server/auth.ts';
 import { getGame } from '#lib/games.ts';
-import { claimsBy, gameOf, submissionsBy } from '#lib/server/launches.ts';
+import { board, claimsBy, submissionsBy, votedSlugs } from '#lib/server/launches.ts';
+import { brief } from '#lib/server/moderation.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
 	const viewer = requireViewer(event);
-	const [rows, claims] = await Promise.all([
+	const [rows, claims, launches, voted] = await Promise.all([
 		submissionsBy(event, viewer.id),
-		claimsBy(event, viewer.id)
+		claimsBy(event, viewer.id),
+		board(event),
+		votedSlugs(event)
 	]);
 	return {
 		edited: event.url.searchParams.has('edited'),
 		submitted: event.url.searchParams.has('submitted'),
 		submissions: rows.map((r) => ({
-			slug: r.slug,
-			title: gameOf(r).title,
-			waiting: !!r.draft,
-			state: r.state,
-			note: r.reviewNote,
-			votes: r.votes
+			...brief(r),
+			note: r.reviewNote
 		})),
+		voted: launches.filter((l) => voted.includes(l.game.slug)).map((l) => l.game),
 		claims: claims
 			.filter((c) => c.state !== 'approved')
 			.map((c) => ({ slug: c.slug, title: getGame(c.slug)?.title ?? c.slug, state: c.state }))

@@ -126,7 +126,9 @@
 							Source on GitHub
 						</a>
 					</li>
-					<li><a class="hover:text-ink" href="/llms.txt">llms.txt</a></li>
+					<li><a class="hover:text-ink" href="/terms">Terms and conditions</a></li>
+					<li><a class="hover:text-ink" href="/privacy">Privacy policy</a></li>
+					<li><a class="hover:text-ink" href="mailto:{SITE.email}">Contact us</a></li>
 					<li><a class="hover:text-ink" href="/sitemap.xml">Sitemap</a></li>
 				</ul>
 			</div>

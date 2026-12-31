@@ -56,8 +56,8 @@
 	</label>
 {/snippet}
 
-<div class="mx-auto max-w-xl px-4 pt-10 sm:px-6">
-	<h1 class="text-4xl font-bold">Edit your profile</h1>
+<div class="max-w-xl">
+	<h1 class="text-3xl font-bold">Edit your profile</h1>
 	<p class="mt-3 text-muted">
 		Your name and photo show on your comments and games. Your maker page is public once you have a
 		live game.

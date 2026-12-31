@@ -65,7 +65,6 @@ appwrite project create-ephemeral-key --duration 3600 --show-secrets \
 
 ```
 APPWRITE_API_KEY=...
-ADMIN_EMAILS=you@example.com
 ```
 
 Without a key the catalogue still works, with every count at zero.
@@ -92,8 +91,14 @@ appwrite push bucket
 
 Appwrite Sites gives the server a short-lived key with each request, limited to
 the site's scopes: `sessions.write`, `rows.read`, `rows.write`, `files.read`,
-`files.write`. The site has two variables: `ADMIN_EMAILS`, the reviewers, and
-`BODY_SIZE_LIMIT=6M`, for cover uploads.
+`files.write`. The site has one variable: `BODY_SIZE_LIMIT=6M`, for cover
+uploads.
+
+The admin panel opens only for accounts with the `superadmin` label:
+
+```bash
+appwrite users update-labels --user-id <id> --labels superadmin
+```
 
 ## License
 

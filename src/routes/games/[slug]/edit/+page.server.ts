@@ -1,12 +1,12 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { requireViewer } from '#lib/server/auth.ts';
+import { requireVerified } from '#lib/server/auth.ts';
 import { currentText, draftOf, editable, readCover, saveEdit } from '#lib/server/launches.ts';
 import { allow } from '#lib/server/throttle.ts';
 import { changes, formValues, parseSubmission, typedValues } from '#lib/submission.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
-	const row = await editable(event, event.params.slug, requireViewer(event));
+	const row = await editable(event, event.params.slug, requireVerified(event));
 	const draft = draftOf(row);
 	return {
 		title: currentText(row).title,
@@ -17,7 +17,7 @@ export const load: PageServerLoad = async (event) => {
 
 export const actions: Actions = {
 	default: async (event) => {
-		const viewer = requireViewer(event);
+		const viewer = requireVerified(event);
 		const row = await editable(event, event.params.slug, viewer);
 		const form = await event.request.formData();
 		const current = currentText(row);

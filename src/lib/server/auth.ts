@@ -1,7 +1,9 @@
-import { redirect, type RequestEvent } from '@sveltejs/kit';
-import { ADMIN_EMAILS } from '$app/env/private';
+import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { Viewer } from '#lib/types.ts';
 import { accountFor, hasCode } from './appwrite.ts';
+
+/** The Appwrite label that opens the admin panel. Only the project's owner can set labels. */
+export const ADMIN_LABEL = 'superadmin';
 
 export const SESSION_COOKIE = 'ng_session';
 
@@ -22,8 +24,8 @@ export async function viewerFrom(event: RequestEvent): Promise<Viewer | null> {
 			name: user.name || 'Player',
 			named: !!user.name,
 			email: user.email,
-			// Only an address the person has proved they own can grant access.
-			admin: user.emailVerification && ADMIN_EMAILS.includes(user.email.toLowerCase())
+			verified: user.emailVerification,
+			admin: user.labels.includes(ADMIN_LABEL)
 		};
 	} catch (e) {
 		// A revoked or expired session is signed out; an outage is not.
@@ -46,5 +48,13 @@ export function requireViewer(event: RequestEvent): Viewer {
 		const back = event.request.method === 'GET' ? pathname + search : pathname;
 		redirect(303, `/signin?next=${encodeURIComponent(back)}`);
 	}
+	return viewer;
+}
+
+/** For adding games or taking one over, where we must be able to reach the person. */
+export function requireVerified(event: RequestEvent): Viewer {
+	const viewer = requireViewer(event);
+	if (!viewer.verified)
+		error(403, 'Confirm your email first: sign out, then sign in with the code we email you.');
 	return viewer;
 }

@@ -1,17 +1,17 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { requireViewer } from '#lib/server/auth.ts';
+import { requireVerified } from '#lib/server/auth.ts';
 import { readCover, submissionsBy, submit } from '#lib/server/launches.ts';
 import { allow } from '#lib/server/throttle.ts';
 import { parseSubmission, typedValues } from '#lib/submission.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = (event) => {
-	requireViewer(event);
+	requireVerified(event);
 };
 
 export const actions: Actions = {
 	default: async (event) => {
-		const viewer = requireViewer(event);
+		const viewer = requireVerified(event);
 		const form = await event.request.formData();
 		const { value, errors } = parseSubmission(form);
 		const cover = await readCover(form);

@@ -10,6 +10,7 @@ export const SITE = {
 	description:
 		'Discover, play and vote for games made by Nepali developers. New launches every week on mobile, PC, web and console.',
 	repo: 'https://github.com/lohanidamodar/nepaligames.com',
+	email: 'info@popupbits.com',
 	submitUrl: 'https://nepaligames.com/submit'
 };
 

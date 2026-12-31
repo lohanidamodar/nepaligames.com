@@ -28,6 +28,12 @@ export const actions: Actions = {
 			const token = await admin(event).account.createEmailToken({ userId: ID.unique(), email });
 			return { email, tokenId: token.$id };
 		} catch (e) {
+			// The project refuses some addresses, such as throwaway ones.
+			if (e instanceof AppwriteException && e.type.startsWith('user_email_'))
+				return fail(400, {
+					email,
+					error: 'We cannot accept this address. Use your everyday email, not a temporary one.'
+				});
 			console.error('Could not send a sign-in code:', e);
 			return fail(502, { email, error: 'We could not send the code. Try again in a minute.' });
 		}

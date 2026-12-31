@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { games } from '#lib/games.ts';
-import { requireViewer } from '#lib/server/auth.ts';
+import { requireVerified, requireViewer } from '#lib/server/auth.ts';
 import {
 	addComment,
 	board,
@@ -78,7 +78,7 @@ export const actions: Actions = {
 		redirect(303, `/games/${event.params.slug}#comments`);
 	},
 	claim: async (event) => {
-		const viewer = requireViewer(event);
+		const viewer = requireVerified(event);
 		const claimMessage = String((await event.request.formData()).get('message') ?? '').trim();
 		if (claimMessage.length < 15)
 			return fail(400, { claimMessage, claimError: 'Tell us how we can check this is your game.' });

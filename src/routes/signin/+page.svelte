@@ -73,4 +73,8 @@
 			<button class={button} disabled={busy}>{busy ? 'Sending…' : 'Email me a code'}</button>
 		</form>
 	{/if}
+	<p class="mt-6 text-sm text-muted">
+		By signing in you agree to our <a href="/terms" class="underline hover:text-ink">terms</a> and
+		<a href="/privacy" class="underline hover:text-ink">privacy policy</a>.
+	</p>
 </div>

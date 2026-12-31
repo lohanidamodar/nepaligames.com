@@ -64,6 +64,8 @@ export interface Viewer {
 	/** False until they have chosen a name themselves. */
 	named: boolean;
 	email: string;
+	/** They have proved the email address is theirs, by typing a code sent to it. */
+	verified: boolean;
 	admin: boolean;
 }
 
