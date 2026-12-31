@@ -6,11 +6,12 @@
 	let { data, children } = $props();
 	const tabs = [
 		{ href: '/account', label: 'Dashboard' },
-		{ href: '/account/profile', label: 'Profile' }
+		{ href: '/account/profile', label: 'Profile' },
+		{ href: '/agents', label: 'AI agent' }
 	];
 </script>
 
-<div class="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
+<div class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
 	{#if data.viewer}
 		<div class="flex flex-wrap items-center gap-x-5 gap-y-4">
 			<Avatar id={data.viewer.id} name={data.viewer.name} size={72} />

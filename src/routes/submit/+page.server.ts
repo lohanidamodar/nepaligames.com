@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { requireVerified } from '#lib/server/auth.ts';
-import { readCover, submissionsBy, submit } from '#lib/server/launches.ts';
-import { allow } from '#lib/server/throttle.ts';
+import { readCover } from '#lib/server/launches.ts';
+import { sendGame } from '#lib/server/submissions.ts';
 import { parseSubmission, typedValues } from '#lib/submission.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -22,15 +22,8 @@ export const actions: Actions = {
 		if (!cover || typeof cover === 'string' || Object.keys(errors).length)
 			return fail(400, { values, errors });
 
-		const waiting = (await submissionsBy(event, viewer.id)).filter((r) => r.state === 'pending');
-		const stop = (message: string) =>
-			fail(429, { values, errors: { form: message } as typeof errors });
-		if (waiting.length >= 3)
-			return stop('You have three games waiting for review. Please wait for those first.');
-		if (!(await allow(event, 'submit', viewer.id, 10, 60 * 24)))
-			return stop('That is enough for today. Please come back tomorrow.');
-
-		await submit(event, viewer, value, cover);
+		const sent = await sendGame(event, viewer, value, cover);
+		if ('stop' in sent) return fail(429, { values, errors: { form: sent.stop } as typeof errors });
 		redirect(303, '/account?submitted');
 	}
 };

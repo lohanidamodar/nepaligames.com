@@ -5,7 +5,7 @@
 	let { data, form } = $props();
 </script>
 
-<Seo title="Edit {data.title}" />
+<Seo noindex title="Edit {data.title}" />
 
 <div class="mx-auto max-w-2xl px-4 pt-10 sm:px-6">
 	<h1 class="text-4xl font-bold sm:text-5xl">Edit {data.title}</h1>

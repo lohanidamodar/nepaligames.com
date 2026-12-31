@@ -8,7 +8,7 @@
 	let { data } = $props();
 </script>
 
-<Seo title="Comments, admin" />
+<Seo noindex title="Comments, admin" />
 
 <h1 class="text-3xl font-bold">Comments</h1>
 <p class="mt-1 text-muted">Newest first, from every game.</p>

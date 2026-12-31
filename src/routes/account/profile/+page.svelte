@@ -9,7 +9,7 @@
 		'mt-1 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal text-ink aria-[invalid=true]:border-crimson';
 </script>
 
-<Seo title="Edit your profile" />
+<Seo noindex title="Edit your profile" />
 
 {#snippet problem(key: string)}
 	{#if errors[key]}

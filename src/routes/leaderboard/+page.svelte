@@ -1,8 +1,15 @@
 <script lang="ts">
 	import LaunchItem from '#lib/components/LaunchItem.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { launchListLd, ldScript } from '#lib/jsonld.ts';
 
 	let { data } = $props();
+	const ld = $derived(
+		ldScript({
+			'@context': 'https://schema.org',
+			...launchListLd('Most voted games made by Nepalis', data.launches)
+		})
+	);
 	const voted = $derived(new Set(data.voted));
 </script>
 
@@ -10,6 +17,10 @@
 	title="Leaderboard"
 	description="The most voted games made by Nepali developers, this week, this month, this year and of all time."
 />
+<svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html ld}
+</svelte:head>
 
 <div class="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
 	<h1 class="text-4xl font-bold sm:text-5xl">Leaderboard</h1>

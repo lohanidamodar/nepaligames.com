@@ -5,7 +5,7 @@
 	let { data } = $props();
 </script>
 
-<Seo title="Ownership, admin" />
+<Seo noindex title="Ownership, admin" />
 
 <h1 class="text-3xl font-bold">Ownership</h1>
 <p class="mt-1 text-muted">People who pressed “This is my game”.</p>

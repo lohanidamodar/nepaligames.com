@@ -3,24 +3,33 @@ import { accountFor } from '#lib/server/appwrite.ts';
 import { SESSION_COOKIE, cookieOptions, requireViewer } from '#lib/server/auth.ts';
 import { getGame } from '#lib/games.ts';
 import { board, claimsBy, submissionsBy, votedSlugs } from '#lib/server/launches.ts';
-import { brief } from '#lib/server/moderation.ts';
+import { activity, makerCard } from '#lib/server/dashboard.ts';
+import { profileOf } from '#lib/server/profiles.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
 	const viewer = requireViewer(event);
-	const [rows, claims, launches, voted] = await Promise.all([
+	const [rows, claims, launches, voted, profile] = await Promise.all([
 		submissionsBy(event, viewer.id),
 		claimsBy(event, viewer.id),
 		board(event),
-		votedSlugs(event)
+		votedSlugs(event),
+		profileOf(event, viewer.id)
 	]);
+	const { votes, comments } = await activity(
+		event,
+		viewer.id,
+		rows.filter((r) => r.state === 'live').map((r) => r.slug)
+	);
+	const titles = new Map(launches.map((l) => [l.game.slug, l.game.title]));
 	return {
 		edited: event.url.searchParams.has('edited'),
 		submitted: event.url.searchParams.has('submitted'),
-		submissions: rows.map((r) => ({
-			...brief(r),
-			note: r.reviewNote
-		})),
+		submissions: rows
+			.map((r) => makerCard(r, launches, votes))
+			.sort((a, b) => b.votes - a.votes || b.date.localeCompare(a.date)),
+		comments: comments.map((c) => ({ ...c, title: titles.get(c.slug) ?? c.slug })),
+		hasProfile: !!(profile?.bio || profile?.headline),
 		voted: launches.filter((l) => voted.includes(l.game.slug)).map((l) => l.game),
 		claims: claims
 			.filter((c) => c.state !== 'approved')

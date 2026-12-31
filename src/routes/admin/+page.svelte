@@ -6,7 +6,7 @@
 	let { data } = $props();
 </script>
 
-<Seo title="Admin" />
+<Seo noindex title="Admin" />
 
 <h1 class="text-3xl font-bold">Overview</h1>
 

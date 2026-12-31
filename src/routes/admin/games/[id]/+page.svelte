@@ -25,7 +25,7 @@
 	]);
 </script>
 
-<Seo title="{game.title}, admin" />
+<Seo noindex title="{game.title}, admin" />
 
 <nav aria-label="Breadcrumb" class="text-sm">
 	<a href="/admin/games" class="text-muted hover:text-ink">Games</a>

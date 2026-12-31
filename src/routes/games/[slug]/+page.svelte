@@ -63,7 +63,7 @@
 />
 <svelte:head>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-	{@html ldScript(videoGameLd(game))}
+	{@html ldScript(videoGameLd(game, data.launch))}
 </svelte:head>
 
 <article class="mx-auto max-w-7xl px-4 pt-6 sm:px-6">

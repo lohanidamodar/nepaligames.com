@@ -3,13 +3,9 @@
 import {
 	SITE,
 	coverOf,
-	featuredGames,
-	games,
-	newGames,
 	originLabels,
 	platformLabels,
 	priceLabels,
-	stats,
 	statusLabels,
 	summary
 } from '#lib/games.ts';
@@ -17,8 +13,13 @@ import type { Game } from '#lib/types.ts';
 
 const pageUrl = (game: Game) => `${SITE.url}/games/${game.slug}`;
 
-export const markdownResponse = (body: string) =>
-	new Response(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+/** Text pages follow the live board, but are the same for everyone, so caches may keep them. */
+export const textResponse = (body: string, type = 'text/plain') =>
+	new Response(body, {
+		headers: { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'public, max-age=300' }
+	});
+
+export const markdownResponse = (body: string) => textResponse(body, 'text/markdown');
 
 function listLine(game: Game) {
 	const meta = [
@@ -72,13 +73,13 @@ export function gameMarkdown(game: Game): string {
 	return lines.join('\n');
 }
 
-export function gamesMarkdown(): string {
+export function gamesMarkdown(games: Game[]): string {
 	const made = games.filter((g) => g.origin.includes('made-in-nepal'));
 	const about = games.filter((g) => !g.origin.includes('made-in-nepal'));
 	return [
 		`# All games: ${SITE.name}`,
 		'',
-		`> ${stats.total} games made in Nepal or set in Nepal. Each link is the Markdown version of the game's page; drop .md for HTML.`,
+		`> ${games.length} games made in Nepal or set in Nepal. Each link is the Markdown version of the game's page; drop .md for HTML.`,
 		'',
 		`## Made in Nepal (${made.length})`,
 		'',
@@ -91,25 +92,27 @@ export function gamesMarkdown(): string {
 	].join('\n');
 }
 
-export function homeMarkdown(): string {
+export function homeMarkdown(games: Game[]): string {
+	const made = games.filter((g) => g.origin.includes('made-in-nepal')).length;
+	const newest = [...games].sort((a, b) => b.added.localeCompare(a.added)).slice(0, 12);
 	return [
 		`# ${SITE.name} (${SITE.nameNe})`,
 		'',
 		`> ${SITE.description}`,
 		'',
-		`${SITE.name} lists ${stats.total} games: ${stats.madeInNepal} made in Nepal or by Nepali developers, and ${stats.aboutNepal} set in or about Nepal. Browse and filter them at ${SITE.url}/games (Markdown: ${SITE.url}/games.md).`,
+		`${SITE.name} lists ${games.length} games: ${made} made by Nepali developers, and ${games.length - made} made elsewhere about Nepal. Browse and filter them at ${SITE.url}/games (Markdown: ${SITE.url}/games.md).`,
 		'',
 		'## Featured',
 		'',
-		...featuredGames.map(listLine),
+		...games.filter((g) => g.featured).map(listLine),
 		'',
 		'## New',
 		'',
-		...newGames.map(listLine),
+		...newest.map(listLine),
 		'',
 		'## Submit a game',
 		'',
-		`Made a game in Nepal, or about Nepal? Submit it: ${SITE.submitUrl}`,
+		`Are you Nepali, and did you make a game? Submit it at ${SITE.submitUrl}, or with an AI agent: ${SITE.url}/agents`,
 		''
 	].join('\n');
 }

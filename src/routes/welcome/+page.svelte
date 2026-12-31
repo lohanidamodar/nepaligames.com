@@ -5,7 +5,7 @@
 	let { data, form } = $props();
 </script>
 
-<Seo title="Your name" />
+<Seo noindex title="Your name" />
 
 <div class="mx-auto max-w-md px-4 pt-14">
 	<h1 class="text-4xl font-bold">What should we call you?</h1>

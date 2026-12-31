@@ -5,7 +5,7 @@
 	let { data } = $props();
 </script>
 
-<Seo title="Edits, admin" />
+<Seo noindex title="Edits, admin" />
 
 <h1 class="text-3xl font-bold">Edits</h1>
 <p class="mt-1 text-muted">Changes makers want on games that are already live.</p>

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Avatar from '#lib/components/Avatar.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
+	import { SITE } from '#lib/games.ts';
+	import { ldScript } from '#lib/jsonld.ts';
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data } = $props();
@@ -10,13 +12,35 @@
 			: []),
 		...data.links
 	]);
+	const page = $derived(`${SITE.url}/makers/${data.id}`);
+	const ld = $derived(
+		ldScript({
+			'@context': 'https://schema.org',
+			'@type': 'ProfilePage',
+			url: page,
+			mainEntity: {
+				'@type': 'Person',
+				'@id': `${page}#person`,
+				name: data.name,
+				url: page,
+				...(data.headline ? { jobTitle: data.headline } : {}),
+				...(data.bio ? { description: data.bio } : {}),
+				...(links.length ? { sameAs: links.map((l) => l.url) } : {})
+			}
+		})
+	);
 </script>
 
 <Seo
 	title={data.name}
 	description={data.headline || `Games made by ${data.name} on Nepali Games.`}
 	type="profile"
+	noindex={!data.games.length}
 />
+<svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html ld}
+</svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
 	<div class="flex flex-col gap-6 sm:flex-row sm:items-start">

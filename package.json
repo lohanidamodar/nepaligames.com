@@ -46,6 +46,8 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"node-appwrite": "^33.1.0"
+		"@modelcontextprotocol/sdk": "^1.32.3",
+		"node-appwrite": "^33.1.0",
+		"zod": "^4.6.7"
 	}
 }

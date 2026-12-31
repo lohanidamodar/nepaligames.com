@@ -11,25 +11,46 @@
 		isNepaliMade,
 		platformLabels
 	} from '#lib/games.ts';
-	import { ldScript } from '#lib/jsonld.ts';
+	import { launchListLd, ldScript } from '#lib/jsonld.ts';
 
 	let { data } = $props();
 	const voted = $derived(new Set(data.voted));
 	const featured = featuredGames.filter(isNepaliMade);
 
-	const ld = ldScript({
-		'@context': 'https://schema.org',
-		'@type': 'WebSite',
-		name: SITE.name,
-		alternateName: SITE.nameNe,
-		url: SITE.url,
-		description: SITE.description,
-		potentialAction: {
-			'@type': 'SearchAction',
-			target: `${SITE.url}/games?q={search_term_string}`,
-			'query-input': 'required name=search_term_string'
-		}
-	});
+	const ld = $derived(
+		ldScript({
+			'@context': 'https://schema.org',
+			'@graph': [
+				{
+					'@type': 'WebSite',
+					'@id': `${SITE.url}/#site`,
+					name: SITE.name,
+					alternateName: SITE.nameNe,
+					url: SITE.url,
+					description: SITE.description,
+					publisher: { '@id': `${SITE.url}/#org` },
+					potentialAction: {
+						'@type': 'SearchAction',
+						target: `${SITE.url}/games?q={search_term_string}`,
+						'query-input': 'required name=search_term_string'
+					}
+				},
+				{
+					'@type': 'Organization',
+					'@id': `${SITE.url}/#org`,
+					name: SITE.name,
+					url: SITE.url,
+					logo: `${SITE.url}/apple-touch-icon.png`,
+					email: SITE.email,
+					sameAs: [SITE.repo]
+				},
+				launchListLd(
+					'New launches',
+					data.groups.flatMap((g) => g.launches)
+				)
+			]
+		})
+	);
 </script>
 
 <Seo title={SITE.name} markdown="/index.md" />

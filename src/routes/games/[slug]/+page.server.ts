@@ -50,6 +50,7 @@ export const load: PageServerLoad = async (event) => {
 		related,
 		launch: {
 			votes: launch.votes,
+			comments: launch.comments,
 			launchedAt: launch.launchedAt,
 			makerName: launch.makerName,
 			makerId: launch.submittedBy,

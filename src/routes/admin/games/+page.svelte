@@ -16,7 +16,7 @@
 	};
 </script>
 
-<Seo title="Games, admin" />
+<Seo noindex title="Games, admin" />
 
 <div class="flex flex-wrap items-center gap-4">
 	<h1 class="text-3xl font-bold">Games</h1>

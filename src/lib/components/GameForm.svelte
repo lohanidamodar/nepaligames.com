@@ -3,6 +3,7 @@
 	import { enhance } from '$app/forms';
 	import { platformLabels, statusLabels } from '#lib/games.ts';
 	import { genreOptions, platformOptions, statusOptions } from '#lib/options.ts';
+	import { COVER } from '#lib/guide.ts';
 	import type { Platform } from '#lib/types.ts';
 	import type { FormValues } from '#lib/submission.ts';
 
@@ -12,6 +13,32 @@
 		editing = false
 	}: { errors?: Record<string, string>; values?: FormValues; editing?: boolean } = $props();
 	let busy = $state(false);
+	let preview = $state<{ src: string; advice: string }>();
+	async function showCover(file?: File) {
+		if (preview) URL.revokeObjectURL(preview.src);
+		preview = undefined;
+		if (!file) return;
+		const src = URL.createObjectURL(file);
+		const image = new Image();
+		image.src = src;
+		try {
+			await image.decode();
+		} catch {
+			URL.revokeObjectURL(src);
+			return;
+		}
+		const { naturalWidth: w, naturalHeight: h } = image;
+		const advice =
+			file.size > 4_000_000
+				? 'This file is over 4 MB. Save it as a JPG or WebP to make it smaller.'
+				: Math.abs(w / h - 16 / 9) > 0.1
+					? `This image is ${w} × ${h}. It is not 16:9, so its edges will be cut off as shown.`
+					: w < 960
+						? `This image is ${w} × ${h}. A larger one will look sharper.`
+						: `${w} × ${h}. Looks good.`;
+		preview = { src, advice };
+	}
+
 	// One empty box to start with. What people type stays here if the form comes back with errors.
 	const rows = $state(
 		untrack(
@@ -176,7 +203,10 @@
 	<label class="block font-semibold">
 		{editing ? 'New cover image (optional)' : 'Cover image'}
 		<span class="block font-normal text-muted">
-			Wide art works best, 16:9. JPG, PNG or WebP, under 4 MB.
+			{COVER.width} × {COVER.height} pixels, wide 16:9. JPG, PNG or WebP, under 4 MB.
+			<a href="/covers" target="_blank" class="font-semibold text-crimson hover:underline">
+				See examples and a prompt for AI
+			</a>.
 		</span>
 		<input
 			type="file"
@@ -186,7 +216,25 @@
 			aria-invalid={!!errors.cover}
 			aria-describedby={errors.cover ? 'cover-error' : undefined}
 			class={input}
+			onchange={(e) => showCover(e.currentTarget.files?.[0])}
 		/>
+		{#if preview}
+			<span class="mt-3 flex flex-wrap items-end gap-4">
+				<img
+					src={preview.src}
+					alt="Your cover as cards show it"
+					class="aspect-video w-56 rounded-xl object-cover"
+				/>
+				<img
+					src={preview.src}
+					alt="Your cover as lists show it"
+					class="size-20 rounded-2xl object-cover"
+				/>
+				<span class="min-w-48 flex-1 font-normal text-muted" aria-live="polite">
+					{preview.advice}
+				</span>
+			</span>
+		{/if}
 		{@render problem('cover')}
 	</label>
 

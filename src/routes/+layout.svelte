@@ -121,6 +121,9 @@
 					<li>
 						<a class="hover:text-ink" href="/submit">Launch your game</a>
 					</li>
+					<li><a class="hover:text-ink" href="/covers">Cover image guide</a></li>
+					<li><a class="hover:text-ink" href="/agents">Submit with an AI agent</a></li>
+					<li><a class="hover:text-ink" href="/about">About and questions</a></li>
 					<li>
 						<a target="_blank" rel="noopener" class="hover:text-ink" href={SITE.repo}>
 							Source on GitHub

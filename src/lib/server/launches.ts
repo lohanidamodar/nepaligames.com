@@ -1,6 +1,6 @@
 import { ID, Query, type Models } from 'node-appwrite';
 import { error, type RequestEvent } from '@sveltejs/kit';
-import { getGame, isNepaliMade, nepaliGames } from '#lib/games.ts';
+import { games, getGame, isNepaliMade, nepaliGames } from '#lib/games.ts';
 import { imageType, slugify, toSubmission, type Submission } from '#lib/submission.ts';
 import type { Comment, Game, GameLink, Launch, Platform, Price, Status } from '#lib/types.ts';
 import { nepalDay } from '#lib/launches.ts';
@@ -46,7 +46,7 @@ export interface Draft {
 	fields: Submission;
 	coverId?: string;
 }
-interface VoteRow extends Models.Row {
+export interface VoteRow extends Models.Row {
 	slug: string;
 	userId: string;
 }
@@ -65,7 +65,7 @@ export interface ClaimRow extends VoteRow {
 
 export type Event = Pick<RequestEvent, 'request'>;
 export const LAUNCHES = { databaseId: DB, tableId: 'launches' };
-const VOTES = { databaseId: DB, tableId: 'votes' };
+export const VOTES = { databaseId: DB, tableId: 'votes' };
 export const COMMENTS = { databaseId: DB, tableId: 'comments' };
 export const CLAIMS = { databaseId: DB, tableId: 'claims' };
 const PAGE = 100;
@@ -209,6 +209,12 @@ export const unlaunched = (slug: string) => {
 	const game = getGame(slug);
 	return game && !isNepaliMade(game) ? game : undefined;
 };
+
+/** Every game with a page: the launched ones, then those about Nepal made elsewhere. */
+export const everyGame = async (event: Event) => [
+	...(await board(event)).map((l) => l.game),
+	...games.filter((g) => !isNepaliMade(g))
+];
 
 export const findLaunch = async (event: Event, slug: string) =>
 	(await board(event)).find((l) => l.game.slug === slug);
@@ -394,10 +400,10 @@ export async function submit(
 	event: Event,
 	user: { id: string; name: string },
 	s: Submission,
-	cover: Cover
+	cover?: Cover
 ) {
 	const { tables } = admin(event);
-	const coverId = await saveCover(event, cover);
+	const coverId = cover && (await saveCover(event, cover));
 	const { links, ...fields } = s;
 	const root = slugify(s.title) || 'game';
 	try {
@@ -582,6 +588,22 @@ export async function saveEdit(
 	if (direct && coverId) await dropCover(event, row.coverId);
 	changed();
 	return direct && row.state === 'live' ? 'live' : 'waiting';
+}
+
+/** Sets the cover of a game that is still waiting for review. */
+export async function setCover(event: Event, slug: string, userId: string, cover: Cover) {
+	const row = await rowBySlug(event, slug);
+	if (!row || row.submittedBy !== userId) error(404, 'You have no game with this slug');
+	if (row.state !== 'pending')
+		error(409, 'Only a game that is waiting for review can get a cover this way');
+	const coverId = await saveCover(event, cover);
+	try {
+		await admin(event).tables.updateRow({ ...LAUNCHES, rowId: row.$id, data: { coverId } });
+	} catch (e) {
+		await dropCover(event, coverId);
+		throw e;
+	}
+	await dropCover(event, row.coverId);
 }
 
 export const coverPreview = (id: string) => preview(id, 480, 270, 'webp');

@@ -6,7 +6,7 @@
 	const typed = $derived(form && 'reason' in form ? form : undefined);
 </script>
 
-<Seo title="Report a problem" />
+<Seo noindex title="Report a problem" />
 
 <div class="mx-auto max-w-xl px-4 pt-10 sm:px-6">
 	{#if form && 'sent' in form}

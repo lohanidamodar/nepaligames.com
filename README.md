@@ -40,6 +40,9 @@ only the server talks to the database.
   public at `/makers/<user id>` once they have a live game.
 - Reviewers can take down any game in `/admin`. For one in `games.json`, remove
   it there too: the studio list and the text versions of pages are built from it.
+- `tokens` holds one key per person for the MCP server at `/mcp`, by its hash.
+  Agents search games and submit them there, with the form's checks and limits
+  (`src/lib/server/mcp.ts`). To cut somebody off, delete their row.
 - `throttles` holds rate-limit counters.
 
 ## Development

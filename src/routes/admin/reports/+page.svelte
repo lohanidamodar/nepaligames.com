@@ -5,7 +5,7 @@
 	let { data } = $props();
 </script>
 
-<Seo title="Reports, admin" />
+<Seo noindex title="Reports, admin" />
 
 <h1 class="text-3xl font-bold">Reports</h1>
 <p class="mt-1 text-muted">Problems people found with games and comments.</p>

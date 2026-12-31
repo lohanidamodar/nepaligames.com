@@ -595,6 +595,64 @@
 				}
 			],
 			"indexes": []
+		},
+		{
+			"$id": "tokens",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Agent keys",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userName",
+					"type": "varchar",
+					"size": 60,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "email",
+					"type": "varchar",
+					"size": 254,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "expiresAt",
+					"type": "datetime",
+					"required": true,
+					"array": false,
+					"format": "",
+					"default": null
+				},
+				{
+					"key": "usedAt",
+					"type": "datetime",
+					"required": false,
+					"array": false,
+					"format": "",
+					"default": null
+				}
+			],
+			"indexes": [
+				{
+					"key": "user",
+					"type": "unique",
+					"columns": ["userId"],
+					"orders": ["ASC"]
+				}
+			]
 		}
 	],
 	"buckets": [

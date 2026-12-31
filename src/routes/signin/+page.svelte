@@ -18,7 +18,7 @@
 		'w-full rounded-full bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90 disabled:opacity-60';
 </script>
 
-<Seo title="Sign in" description="Sign in to vote, comment and launch your game." />
+<Seo noindex title="Sign in" description="Sign in to vote, comment and launch your game." />
 
 <div class="mx-auto max-w-md px-4 pt-14">
 	<h1 class="text-4xl font-bold">Sign in</h1>

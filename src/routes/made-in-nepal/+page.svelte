@@ -1,7 +1,8 @@
 <script lang="ts">
 	import Collection from '#lib/components/Collection.svelte';
-	import { gamesFor, originPages } from '#lib/games.ts';
+	import { originPages } from '#lib/games.ts';
 
+	let { data } = $props();
 	const p = originPages['made-in-nepal'];
 </script>
 
@@ -9,6 +10,6 @@
 	title={p.title}
 	description={p.description}
 	path={p.path}
-	games={gamesFor.origin('made-in-nepal')}
+	games={data.games}
 	filterHref="/games"
 />

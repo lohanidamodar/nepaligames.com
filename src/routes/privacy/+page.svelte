@@ -29,6 +29,10 @@
 			with your name and email address.
 		</li>
 		<li>
+			<strong>Agent keys, if you make one:</strong> a scrambled form of the key, with your name and email
+			address, and when it was last used.
+		</li>
+		<li>
 			<strong>Limits against abuse:</strong> short-lived counters made from a scrambled form of your account
 			id, email or IP address.
 		</li>

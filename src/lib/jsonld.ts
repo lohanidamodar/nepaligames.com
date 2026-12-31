@@ -5,7 +5,23 @@ import type { Game } from '#lib/types.ts';
 export const ldScript = (data: unknown) =>
 	`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
-export function videoGameLd(game: Game) {
+/** A ranked list of launches. */
+export const launchListLd = (name: string, launches: { game: Game }[]) => ({
+	'@type': 'ItemList',
+	name,
+	numberOfItems: launches.length,
+	itemListElement: launches.map(({ game }, i) => ({
+		'@type': 'ListItem',
+		position: i + 1,
+		url: `${SITE.url}/games/${game.slug}`,
+		name: game.title
+	}))
+});
+
+export function videoGameLd(
+	game: Game,
+	launch?: { votes: number; comments: number; makerId?: string; makerName?: string } | null
+) {
 	const { cover, icon, og } = coverOf(game);
 	const url = `${SITE.url}/games/${game.slug}`;
 	const image = [cover, icon, og].filter(Boolean).map((p) => new URL(p!, SITE.url).href);
@@ -39,6 +55,28 @@ export function videoGameLd(game: Game) {
 					: {}),
 				...(game.publisher ? { publisher: { '@type': 'Organization', name: game.publisher } } : {}),
 				...(game.releaseDate ? { datePublished: game.releaseDate } : {}),
+				...(launch
+					? {
+							interactionStatistic: [
+								['LikeAction', launch.votes],
+								['CommentAction', launch.comments]
+							].map(([type, count]) => ({
+								'@type': 'InteractionCounter',
+								interactionType: `https://schema.org/${type}`,
+								userInteractionCount: count
+							}))
+						}
+					: {}),
+				...(launch?.makerId && launch.makerName
+					? {
+							creator: {
+								'@type': 'Person',
+								'@id': `${SITE.url}/makers/${launch.makerId}#person`,
+								name: launch.makerName,
+								url: `${SITE.url}/makers/${launch.makerId}`
+							}
+						}
+					: {}),
 				sameAs: game.links.map((l) => l.url),
 				...(game.media?.youtube
 					? {

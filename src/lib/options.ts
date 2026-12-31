@@ -1,7 +1,7 @@
 import type { Platform, Status } from '#lib/types.ts';
 
 // Choices on the submit form.
-export const platformOptions: Platform[] = [
+export const platformOptions = [
 	'android',
 	'ios',
 	'windows',
@@ -9,7 +9,7 @@ export const platformOptions: Platform[] = [
 	'linux',
 	'web',
 	'console'
-];
+] as const satisfies Platform[];
 
 export const genreOptions = [
 	'Action',
@@ -29,12 +29,12 @@ export const genreOptions = [
 	'Simulation',
 	'Strategy',
 	'Word'
-];
+] as const;
 
-export const statusOptions: Status[] = [
+export const statusOptions = [
 	'released',
 	'early-access',
 	'in-development',
 	'coming-soon',
 	'unavailable'
-];
+] as const satisfies Status[];

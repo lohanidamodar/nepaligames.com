@@ -1,17 +1,14 @@
 import { error } from '@sveltejs/kit';
-import { allPlatforms, gamesFor, platformPage } from '#lib/games.ts';
+import { allPlatforms, platformPage } from '#lib/games.ts';
 import { listMarkdown, markdownResponse } from '#lib/markdown.ts';
+import { board } from '#lib/server/launches.ts';
 import type { Platform } from '#lib/types.ts';
-import type { EntryGenerator, RequestHandler } from './$types';
+import type { RequestHandler } from './$types';
 
-export const prerender = true;
-export const entries: EntryGenerator = () => allPlatforms.map((platform) => ({ platform }));
-
-export const GET: RequestHandler = ({ params }) => {
-	const p = params.platform as Platform;
+export const GET: RequestHandler = async (event) => {
+	const p = event.params.platform as Platform;
 	if (!allPlatforms.includes(p)) error(404, 'Platform not found');
-	const page = platformPage(p);
-	return markdownResponse(
-		listMarkdown(page.title, page.description, page.path, gamesFor.platform(p))
-	);
+	const games = (await board(event)).map((l) => l.game).filter((g) => g.platforms.includes(p));
+	const page = platformPage(p, games.length);
+	return markdownResponse(listMarkdown(page.title, page.description, page.path, games));
 };
