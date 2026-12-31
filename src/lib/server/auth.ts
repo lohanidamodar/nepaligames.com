@@ -31,7 +31,8 @@ export async function viewerFrom(event: RequestEvent): Promise<Viewer | null> {
 			named: !!user.name,
 			email: user.email,
 			verified: user.emailVerification,
-			admin: user.labels.includes(ADMIN_LABEL)
+			admin: user.labels.includes(ADMIN_LABEL),
+			news: !!(user.prefs as { news?: string } | undefined)?.news
 		};
 	} catch (e) {
 		// A revoked or expired session is signed out; an outage is not.

@@ -72,6 +72,8 @@ export interface Viewer {
 	/** They have proved the email address is theirs, by typing a code sent to it. */
 	verified: boolean;
 	admin: boolean;
+	/** They agreed to emails about new games. */
+	news?: boolean;
 }
 
 /** A game on the launch board, with its community numbers. */

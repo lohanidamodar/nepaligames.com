@@ -31,6 +31,9 @@
 			<strong>Profile, if you fill it in:</strong> your photo, page address, headline, bio, website and
 			links.
 		</li>
+		<li>
+			<strong>Emails about new games, if you tick the box:</strong> that you agreed, and when.
+		</li>
 		<li><strong>What you do here:</strong> your votes, comments, games, devlogs and edits.</li>
 		<li>
 			<strong>Requests and reports:</strong> what you write when you say a game is yours or report a problem,
@@ -60,7 +63,7 @@
 	<p>
 		To sign you in, show your games and comments, count votes fairly, check who made a game, answer
 		you, and stop spam and abuse. We email you sign-in codes, and may write to you about your
-		account or games. We do not send marketing.
+		account or games. Only if you tick the box for it do we also email you about new games.
 	</p>
 
 	<h2>Who can see it</h2>
@@ -107,7 +110,8 @@
 		also uses short-lived cookies that check it was you who started it. If you pick the light or
 		dark theme, your browser remembers it. If you switch language, a cookie named <code>lang</code> remembers
 		that for a year. Your browser also remembers which games it has asked you to vote for after playing,
-		so it asks only once. We use none of these to follow you.
+		so it asks only once. If you press Vote or tick the email box before signing in, it keeps that in
+		the open tab until you are signed in. We use none of these to follow you.
 	</p>
 
 	<h2>How long we keep it</h2>
@@ -121,6 +125,9 @@
 	<ul>
 		<li>
 			Change your name, photo and profile on <a href={to('/account/profile')}>your profile</a>.
+		</li>
+		<li>
+			Turn emails about new games on or off on <a href={to('/account')}>your account page</a>.
 		</li>
 		<li>Take back a vote or delete a comment on the game’s page.</li>
 		<li>

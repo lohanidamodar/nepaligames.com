@@ -28,7 +28,7 @@
 		<p
 			class="pointer-events-auto flex items-center gap-2 rounded-xl bg-ink px-4 py-3 font-medium text-bg shadow-lg"
 		>
-			<Icon name="check" />
+			{#if !toast.bad}<Icon name="check" />{/if}
 			{tr(shown)}
 			<button type="button" onclick={() => (shown = '')} class="ml-2 opacity-70 hover:opacity-100">
 				<span class="sr-only">{tr('Close message')}</span>

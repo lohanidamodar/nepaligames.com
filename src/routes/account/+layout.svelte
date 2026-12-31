@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { path, to, tr } from '#lib/tr.ts';
 	import { enhance } from '$app/forms';
+	import NewsBox from '#lib/components/NewsBox.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import { AGENTS_OPEN } from '#lib/guide.ts';
 
@@ -21,6 +22,7 @@
 					{data.viewer.name}
 				</p>
 				<p class="break-words text-muted">{data.viewer.email}</p>
+				<div class="mt-2"><NewsBox on={!!data.viewer.news} /></div>
 			</div>
 			<div class="flex flex-wrap gap-2">
 				{#if data.viewer.admin}<a href="/admin" class="adm-btn">{tr('Admin panel')}</a>{/if}

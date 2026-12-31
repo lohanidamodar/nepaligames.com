@@ -3,6 +3,7 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import Seo from '#lib/components/Seo.svelte';
+	import { remember } from '#lib/pending.ts';
 
 	let { data, form: result } = $props();
 	const form = $derived(result as { email?: string; tokenId?: string; error?: string } | null);
@@ -68,6 +69,14 @@
 		<p class="mt-3 text-muted">
 			{tr('Sign in to vote, comment and launch your game. There is no password to remember.')}
 		</p>
+		<label class="mt-6 flex cursor-pointer items-start gap-3 text-muted">
+			<input
+				type="checkbox"
+				onchange={(e) => remember({ news: e.currentTarget.checked })}
+				class="mt-1 size-4 shrink-0 accent-crimson"
+			/>
+			{tr('Email me about new Nepali games, now and then. You can stop it on your account page.')}
+		</label>
 		<!-- No scripted submit: this one leaves for Google. -->
 		<form method="post" action="?/google{next}" class="mt-6">
 			{#if data.googleError && !form?.error}

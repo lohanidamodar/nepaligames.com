@@ -269,6 +269,16 @@ export const words: Words['words'] = {
 	Publisher: 'प्रकाशक',
 	Popularity: 'लोकप्रियता',
 	Screenshots: 'खेलका तस्बिर',
+	'You are signed in and your vote is in.': 'तपाईं साइन इन हुनुभयो र भोट सुरक्षित भयो।',
+	'Your vote was not saved. Press Vote again.': 'भोट सुरक्षित भएन। फेरि भोट दिनुहोस्।',
+	'We could not save your email choice. Set it on your account page.':
+		'इमेलसम्बन्धी छनोट सुरक्षित भएन। आफ्नो खाताको पृष्ठबाट छान्नुहोस्।',
+	'Email me about new Nepali games': 'नयाँ नेपाली खेलबारे मलाई इमेल पठाउनुहोस्',
+	'Email me about new Nepali games, now and then. You can stop it on your account page.':
+		'नयाँ नेपाली खेलबारे मलाई बेलाबेला इमेल पठाउनुहोस्। खाताको पृष्ठबाट जहिले पनि रोक्न सकिन्छ।',
+	'We will email you about new games.': 'नयाँ खेलबारे हामी तपाईंलाई इमेल पठाउनेछौँ।',
+	'We will not email you about new games.': 'नयाँ खेलबारे हामी इमेल पठाउने छैनौँ।',
+	'We could not save this. Try again.': 'सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।',
 	'Did you like {title}?': '{title} मन पर्‍यो?',
 	'A vote helps other players find it.': 'तपाईंको भोटले अरू खेलाडीलाई यो खेल भेट्टाउन मद्दत गर्छ।',
 	'Thanks for your vote!': 'भोटका लागि धन्यवाद!',

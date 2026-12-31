@@ -2,6 +2,7 @@
 	import { num, to, tr } from '#lib/tr.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { remember } from '#lib/pending.ts';
 
 	let {
 		slug,
@@ -27,6 +28,8 @@
 
 	async function toggle() {
 		if (!page.data.viewer) {
+			// Saved once they are signed in, so they need not press again.
+			remember({ vote: slug });
 			await goto(to(`/signin?next=${encodeURIComponent(page.url.pathname + page.url.search)}`));
 			return;
 		}

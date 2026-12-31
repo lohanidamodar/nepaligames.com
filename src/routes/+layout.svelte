@@ -2,6 +2,7 @@
 	import { path, to, tr } from '#lib/tr.ts';
 	import '../app.css';
 	import { page } from '$app/state';
+	import AfterSignIn from '#lib/components/AfterSignIn.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import TrailerPlayer from '#lib/components/TrailerPlayer.svelte';
 	import Toast from '#lib/components/Toast.svelte';
@@ -37,6 +38,7 @@
 	{tr('Skip to content')}
 </a>
 
+<AfterSignIn />
 {#if bare}
 	{@render children()}
 {:else}
