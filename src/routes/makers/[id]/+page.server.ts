@@ -2,7 +2,7 @@ import { error, redirect } from '@sveltejs/kit';
 import { inLang } from '#lib/lang.ts';
 import { cleanHandle } from '#lib/handle.ts';
 import { handleOf, handleOwner } from '#lib/server/handles.ts';
-import { board } from '#lib/server/launches.ts';
+import { ballot, board } from '#lib/server/launches.ts';
 import { profileOf } from '#lib/server/profiles.ts';
 import { byVotes } from '#lib/launches.ts';
 import type { PageServerLoad } from './$types';
@@ -16,7 +16,11 @@ export const load: PageServerLoad = async (event) => {
 	const launches = (await board(event)).filter((l) => l.submittedBy === id).sort(byVotes);
 	// Only people with a game we have checked get a public page, which keeps spam out.
 	if (!launches.length && !mine) error(404, 'Maker not found');
-	const [saved, handle] = await Promise.all([profileOf(event, id), handleOf(event, id)]);
+	const [saved, handle, votes] = await Promise.all([
+		profileOf(event, id),
+		handleOf(event, id),
+		ballot(event)
+	]);
 	const address = handle ?? id;
 	if (typed !== address) redirect(302, inLang(event, `/makers/${address}`));
 	return {
@@ -29,6 +33,7 @@ export const load: PageServerLoad = async (event) => {
 		website: saved?.website,
 		links: saved?.links ?? [],
 		votes: launches.reduce((n, l) => n + l.votes, 0),
-		games: launches.map((l) => l.game)
+		games: launches.map((l) => l.game),
+		ballot: votes
 	};
 };

@@ -8,8 +8,14 @@
 		title,
 		votes,
 		voted,
-		wide = false
-	}: { slug: string; title: string; votes: number; voted: boolean; wide?: boolean } = $props();
+		look = 'tile'
+	}: {
+		slug: string;
+		title: string;
+		votes: number;
+		voted: boolean;
+		look?: 'tile' | 'wide' | 'pill';
+	} = $props();
 
 	// Both follow the server, but move ahead of it while a vote is being saved.
 	let count = $derived(votes);
@@ -19,7 +25,7 @@
 
 	async function toggle() {
 		if (!page.data.viewer) {
-			await goto(to(`/signin?next=${encodeURIComponent(page.url.pathname)}`));
+			await goto(to(`/signin?next=${encodeURIComponent(page.url.pathname + page.url.search)}`));
 			return;
 		}
 		if (busy) return;
@@ -59,8 +65,10 @@
 			votes: count === 1 ? tr('vote') : tr('votes')
 		})}
 		class={[
-			'flex items-center justify-center rounded-lg border text-sm font-medium transition-colors',
-			wide ? 'w-full gap-2.5 h-11 px-5' : 'h-12 w-12 flex-col leading-tight',
+			'flex items-center justify-center border text-sm font-medium transition-colors',
+			look === 'wide' && 'h-11 w-full gap-2.5 rounded-lg px-5',
+			look === 'tile' && 'h-12 w-12 flex-col rounded-lg leading-tight',
+			look === 'pill' && 'h-9 min-w-14 gap-1.5 rounded-full px-3',
 			on
 				? 'border-crimson bg-brand text-brand-ink'
 				: 'border-line bg-surface text-ink hover:border-crimson hover:text-crimson'
@@ -69,7 +77,7 @@
 		<svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true">
 			<path d="M12 5 3.5 17.5h17z" />
 		</svg>
-		{#if wide}<span>{on ? tr('Voted') : tr('Vote')}</span>{/if}
+		{#if look === 'wide'}<span>{on ? tr('Voted') : tr('Vote')}</span>{/if}
 		<span class="tabular-nums">{num(count)}</span>
 	</button>
 	{#if failed}

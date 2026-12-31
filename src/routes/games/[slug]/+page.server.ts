@@ -4,12 +4,12 @@ import { games } from '#lib/games.ts';
 import { requireVerified, requireViewer } from '#lib/server/auth.ts';
 import {
 	addComment,
+	ballot,
 	board,
 	claim,
 	claimState,
 	commentsFor,
 	deleteComment,
-	votedSlugs,
 	unlaunched
 } from '#lib/server/launches.ts';
 import { deskActions } from '#lib/server/moderation.ts';
@@ -39,11 +39,20 @@ export const load: PageServerLoad = async (event) => {
 		.slice(0, 4)
 		.map((x) => x.g);
 
-	if (!launch) return { game, related, launch: null, comments: [], voted: false, claim: undefined };
+	const votes = await ballot(event);
+	if (!launch)
+		return {
+			game,
+			related,
+			launch: null,
+			comments: [],
+			voted: false,
+			claim: undefined,
+			ballot: votes
+		};
 	const { viewer } = event.locals;
-	const [comments, voted, claimed] = await Promise.all([
+	const [comments, claimed] = await Promise.all([
 		commentsFor(event, slug),
-		votedSlugs(event),
 		viewer && !launch.submittedBy
 			? claimState(event, slug, viewer.id).catch(() => undefined)
 			: undefined
@@ -61,7 +70,8 @@ export const load: PageServerLoad = async (event) => {
 			editable: !!viewer && (viewer.admin || viewer.id === launch.submittedBy)
 		},
 		comments,
-		voted: voted.includes(slug),
+		voted: votes.voted.includes(slug),
+		ballot: votes,
 		claim: claimed
 	};
 };

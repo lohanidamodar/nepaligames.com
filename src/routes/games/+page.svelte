@@ -228,7 +228,7 @@
 		{#if filtered.length}
 			<ul class="mt-4 grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
 				{#each filtered as game, i (game.slug)}
-					<li><GameCard {game} eager={i < 4} votes={votes.get(game.slug)} /></li>
+					<li><GameCard {game} eager={i < 4} /></li>
 				{/each}
 			</ul>
 		{:else}

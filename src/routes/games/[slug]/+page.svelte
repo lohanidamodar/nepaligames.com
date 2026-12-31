@@ -165,7 +165,7 @@
 						title={game.title}
 						votes={data.launch.votes}
 						voted={data.voted}
-						wide
+						look="wide"
 					/>
 					<p class="mt-2 text-sm text-muted">
 						{tr('Launched here on {day}', { day: day(data.launch.launchedAt) })}

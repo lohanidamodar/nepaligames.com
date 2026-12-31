@@ -4,8 +4,8 @@ import type { EntryGenerator, PageLoad } from './$types';
 
 export const entries: EntryGenerator = () => developers.map((d) => ({ slug: d.slug }));
 
-export const load: PageLoad = ({ params }) => {
+export const load: PageLoad = ({ params, data }) => {
 	const developer = getDeveloper(params.slug);
 	if (!developer) error(404, 'Developer not found');
-	return { developer };
+	return { ...data, developer };
 };

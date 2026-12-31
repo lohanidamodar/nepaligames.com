@@ -5,6 +5,10 @@ declare global {
 		interface Locals {
 			viewer: Viewer | null;
 		}
+		interface PageData {
+			/** For the vote buttons on game cards. */
+			ballot?: { votes: Record<string, number>; voted: string[] };
+		}
 	}
 }
 

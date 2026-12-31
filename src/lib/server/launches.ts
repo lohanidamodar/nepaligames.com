@@ -232,6 +232,12 @@ export async function votedSlugs(event: RequestEvent): Promise<string[]> {
 	}
 }
 
+/** What the vote buttons on game cards show: every count, and this visitor's own votes. */
+export async function ballot(event: RequestEvent) {
+	const [launches, voted] = await Promise.all([board(event), votedSlugs(event)]);
+	return { votes: Object.fromEntries(launches.map((l) => [l.game.slug, l.votes])), voted };
+}
+
 async function rowBySlug(event: Event, slug: string) {
 	const { rows } = await admin(event).tables.listRows<LaunchRow>({
 		...LAUNCHES,

@@ -1,12 +1,16 @@
 <script lang="ts">
-	import { num, to, tr } from '#lib/tr.ts';
+	import { page } from '$app/state';
+	import { to, tr } from '#lib/tr.ts';
 	import { filmOf, platformLabels, priceLabels, statusLabels, summary } from '#lib/games.ts';
 	import type { Game } from '#lib/types.ts';
 	import GameArt from './GameArt.svelte';
 	import PlayTrailer from './PlayTrailer.svelte';
 	import PlatformIcon from './PlatformIcon.svelte';
+	import VoteButton from './VoteButton.svelte';
 
-	let { game, eager = false, votes }: { game: Game; eager?: boolean; votes?: number } = $props();
+	let { game, eager = false }: { game: Game; eager?: boolean } = $props();
+	/** Games about Nepal made elsewhere are not on the ballot, so they get no button. */
+	const votes = $derived(page.data.ballot?.votes[game.slug]);
 </script>
 
 <article class="group relative flex h-full flex-col">
@@ -44,13 +48,16 @@
 						? tr(priceLabels[game.price])
 						: ''}
 			</span>
-			{#if votes}
-				<span class="ml-auto inline-flex items-center gap-1 font-medium text-ink tabular-nums">
-					<svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true">
-						<path d="M12 5 3.5 17.5h17z" />
-					</svg>
-					{num(votes)}<span class="sr-only">{votes === 1 ? tr('vote') : tr('votes')}</span>
-				</span>
+			{#if votes !== undefined}
+				<div class="ml-auto">
+					<VoteButton
+						look="pill"
+						slug={game.slug}
+						title={game.title}
+						{votes}
+						voted={!!page.data.ballot?.voted.includes(game.slug)}
+					/>
+				</div>
 			{/if}
 		</div>
 	</div>

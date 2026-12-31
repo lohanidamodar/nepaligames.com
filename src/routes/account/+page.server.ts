@@ -39,6 +39,10 @@ export const load: PageServerLoad = async (event) => {
 			.sort((a, b) => b.votes - a.votes || b.date.localeCompare(a.date)),
 		comments: comments.map((c) => ({ ...c, title: titles.get(c.slug) ?? c.slug })),
 		hasProfile: !!(profile?.bio || profile?.headline),
+		ballot: {
+			votes: Object.fromEntries(launches.map((l) => [l.game.slug, l.votes])),
+			voted
+		},
 		voted: launches.filter((l) => voted.includes(l.game.slug)).map((l) => l.game),
 		claims: claims
 			.filter((c) => c.state !== 'approved')
