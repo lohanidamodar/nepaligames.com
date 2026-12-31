@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CopyBox from '#lib/components/CopyBox.svelte';
+	import MakerTools from '#lib/components/MakerTools.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { COVER, coverPrompt } from '#lib/guide.ts';
 
@@ -120,4 +121,6 @@
 	<p class="mt-10">
 		<a href="/submit" class="adm-btn adm-btn-main">Launch your game</a>
 	</p>
+
+	<div class="mt-12"><MakerTools /></div>
 </div>

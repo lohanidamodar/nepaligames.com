@@ -1,6 +1,7 @@
 <script lang="ts">
 	import FeaturedSlider from '#lib/components/FeaturedSlider.svelte';
 	import LaunchItem from '#lib/components/LaunchItem.svelte';
+	import MakerTools from '#lib/components/MakerTools.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import {
@@ -167,3 +168,5 @@
 		<div class="mt-6"><FeaturedSlider games={featured} /></div>
 	</section>
 {/if}
+
+<div class="mx-auto max-w-7xl px-4 pt-16 sm:px-6"><MakerTools /></div>
