@@ -6,7 +6,7 @@
 	let {
 		title,
 		description = tr(SITE.description),
-		image = '/og/default.jpg',
+		image = '/og/home.jpg',
 		markdown,
 		type = 'website',
 		noindex = false,

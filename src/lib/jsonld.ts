@@ -87,7 +87,7 @@ export function videoGameLd(
 								embedUrl: trailerOf(game.media.youtube).embed,
 								contentUrl: trailerOf(game.media.youtube).watch,
 								thumbnailUrl: game.media.youtube.startsWith('vimeo:')
-									? new URL(coverOf(game).og ?? coverOf(game).cover ?? '/og/default.jpg', SITE.url)
+									? new URL(coverOf(game).og ?? coverOf(game).cover ?? '/og/home.jpg', SITE.url)
 											.href
 									: `https://i.ytimg.com/vi/${game.media.youtube}/hqdefault.jpg`
 							}
