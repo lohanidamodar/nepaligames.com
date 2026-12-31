@@ -1,0 +1,28 @@
+name: Problem with the website
+description: Something on nepaligames.com is broken. Not for submitting or correcting games.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not submit games here.** Use https://nepaligames.com/submit instead.
+        Issues are public, so leave out email addresses and other private details.
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      placeholder: https://nepaligames.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: What you did, what you expected and what happened.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Android phone, Chrome

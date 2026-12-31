@@ -370,18 +370,6 @@
 					</ul>
 				</section>
 			{/if}
-			<p class="text-sm text-muted">
-				Something wrong or out of date? <a
-					target="_blank"
-					rel="noopener"
-					class="underline hover:text-ink"
-					href="https://github.com/lohanidamodar/nepaligames.com/issues/new?title={encodeURIComponent(
-						`Update: ${game.title}`
-					)}"
-				>
-					Suggest a fix
-				</a>.
-			</p>
 		</aside>
 	</div>
 

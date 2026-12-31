@@ -1,5 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
-  - name: Launch your game
+  - name: Submit your game
     url: https://nepaligames.com/submit
-    about: Made a game? Submit it on the site. Game submissions are not taken here.
+    about: Games are submitted on the site. We do not take them here.
+  - name: Report or correct a game
+    url: https://nepaligames.com/games
+    about: Open the game's page and choose "Report a problem with this game".
