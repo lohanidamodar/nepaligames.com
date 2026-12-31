@@ -15,7 +15,8 @@
 		"test": "node --test \"test/*.test.ts\"",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
-		"media": "node scripts/fetch-media.mjs"
+		"media": "node scripts/fetch-media.mjs",
+		"seed": "node scripts/seed-launches.mjs"
 	},
 	"license": "MIT",
 	"devDependencies": {

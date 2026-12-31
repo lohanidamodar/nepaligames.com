@@ -1,4 +1,5 @@
 import { error, type RequestEvent } from '@sveltejs/kit';
+import { getGame } from '#lib/games.ts';
 import { requireViewer } from '#lib/server/auth.ts';
 import { gameFromRow, review, submissionsIn } from '#lib/server/launches.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -14,7 +15,10 @@ export const load: PageServerLoad = async (event) => {
 			state,
 			items: (await submissionsIn(event, state)).map((r) => ({
 				id: r.$id,
-				game: gameFromRow(r),
+				// Catalogue games are edited in games.json, not here.
+				catalogue: !r.community,
+				votes: r.votes,
+				game: getGame(r.slug) ?? gameFromRow(r),
 				makerName: r.makerName,
 				note: r.reviewNote
 			}))

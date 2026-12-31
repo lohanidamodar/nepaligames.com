@@ -7,8 +7,8 @@ import { nepalDay } from '#lib/launches.ts';
 import { COVERS, DB, ENDPOINT, PROJECT, admin, hasCode } from './appwrite.ts';
 
 /**
- * Games in src/lib/data/games.json get their text from there; their row, made
- * on the first vote or comment, only counts. Games submitted on the site
+ * Games in src/lib/data/games.json get their text from there; `npm run seed`
+ * copies them into rows, which hold their counts. Games submitted on the site
  * (`community`) live entirely in their row.
  */
 export interface LaunchRow extends Models.Row {
@@ -180,7 +180,7 @@ async function rowBySlug(event: Event, slug: string) {
 	return rows.at(0);
 }
 
-/** The live row for a game, made on demand for games in games.json. */
+/** The live row for a game, made on demand if games.json has not been seeded since. */
 async function liveRow(event: Event, slug: string): Promise<LaunchRow> {
 	const row = await rowBySlug(event, slug);
 	if (row?.state === 'live') return row;
@@ -360,8 +360,8 @@ export const submissionsIn = (event: Event, state: LaunchRow['state']) =>
 	all<LaunchRow>(
 		event,
 		LAUNCHES,
-		[Query.equal('state', state), Query.equal('community', true), Query.orderDesc('$createdAt')],
-		200
+		[Query.equal('state', state), Query.orderDesc('launchedAt'), Query.orderDesc('$createdAt')],
+		500
 	);
 
 /** Launches or turns down a submission. A game keeps its first launch date. */

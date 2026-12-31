@@ -24,8 +24,9 @@ Appwrite Sites. Appwrite holds accounts, launches, votes, comments and covers.
 No table is open to the public: the browser talks to the SvelteKit server, and
 only the server talks to the database.
 
-- Games in `src/lib/data/games.json` get their text from that file. A row in
-  `launches` is made on their first vote or comment, and only holds counts.
+- Games in `src/lib/data/games.json` get their text from that file. `npm run seed`
+  copies the Nepali-made ones into `launches`, where their votes and comments are
+  counted. Run it after editing the file.
 - Games submitted on the site live entirely in `launches`, with
   `state` = `pending`, `live` or `rejected`.
 - `votes` has a unique index on user and game, so nobody votes twice.
@@ -66,7 +67,8 @@ Makers use `/submit`. To add one to the catalogue by hand:
 1. Add an entry to `src/lib/data/games.json` (see `src/lib/types.ts` for every field).
 2. Run `npm run media` to download its cover and icon as WebP and render its
    Open Graph card (`static/media/<slug>/`, `static/og/<slug>.jpg`).
-3. Open a pull request.
+3. Run `npm run seed` to add it to Appwrite.
+4. Open a pull request.
 
 ## Deployment
 
