@@ -7,40 +7,40 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Palette: the crimson and blue of the national flag, marigold (sayapatri),
- * Newari brick, and handmade lokta paper for the light background.
+ * Quiet neutrals, so the game covers bring the colour. The crimson of the
+ * national flag is kept for the main action, votes and links.
  */
 :root {
-	--bg: #f8f3ea;
-	--surface: #fffdf9;
-	--surface-2: #f1e9dc;
-	--ink: #1d1a22;
-	--muted: #5d5664;
-	--line: #e2d7c6;
+	--bg: #fafafa;
+	--surface: #ffffff;
+	--surface-2: #f1f1f4;
+	--ink: #17171c;
+	--muted: #5b5b67;
+	--line: #e4e4e9;
 	--crimson: #c3102f;
 	--crimson-ink: #ffffff;
-	--blue: #13398f;
-	--marigold: #b86e00;
-	--marigold-soft: #f7d48b;
+	--blue: #1d4ed8;
+	--marigold: #a16207;
+	--marigold-soft: #fdecc0;
 	--brick: #9c3f24;
-	--focus: #13398f;
+	--focus: #1d4ed8;
 	color-scheme: light;
 }
 
 .dark {
-	--bg: #121019;
-	--surface: #1b1824;
-	--surface-2: #252131;
-	--ink: #f5efe6;
-	--muted: #aea6b8;
-	--line: #332d40;
+	--bg: #0e0e11;
+	--surface: #17171b;
+	--surface-2: #232329;
+	--ink: #f3f3f6;
+	--muted: #a5a5b1;
+	--line: #2c2c34;
 	--crimson: #ff5d72;
 	--crimson-ink: #1b0a10;
 	--blue: #8eaaff;
 	--marigold: #f3b445;
-	--marigold-soft: #5a4214;
+	--marigold-soft: #4a3710;
 	--brick: #e58a6b;
-	--focus: #f3b445;
+	--focus: #8eaaff;
 	color-scheme: dark;
 }
 
@@ -71,7 +71,7 @@
 		@apply font-sans antialiased;
 		background: var(--bg);
 		color: var(--ink);
-		font-size: 1.0625rem;
+		font-size: 1rem;
 		line-height: 1.6;
 	}
 	h1,
@@ -90,12 +90,6 @@
 	::selection {
 		background: var(--marigold-soft);
 	}
-}
-
-/* The two-colour rule from the flag, used as a quiet accent. */
-.flag-rule {
-	height: 6px;
-	background: linear-gradient(90deg, var(--crimson) 0 70%, var(--blue) 70% 100%);
 }
 
 .no-scrollbar {
@@ -122,6 +116,19 @@
 	background-repeat: no-repeat;
 	background-position: right 0.9rem center;
 	background-size: 1rem;
+}
+
+/* Shared by the whole site. */
+@layer components {
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 py-2.5 font-semibold whitespace-nowrap text-ink transition-colors hover:bg-surface-2;
+	}
+	.btn-main {
+		@apply border-transparent bg-crimson text-crimson-ink hover:bg-crimson hover:opacity-90;
+	}
+	.panel {
+		@apply rounded-2xl border border-line bg-surface;
+	}
 }
 
 /* The admin panel: denser than the site, with the same colours. */

@@ -12,7 +12,7 @@
 />
 
 <div class="mx-auto max-w-2xl px-4 pt-10 sm:px-6">
-	<h1 class="text-4xl font-bold sm:text-5xl">Launch your game</h1>
+	<h1 class="text-3xl font-bold sm:text-4xl">Launch your game</h1>
 	<p class="mt-3 text-lg text-muted">
 		For games made by Nepali developers, in Nepal or anywhere else. It is free. We check every game
 		by hand before it goes on the board.

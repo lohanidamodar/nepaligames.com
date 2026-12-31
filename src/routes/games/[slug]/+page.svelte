@@ -76,8 +76,10 @@
 		</ol>
 	</nav>
 
-	<div class="mt-5 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
-		<div class="self-start overflow-hidden rounded-3xl border border-line shadow-sm">
+	<div
+		class="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10"
+	>
+		<div class="self-start overflow-hidden rounded-2xl border border-line shadow-sm">
 			{#if game.media?.youtube && playTrailer}
 				<div class="aspect-video">
 					<iframe
@@ -118,15 +120,12 @@
 			{/if}
 		</div>
 
-		<div>
+		<div class="lg:row-span-2">
 			<div class="flex flex-wrap gap-2 text-sm font-semibold">
 				{#each game.origin as o (o)}
 					<a
 						href="/{o}"
-						class={[
-							'rounded-full px-3 py-1',
-							o === 'made-in-nepal' ? 'bg-crimson text-crimson-ink' : 'bg-blue/15 text-blue'
-						]}
+						class={['rounded-full px-3 py-1', 'bg-surface-2 text-ink hover:text-crimson']}
 					>
 						{originLabels[o]}
 					</a>
@@ -146,13 +145,53 @@
 					/>
 				{/if}
 				<div>
-					<h1 class="text-4xl font-bold sm:text-5xl">{game.title}</h1>
+					<h1 class="text-3xl font-bold sm:text-4xl">{game.title}</h1>
 					{#if game.titleNe}<p class="mt-1 font-display text-2xl text-muted" lang="ne">
 							{game.titleNe}
 						</p>{/if}
 				</div>
 			</div>
 			{#if game.tagline}<p class="mt-4 text-xl text-muted">{game.tagline}</p>{/if}
+
+			{#if storeLinks(game).length}
+				<ul class="mt-6 flex flex-col gap-2">
+					{#each storeLinks(game) as l (l.url)}
+						<li>
+							<a
+								target="_blank"
+								rel="noopener"
+								href={outbound(l.url, game.slug)}
+								class="btn w-full btn-main px-5 py-3 sm:justify-start"
+							>
+								<span>{storeText(l)}</span>
+								{#if l.price}<span class="rounded-full bg-bg/15 px-2 py-0.5 text-sm">
+										{l.price}
+									</span>{/if}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{:else}
+				{#if game.status === 'unavailable' || game.status === 'released'}
+					<p class="mt-6 text-sm text-muted">Not in any store we know of. More about it:</p>
+				{/if}
+				{#if otherLinks(game).length}
+					<ul class="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+						{#each otherLinks(game) as l (l.url)}
+							<li>
+								<a
+									target="_blank"
+									rel="noopener"
+									href={outbound(l.url, game.slug)}
+									class="flex items-center justify-between gap-3 rounded-xl border-2 border-ink px-5 py-2.5 font-semibold text-ink hover:bg-ink hover:text-bg sm:justify-start"
+								>
+									{l.label} <span aria-hidden="true">↗</span>
+								</a>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+			{/if}
 
 			{#if data.launch}
 				<div class="mt-6">
@@ -185,46 +224,6 @@
 					{/if}
 					{#if data.launch.claimable}<ClaimGame state={data.claim} {form} />{/if}
 				</div>
-			{/if}
-
-			{#if storeLinks(game).length}
-				<ul class="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-					{#each storeLinks(game) as l (l.url)}
-						<li>
-							<a
-								target="_blank"
-								rel="noopener"
-								href={outbound(l.url, game.slug)}
-								class="flex items-center justify-between gap-3 rounded-full bg-ink px-5 py-3 font-semibold text-bg hover:opacity-90 sm:justify-start"
-							>
-								<span>{storeText(l)}</span>
-								{#if l.price}<span class="rounded-full bg-bg/15 px-2 py-0.5 text-sm">
-										{l.price}
-									</span>{/if}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			{:else}
-				{#if game.status === 'unavailable' || game.status === 'released'}
-					<p class="mt-6 text-sm text-muted">Not in any store we know of. More about it:</p>
-				{/if}
-				{#if otherLinks(game).length}
-					<ul class="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-						{#each otherLinks(game) as l (l.url)}
-							<li>
-								<a
-									target="_blank"
-									rel="noopener"
-									href={outbound(l.url, game.slug)}
-									class="flex items-center justify-between gap-3 rounded-full border-2 border-ink px-5 py-2.5 font-semibold text-ink hover:bg-ink hover:text-bg sm:justify-start"
-								>
-									{l.label} <span aria-hidden="true">↗</span>
-								</a>
-							</li>
-						{/each}
-					</ul>
-				{/if}
 			{/if}
 
 			<dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6 text-sm">
@@ -304,73 +303,71 @@
 				</div>
 			</dl>
 		</div>
-	</div>
-
-	{#if shots.length}
-		<section class="mt-12" aria-labelledby="media">
-			<h2 id="media" class="text-2xl font-bold sm:text-3xl">Screenshots</h2>
-			<ul
-				class="no-scrollbar -mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
-			>
-				{#each shots as src, i (src)}
-					<li class="shrink-0 snap-start">
-						<a
-							href={src}
-							target="_blank"
-							rel="noopener"
-							class="block overflow-hidden rounded-2xl border border-line bg-surface-2"
-						>
-							<img
-								{src}
-								alt="{game.title} screenshot {i + 1}"
-								loading="lazy"
-								decoding="async"
-								referrerpolicy="no-referrer"
-								class="h-64 w-auto max-w-none sm:h-80"
-							/>
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</section>
-	{/if}
-
-	<div class="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
-		<section aria-labelledby="about">
-			<h2 id="about" class="text-2xl font-bold sm:text-3xl">About the game</h2>
-			<p class="mt-3 text-lg leading-relaxed whitespace-pre-line">{game.description}</p>
-			{#if game.notes}<p class="mt-4 text-muted">{game.notes}</p>{/if}
-		</section>
-		<aside class="space-y-6">
-			{#if game.nepalConnection}
-				<section
-					class="rounded-2xl border-l-4 border-crimson bg-surface p-5"
-					aria-labelledby="nepal"
-				>
-					<h2 id="nepal" class="text-xl font-bold">Connection to Nepal</h2>
-					<p class="mt-2 text-muted">{game.nepalConnection}</p>
-				</section>
-			{/if}
-			{#if otherLinks(game).length}
-				<section aria-labelledby="links">
-					<h2 id="links" class="text-xl font-bold">Links</h2>
-					<ul class="mt-2 space-y-1">
-						{#each otherLinks(game) as l (l.url)}
-							<li>
+		<div class="min-w-0">
+			{#if shots.length}
+				<section aria-labelledby="media">
+					<h2 id="media" class="text-xl font-bold sm:text-2xl">Screenshots</h2>
+					<ul
+						class="no-scrollbar -mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
+					>
+						{#each shots as src, i (src)}
+							<li class="shrink-0 snap-start">
 								<a
+									href={src}
 									target="_blank"
 									rel="noopener"
-									href={outbound(l.url, game.slug)}
-									class="font-semibold text-crimson hover:underline"
+									class="block overflow-hidden rounded-2xl border border-line bg-surface-2"
 								>
-									{l.label} ↗
+									<img
+										{src}
+										alt="{game.title} screenshot {i + 1}"
+										loading="lazy"
+										decoding="async"
+										referrerpolicy="no-referrer"
+										class="h-64 w-auto max-w-none sm:h-80"
+									/>
 								</a>
 							</li>
 						{/each}
 					</ul>
 				</section>
 			{/if}
-		</aside>
+
+			<div class="mt-10 space-y-10 first:mt-0">
+				<section aria-labelledby="about">
+					<h2 id="about" class="text-xl font-bold sm:text-2xl">About the game</h2>
+					<p class="mt-3 text-lg leading-relaxed whitespace-pre-line">{game.description}</p>
+					{#if game.notes}<p class="mt-4 text-muted">{game.notes}</p>{/if}
+				</section>
+				<aside class="space-y-6">
+					{#if game.nepalConnection}
+						<section class="rounded-2xl border border-line bg-surface p-5" aria-labelledby="nepal">
+							<h2 id="nepal" class="text-xl font-bold">Connection to Nepal</h2>
+							<p class="mt-2 text-muted">{game.nepalConnection}</p>
+						</section>
+					{/if}
+					{#if otherLinks(game).length}
+						<section aria-labelledby="links">
+							<h2 id="links" class="text-xl font-bold">Links</h2>
+							<ul class="mt-2 space-y-1">
+								{#each otherLinks(game) as l (l.url)}
+									<li>
+										<a
+											target="_blank"
+											rel="noopener"
+											href={outbound(l.url, game.slug)}
+											class="font-semibold text-crimson hover:underline"
+										>
+											{l.label} ↗
+										</a>
+									</li>
+								{/each}
+							</ul>
+						</section>
+					{/if}
+				</aside>
+			</div>
+		</div>
 	</div>
 
 	<p class="mt-10 text-sm">
@@ -386,7 +383,7 @@
 
 	{#if data.related.length}
 		<section class="mt-16" aria-labelledby="related">
-			<h2 id="related" class="text-2xl font-bold sm:text-3xl">You might also like</h2>
+			<h2 id="related" class="text-xl font-bold sm:text-2xl">You might also like</h2>
 			<ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 				{#each data.related as g (g.slug)}
 					<li><GameCard game={g} /></li>

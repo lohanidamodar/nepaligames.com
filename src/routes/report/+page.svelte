@@ -69,7 +69,7 @@
 			</label>
 			{#if typed?.error}<p role="alert" class="font-semibold text-crimson">{typed.error}</p>{/if}
 			<button
-				class="rounded-full bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90"
+				class="rounded-xl bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90"
 			>
 				Send report
 			</button>

@@ -10,7 +10,7 @@
 		{page.status === 404 ? "We couldn't find that page." : 'Something went wrong.'}
 	</h1>
 	<p class="mt-3 text-muted">{page.error?.message}</p>
-	<a href="/games" class="mt-8 inline-flex rounded-full bg-ink px-6 py-3 font-semibold text-bg">
+	<a href="/games" class="mt-8 inline-flex rounded-xl bg-ink px-6 py-3 font-semibold text-bg">
 		Browse all games
 	</a>
 </section>

@@ -36,7 +36,7 @@
 				<ThemeToggle />
 			</div>
 		</div>
-		<nav aria-label="Admin" class="no-scrollbar overflow-x-auto px-2 pb-2 lg:flex-1">
+		<nav aria-label="Admin" class="no-scrollbar relative overflow-x-auto px-2 pb-2 lg:flex-1">
 			<ul class="flex gap-1 lg:flex-col">
 				{#each nav as item (item.href)}
 					<li>

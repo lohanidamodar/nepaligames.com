@@ -27,7 +27,8 @@
 			each session, to keep accounts safe.
 		</li>
 		<li>
-			<strong>Profile, if you fill it in:</strong> your photo, headline, bio, website and links.
+			<strong>Profile, if you fill it in:</strong> your photo, page address, headline, bio, website and
+			links.
 		</li>
 		<li><strong>What you do here:</strong> your votes, comments, games and edits.</li>
 		<li>

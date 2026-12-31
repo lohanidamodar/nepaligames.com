@@ -47,7 +47,12 @@
 		{#if data.edit}
 			<section class="adm-card">
 				<h2 class="adm-head">Edit waiting for you</h2>
-				<EditReview id={data.brief.id} title={game.title} edit={data.edit} />
+				<EditReview
+					id={data.brief.id}
+					title={game.title}
+					edit={data.edit}
+					now={art.coverSmall ?? art.icon}
+				/>
 			</section>
 		{/if}
 		{#each data.claims as claim (claim.id)}

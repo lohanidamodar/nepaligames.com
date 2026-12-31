@@ -25,7 +25,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-2xl px-4 pt-10 sm:px-6">
-	<h1 class="text-4xl font-bold sm:text-5xl">About Nepali Games</h1>
+	<h1 class="text-3xl font-bold sm:text-4xl">About Nepali Games</h1>
 	<p class="mt-3 text-lg text-muted">
 		Games by Nepali developers are spread over many stores and hard to find. We put them in one
 		place, where players can vote for them and talk to the people who made them.

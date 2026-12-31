@@ -4,10 +4,13 @@
 	let {
 		id,
 		title,
-		edit
+		edit,
+		now
 	}: {
 		id: string;
 		title: string;
+		/** The cover players see today. */
+		now?: string;
 		edit: {
 			version: string;
 			cover?: string;
@@ -29,15 +32,28 @@
 		</div>
 	{/each}
 	{#if edit.cover}
-		<div class="grid gap-x-6 gap-y-2 px-5 py-4 md:grid-cols-[9rem_1fr]">
-			<dt class="font-semibold">New cover</dt>
+		<div class="grid gap-x-6 gap-y-2 px-5 py-4 md:grid-cols-[9rem_1fr_1fr]">
+			<dt class="font-semibold">Cover</dt>
 			<dd>
+				<span class="mb-1 block text-sm font-semibold text-muted">Now</span>
+				{#if now}
+					<img
+						src={now}
+						alt="Current cover of {title}"
+						width="480"
+						height="270"
+						class="aspect-video w-full max-w-sm rounded-lg object-cover"
+					/>
+				{:else}<span class="text-muted">None</span>{/if}
+			</dd>
+			<dd>
+				<span class="mb-1 block text-sm font-semibold">New</span>
 				<img
 					src={edit.cover}
 					alt="New cover for {title}"
 					width="480"
 					height="270"
-					class="w-72 max-w-full rounded-lg"
+					class="aspect-video w-full max-w-sm rounded-lg object-cover"
 				/>
 			</dd>
 		</div>

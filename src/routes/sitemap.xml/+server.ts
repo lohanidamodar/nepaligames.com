@@ -8,6 +8,7 @@ import {
 	isNepaliMade,
 	originPages
 } from '#lib/games.ts';
+import { handlesOf } from '#lib/server/handles.ts';
 import { board } from '#lib/server/launches.ts';
 import type { RequestHandler } from './$types';
 
@@ -17,6 +18,7 @@ const esc = (s: string) =>
 export const GET: RequestHandler = async (event) => {
 	const launches = await board(event);
 	const makers = new Set(launches.flatMap((l) => l.submittedBy ?? []));
+	const handles = await handlesOf(event, [...makers]);
 	const games = [...launches.map((l) => l.game), ...catalogue.filter((g) => !isNepaliMade(g))];
 	const latest = games.reduce((m, g) => (g.added > m ? g.added : m), '2025-01-01');
 	const urls = [
@@ -39,7 +41,7 @@ export const GET: RequestHandler = async (event) => {
 			const last = d.games.reduce((m, g) => (g.added > m ? g.added : m), '2025-01-01');
 			return `<url><loc>${SITE.url}/developers/${d.slug}</loc><lastmod>${last}</lastmod><priority>0.6</priority></url>`;
 		}),
-		...[...makers].map((id) => `<url><loc>${SITE.url}/makers/${id}</loc></url>`),
+		...[...makers].map((id) => `<url><loc>${SITE.url}/makers/${handles.get(id) ?? id}</loc></url>`),
 		...games.map((g) => {
 			const { cover, icon } = coverOf(g);
 			const img = cover ?? icon;

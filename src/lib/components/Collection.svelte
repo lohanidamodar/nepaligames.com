@@ -95,7 +95,7 @@
 	</nav>
 
 	{#if eyebrow}<p class="mt-6 font-semibold tracking-wide text-crimson uppercase">{eyebrow}</p>{/if}
-	<h1 class={['text-4xl font-bold sm:text-5xl', eyebrow ? 'mt-2' : 'mt-6']}>{heading}</h1>
+	<h1 class={['text-3xl font-bold sm:text-4xl', eyebrow ? 'mt-2' : 'mt-6']}>{heading}</h1>
 	<p class="mt-3 max-w-3xl text-lg text-muted">{description}</p>
 	{@render children?.()}
 

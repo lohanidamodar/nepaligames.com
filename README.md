@@ -36,8 +36,8 @@ only the server talks to the database.
 - `claims` holds “This is my game” requests. Approving one in `/admin` sets the
   game's `submittedBy` and `makerName`.
 - `reports` holds problems people report with games and comments, one per person
-  for each. `profiles` holds what makers write about themselves; the page is
-  public at `/makers/<user id>` once they have a live game.
+  for each. `handles` holds makers' page addresses, one row per address. `profiles` holds what makers write about themselves; the page is
+  public at `/makers/<handle>` (or `/makers/<user id>`) once they have a live game.
 - Reviewers can take down any game in `/admin`. For one in `games.json`, remove
   it there too: the studio list and the text versions of pages are built from it.
 - The MCP server is at `/mcp`. Agents sign in through the project's OAuth2 server

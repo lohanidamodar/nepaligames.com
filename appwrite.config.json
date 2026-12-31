@@ -597,6 +597,39 @@
 			"indexes": []
 		},
 		{
+			"$id": "handles",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Maker page addresses",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "current",
+					"type": "boolean",
+					"required": false,
+					"array": false,
+					"default": false
+				}
+			],
+			"indexes": [
+				{
+					"key": "userId",
+					"type": "key",
+					"columns": ["userId"],
+					"orders": ["ASC"]
+				}
+			]
+		},
+		{
 			"$id": "uploads",
 			"$permissions": [],
 			"databaseId": "main",

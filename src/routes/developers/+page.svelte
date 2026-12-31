@@ -37,17 +37,17 @@
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
-	<h1 class="text-4xl font-bold sm:text-5xl">Game studios</h1>
+	<h1 class="text-3xl font-bold sm:text-4xl">Game studios</h1>
 	<p class="mt-3 max-w-3xl text-lg text-muted">{description}</p>
 
 	{#each groups as group (group.id)}
 		<section class="mt-12" aria-labelledby={group.id}>
-			<h2 id={group.id} class="text-2xl font-bold sm:text-3xl">{group.title}</h2>
+			<h2 id={group.id} class="text-xl font-bold sm:text-2xl">{group.title}</h2>
 			<ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each group.list as d (d.slug)}
 					{@const art = d.games.map((g) => coverOf(g)).find((a) => a.icon || a.coverSmall)}
 					<li
-						class="relative flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-ink/40"
+						class="relative flex min-w-0 items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-ink/40"
 					>
 						{#if art?.icon || art?.coverSmall}
 							<img

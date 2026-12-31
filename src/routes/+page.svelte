@@ -1,5 +1,5 @@
 <script lang="ts">
-	import FeaturedSlider from '#lib/components/FeaturedSlider.svelte';
+	import GameArt from '#lib/components/GameArt.svelte';
 	import LaunchItem from '#lib/components/LaunchItem.svelte';
 	import MakerTools from '#lib/components/MakerTools.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
@@ -60,45 +60,49 @@
 	{@html ld}
 </svelte:head>
 
-<section class="relative overflow-hidden border-b border-line">
-	<div
-		class="pointer-events-none absolute -top-6 right-[-1rem] font-display text-[10rem] leading-none font-bold text-crimson/[0.07] select-none sm:text-[16rem]"
-		aria-hidden="true"
-		lang="ne"
-	>
-		खेल
+<div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-12">
+	<h1 class="max-w-2xl text-3xl font-bold sm:text-5xl">The best new games, made by Nepalis.</h1>
+	<p class="mt-3 max-w-xl text-muted sm:text-lg">
+		Play them, vote for the ones you love, and tell the makers what you think.
+	</p>
+	<div class="mt-5 flex flex-wrap gap-2">
+		<a href="/games" class="btn btn-main">Browse {data.total} games</a>
+		<a href="/submit" class="btn">Launch yours</a>
 	</div>
-	<div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-		<h1 class="max-w-3xl text-4xl font-bold sm:text-6xl">
-			The best new games, <span class="text-crimson">made by Nepalis.</span>
-		</h1>
-		<p class="mt-4 max-w-2xl text-lg text-muted">
-			Nepali developers launch their games here. Play them, vote for the ones you love, and tell the
-			makers what you think.
-		</p>
-		<div class="mt-6 flex flex-wrap gap-3">
-			<a
-				href="/submit"
-				class="rounded-full bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90"
-			>
-				Launch your game
-			</a>
-			<a
-				href="/games"
-				class="rounded-full border-2 border-ink px-6 py-2.5 font-semibold hover:bg-ink hover:text-bg"
-			>
-				Browse all {data.total} games
-			</a>
-		</div>
-	</div>
-</section>
 
-<div class="mx-auto grid max-w-7xl gap-12 px-4 pt-10 sm:px-6 lg:grid-cols-[1fr_20rem]">
-	<div class="min-w-0 space-y-12">
+	{#if featured.length}
+		<section class="mt-10" aria-labelledby="featured">
+			<h2 id="featured" class="text-xl font-bold sm:text-2xl">Featured</h2>
+			<ul
+				class="no-scrollbar -mx-4 mt-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:scroll-px-0 sm:grid-cols-2 sm:px-0 lg:grid-cols-4"
+			>
+				{#each featured.slice(0, 4) as game, i (game.slug)}
+					<li class="group relative w-[78%] shrink-0 snap-start sm:w-auto">
+						<div class="overflow-hidden rounded-2xl border border-line">
+							<GameArt {game} eager={i < 2} />
+						</div>
+						<h3 class="mt-2.5 leading-tight font-bold">
+							<a
+								href="/games/{game.slug}"
+								class="group-hover:text-crimson after:absolute after:inset-0"
+							>
+								{game.title}
+							</a>
+						</h3>
+						{#if game.developer}<p class="truncate text-sm text-muted">{game.developer}</p>{/if}
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+</div>
+
+<div class="mx-auto grid max-w-7xl gap-10 px-4 pt-12 sm:px-6 lg:grid-cols-[1fr_19rem]">
+	<div class="min-w-0 space-y-10">
 		{#each data.groups as group (group.id)}
 			<section aria-labelledby={group.id}>
-				<h2 id={group.id} class="text-2xl font-bold sm:text-3xl">{group.title}</h2>
-				<ol class="mt-2 divide-y divide-line">
+				<h2 id={group.id} class="text-xl font-bold sm:text-2xl">{group.title}</h2>
+				<ol class="panel mt-4 divide-y divide-line overflow-hidden">
 					{#each group.launches as launch (launch.game.slug)}
 						<li><LaunchItem {launch} voted={voted.has(launch.game.slug)} /></li>
 					{/each}
@@ -118,10 +122,10 @@
 		</a>
 	</div>
 
-	<aside class="space-y-10">
+	<aside class="space-y-4">
 		{#if data.top.length}
-			<section aria-labelledby="top">
-				<h2 id="top" class="text-xl font-bold">All-time favourites</h2>
+			<section class="panel p-5" aria-labelledby="top">
+				<h2 id="top" class="text-lg font-bold">All-time favourites</h2>
 				<ol class="mt-3 space-y-2">
 					{#each data.top as l, i (l.game.slug)}
 						<li class="flex items-baseline gap-3">
@@ -143,13 +147,13 @@
 				</ol>
 			</section>
 		{/if}
-		<section aria-labelledby="platforms">
-			<h2 id="platforms" class="text-xl font-bold">Browse by platform</h2>
+		<section class="panel p-5" aria-labelledby="platforms">
+			<h2 id="platforms" class="text-lg font-bold">Browse by platform</h2>
 			<ul class="mt-3 grid grid-cols-2 gap-x-4 lg:grid-cols-1">
 				{#each allPlatforms as p (p)}
 					<li>
 						<a href="/platforms/{p}" class="flex items-center gap-3 py-2 hover:text-crimson">
-							<PlatformIcon platform={p} class="size-5 text-crimson" />
+							<PlatformIcon platform={p} class="size-5 text-muted" />
 							<span class="font-semibold">{platformLabels[p]}</span>
 							<span class="ml-auto text-sm text-muted tabular-nums">
 								{gamesFor.platform(p).length}
@@ -161,12 +165,5 @@
 		</section>
 	</aside>
 </div>
-
-{#if featured.length}
-	<section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6" aria-labelledby="featured">
-		<h2 id="featured" class="text-3xl font-bold sm:text-4xl">Featured</h2>
-		<div class="mt-6"><FeaturedSlider games={featured} /></div>
-	</section>
-{/if}
 
 <div class="mx-auto max-w-7xl px-4 pt-16 sm:px-6"><MakerTools /></div>

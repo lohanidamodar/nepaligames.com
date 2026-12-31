@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Avatar from '#lib/components/Avatar.svelte';
+	import { HANDLE_MAX, HANDLE_MIN } from '#lib/handle.ts';
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data, form } = $props();
@@ -73,12 +74,38 @@
 					type="file"
 					name="cover"
 					accept="image/jpeg,image/png,image/webp"
-					class="mt-1 block w-full text-sm font-normal file:mr-3 file:rounded-full file:border-0 file:bg-surface-2 file:px-4 file:py-2 file:font-semibold file:text-ink"
+					class="mt-1 block w-full text-sm font-normal file:mr-3 file:rounded-xl file:border-0 file:bg-surface-2 file:px-4 file:py-2 file:font-semibold file:text-ink"
 				/>
 				{@render problem('cover')}
 			</label>
 		</div>
 		{@render field('name', 'Name', '', 60, true)}
+		<label class="block font-semibold">
+			Page address (optional)
+			<span class="block font-normal text-muted">
+				Letters, numbers and hyphens. If you change it later, the old one still leads to you.
+			</span>
+			<span
+				class="mt-1 flex items-center rounded-xl border border-line bg-surface font-normal focus-within:outline-3 focus-within:outline-focus has-aria-invalid:border-crimson"
+			>
+				<span class="shrink-0 pl-4 text-muted">
+					<span class="hidden sm:inline">nepaligames.com</span>/makers/
+				</span>
+				<input
+					name="handle"
+					minlength={HANDLE_MIN}
+					maxlength={HANDLE_MAX}
+					autocapitalize="none"
+					autocomplete="off"
+					spellcheck="false"
+					value={values.handle}
+					aria-invalid={errors.handle ? true : undefined}
+					aria-describedby={errors.handle ? 'handle-error' : undefined}
+					class="min-w-0 flex-1 bg-transparent py-3 pr-4 text-ink outline-none"
+				/>
+			</span>
+			{@render problem('handle')}
+		</label>
 		{@render field('headline', 'Headline', 'For example “Game developer in Pokhara”.', 120)}
 		{@render area('bio', 'About you', 'Who you are and what you make.', 5, 1000)}
 		{@render field('website', 'Website', '', 500)}
@@ -90,9 +117,7 @@
 			2000
 		)}
 		{#if errors.form}<p role="alert" class="font-semibold text-crimson">{errors.form}</p>{/if}
-		<button
-			class="rounded-full bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90"
-		>
+		<button class="rounded-xl bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90">
 			Save profile
 		</button>
 	</form>

@@ -1,4 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { cleanHandle, handleProblem } from '#lib/handle.ts';
+import { handleOf, takeHandle } from '#lib/server/handles.ts';
 import { parseProfile, profileValues } from '#lib/profile.ts';
 import { accountFor, hasCode, photoFor } from '#lib/server/appwrite.ts';
 import { SESSION_COOKIE, requireViewer } from '#lib/server/auth.ts';
@@ -9,10 +11,16 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
 	const viewer = requireViewer(event);
-	const saved = await profileOf(event, viewer.id);
+	const [saved, handle] = await Promise.all([
+		profileOf(event, viewer.id),
+		handleOf(event, viewer.id)
+	]);
 	const blank = { headline: '', bio: '', website: '', links: [] };
 	return {
-		values: profileValues({ ...blank, ...saved, name: viewer.named ? viewer.name : '' })
+		values: {
+			...profileValues({ ...blank, ...saved, name: viewer.named ? viewer.name : '' }),
+			handle: handle ?? ''
+		}
 	};
 };
 
@@ -21,7 +29,11 @@ export const actions: Actions = {
 		const viewer = requireViewer(event);
 		const session = event.cookies.get(SESSION_COOKIE)!;
 		const form = await event.request.formData();
-		const { value, errors, values } = parseProfile(form);
+		const { value, errors, values: typed } = parseProfile(form);
+		const handle = cleanHandle(String(form.get('handle') ?? ''));
+		const values = { ...typed, handle };
+		const wrong = handle && handleProblem(handle);
+		if (wrong) errors.handle = wrong;
 		const photo = await chosen(form, toPhoto);
 		if (typeof photo === 'string') errors.cover = photo;
 		if (typeof photo === 'string' || Object.keys(errors).length)
@@ -31,6 +43,8 @@ export const actions: Actions = {
 				values,
 				errors: { form: 'You are saving very often. Try again later.' } as typeof errors
 			});
+		const refused = await takeHandle(event, viewer.id, handle);
+		if (refused) return fail(400, { values, errors: { handle: refused } as typeof errors });
 		if (photo) {
 			const type = photo.type === 'jpg' ? 'jpeg' : photo.type;
 			await photoFor(session).updatePhoto({
@@ -40,7 +54,7 @@ export const actions: Actions = {
 		if (value.name !== viewer.name || !viewer.named)
 			await accountFor(session).updateName({ name: value.name });
 		await saveProfile(event, viewer.id, value);
-		redirect(303, `/makers/${viewer.id}`);
+		redirect(303, `/makers/${handle || viewer.id}`);
 	},
 	removePhoto: async (event) => {
 		requireViewer(event);

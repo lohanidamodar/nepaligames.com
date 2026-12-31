@@ -17,7 +17,7 @@
 />
 
 <div class="mx-auto max-w-3xl px-4 pt-10 sm:px-6">
-	<h1 class="text-4xl font-bold sm:text-5xl">Make a good cover</h1>
+	<h1 class="text-3xl font-bold sm:text-4xl">Make a good cover</h1>
 	<p class="mt-3 text-lg text-muted">
 		The cover is the first thing players see. Show the game itself, with its name large enough to
 		read on a phone.

@@ -43,7 +43,7 @@
 			{#if form?.claimError}
 				<p role="alert" class="font-semibold text-crimson">{form.claimError}</p>
 			{/if}
-			<button class="mt-2 rounded-full bg-ink px-5 py-2 font-semibold text-bg hover:opacity-90">
+			<button class="mt-2 rounded-xl bg-ink px-5 py-2 font-semibold text-bg hover:opacity-90">
 				Send request
 			</button>
 		</form>

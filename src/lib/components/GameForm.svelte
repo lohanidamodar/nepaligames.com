@@ -69,7 +69,7 @@
 	const input =
 		'mt-1 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal text-ink aria-[invalid=true]:border-crimson';
 	const chip =
-		'inline-flex cursor-pointer items-center rounded-full border border-line bg-surface px-4 py-2 font-semibold text-muted has-checked:border-ink has-checked:bg-ink has-checked:text-bg has-focus-visible:outline-3 has-focus-visible:outline-focus';
+		'inline-flex cursor-pointer items-center rounded-xl border border-line bg-surface px-4 py-2 font-semibold text-muted has-checked:border-ink has-checked:bg-ink has-checked:text-bg has-focus-visible:outline-3 has-focus-visible:outline-focus';
 </script>
 
 {#snippet problem(key: string)}
@@ -320,7 +320,7 @@
 
 	<button
 		disabled={busy}
-		class="rounded-full bg-crimson px-8 py-3 text-lg font-semibold text-crimson-ink hover:opacity-90 disabled:opacity-60"
+		class="rounded-xl bg-crimson px-8 py-3 text-lg font-semibold text-crimson-ink hover:opacity-90 disabled:opacity-60"
 	>
 		{busy ? 'Sending…' : editing ? 'Save changes' : 'Send for review'}
 	</button>

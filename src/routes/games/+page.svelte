@@ -107,10 +107,12 @@
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
-	<h1 class="text-4xl font-bold sm:text-5xl">All games</h1>
+	<h1 class="text-3xl font-bold sm:text-4xl">All games</h1>
 	<p class="mt-2 text-muted">Every game made by a Nepali developer, on every platform.</p>
 
-	<div class="mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+	<div
+		class="mt-6 flex flex-col gap-4 sm:rounded-2xl sm:border sm:border-line sm:bg-surface sm:p-4"
+	>
 		<div class="flex flex-col gap-3 sm:flex-row">
 			<div class="flex min-w-0 flex-1 gap-2">
 				<label class="relative flex-1">
@@ -130,12 +132,12 @@
 						placeholder="Search by title, studio or genre"
 						bind:value={query}
 						oninput={() => update({ q: query })}
-						class="w-full rounded-full border border-line bg-bg py-2.5 pr-4 pl-11 text-ink placeholder:text-muted"
+						class="w-full rounded-xl border border-line bg-bg py-2.5 pr-4 pl-11 text-ink placeholder:text-muted"
 					/>
 				</label>
 				<button
 					type="button"
-					class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-bg px-4 py-2.5 font-semibold text-ink sm:hidden"
+					class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-line bg-bg px-4 py-2.5 font-semibold text-ink sm:hidden"
 					aria-expanded={showFilters}
 					aria-controls="game-sorts game-filters"
 					onclick={() => (showFilters = !showFilters)}
@@ -163,7 +165,7 @@
 					<select
 						value={genre}
 						onchange={(e) => update({ genre: e.currentTarget.value })}
-						class="select w-full rounded-full border border-line bg-bg py-2.5 pr-10 pl-4 font-semibold text-ink sm:w-44"
+						class="select w-full rounded-xl border border-line bg-bg py-2.5 pr-10 pl-4 font-semibold text-ink sm:w-44"
 					>
 						<option value="">All genres</option>
 						{#each allGenres as g (g)}<option value={g}>{g}</option>{/each}
@@ -175,7 +177,7 @@
 						value={sort}
 						onchange={(e) =>
 							update({ sort: e.currentTarget.value === 'featured' ? null : e.currentTarget.value })}
-						class="select w-full rounded-full border border-line bg-bg py-2.5 pr-10 pl-4 font-semibold text-ink sm:w-44"
+						class="select w-full rounded-xl border border-line bg-bg py-2.5 pr-10 pl-4 font-semibold text-ink sm:w-44"
 					>
 						<option value="featured">Featured first</option>
 						<option value="votes">Most votes</option>
@@ -186,7 +188,10 @@
 			</div>
 		</div>
 
-		<div id="game-filters" class={['space-y-4 sm:block', showFilters ? 'block' : 'hidden']}>
+		<div
+			id="game-filters"
+			class={['flex-wrap gap-x-6 gap-y-3 sm:flex', showFilters ? 'flex' : 'hidden']}
+		>
 			<div class="flex flex-wrap items-center gap-2" role="group" aria-label="Price">
 				{#each ['free', 'paid'] as const as p (p)}
 					<button
@@ -234,7 +239,7 @@
 	{#if filtered.length}
 		<ul class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 			{#each filtered as game, i (game.slug)}
-				<li><GameCard {game} eager={i < 4} /></li>
+				<li><GameCard {game} eager={i < 4} votes={votes.get(game.slug)} /></li>
 			{/each}
 		</ul>
 	{:else}

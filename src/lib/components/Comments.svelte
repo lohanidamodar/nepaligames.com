@@ -13,7 +13,7 @@
 </script>
 
 <section id="comments" class="mt-12 scroll-mt-24" aria-labelledby="comments-title">
-	<h2 id="comments-title" class="text-2xl font-bold sm:text-3xl">
+	<h2 id="comments-title" class="text-xl font-bold sm:text-2xl">
 		Comments{comments.length ? ` (${comments.length})` : ''}
 	</h2>
 	{#if viewer}
@@ -31,7 +31,7 @@
 				></textarea>
 			</label>
 			{#if form?.error}<p role="alert" class="mt-1 font-semibold text-crimson">{form.error}</p>{/if}
-			<button class="mt-2 rounded-full bg-ink px-6 py-2.5 font-semibold text-bg hover:opacity-90">
+			<button class="mt-2 rounded-xl bg-ink px-6 py-2.5 font-semibold text-bg hover:opacity-90">
 				Comment
 			</button>
 		</form>

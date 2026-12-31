@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { banHandle, handleOf } from '#lib/server/handles.ts';
 import { board, gameOf } from '#lib/server/launches.ts';
 import { brief, deskActions, requireAdmin } from '#lib/server/moderation.ts';
 import { belongings, deletePerson, person } from '#lib/server/people.ts';
@@ -7,10 +8,11 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async (event) => {
 	requireAdmin(event);
 	const { id } = event.params;
-	const [who, { games, votes, comments }, launches] = await Promise.all([
+	const [who, { games, votes, comments }, launches, handle] = await Promise.all([
 		person(event, id),
 		belongings(event, id),
-		board(event)
+		board(event),
+		handleOf(event, id)
 	]);
 	const titles = new Map(launches.map((l) => [l.game.slug, l.game.title]));
 	const latest = <T extends { $id: string; $createdAt: string; slug: string }>(rows: T[]) =>
@@ -25,6 +27,7 @@ export const load: PageServerLoad = async (event) => {
 			}));
 	return {
 		who,
+		handle,
 		games: games.map(brief),
 		votes: votes.length,
 		comments: comments.length,
@@ -40,6 +43,11 @@ export const load: PageServerLoad = async (event) => {
 
 export const actions: Actions = {
 	...deskActions,
+	removeHandle: async (event) => {
+		requireAdmin(event);
+		const handle = await banHandle(event, event.params.id);
+		return { done: handle ? `Removed the address ${handle}.` : 'There was no address to remove.' };
+	},
 	delete: async (event) => {
 		requireAdmin(event);
 		const typed = String((await event.request.formData()).get('email') ?? '').trim();

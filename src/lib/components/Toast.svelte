@@ -19,7 +19,10 @@
 	});
 </script>
 
-<div role="status" class="pointer-events-none fixed inset-x-4 bottom-5 z-50 flex justify-center">
+<div
+	role="status"
+	class="pointer-events-none fixed inset-x-4 bottom-20 z-50 md:bottom-5 flex justify-center"
+>
 	{#if shown}
 		<p
 			class="pointer-events-auto flex items-center gap-2 rounded-xl bg-ink px-4 py-3 font-semibold text-bg shadow-lg"

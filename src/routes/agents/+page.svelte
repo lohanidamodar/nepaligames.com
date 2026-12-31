@@ -23,7 +23,7 @@
 />
 
 <div class="mx-auto max-w-3xl px-4 pt-10 sm:px-6">
-	<h1 class="text-4xl font-bold sm:text-5xl">Let your agent launch it</h1>
+	<h1 class="text-3xl font-bold sm:text-4xl">Let your agent launch it</h1>
 	<p class="mt-3 text-lg text-muted">
 		Connect a coding agent such as Claude Code or Cursor. It can read your project, write the entry,
 		make a cover and send your game for review. You see everything before it goes.

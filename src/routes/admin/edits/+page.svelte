@@ -18,7 +18,7 @@
 					by {game.maker ? game.maker.name : 'its maker'}
 				</span>
 			</h2>
-			<EditReview id={game.id} title={game.title} {edit} />
+			<EditReview id={game.id} title={game.title} {edit} now={game.image} />
 		</section>
 	{:else}
 		<p class="adm-empty">No edits are waiting.</p>

@@ -16,7 +16,7 @@
 	};
 	const input = 'mt-1 w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink';
 	const button =
-		'w-full rounded-full bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90 disabled:opacity-60';
+		'w-full rounded-xl bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90 disabled:opacity-60';
 </script>
 
 <Seo noindex title="Sign in" description="Sign in to vote, comment and launch your game." />
@@ -69,7 +69,7 @@
 				<p role="alert" class="mb-4 font-semibold text-crimson">{data.googleError}</p>
 			{/if}
 			<button
-				class="flex w-full items-center justify-center gap-3 rounded-full border border-line bg-surface px-6 py-3 font-semibold text-ink hover:border-ink"
+				class="flex w-full items-center justify-center gap-3 rounded-xl border border-line bg-surface px-6 py-3 font-semibold text-ink hover:border-ink"
 			>
 				<svg viewBox="0 0 48 48" class="size-5 shrink-0" aria-hidden="true">
 					<path

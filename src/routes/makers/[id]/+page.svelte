@@ -12,7 +12,7 @@
 			: []),
 		...data.links
 	]);
-	const page = $derived(`${SITE.url}/makers/${data.id}`);
+	const page = $derived(`${SITE.url}/makers/${data.address}`);
 	const ld = $derived(
 		ldScript({
 			'@context': 'https://schema.org',
@@ -46,7 +46,7 @@
 	<div class="flex flex-col gap-6 sm:flex-row sm:items-start">
 		<Avatar id={data.id} name={data.name} size={112} />
 		<div class="min-w-0 flex-1">
-			<h1 class="text-4xl font-bold break-words sm:text-5xl">{data.name}</h1>
+			<h1 class="text-3xl font-bold break-words sm:text-4xl">{data.name}</h1>
 			{#if data.headline}<p class="mt-2 text-xl text-muted">{data.headline}</p>{/if}
 			{#if data.bio}
 				<p class="mt-4 max-w-2xl break-words whitespace-pre-line">{data.bio}</p>
@@ -72,14 +72,14 @@
 		{#if data.mine}
 			<a
 				href="/account/profile"
-				class="self-start rounded-full border-2 border-ink px-5 py-2 font-semibold hover:bg-surface-2"
+				class="self-start rounded-xl border-2 border-ink px-5 py-2 font-semibold hover:bg-surface-2"
 			>
 				Edit profile
 			</a>
 		{/if}
 	</div>
 
-	<h2 class="mt-12 text-2xl font-bold sm:text-3xl">Games</h2>
+	<h2 class="mt-12 text-xl font-bold sm:text-2xl">Games</h2>
 	{#if data.games.length}
 		<p class="mt-1 text-muted">
 			{data.games.length}

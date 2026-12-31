@@ -15,6 +15,7 @@ import {
 	type LaunchRow,
 	type VoteRow
 } from './launches.ts';
+import { dropHandles } from './handles.ts';
 import { dropProfile } from './profiles.ts';
 import { closeReports, dropReports, dropReportsOn } from './reports.ts';
 import { UPLOADS } from './uploads.ts';
@@ -192,7 +193,8 @@ export async function deletePerson(event: RequestEvent, userId: string) {
 			userId,
 			comments.map((c) => c.$id)
 		),
-		dropProfile(event, userId)
+		dropProfile(event, userId),
+		dropHandles(event, userId)
 	]);
 
 	for (const game of games) {

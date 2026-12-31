@@ -103,6 +103,28 @@
 	</section>
 </div>
 
+{#if data.handle}
+	<section class="adm-card mt-6">
+		<h2 class="adm-head">Page address</h2>
+		<form
+			method="post"
+			action="?/removeHandle"
+			class="flex flex-wrap items-center gap-3 px-5 py-4"
+			use:enhance={({ cancel }) => {
+				if (!confirm(`Remove the address ${data.handle}? Nobody can use it again.`)) cancel();
+			}}
+		>
+			<p class="min-w-48 flex-1">
+				<span class="font-semibold break-all">/makers/{data.handle}</span>
+				<span class="block text-sm text-muted">
+					Remove it if it is rude or pretends to be someone else. They can choose another.
+				</span>
+			</p>
+			<button class="adm-btn adm-btn-danger">Remove address</button>
+		</form>
+	</section>
+{/if}
+
 {#if !who.superadmin}
 	<section class="adm-card mt-6">
 		<h2 class="adm-head">Access</h2>

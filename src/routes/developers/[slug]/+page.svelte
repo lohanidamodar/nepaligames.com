@@ -38,14 +38,7 @@
 			{/each}
 		</ul>
 		{#if d.url}
-			<a
-				target="_blank"
-				rel="noopener"
-				href={outbound(d.url, d.slug)}
-				class="rounded-full border-2 border-ink px-4 py-1.5 font-semibold hover:bg-ink hover:text-bg"
-			>
-				Website ↗
-			</a>
+			<a target="_blank" rel="noopener" href={outbound(d.url, d.slug)} class="btn"> Website ↗ </a>
 		{/if}
 	</div>
 </Collection>

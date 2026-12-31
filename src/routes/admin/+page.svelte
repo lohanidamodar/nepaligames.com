@@ -7,6 +7,7 @@
 	import { formatDay } from '#lib/launches.ts';
 
 	let { data } = $props();
+	const waiting = $derived(data.tasks.length + data.reports.length + data.moreReports);
 
 	const menu = (t: (typeof data.tasks)[number]): (MenuItem | false)[] => {
 		const { game, slug, claim } = { game: '', slug: '', claim: '', ...t.decide };
@@ -48,15 +49,11 @@
 <Seo noindex title="Admin" />
 
 <h1 class="text-3xl font-bold">Overview</h1>
-
-<dl class="adm-card mt-6 grid grid-cols-2 lg:grid-cols-4">
-	{#each data.totals as t (t.label)}
-		<div class="flex flex-col-reverse px-5 py-4">
-			<dt class="text-muted">{t.label}</dt>
-			<dd class="font-display text-3xl font-bold tabular-nums">{t.value}</dd>
-		</div>
-	{/each}
-</dl>
+<p class="mt-1 text-muted">
+	{waiting
+		? `${waiting} ${waiting === 1 ? 'thing needs' : 'things need'} your decision.`
+		: 'You are all caught up.'}
+</p>
 
 {#if data.reports.length}
 	<h2 class="mt-10 text-xl font-bold">Reports to decide</h2>
@@ -88,6 +85,7 @@
 					<span class="block font-semibold">{t.kind}</span>
 					<span class="block text-muted">{formatDay(t.date)}</span>
 				</span>
+				<a href={t.href} class="adm-btn relative z-10 hidden sm:inline-flex">Review</a>
 				<Menu label="Decide on {t.title}" items={menu(t)} />
 			</li>
 		{/each}
@@ -99,6 +97,16 @@
 			: 'Nothing is waiting. New games, edits and reports will show here.'}
 	</p>
 {/if}
+
+<h2 class="mt-10 text-xl font-bold">The site in numbers</h2>
+<dl class="adm-card mt-4 grid grid-cols-2 lg:grid-cols-4">
+	{#each data.totals as t (t.label)}
+		<div class="flex flex-col-reverse px-5 py-4">
+			<dt class="text-muted">{t.label}</dt>
+			<dd class="font-display text-2xl font-bold tabular-nums">{t.value}</dd>
+		</div>
+	{/each}
+</dl>
 
 <div class="mt-10 flex items-baseline justify-between gap-4">
 	<h2 class="text-xl font-bold">Newest people</h2>

@@ -23,21 +23,21 @@
 </svelte:head>
 
 <div class="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
-	<h1 class="text-4xl font-bold sm:text-5xl">Leaderboard</h1>
+	<h1 class="text-3xl font-bold sm:text-4xl">Leaderboard</h1>
 	<p class="mt-2 text-lg text-muted">The most voted games, grouped by when they launched here.</p>
 	<nav aria-label="Period" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto">
 		{#each data.periods as p (p.id)}
 			<a
 				href="/leaderboard?period={p.id}"
 				aria-current={p.id === data.period ? 'page' : undefined}
-				class="shrink-0 rounded-full border border-line bg-surface px-4 py-2 font-semibold text-muted hover:text-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-bg"
+				class="shrink-0 rounded-xl border border-line bg-surface px-4 py-2 font-semibold text-muted hover:text-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-bg"
 			>
 				{p.label}
 			</a>
 		{/each}
 	</nav>
 	{#if data.launches.length}
-		<ol class="mt-4 divide-y divide-line">
+		<ol class="panel mt-5 divide-y divide-line overflow-hidden">
 			{#each data.launches as launch, i (launch.game.slug)}
 				<li>
 					<LaunchItem

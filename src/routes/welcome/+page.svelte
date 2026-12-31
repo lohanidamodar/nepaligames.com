@@ -29,7 +29,7 @@
 		</label>
 		{#if form?.error}<p role="alert" class="font-semibold text-crimson">{form.error}</p>{/if}
 		<button
-			class="w-full rounded-full bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90"
+			class="w-full rounded-xl bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90"
 		>
 			Continue
 		</button>
