@@ -18,6 +18,11 @@
 	<ul>
 		<li><strong>Account:</strong> your email address, your name and when you signed up.</li>
 		<li>
+			<strong>Google, if you sign in with it:</strong> your name, email address, photo and Google account
+			id, and the keys Google gives us to confirm them. We cannot see your Google password, and we ask
+			for nothing else from your account.
+		</li>
+		<li>
 			<strong>Sign-ins:</strong> the time, IP address, rough location (country), browser and device of
 			each session, to keep accounts safe.
 		</li>
@@ -75,19 +80,24 @@
 			It sends a scrambled form of your email address, not the address itself.
 		</li>
 		<li>
+			<strong>Google:</strong> if you choose “Continue with Google”, Google learns that you signed in
+			here.
+		</li>
+		<li>
 			<strong>YouTube:</strong> trailers load from YouTube only when you press play. Google then receives
 			your IP address and may store data in your browser.
 		</li>
 	</ul>
 	<p>
-		Links to stores and studios carry a tag that says the visit came from us. It does not say who
-		you are. Those sites have their own privacy policies.
+		Links to stores, studios and our other sites carry a tag that says the visit came from us. It
+		does not say who you are. Those sites have their own privacy policies.
 	</p>
 
 	<h2>Cookies</h2>
 	<p>
-		We set one cookie, <code>ng_session</code>, which keeps you signed in. If you pick the light or
-		dark theme, your browser remembers it. We use neither to follow you.
+		We set one cookie, <code>ng_session</code>, which keeps you signed in. Signing in with Google
+		also uses short-lived cookies that check it was you who started it. If you pick the light or
+		dark theme, your browser remembers it. We use none of these to follow you.
 	</p>
 
 	<h2>How long we keep it</h2>

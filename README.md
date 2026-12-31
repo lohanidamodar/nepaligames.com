@@ -7,7 +7,7 @@ Where Nepali game developers launch their games, and players find, vote for and 
 ## Features
 
 - Launch board grouped by day, week and month (Nepal time), and a leaderboard by votes
-- Votes and comments, with sign-in by emailed code
+- Votes and comments, with sign-in by Google or emailed code
 - `/submit` for makers, `/account` to follow a submission, `/admin` for reviewers
 - Only games made by Nepali developers launch and rank. Games set in Nepal but made elsewhere stay at `/about-nepal`
 - SEO: Open Graph cards, `VideoGame` JSON-LD, sitemap and robots
@@ -85,6 +85,15 @@ Makers use `/submit`. To add one to the catalogue by hand:
    Open Graph card (`static/media/<slug>/`, `static/og/<slug>.jpg`).
 3. Run `npm run seed` to add it to Appwrite.
 4. Open a pull request.
+
+## Signing in with Google
+
+The Google Cloud project is `nepali-games-519404`. Appwrite holds its client ID
+and secret, and runs the exchange at `auth.nepaligames.com`, a custom domain for
+the project's API. Google must list this redirect address:
+`https://auth.nepaligames.com/v1/account/sessions/oauth2/callback/google/nepaligames`.
+The browser has to open Appwrite's address itself, because Appwrite ties each
+sign-in to a cookie it sets there.
 
 ## Deployment
 

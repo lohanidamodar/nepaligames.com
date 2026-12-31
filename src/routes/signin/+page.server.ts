@@ -1,21 +1,31 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { AppwriteException, ID } from 'node-appwrite';
 import { SITE } from '#lib/games.ts';
-import { accountFor, admin } from '#lib/server/appwrite.ts';
-import { SESSION_COOKIE, cookieOptions, safeNext } from '#lib/server/auth.ts';
+import { admin } from '#lib/server/appwrite.ts';
+import { safeNext, startSession } from '#lib/server/auth.ts';
+import { startGoogle } from '#lib/server/google.ts';
 import { allow, ipOf } from '#lib/server/throttle.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const BLOCKED = `This account is blocked. If you think this is a mistake, write to ${SITE.email}.`;
+/** Why someone came back from Google without signing in. */
+const GOOGLE_ERRORS: Record<string, string> = {
+	blocked: BLOCKED,
+	failed: 'Google did not sign you in. Try again, or use an emailed code.'
+};
 const isBlocked = (e: unknown) => e instanceof AppwriteException && e.type === 'user_blocked';
 
 export const load: PageServerLoad = ({ locals, url }) => {
 	const next = safeNext(url.searchParams.get('next'));
 	if (locals.viewer) redirect(303, next);
-	return { next };
+	return { next, googleError: GOOGLE_ERRORS[url.searchParams.get('google') ?? ''] };
 };
 
 export const actions: Actions = {
+	google: (event) =>
+		redirect(303, startGoogle(event, safeNext(event.url.searchParams.get('next'))), {
+			external: true
+		}),
 	send: async (event) => {
 		const form = await event.request.formData();
 		const email = String(form.get('email') ?? '')
@@ -54,22 +64,16 @@ export const actions: Actions = {
 			(await allow(event, 'verify-token', tokenId, 8)) &&
 			(await allow(event, 'verify-ip', ipOf(event), 60));
 		if (!allowed) return fail(429, { email, error: 'Too many tries. Ask for a new code.' });
-		let session, user;
+		let to;
 		try {
-			session = await admin(event).account.createSession({ tokenId, secret: code });
-			// A blocked account still gets a session, and is refused when it uses it.
-			user = await accountFor(session.secret).get();
+			const next = safeNext(event.url.searchParams.get('next'));
+			to = await startSession(event, { tokenId, secret: code }, next);
 		} catch (e) {
 			if (isBlocked(e)) return fail(403, { email, error: BLOCKED });
 			if (e instanceof AppwriteException && e.code < 500)
 				return fail(400, { email, tokenId, error: 'That code is wrong or has expired.' });
 			throw e;
 		}
-		event.cookies.set(SESSION_COOKIE, session.secret, {
-			...cookieOptions(event),
-			expires: new Date(session.expire)
-		});
-		const next = safeNext(event.url.searchParams.get('next'));
-		redirect(303, user.name ? next : `/welcome?next=${encodeURIComponent(next)}`);
+		redirect(303, to);
 	}
 };

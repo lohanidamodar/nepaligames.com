@@ -1,6 +1,6 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import type { Viewer } from '#lib/types.ts';
-import { accountFor, hasCode } from './appwrite.ts';
+import { accountFor, admin, hasCode } from './appwrite.ts';
 
 /** The Appwrite label that opens the admin panel. Only the project's owner can set labels. */
 export const ADMIN_LABEL = 'superadmin';
@@ -38,6 +38,25 @@ export async function viewerFrom(event: RequestEvent): Promise<Viewer | null> {
 		else console.error('Could not look up a session:', e);
 		return null;
 	}
+}
+
+/**
+ * Trades a proven sign-in for a session and keeps it in the visitor's cookie.
+ * Returns where to send them: `next`, or to choose a name first.
+ */
+export async function startSession(
+	event: RequestEvent,
+	token: { tokenId: string; secret: string },
+	next: string
+) {
+	const session = await admin(event).account.createSession(token);
+	// A blocked account still gets a session, and is refused when it uses it.
+	const user = await accountFor(session.secret).get();
+	event.cookies.set(SESSION_COOKIE, session.secret, {
+		...cookieOptions(event),
+		expires: new Date(session.expire)
+	});
+	return user.name ? next : `/welcome?next=${encodeURIComponent(next)}`;
 }
 
 /** Only same-site paths, so a sign-in link cannot send people elsewhere. */
