@@ -15,6 +15,8 @@
 	onMount(() => {
 		const query = system();
 		const follow = () => !saved() && put(query.matches);
+		// It may have changed while the page was loading.
+		follow();
 		query.addEventListener('change', follow);
 		return () => query.removeEventListener('change', follow);
 	});
