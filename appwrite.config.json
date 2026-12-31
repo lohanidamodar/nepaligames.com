@@ -704,7 +704,6 @@
 			"timeout": 30,
 			"installCommand": "npm ci",
 			"buildCommand": "npm run build",
-			"startCommand": "node index.js",
 			"outputDirectory": "./build",
 			"buildRuntime": "node-26",
 			"fallbackFile": "",
