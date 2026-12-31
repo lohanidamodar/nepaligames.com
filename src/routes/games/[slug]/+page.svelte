@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { day, list, to, tr } from '#lib/tr.ts';
+	import AfterPlay from '#lib/components/AfterPlay.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import ClaimGame from '#lib/components/ClaimGame.svelte';
 	import Comments from '#lib/components/Comments.svelte';
@@ -92,6 +93,18 @@
 		<path d="M1.5 0.8v8.4a.5.5 0 0 0 .76.43l6.9-4.2a.5.5 0 0 0 0-.86l-6.9-4.2a.5.5 0 0 0-.76.43z" />
 	</svg>
 {/snippet}
+
+{#if play && data.launch}
+	{#key game.slug}
+		<AfterPlay
+			{game}
+			href={outbound(play.url, game.slug)}
+			votes={data.launch.votes}
+			voted={data.voted}
+			next={data.next}
+		/>
+	{/key}
+{/if}
 
 {#if play && passed}
 	<div

@@ -106,7 +106,8 @@
 		We set one cookie, <code>ng_session</code>, which keeps you signed in. Signing in with Google
 		also uses short-lived cookies that check it was you who started it. If you pick the light or
 		dark theme, your browser remembers it. If you switch language, a cookie named <code>lang</code> remembers
-		that for a year. We use none of these to follow you.
+		that for a year. Your browser also remembers which games it has asked you to vote for after playing,
+		so it asks only once. We use none of these to follow you.
 	</p>
 
 	<h2>How long we keep it</h2>

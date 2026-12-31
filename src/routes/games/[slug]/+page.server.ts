@@ -1,6 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { devSlug, lean } from '#lib/games.ts';
+import { coverOf, devSlug, lean } from '#lib/games.ts';
 import { inLang } from '#lib/lang.ts';
+import { playLink } from '#lib/play.ts';
 import { games, getDeveloper } from '#lib/server/catalogue.ts';
 import { requireVerified, requireViewer } from '#lib/server/auth.ts';
 import {
@@ -28,7 +29,7 @@ export const load: PageServerLoad = async (event) => {
 	if (!game) error(404, 'Game not found');
 
 	const pool = launch ? launches.map((l) => l.game) : games;
-	const related = pool
+	const alike = pool
 		.filter((g) => g.slug !== game.slug)
 		.map((g) => ({
 			g,
@@ -37,9 +38,17 @@ export const load: PageServerLoad = async (event) => {
 				g.genres.filter((x) => game.genres.includes(x)).length +
 				g.origin.filter((x) => game.origin.includes(x)).length
 		}))
-		.sort((a, b) => b.score - a.score)
-		.slice(0, 4)
-		.map((x) => lean(x.g));
+		.sort((a, b) => b.score - a.score);
+	const related = alike.slice(0, 4).map((x) => lean(x.g));
+	const votesOf = new Map(launches.map((l) => [l.game.slug, l.votes]));
+	// For someone who has just played: the best liked ones that open right away.
+	const next = playLink(game)
+		? alike
+				.filter(({ g }) => playLink(g) && Object.values(coverOf(g)).some(Boolean))
+				.sort((a, b) => (votesOf.get(b.g.slug) ?? 0) - (votesOf.get(a.g.slug) ?? 0))
+				.slice(0, 3)
+				.map((x) => lean(x.g))
+		: [];
 
 	const studio = game.developer ? getDeveloper(devSlug(game.developer))?.nepali : undefined;
 	const votes = await ballot(event);
@@ -54,6 +63,7 @@ export const load: PageServerLoad = async (event) => {
 			morePosts: false,
 			voted: false,
 			claim: undefined,
+			next,
 			ballot: votes
 		};
 	const { viewer } = event.locals;
@@ -84,6 +94,7 @@ export const load: PageServerLoad = async (event) => {
 		morePosts: posts.length > 3,
 		voted: votes.voted.includes(slug),
 		ballot: votes,
+		next,
 		claim: claimed
 	};
 };

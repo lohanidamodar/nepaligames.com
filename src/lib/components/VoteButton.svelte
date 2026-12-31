@@ -8,13 +8,15 @@
 		title,
 		votes,
 		voted,
-		look = 'tile'
+		look = 'tile',
+		onsaved
 	}: {
 		slug: string;
 		title: string;
 		votes: number;
 		voted: boolean;
 		look?: 'tile' | 'wide' | 'pill';
+		onsaved?: () => void;
 	} = $props();
 
 	// Both follow the server, but move ahead of it while a vote is being saved.
@@ -45,6 +47,7 @@
 					res.status === 429 ? tr('Slow down a little.') : tr('Your vote was not saved.')
 				);
 			count = (await res.json()).votes;
+			onsaved?.();
 		} catch (e) {
 			({ count, on } = before);
 			failed = e instanceof TypeError ? tr('You seem to be offline.') : (e as Error).message;
