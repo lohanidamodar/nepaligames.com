@@ -1,4 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
+import { inLang } from '#lib/lang.ts';
 import { cleanHandle } from '#lib/handle.ts';
 import { handleOf, handleOwner } from '#lib/server/handles.ts';
 import { board } from '#lib/server/launches.ts';
@@ -17,7 +18,7 @@ export const load: PageServerLoad = async (event) => {
 	if (!launches.length && !mine) error(404, 'Maker not found');
 	const [saved, handle] = await Promise.all([profileOf(event, id), handleOf(event, id)]);
 	const address = handle ?? id;
-	if (typed !== address) redirect(302, `/makers/${address}`);
+	if (typed !== address) redirect(302, inLang(event, `/makers/${address}`));
 	return {
 		id,
 		address,

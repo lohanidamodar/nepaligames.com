@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tr } from '#lib/tr.ts';
 	import { onMount } from 'svelte';
 
 	const system = () => matchMedia('(prefers-color-scheme: dark)');
@@ -38,8 +39,8 @@
 	type="button"
 	onclick={toggle}
 	class="grid size-9 shrink-0 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-ink"
-	aria-label="Switch between light and dark"
-	title="Switch between light and dark"
+	aria-label={tr('Switch between light and dark')}
+	title={tr('Switch between light and dark')}
 >
 	<svg
 		viewBox="0 0 24 24"

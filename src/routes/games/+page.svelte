@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num, to, tr } from '#lib/tr.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import GameCard from '#lib/components/GameCard.svelte';
@@ -55,6 +56,7 @@
 							g.tagline,
 							g.description,
 							...g.genres,
+							...g.genres.map((x) => tr(x)),
 							...(g.tags ?? [])
 						]
 							.filter(Boolean)
@@ -94,8 +96,11 @@
 </script>
 
 <Seo
-	title="All games"
-	description="Browse {games.length} games made by Nepali developers. Filter by platform, genre and price."
+	title={tr('All games')}
+	description={tr(
+		'Browse {n} games made by Nepali developers. Filter by platform, genre and price.',
+		{ n: games.length }
+	)}
 	markdown="/games.md"
 />
 <svelte:head>
@@ -103,7 +108,10 @@
 	{@html ld}
 </svelte:head>
 
-<PageHead title="All games" text="Every game made by a Nepali developer, on every platform." />
+<PageHead
+	title={tr('All games')}
+	text={tr('Every game made by a Nepali developer, on every platform.')}
+/>
 
 {#snippet group(
 	label: string,
@@ -128,13 +136,13 @@
 	<div class="lg:sticky lg:top-24 lg:self-start">
 		<div class="flex gap-2">
 			<label class="relative min-w-0 flex-1">
-				<span class="sr-only">Search games</span>
+				<span class="sr-only">{tr('Search games')}</span>
 				<span class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted">
 					<Icon name="search" class="size-4" />
 				</span>
 				<input
 					type="search"
-					placeholder="Search games"
+					placeholder={tr('Search games')}
 					bind:value={query}
 					oninput={() => update({ q: query })}
 					class="h-10 w-full rounded-lg border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-muted"
@@ -147,36 +155,38 @@
 				aria-controls="game-filters"
 				onclick={() => (showFilters = !showFilters)}
 			>
-				Filters{#if filterCount}<span class="rounded-full bg-brand px-1.5 text-xs text-brand-ink">
-						{filterCount}
+				{tr('Filters')}{#if filterCount}<span
+						class="rounded-full bg-brand px-1.5 text-xs text-brand-ink"
+					>
+						{num(filterCount)}
 					</span>{/if}
 			</button>
 		</div>
 		<div id="game-filters" class={['mt-7 space-y-7 lg:block', showFilters ? 'block' : 'hidden']}>
 			{@render group(
-				'Platform',
+				tr('Platform'),
 				allPlatforms.map((p) => ({
 					key: p,
-					label: platformLabels[p],
+					label: tr(platformLabels[p]),
 					platform: p,
 					on: platforms.includes(p),
 					pick: () => togglePlatform(p)
 				}))
 			)}
 			{@render group(
-				'Price',
+				tr('Price'),
 				(['free', 'paid'] as const).map((p) => ({
 					key: p,
-					label: priceLabels[p],
+					label: tr(priceLabels[p]),
 					on: price === p,
 					pick: () => update({ price: price === p ? null : p })
 				}))
 			)}
 			{@render group(
-				'Genre',
+				tr('Genre'),
 				allGenres.map((g) => ({
 					key: g,
-					label: g,
+					label: tr(g),
 					on: genre === g,
 					pick: () => update({ genre: genre === g ? null : g })
 				}))
@@ -187,30 +197,30 @@
 	<div class="mt-7 min-w-0 lg:mt-0">
 		<div class="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2">
 			<p class="text-sm text-muted" aria-live="polite">
-				<span class="font-medium text-ink">{filtered.length}</span>
-				{filtered.length === 1 ? 'game' : 'games'}
+				<span class="font-medium text-ink">{num(filtered.length)}</span>
+				{filtered.length === 1 ? tr('game') : tr('games')}
 			</p>
 			{#if active}
 				<button
 					type="button"
 					class="text-sm font-medium text-crimson hover:underline"
-					onclick={() => goto('/games', { replace: true, reset: false })}
+					onclick={() => goto(to('/games'), { replace: true, reset: false })}
 				>
-					Clear filters
+					{tr('Clear filters')}
 				</button>
 			{/if}
 			<label class="ml-auto">
-				<span class="sr-only">Sort</span>
+				<span class="sr-only">{tr('Sort')}</span>
 				<select
 					value={sort}
 					onchange={(e) =>
 						update({ sort: e.currentTarget.value === 'featured' ? null : e.currentTarget.value })}
 					class="select h-10 rounded-lg border border-line bg-surface pr-9 pl-3 text-sm font-medium text-ink"
 				>
-					<option value="featured">Featured first</option>
-					<option value="votes">Most votes</option>
-					<option value="new">Newest</option>
-					<option value="az">A–Z</option>
+					<option value="featured">{tr('Featured first')}</option>
+					<option value="votes">{tr('Most votes')}</option>
+					<option value="new">{tr('Newest')}</option>
+					<option value="az">{tr('A–Z')}</option>
 				</select>
 			</label>
 		</div>
@@ -223,14 +233,12 @@
 			</ul>
 		{:else}
 			<div class="mt-6 rounded-2xl border border-dashed border-line p-10 text-center">
-				<p class="text-lg font-medium">No games match those filters.</p>
+				<p class="text-lg font-medium">{tr('No games match those filters.')}</p>
 				<p class="mt-1 text-muted">
-					Know one we're missing? <a
-						class="font-medium text-crimson hover:underline"
-						href="/submit"
-					>
-						Submit it
-					</a>.
+					{tr("Know one we're missing?")}
+					<a class="font-medium text-crimson hover:underline" href={to('/submit')}>
+						{tr('Submit it')}
+					</a>{tr('.')}
 				</p>
 			</div>
 		{/if}

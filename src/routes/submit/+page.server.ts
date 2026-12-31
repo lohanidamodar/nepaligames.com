@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { inLang } from '#lib/lang.ts';
 import { requireVerified } from '#lib/server/auth.ts';
 import { chosen, toCover } from '#lib/server/images.ts';
 import { sendGame } from '#lib/server/submissions.ts';
@@ -24,6 +25,6 @@ export const actions: Actions = {
 
 		const sent = await sendGame(event, viewer, value, cover);
 		if ('stop' in sent) return fail(429, { values, errors: { form: sent.stop } as typeof errors });
-		redirect(303, '/account?submitted');
+		redirect(303, inLang(event, '/account?submitted'));
 	}
 };

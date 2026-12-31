@@ -1,16 +1,19 @@
 <script lang="ts">
+	import { day, list, to, tr } from '#lib/tr.ts';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import ClaimGame from '#lib/components/ClaimGame.svelte';
 	import Comments from '#lib/components/Comments.svelte';
 	import ReportLink from '#lib/components/ReportLink.svelte';
 	import GameArt from '#lib/components/GameArt.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
+	import PlayTrailer from '#lib/components/PlayTrailer.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import VoteButton from '#lib/components/VoteButton.svelte';
 	import {
 		coverOf,
 		devSlug,
+		filmOf,
 		getDeveloper,
 		outbound,
 		originLabels,
@@ -24,33 +27,27 @@
 	import { ldScript, videoGameLd } from '#lib/jsonld.ts';
 	import { linkPlatforms } from '#lib/submission.ts';
 	import type { GameLink } from '#lib/types.ts';
-	import { formatDay } from '#lib/launches.ts';
 
 	let { data, form } = $props();
 	const game = $derived(data.game);
 	const art = $derived(coverOf(game));
 	const shots = $derived(game.media?.screenshots ?? []);
-	let playTrailer = $state(false);
-	$effect(() => {
-		void game.slug;
-		playTrailer = false;
-	});
 
 	const storeIcon: Record<string, string> = {
-		google_play: 'Get it on Google Play',
-		apple_app_store: 'Download on the App Store',
-		steam: 'Buy on Steam',
-		itch: 'Get it on itch.io',
-		playstation_store: 'PlayStation Store',
-		roblox: 'Play on Roblox',
-		web: 'Play in your browser'
+		google_play: tr('Get it on Google Play'),
+		apple_app_store: tr('Download on the App Store'),
+		steam: tr('Buy on Steam'),
+		itch: tr('Get it on itch.io'),
+		playstation_store: tr('PlayStation Store'),
+		roblox: tr('Play on Roblox'),
+		web: tr('Play in your browser')
 	};
-	const names = new Intl.ListFormat('en');
+
 	/** Names the platforms too, unless the store already says which it is. */
 	const storeText = (l: GameLink) => {
-		const on = names.format(linkPlatforms(l, game).map((p) => platformLabels[p]));
-		if (l.type === 'download') return `Download for ${on}`;
-		const text = storeIcon[l.type] ?? l.label;
+		const on = list(linkPlatforms(l, game).map((p) => tr(platformLabels[p])));
+		if (l.type === 'download') return tr('Download for {platforms}', { platforms: on });
+		const text = storeIcon[l.type] ?? tr(l.label);
 		return ['steam', 'itch'].includes(l.type) && on ? `${text} (${on})` : text;
 	};
 </script>
@@ -69,10 +66,10 @@
 
 <div class="glow absolute inset-x-0 top-0 -z-10 h-96" aria-hidden="true"></div>
 <article class="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
-	<nav aria-label="Breadcrumb" class="text-xs text-muted">
+	<nav aria-label={tr('Breadcrumb')} class="text-xs text-muted">
 		<ol class="flex flex-wrap gap-1.5">
-			<li><a href="/" class="hover:text-ink">Home</a> /</li>
-			<li><a href="/games" class="hover:text-ink">Games</a> /</li>
+			<li><a href={to('/')} class="hover:text-ink">{tr('Home')}</a> /</li>
+			<li><a href={to('/games')} class="hover:text-ink">{tr('Games')}</a> /</li>
 			<li aria-current="page" class="text-ink">{game.title}</li>
 		</ol>
 	</nav>
@@ -80,59 +77,26 @@
 	<div
 		class="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10"
 	>
-		<div class="self-start overflow-hidden rounded-2xl border border-line shadow-sm">
-			{#if game.media?.youtube && playTrailer}
-				<div class="aspect-video">
-					<iframe
-						class="size-full"
-						src="https://www.youtube-nocookie.com/embed/{game.media.youtube}?autoplay=1"
-						title="{game.title} trailer"
-						allow="autoplay; encrypted-media; picture-in-picture"
-						allowfullscreen
-					></iframe>
-				</div>
-			{:else if game.media?.youtube}
-				<button
-					type="button"
-					class="group relative block w-full"
-					onclick={() => (playTrailer = true)}
-					aria-label="Play the {game.title} trailer"
-				>
-					<GameArt {game} eager size="hero" />
-					<span
-						class="absolute inset-0 grid place-items-center bg-black/20 group-hover:bg-black/30"
-					>
-						<span
-							class="grid size-18 place-items-center rounded-full bg-brand text-brand-ink shadow-xl"
-						>
-							<svg viewBox="0 0 24 24" class="ml-1 size-8" fill="currentColor" aria-hidden="true">
-								<path d="M8 5v14l11-7z" />
-							</svg>
-						</span>
-					</span>
-					<span
-						class="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-sm font-medium text-white"
-					>
-						Watch trailer
-					</span>
-				</button>
-			{:else}
-				<GameArt {game} eager size="hero" />
-			{/if}
+		<div class="relative self-start overflow-hidden rounded-2xl border border-line shadow-sm">
+			<GameArt {game} eager size="hero" />
+			{#if game.media?.youtube}<PlayTrailer
+					look="hero"
+					film={filmOf(game, game.media.youtube)}
+				/>{/if}
 		</div>
 
 		<div class="lg:row-span-2">
 			<div class="flex flex-wrap gap-2 text-sm font-medium">
 				{#each game.origin as o (o)}
 					<a
-						href="/{o}"
+						href={to(`/${o}`)}
 						class={['rounded-full px-3 py-1', 'bg-surface-2 text-ink hover:text-crimson']}
 					>
-						{originLabels[o]}
+						{tr(originLabels[o])}
 					</a>
 				{/each}
 				<span class="pill">
-					{statusLabels[game.status]}
+					{tr(statusLabels[game.status])}
 				</span>
 			</div>
 			<div class="mt-4 flex items-start gap-4">
@@ -174,7 +138,7 @@
 				</ul>
 			{:else}
 				{#if game.status === 'unavailable' || game.status === 'released'}
-					<p class="mt-6 text-sm text-muted">Not in any store we know of. More about it:</p>
+					<p class="mt-6 text-sm text-muted">{tr('Not in any store we know of. More about it:')}</p>
 				{/if}
 				{#if otherLinks(game).length}
 					<ul class="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -186,7 +150,7 @@
 									href={outbound(l.url, game.slug)}
 									class="flex items-center justify-between gap-3 rounded-xl border-2 border-ink px-5 py-2.5 font-medium text-ink hover:bg-ink hover:text-bg"
 								>
-									{l.label} <span aria-hidden="true">↗</span>
+									{tr(l.label)} <span aria-hidden="true">↗</span>
 								</a>
 							</li>
 						{/each}
@@ -204,23 +168,23 @@
 						wide
 					/>
 					<p class="mt-2 text-sm text-muted">
-						Launched here on {formatDay(data.launch.launchedAt)}
+						{tr('Launched here on {day}', { day: day(data.launch.launchedAt) })}
 					</p>
 					{#if data.launch.makerId && data.launch.makerName}
 						<a
-							href="/makers/{data.launch.makerId}"
+							href={to(`/makers/${data.launch.makerId}`)}
 							class="mt-2 flex w-fit items-center gap-2 font-medium hover:text-crimson"
 						>
 							<Avatar id={data.launch.makerId} name={data.launch.makerName} size={32} />
-							Made by {data.launch.makerName}
+							{tr('Made by {name}', { name: data.launch.makerName })}
 						</a>
 					{/if}
 					{#if data.launch.editable}
 						<a
-							href="/games/{game.slug}/edit"
+							href={to(`/games/${game.slug}/edit`)}
 							class="mt-2 inline-block text-sm font-medium text-crimson hover:underline"
 						>
-							Edit this game
+							{tr('Edit this game')}
 						</a>
 					{/if}
 					{#if data.launch.claimable}<ClaimGame state={data.claim} {form} />{/if}
@@ -230,11 +194,11 @@
 			<dl class="panel mt-8 divide-y divide-line px-4 text-sm">
 				{#if game.developer}
 					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-						<dt class="text-muted">Developer</dt>
+						<dt class="text-muted">{tr('Developer')}</dt>
 						<dd class="text-right font-medium">
 							{#if getDeveloper(devSlug(game.developer))}
 								<a
-									href="/developers/{devSlug(game.developer)}"
+									href={to(`/developers/${devSlug(game.developer)}`)}
 									class="text-crimson hover:underline"
 								>
 									{game.developer}
@@ -246,42 +210,42 @@
 									href={outbound(game.developerUrl, game.slug)}
 									class="ml-2 text-sm font-normal text-muted hover:text-ink"
 								>
-									Website ↗
+									{tr('Website ↗')}
 								</a>{/if}
 						</dd>
 					</div>
 				{/if}
 				{#if game.publisher}
 					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-						<dt class="text-muted">Publisher</dt>
+						<dt class="text-muted">{tr('Publisher')}</dt>
 						<dd class="text-right font-medium">{game.publisher}</dd>
 					</div>
 				{/if}
 				{#if game.releaseDate}
 					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-						<dt class="text-muted">Released</dt>
+						<dt class="text-muted">{tr('Released')}</dt>
 						<dd class="text-right font-medium">{game.releaseDate}</dd>
 					</div>
 				{/if}
 				<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-					<dt class="text-muted">Price</dt>
-					<dd class="text-right font-medium">{game.priceLabel ?? priceLabels[game.price]}</dd>
+					<dt class="text-muted">{tr('Price')}</dt>
+					<dd class="text-right font-medium">{game.priceLabel ?? tr(priceLabels[game.price])}</dd>
 				</div>
 				{#if game.popularity}
 					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-						<dt class="text-muted">Popularity</dt>
+						<dt class="text-muted">{tr('Popularity')}</dt>
 						<dd class="text-right font-medium">{game.popularity}</dd>
 					</div>
 				{/if}
 				<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-					<dt class="text-muted">Platforms</dt>
+					<dt class="text-muted">{tr('Platforms')}</dt>
 					<dd class="flex flex-wrap justify-end gap-2">
 						{#each game.platforms as p (p)}
 							<a
-								href="/games?platform={p}"
+								href={to(`/games?platform=${p}`)}
 								class="inline-flex items-center gap-1.5 font-medium hover:text-crimson"
 							>
-								<PlatformIcon platform={p} />{platformLabels[p]}
+								<PlatformIcon platform={p} />{tr(platformLabels[p])}
 							</a>
 						{/each}
 					</dd>
@@ -290,12 +254,10 @@
 					{/if}
 				</div>
 				<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-					<dt class="text-muted">Genres</dt>
+					<dt class="text-muted">{tr('Genres')}</dt>
 					<dd class="flex flex-wrap justify-end gap-1.5">
 						{#each game.genres as g (g)}
-							<a href="/games?genre={encodeURIComponent(g)}" class="pill py-1">
-								{g}
-							</a>
+							<a href={to(`/games?genre=${encodeURIComponent(g)}`)} class="pill py-1"> {tr(g)} </a>
 						{/each}
 					</dd>
 				</div>
@@ -304,7 +266,7 @@
 		<div class="min-w-0">
 			{#if shots.length}
 				<section aria-labelledby="media">
-					<h2 id="media" class="text-xl font-medium sm:text-2xl">Screenshots</h2>
+					<h2 id="media" class="text-xl font-medium sm:text-2xl">{tr('Screenshots')}</h2>
 					<ul
 						class="no-scrollbar -mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
 					>
@@ -318,7 +280,7 @@
 								>
 									<img
 										{src}
-										alt="{game.title} screenshot {i + 1}"
+										alt={tr('{title} screenshot {n}', { title: game.title, n: i + 1 })}
 										loading="lazy"
 										decoding="async"
 										referrerpolicy="no-referrer"
@@ -333,20 +295,20 @@
 
 			<div class="mt-10 space-y-10 first:mt-0">
 				<section aria-labelledby="about">
-					<h2 id="about" class="text-xl font-medium sm:text-2xl">About the game</h2>
+					<h2 id="about" class="text-xl font-medium sm:text-2xl">{tr('About the game')}</h2>
 					<p class="mt-3 text-base leading-relaxed whitespace-pre-line">{game.description}</p>
 					{#if game.notes}<p class="mt-4 text-muted">{game.notes}</p>{/if}
 				</section>
 				<aside class="space-y-6">
 					{#if game.nepalConnection}
 						<section class="rounded-2xl border border-line bg-surface p-5" aria-labelledby="nepal">
-							<h2 id="nepal" class="text-xl font-medium">Connection to Nepal</h2>
+							<h2 id="nepal" class="text-xl font-medium">{tr('Connection to Nepal')}</h2>
 							<p class="mt-2 text-muted">{game.nepalConnection}</p>
 						</section>
 					{/if}
 					{#if otherLinks(game).length}
 						<section aria-labelledby="links">
-							<h2 id="links" class="text-xl font-medium">Links</h2>
+							<h2 id="links" class="text-xl font-medium">{tr('Links')}</h2>
 							<ul class="mt-2 space-y-1">
 								{#each otherLinks(game) as l (l.url)}
 									<li>
@@ -356,7 +318,7 @@
 											href={outbound(l.url, game.slug)}
 											class="font-medium text-crimson hover:underline"
 										>
-											{l.label} ↗
+											{tr(l.label)} ↗
 										</a>
 									</li>
 								{/each}
@@ -371,8 +333,8 @@
 	<p class="mt-10 text-sm">
 		<ReportLink
 			slug={game.slug}
-			text="Report a problem with this game"
-			label="Report a problem with this game"
+			text={tr('Report a problem with this game')}
+			label={tr('Report a problem with this game')}
 			class="text-muted underline hover:text-ink"
 		/>
 	</p>
@@ -381,7 +343,7 @@
 
 	{#if data.related.length}
 		<section class="mt-16" aria-labelledby="related">
-			<h2 id="related" class="text-xl font-medium sm:text-2xl">You might also like</h2>
+			<h2 id="related" class="text-xl font-medium sm:text-2xl">{tr('You might also like')}</h2>
 			<ul class="mt-5 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
 				{#each data.related as g (g.slug)}
 					<li><GameCard game={g} /></li>

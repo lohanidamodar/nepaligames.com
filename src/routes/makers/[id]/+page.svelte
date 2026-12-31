@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num, to, tr } from '#lib/tr.ts';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
 	import { SITE } from '#lib/games.ts';
@@ -33,7 +34,7 @@
 
 <Seo
 	title={data.name}
-	description={data.headline || `Games made by ${data.name} on Nepali Games.`}
+	description={data.headline || tr('Games made by {name} on Nepali Games.', { name: data.name })}
 	type="profile"
 	noindex={!data.games.length}
 />
@@ -71,28 +72,30 @@
 		</div>
 		{#if data.mine}
 			<a
-				href="/account/profile"
+				href={to('/account/profile')}
 				class="self-start rounded-xl border-2 border-ink px-5 py-2 font-medium hover:bg-surface-2"
 			>
-				Edit profile
+				{tr('Edit profile')}
 			</a>
 		{/if}
 	</div>
 
-	<h2 class="mt-12 text-xl font-medium sm:text-2xl">Games</h2>
+	<h2 class="mt-12 text-xl font-medium sm:text-2xl">{tr('Games')}</h2>
 	{#if data.games.length}
 		<p class="mt-1 text-muted">
-			{data.games.length}
-			{data.games.length === 1 ? 'game' : 'games'}, {data.votes}
-			{data.votes === 1 ? 'vote' : 'votes'}
+			{num(data.games.length)}
+			{data.games.length === 1 ? tr('game') : tr('games')}, {num(data.votes)}
+			{data.votes === 1 ? tr('vote') : tr('votes')}
 		</p>
 		<ul class="mt-5 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
 			{#each data.games as g (g.slug)}<li><GameCard game={g} /></li>{/each}
 		</ul>
 	{:else}
 		<p class="mt-3 text-muted">
-			Only you can see this page until you have a live game.
-			<a href="/submit" class="font-medium text-crimson hover:underline">Launch one</a>.
+			{tr('Only you can see this page until you have a live game.')}
+			<a href={to('/submit')} class="font-medium text-crimson hover:underline">
+				{tr('Launch one')}
+			</a>{tr('.')}
 		</p>
 	{/if}
 </div>

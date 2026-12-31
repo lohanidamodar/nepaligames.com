@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num, to, tr } from '#lib/tr.ts';
 	import PageHead from '#lib/components/PageHead.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { SITE, coverOf, developers, initials } from '#lib/games.ts';
@@ -6,12 +7,15 @@
 
 	const nepali = developers.filter((d) => d.nepali);
 	const elsewhere = developers.filter((d) => !d.nepali);
-	const description = `${nepali.length} studios and developers in Nepal, and ${elsewhere.length} studios abroad that made games about Nepal.`;
+	const description = tr(
+		'{n} studios and developers in Nepal, and {m} studios abroad that made games about Nepal.',
+		{ n: nepali.length, m: elsewhere.length }
+	);
 
 	const ld = ldScript({
 		'@context': 'https://schema.org',
 		'@type': 'CollectionPage',
-		name: 'Game studios',
+		name: tr('Game studios'),
 		description,
 		url: `${SITE.url}/developers`,
 		mainEntity: {
@@ -26,18 +30,18 @@
 		}
 	});
 	const groups = [
-		{ id: 'nepal', title: 'Studios in Nepal', list: nepali },
-		{ id: 'abroad', title: 'Studios abroad with games about Nepal', list: elsewhere }
+		{ id: 'nepal', title: tr('Studios in Nepal'), list: nepali },
+		{ id: 'abroad', title: tr('Studios abroad with games about Nepal'), list: elsewhere }
 	];
 </script>
 
-<Seo title="Game studios" {description} markdown="/developers.md" />
+<Seo title={tr('Game studios')} {description} markdown="/developers.md" />
 <svelte:head>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html ld}
 </svelte:head>
 
-<PageHead title="Game studios" text={description} />
+<PageHead title={tr('Game studios')} text={description} />
 
 <div class="mx-auto max-w-7xl px-4 sm:px-6">
 	{#each groups as group (group.id)}
@@ -68,15 +72,17 @@
 						<div class="min-w-0">
 							<h3 class="truncate text-base font-medium">
 								<a
-									href="/developers/{d.slug}"
+									href={to(`/developers/${d.slug}`)}
 									class="after:absolute after:inset-0 after:content-['']"
 								>
 									{d.name}
 								</a>
 							</h3>
 							<p class="truncate text-sm text-muted">
-								{d.games.length}
-								{d.games.length === 1 ? 'game' : 'games'}{d.location ? ` · ${d.location}` : ''}
+								{num(d.games.length)}
+								{d.games.length === 1 ? tr('game') : tr('games')}{d.location
+									? ` · ${d.location}`
+									: ''}
 							</p>
 						</div>
 					</li>

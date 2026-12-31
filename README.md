@@ -122,3 +122,16 @@ appwrite users update-labels --user-id <id> --labels superadmin
 ## License
 
 This project is open source and available under the [MIT License](LICENSE).
+
+## Languages
+
+English lives at the plain addresses and Nepali under `/ne`. Pages wrap their
+text in `tr('…')`, links in `to('/…')` and numbers in `num(…)`, from
+`src/lib/tr.ts`. The English text is the key, and `src/lib/ne.ts` holds the
+Nepali; `test/lang.test.ts` fails when one is missing. The admin panel, the
+terms and the privacy policy are in English only.
+
+## Trailers
+
+A trailer is a public video on YouTube or Vimeo. The database column is still
+called `youtube`; `src/lib/trailer.ts` says how both are kept in it.

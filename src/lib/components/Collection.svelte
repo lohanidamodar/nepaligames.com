@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num, to, tr } from '#lib/tr.ts';
 	import type { Snippet } from 'svelte';
 	import Danda from '#lib/components/Danda.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
@@ -85,11 +86,13 @@
 
 <div class="glow border-b border-line">
 	<div class="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 sm:pb-14">
-		<nav aria-label="Breadcrumb" class="text-xs text-muted">
+		<nav aria-label={tr('Breadcrumb')} class="text-xs text-muted">
 			<ol class="flex flex-wrap gap-1.5">
 				{#each trail.slice(0, -1) as c (c.href)}
 					<li>
-						<a href={c.href} class="hover:text-ink">{c.name === SITE.name ? 'Home' : c.name}</a> /
+						<a href={to(c.href)} class="hover:text-ink">
+							{c.name === SITE.name ? tr('Home') : c.name}
+						</a> /
 					</li>
 				{/each}
 				<li aria-current="page" class="text-ink">{heading}</li>
@@ -107,12 +110,12 @@
 <div class="mx-auto max-w-7xl px-4 sm:px-6">
 	<div class="mt-8 flex items-center justify-between gap-4">
 		<p class="text-muted">
-			<strong class="text-ink">{games.length}</strong>
-			{games.length === 1 ? 'game' : 'games'}
+			<strong class="text-ink">{num(games.length)}</strong>
+			{games.length === 1 ? tr('game') : tr('games')}
 		</p>
 		{#if filterHref}
-			<a href={filterHref} class="font-medium text-crimson hover:underline">
-				Search and filter →
+			<a href={to(filterHref)} class="font-medium text-crimson hover:underline">
+				{tr('Search and filter →')}
 			</a>
 		{/if}
 	</div>

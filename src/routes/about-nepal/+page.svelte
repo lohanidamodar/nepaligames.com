@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tr } from '#lib/tr.ts';
 	import Collection from '#lib/components/Collection.svelte';
 	import { gamesFor, originPages } from '#lib/games.ts';
 
@@ -6,8 +7,8 @@
 </script>
 
 <Collection
-	title={p.title}
-	description={p.description}
+	title={tr(p.title)}
+	description={tr(p.description)}
 	path={p.path}
 	games={gamesFor.origin('about-nepal')}
 />

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { to, tr } from '#lib/tr.ts';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import { HANDLE_MAX, HANDLE_MIN } from '#lib/handle.ts';
 	import Seo from '#lib/components/Seo.svelte';
@@ -10,11 +11,11 @@
 		'mt-1 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal text-ink aria-[invalid=true]:border-crimson';
 </script>
 
-<Seo noindex title="Edit your profile" />
+<Seo noindex title={tr('Edit your profile')} />
 
 {#snippet problem(key: string)}
 	{#if errors[key]}
-		<span id="{key}-error" class="mt-1 block font-medium text-crimson">{errors[key]}</span>
+		<span id="{key}-error" class="mt-1 block font-medium text-crimson">{tr(errors[key])}</span>
 	{/if}
 {/snippet}
 
@@ -58,18 +59,19 @@
 {/snippet}
 
 <div class="max-w-xl">
-	<h1 class="text-3xl font-normal">Edit your profile</h1>
+	<h1 class="text-3xl font-normal">{tr('Edit your profile')}</h1>
 	<p class="mt-3 text-muted">
-		Your name and photo show on your comments and games. Your maker page is public once you have a
-		live game.
+		{tr(
+			'Your name and photo show on your comments and games. Your maker page is public once you have a live game.'
+		)}
 	</p>
 	<!-- Sent as an ordinary form, so the page loads again and shows a new photo everywhere. -->
 	<form method="post" action="?/save" enctype="multipart/form-data" class="mt-8 space-y-6">
 		<div class="flex items-center gap-5">
 			{#if data.viewer}<Avatar id={data.viewer.id} name={data.viewer.name} size={80} />{/if}
 			<label class="block min-w-0 font-medium">
-				Photo
-				<span class="block font-normal text-muted">JPG, PNG or WebP, under 4 MB.</span>
+				{tr('Photo')}
+				<span class="block font-normal text-muted">{tr('JPG, PNG or WebP, under 4 MB.')}</span>
 				<input
 					type="file"
 					name="cover"
@@ -79,11 +81,13 @@
 				{@render problem('cover')}
 			</label>
 		</div>
-		{@render field('name', 'Name', '', 60, true)}
+		{@render field('name', tr('Name'), '', 60, true)}
 		<label class="block font-medium">
-			Page address (optional)
+			{tr('Page address (optional)')}
 			<span class="block font-normal text-muted">
-				Letters, numbers and hyphens. If you change it later, the old one still leads to you.
+				{tr(
+					'Letters, numbers and hyphens. If you change it later, the old one still leads to you.'
+				)}
 			</span>
 			<span
 				class="mt-1 flex items-center rounded-xl border border-line bg-surface font-normal focus-within:outline-3 focus-within:outline-focus has-aria-invalid:border-crimson"
@@ -106,31 +110,35 @@
 			</span>
 			{@render problem('handle')}
 		</label>
-		{@render field('headline', 'Headline', 'For example “Game developer in Pokhara”.', 120)}
-		{@render area('bio', 'About you', 'Who you are and what you make.', 5, 1000)}
-		{@render field('website', 'Website', '', 500)}
+		{@render field('headline', tr('Headline'), tr('For example “Game developer in Pokhara”.'), 120)}
+		{@render area('bio', tr('About you'), tr('Who you are and what you make.'), 5, 1000)}
+		{@render field('website', tr('Website'), '', 500)}
 		{@render area(
 			'links',
-			'Other links',
-			'Up to five, one on each line. GitHub, Facebook, X.',
+			tr('Other links'),
+			tr('Up to five, one on each line. GitHub, Facebook, X.'),
 			3,
 			2000
 		)}
-		{#if errors.form}<p role="alert" class="font-medium text-crimson">{errors.form}</p>{/if}
+		{#if errors.form}<p role="alert" class="font-medium text-crimson">{tr(errors.form)}</p>{/if}
 		<button class="rounded-xl bg-brand px-6 py-3 font-medium text-brand-ink hover:opacity-90">
-			Save profile
+			{tr('Save profile')}
 		</button>
 	</form>
 	<form method="post" action="?/removePhoto" class="mt-6">
-		<button class="text-sm text-muted underline hover:text-ink">Remove my uploaded photo</button>
+		<button class="text-sm text-muted underline hover:text-ink">
+			{tr('Remove my uploaded photo')}
+		</button>
 	</form>
 	<p class="mt-6">
-		<a href="/account/delete" class="text-sm text-muted underline hover:text-ink">
-			Delete my account
+		<a href={to('/account/delete')} class="text-sm text-muted underline hover:text-ink">
+			{tr('Delete my account')}
 		</a>
 	</p>
 	<p class="mt-8 text-muted">
-		To change a game’s title, publisher, website or store links, use Edit next to it on
-		<a href="/account" class="font-medium text-crimson hover:underline">your account page</a>.
+		{tr('To change a game’s title, publisher, website or store links, use Edit next to it on')}
+		<a href={to('/account')} class="font-medium text-crimson hover:underline">
+			{tr('your account page')}
+		</a>{tr('.')}
 	</p>
 </div>

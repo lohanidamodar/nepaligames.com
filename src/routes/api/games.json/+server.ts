@@ -3,6 +3,7 @@ import { json } from '@sveltejs/kit';
 import { SITE, coverOf } from '#lib/games.ts';
 import { board, everyGame } from '#lib/server/launches.ts';
 import type { RequestHandler } from './$types';
+import { trailerOf } from '#lib/trailer.ts';
 
 const full = (path?: string) => path && new URL(path, SITE.url).href;
 
@@ -23,7 +24,7 @@ export const GET: RequestHandler = async (event) => {
 					cover: full(cover),
 					icon: full(icon),
 					screenshots: media?.screenshots ?? [],
-					trailer: media?.youtube && `https://www.youtube.com/watch?v=${media.youtube}`,
+					trailer: media?.youtube && trailerOf(media.youtube).watch,
 					...(launch && { votes: launch.votes, comments: launch.comments })
 				};
 			})

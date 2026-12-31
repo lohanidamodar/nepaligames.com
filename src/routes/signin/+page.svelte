@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { to, tr } from '#lib/tr.ts';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import Seo from '#lib/components/Seo.svelte';
@@ -19,24 +20,28 @@
 		'w-full rounded-xl bg-brand px-6 py-3 font-medium text-brand-ink hover:opacity-90 disabled:opacity-60';
 </script>
 
-<Seo noindex title="Sign in" description="Sign in to vote, comment and launch your game." />
+<Seo
+	noindex
+	title={tr('Sign in')}
+	description={tr('Sign in to vote, comment and launch your game.')}
+/>
 
 <div class="mx-auto max-w-md px-4 pt-14">
 	{#if page.url.searchParams.has('deleted')}
 		<p role="status" class="mb-8 rounded-xl bg-marigold-soft px-5 py-4 text-ink">
-			Your account and its data are deleted.
+			{tr('Your account and its data are deleted.')}
 		</p>
 	{/if}
-	<h1 class="text-4xl font-normal">Sign in</h1>
+	<h1 class="text-4xl font-normal">{tr('Sign in')}</h1>
 	{#if form?.tokenId}
 		<p class="mt-3 text-muted">
-			We sent a code to <strong class="text-ink">{form.email}</strong>. It works for 15 minutes.
+			{tr('We sent a code to {email}. It works for 15 minutes.', { email: form.email ?? '' })}
 		</p>
 		<form method="post" action="?/verify{next}" use:enhance={wait} class="mt-6 space-y-5">
 			<input type="hidden" name="email" value={form.email} />
 			<input type="hidden" name="tokenId" value={form.tokenId} />
 			<label class="block font-medium">
-				Code
+				{tr('Code')}
 				<!-- svelte-ignore a11y_autofocus -->
 				<input
 					name="code"
@@ -47,26 +52,26 @@
 					class="{input} text-2xl tracking-[0.3em]"
 				/>
 			</label>
-			{#if form.error}<p role="alert" class="font-medium text-crimson">{form.error}</p>{/if}
-			<button class={button} disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+			{#if form.error}<p role="alert" class="font-medium text-crimson">{tr(form.error)}</p>{/if}
+			<button class={button} disabled={busy}>{busy ? tr('Signing in…') : tr('Sign in')}</button>
 		</form>
 		<p class="mt-5 text-muted">
 			<a
-				href="/signin?next={encodeURIComponent(data.next)}"
+				href={to(`/signin?next=${encodeURIComponent(data.next)}`)}
 				data-sveltekit-reload
 				class="underline"
 			>
-				Use another email or get a new code
+				{tr('Use another email or get a new code')}
 			</a>
 		</p>
 	{:else}
 		<p class="mt-3 text-muted">
-			Sign in to vote, comment and launch your game. There is no password to remember.
+			{tr('Sign in to vote, comment and launch your game. There is no password to remember.')}
 		</p>
 		<!-- No scripted submit: this one leaves for Google. -->
 		<form method="post" action="?/google{next}" class="mt-6">
 			{#if data.googleError && !form?.error}
-				<p role="alert" class="mb-4 font-medium text-crimson">{data.googleError}</p>
+				<p role="alert" class="mb-4 font-medium text-crimson">{tr(data.googleError)}</p>
 			{/if}
 			<button
 				class="flex w-full items-center justify-center gap-3 rounded-xl border border-line bg-surface px-6 py-3 font-medium text-ink hover:border-ink"
@@ -89,13 +94,13 @@
 						d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
 					/>
 				</svg>
-				Continue with Google
+				{tr('Continue with Google')}
 			</button>
 		</form>
-		<p class="mt-6 text-center text-muted">or get a code by email</p>
+		<p class="mt-6 text-center text-muted">{tr('or get a code by email')}</p>
 		<form method="post" action="?/send{next}" use:enhance={wait} class="mt-4 space-y-5">
 			<label class="block font-medium">
-				Email
+				{tr('Email')}
 				<input
 					type="email"
 					name="email"
@@ -105,12 +110,16 @@
 					class={input}
 				/>
 			</label>
-			{#if form?.error}<p role="alert" class="font-medium text-crimson">{form.error}</p>{/if}
-			<button class={button} disabled={busy}>{busy ? 'Sending…' : 'Email me a code'}</button>
+			{#if form?.error}<p role="alert" class="font-medium text-crimson">{tr(form.error)}</p>{/if}
+			<button class={button} disabled={busy}>
+				{busy ? tr('Sending…') : tr('Email me a code')}
+			</button>
 		</form>
 	{/if}
 	<p class="mt-6 text-sm text-muted">
-		By signing in you agree to our <a href="/terms" class="underline hover:text-ink">terms</a> and
-		<a href="/privacy" class="underline hover:text-ink">privacy policy</a>.
+		{tr('By signing in you agree to our')}
+		<a href={to('/terms')} class="underline hover:text-ink">{tr('terms')}</a>
+		{tr('and')}
+		<a href={to('/privacy')} class="underline hover:text-ink">{tr('privacy policy')}</a>{tr('.')}
 	</p>
 </div>

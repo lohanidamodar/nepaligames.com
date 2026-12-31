@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { to } from '#lib/tr.ts';
 	import { AGENTS_OPEN } from '#lib/guide.ts';
 	import Legal from '#lib/components/Legal.svelte';
 	import { SITE } from '#lib/games.ts';
@@ -85,8 +86,8 @@
 			here.
 		</li>
 		<li>
-			<strong>YouTube:</strong> trailers load from YouTube only when you press play. Google then receives
-			your IP address and may store data in your browser.
+			<strong>YouTube and Vimeo:</strong> trailers load from them only when you press play. They then
+			receive your IP address and may store data in your browser.
 		</li>
 	</ul>
 	<p>
@@ -98,7 +99,8 @@
 	<p>
 		We set one cookie, <code>ng_session</code>, which keeps you signed in. Signing in with Google
 		also uses short-lived cookies that check it was you who started it. If you pick the light or
-		dark theme, your browser remembers it. We use none of these to follow you.
+		dark theme, your browser remembers it. If you switch language, a cookie named <code>lang</code> remembers
+		that for a year. We use none of these to follow you.
 	</p>
 
 	<h2>How long we keep it</h2>
@@ -110,11 +112,13 @@
 
 	<h2>Your choices</h2>
 	<ul>
-		<li>Change your name, photo and profile on <a href="/account/profile">your profile</a>.</li>
+		<li>
+			Change your name, photo and profile on <a href={to('/account/profile')}>your profile</a>.
+		</li>
 		<li>Take back a vote or delete a comment on the game’s page.</li>
 		<li>
-			<a href="/account/delete">Delete your account</a> and its data at any time. Games you launched here
-			go too. Games we had listed before you took them over stay, without your name.
+			<a href={to('/account/delete')}>Delete your account</a> and its data at any time. Games you launched
+			here go too. Games we had listed before you took them over stay, without your name.
 		</li>
 		<li>
 			To get a copy of your data, or if you cannot sign in, write to
@@ -133,6 +137,6 @@
 	<p>
 		If we change this policy, we will change the date at the top. For questions, write to
 		<a href="mailto:{SITE.email}">{SITE.email}</a>. See also our
-		<a href="/terms">terms and conditions</a>.
+		<a href={to('/terms')}>terms and conditions</a>.
 	</p>
 </Legal>

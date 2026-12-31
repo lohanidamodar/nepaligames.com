@@ -1,5 +1,6 @@
 import { SITE, coverOf, devSlug, platformLabels, summary } from '#lib/games.ts';
 import type { Game } from '#lib/types.ts';
+import { trailerOf } from '#lib/trailer.ts';
 
 /** Serialise JSON-LD for a <script> tag without letting "</script>" escape it. */
 export const ldScript = (data: unknown) =>
@@ -83,8 +84,12 @@ export function videoGameLd(
 							trailer: {
 								'@type': 'VideoObject',
 								name: `${game.title} trailer`,
-								embedUrl: `https://www.youtube-nocookie.com/embed/${game.media.youtube}`,
-								thumbnailUrl: `https://i.ytimg.com/vi/${game.media.youtube}/hqdefault.jpg`
+								embedUrl: trailerOf(game.media.youtube).embed,
+								contentUrl: trailerOf(game.media.youtube).watch,
+								thumbnailUrl: game.media.youtube.startsWith('vimeo:')
+									? new URL(coverOf(game).og ?? coverOf(game).cover ?? '/og/default.jpg', SITE.url)
+											.href
+									: `https://i.ytimg.com/vi/${game.media.youtube}/hqdefault.jpg`
 							}
 						}
 					: {}),

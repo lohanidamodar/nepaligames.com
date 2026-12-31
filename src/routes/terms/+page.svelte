@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { to } from '#lib/tr.ts';
 	import Legal from '#lib/components/Legal.svelte';
 	import { SITE } from '#lib/games.ts';
 </script>
@@ -74,8 +75,8 @@
 	<h2>Closing accounts</h2>
 	<p>
 		You can stop using the site at any time and
-		<a href="/account/delete">delete your account</a>. We may limit or close an account that breaks
-		these terms.
+		<a href={to('/account/delete')}>delete your account</a>. We may limit or close an account that
+		breaks these terms.
 	</p>
 
 	<h2>What we do not promise</h2>
@@ -94,6 +95,6 @@
 	<h2>Contact</h2>
 	<p>
 		Write to <a href="mailto:{SITE.email}">{SITE.email}</a>. See also our
-		<a href="/privacy">privacy policy</a>.
+		<a href={to('/privacy')}>privacy policy</a>.
 	</p>
 </Legal>

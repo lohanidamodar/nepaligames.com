@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { to, tr } from '#lib/tr.ts';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { commentReasons, gameReasons } from '#lib/reports.ts';
@@ -8,10 +9,10 @@
 		slug,
 		comment,
 		label,
-		text = 'Report',
+		text = tr('Report'),
 		class: look = ''
 	}: { slug: string; comment?: string; label: string; text?: string; class?: string } = $props();
-	const href = $derived(`/report?game=${slug}${comment ? `&comment=${comment}` : ''}`);
+	const href = $derived(to(`/report?game=${slug}${comment ? `&comment=${comment}` : ''}`));
 	const reasons = $derived(Object.entries(comment ? commentReasons : gameReasons));
 
 	let dialog = $state<HTMLDialogElement>();
@@ -32,7 +33,7 @@
 </script>
 
 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-<a {href} rel="nofollow" class={look} aria-label={label} onclick={start}>{text}</a>
+<a {href} rel="nofollow" class={look} aria-label={label} onclick={start}>{tr(text)}</a>
 
 {#if open}
 	<dialog
@@ -45,12 +46,14 @@
 	>
 		<div class="p-6">
 			{#if sent}
-				<h2 class="text-2xl font-normal">Thank you</h2>
-				<p class="mt-2 text-muted">A reviewer will look at your report.</p>
-				<button type="button" class="adm-btn mt-5" onclick={() => dialog?.close()}>Close</button>
+				<h2 class="text-2xl font-normal">{tr('Thank you')}</h2>
+				<p class="mt-2 text-muted">{tr('A reviewer will look at your report.')}</p>
+				<button type="button" class="adm-btn mt-5" onclick={() => dialog?.close()}>
+					{tr('Close')}
+				</button>
 			{:else}
-				<h2 class="text-2xl font-normal">What is wrong?</h2>
-				<p class="mt-1 text-muted">Only our reviewers see your report.</p>
+				<h2 class="text-2xl font-normal">{tr('What is wrong?')}</h2>
+				<p class="mt-1 text-muted">{tr('Only our reviewers see your report.')}</p>
 				<form
 					method="post"
 					action={href}
@@ -63,7 +66,7 @@
 							else
 								error =
 									(result.type === 'failure' && (result.data?.error as string)) ||
-									'We could not send this. Reload the page and try again.';
+									tr('We could not send this. Reload the page and try again.');
 						};
 					}}
 				>
@@ -79,12 +82,12 @@
 								required
 								class="size-5 accent-crimson"
 							/>
-							{name}
+							{tr(name)}
 						</label>
 					{/each}
 					{#if reason}
 						<label class="mt-3 block font-medium">
-							{reason === 'other' ? 'Tell us what is wrong' : 'Anything to add? (optional)'}
+							{reason === 'other' ? tr('Tell us what is wrong') : tr('Anything to add? (optional)')}
 							<textarea
 								name="details"
 								rows="2"
@@ -93,11 +96,13 @@
 								class="adm-input mt-1"></textarea>
 						</label>
 					{/if}
-					{#if error}<p role="alert" class="mt-3 font-medium text-crimson">{error}</p>{/if}
+					{#if error}<p role="alert" class="mt-3 font-medium text-crimson">{tr(error)}</p>{/if}
 					<div class="mt-5 flex justify-end gap-2">
-						<button type="button" class="adm-btn" onclick={() => dialog?.close()}>Cancel</button>
+						<button type="button" class="adm-btn" onclick={() => dialog?.close()}>
+							{tr('Cancel')}
+						</button>
 						<button class="adm-btn adm-btn-main disabled:opacity-60" disabled={!reason || busy}>
-							{busy ? 'Sending…' : 'Send report'}
+							{busy ? tr('Sending…') : tr('Send report')}
 						</button>
 					</div>
 				</form>

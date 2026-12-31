@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num, to, tr } from '#lib/tr.ts';
 	import { coverOf, initials, platformLabels, summary } from '#lib/games.ts';
 	import type { Launch } from '#lib/types.ts';
 	import Icon from './admin/Icon.svelte';
@@ -21,8 +22,8 @@
 				rank <= 3 ? 'text-ink' : 'text-muted'
 			]}
 		>
-			<span class="sr-only">Rank</span>
-			{rank}
+			<span class="sr-only">{tr('Rank')}</span>
+			{num(rank)}
 		</span>
 	{/if}
 	{#if thumb}
@@ -46,7 +47,7 @@
 	<div class="min-w-0 flex-1 sm:px-1">
 		<h3 class="text-base leading-tight font-medium">
 			<a
-				href="/games/{game.slug}"
+				href={to(`/games/${game.slug}`)}
 				class="after:absolute after:inset-0 after:content-[''] hover:text-crimson"
 			>
 				{game.title}
@@ -59,24 +60,28 @@
 			{#if game.developer}<span class="max-w-full truncate font-medium">
 					{game.developer}
 				</span>{/if}
-			<ul class="flex items-center gap-1.5" aria-label="Platforms">
+			<ul class="flex items-center gap-1.5" aria-label={tr('Platforms')}>
 				{#each game.platforms as p (p)}
-					<li title={platformLabels[p]}>
+					<li title={tr(platformLabels[p])}>
 						<PlatformIcon platform={p} />
-						<span class="sr-only">{platformLabels[p]}</span>
+						<span class="sr-only">{tr(platformLabels[p])}</span>
 					</li>
 				{/each}
 			</ul>
-			{#each game.genres.slice(0, 2) as g (g)}<span class="hidden sm:inline">{g}</span>{/each}
+			{#each game.genres.slice(0, 2) as g (g)}<span class="hidden sm:inline">{tr(g)}</span>{/each}
 		</div>
 	</div>
 	<a
-		href="/games/{game.slug}#comments"
-		aria-label="{launch.comments} {launch.comments === 1 ? 'comment' : 'comments'} on {game.title}"
+		href={to(`/games/${game.slug}#comments`)}
+		aria-label={tr('{n} {comments} on {title}', {
+			n: launch.comments,
+			comments: launch.comments === 1 ? tr('comment') : tr('comments'),
+			title: game.title
+		})}
 		class="relative z-10 hidden h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg border border-line bg-surface text-sm leading-tight font-medium text-muted transition-colors hover:border-muted hover:text-ink sm:flex"
 	>
 		<Icon name="comment" class="size-3.5" />
-		<span class="tabular-nums">{launch.comments}</span>
+		<span class="tabular-nums">{num(launch.comments)}</span>
 	</a>
 	<VoteButton slug={game.slug} title={game.title} votes={launch.votes} {voted} />
 </article>

@@ -11,6 +11,7 @@ import {
 	summary
 } from '#lib/games.ts';
 import type { Game } from '#lib/types.ts';
+import { trailerOf } from '#lib/trailer.ts';
 
 const pageUrl = (game: Game) => `${SITE.url}/games/${game.slug}`;
 
@@ -64,8 +65,7 @@ export function gameMarkdown(game: Game): string {
 		for (const l of game.links)
 			lines.push(`- [${l.label}](${l.url})${l.price ? `: ${l.price}` : ''}`);
 	}
-	if (game.media?.youtube)
-		lines.push('', `Trailer: https://www.youtube.com/watch?v=${game.media.youtube}`);
+	if (game.media?.youtube) lines.push('', `Trailer: ${trailerOf(game.media.youtube).watch}`);
 	lines.push(
 		'',
 		`Part of [${SITE.name}](${SITE.url}/games.md), a directory of games from and about Nepal.`,

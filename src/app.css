@@ -131,6 +131,23 @@
 	}
 }
 
+/* Devanagari joins its letters along the top and reaches higher and lower than Latin. */
+html[lang='ne'] {
+	body {
+		line-height: 1.7;
+	}
+	h1,
+	h2,
+	h3 {
+		letter-spacing: 0;
+		line-height: 1.35;
+	}
+	.eyebrow {
+		font-size: 0.8125rem;
+		letter-spacing: 0;
+	}
+}
+
 /* Native selects with a chevron that follows the theme. */
 .select {
 	appearance: none;

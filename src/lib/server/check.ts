@@ -7,6 +7,7 @@ import { COVERS, admin } from './appwrite.ts';
 import { coverPreview, draftOf, gameOf } from './launches.ts';
 import { checkLink } from './links.ts';
 import { desk } from './moderation.ts';
+import { trailerOf } from '#lib/trailer.ts';
 
 async function coverCheck(event: RequestEvent, coverId: string | null | undefined) {
 	const { storage } = admin(event);
@@ -36,7 +37,7 @@ export async function checkGame(event: RequestEvent, slug: string) {
 	const fields = draft?.fields ?? toSubmission(saved);
 	const game = { ...saved, title: fields.title, links: fields.links };
 
-	const youtube = fields.youtube && `https://www.youtube.com/watch?v=${fields.youtube}`;
+	const film = fields.youtube ? trailerOf(fields.youtube) : undefined;
 	const urls = [...fields.links.map((l) => l.url), fields.developerUrl].filter(Boolean);
 	const rows = new Set(launches.map((l) => l.slug));
 	const others = [...launches.map(gameOf), ...games.filter((g) => !rows.has(g.slug))];
@@ -44,8 +45,7 @@ export async function checkGame(event: RequestEvent, slug: string) {
 	const art = coverOf(saved).cover;
 	const [links, trailer, cover] = await Promise.all([
 		Promise.all([...new Set(urls)].map(checkLink)),
-		// YouTube shows a page even for a video that is gone; this address does not.
-		youtube && checkLink(`https://www.youtube.com/oembed?url=${encodeURIComponent(youtube)}`),
+		film && checkLink(film.check),
 		coverId
 			? coverCheck(event, coverId)
 			: art
@@ -60,11 +60,11 @@ export async function checkGame(event: RequestEvent, slug: string) {
 		...d,
 		state: launches.find((l) => l.slug === d.slug)?.state ?? 'in the catalogue'
 	}));
-	// YouTube answers 400 for a video that never was or has gone.
-	const gone = trailer && trailer.why?.includes('code 400');
+	// YouTube answers 400 for a video that never was or has gone, and Vimeo 404.
+	const gone = trailer && /code 40[04]/.test(trailer.why ?? '');
 	const video = trailer && {
 		...trailer,
-		url: youtube,
+		url: film!.watch,
 		...(gone ? { result: 'broken' as const, why: 'The video does not exist.' } : {})
 	};
 	const bad = [...links, ...(video ? [video] : [])];

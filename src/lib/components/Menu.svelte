@@ -18,6 +18,7 @@
 </script>
 
 <script lang="ts">
+	import { tr } from '#lib/tr.ts';
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/admin/Icon.svelte';
 	import { say } from '#lib/toast.svelte.ts';
@@ -92,9 +93,9 @@
 		menu.hidePopover();
 		try {
 			await navigator.clipboard.writeText(text);
-			say('Copied.');
+			say(tr('Copied.'));
 		} catch {
-			prompt('Copy this:', text);
+			prompt(tr('Copy this:'), text);
 		}
 	}
 	const look =
@@ -110,7 +111,7 @@
 	popovertarget={id}
 	aria-haspopup="menu"
 	aria-label={label}
-	title="More"
+	title={tr('More')}
 	class="relative z-10 grid size-10 shrink-0 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink aria-expanded:bg-surface-2"
 >
 	<Icon name="more" />

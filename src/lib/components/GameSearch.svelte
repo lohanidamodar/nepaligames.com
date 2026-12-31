@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { to, tr } from '#lib/tr.ts';
 	import { goto } from '$app/navigation';
 	import Icon from '#lib/components/admin/Icon.svelte';
 	import { initials } from '#lib/games.ts';
@@ -58,7 +59,7 @@
 		} else if (e.key === 'Enter' && shown && hits[at]) {
 			e.preventDefault();
 			leave();
-			goto(`/games/${hits[at].slug}`);
+			goto(to(`/games/${hits[at].slug}`));
 		}
 	}
 	function leave() {
@@ -78,7 +79,7 @@
 <svelte:window onkeydown={shortcut} />
 
 <form
-	action="/games"
+	action={to('/games')}
 	role="search"
 	class="relative w-full text-left"
 	onsubmit={leave}
@@ -101,9 +102,9 @@
 		name="q"
 		autocomplete="off"
 		maxlength="80"
-		placeholder={large ? 'Search by game, studio or genre' : 'Search games'}
+		placeholder={large ? tr('Search by game, studio or genre') : tr('Search games')}
 		role="combobox"
-		aria-label="Search games"
+		aria-label={tr('Search games')}
 		aria-expanded={shown}
 		aria-controls="{id}-list"
 		aria-autocomplete="list"
@@ -133,11 +134,11 @@
 			!shown && 'hidden'
 		]}
 	>
-		<ul id="{id}-list" role="listbox" aria-label="Games">
+		<ul id="{id}-list" role="listbox" aria-label={tr('Games')}>
 			{#each hits as hit, i (hit.slug)}
 				<li id="{id}-{i}" role="option" aria-selected={i === at}>
 					<a
-						href="/games/{hit.slug}"
+						href={to(`/games/${hit.slug}`)}
 						tabindex="-1"
 						onclick={leave}
 						class={[
@@ -165,9 +166,9 @@
 		</ul>
 		<p class="px-2.5 py-2 text-sm text-muted" role="status">
 			{#if !hits.length}
-				No games found for “{answered}”.
+				{tr('No games found for “{typed}”.', { typed: answered })}
 			{:else}
-				Press Enter to see all results.
+				{tr('Press Enter to see all results.')}
 			{/if}
 		</p>
 	</div>

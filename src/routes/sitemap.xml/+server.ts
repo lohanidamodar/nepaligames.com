@@ -8,12 +8,26 @@ import {
 	isNepaliMade,
 	originPages
 } from '#lib/games.ts';
+import { withLang, type Lang } from '#lib/lang.ts';
 import { handlesOf } from '#lib/server/handles.ts';
 import { board } from '#lib/server/launches.ts';
 import type { RequestHandler } from './$types';
 
 const esc = (s: string) =>
 	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Each page in both languages, each pointing at the other. */
+function inBoth(entry: string) {
+	const path = /<loc>https:\/\/[^/<]+([^<]*)<\/loc>/.exec(entry)![1] || '/';
+	if (path === '/terms' || path === '/privacy') return [entry];
+	const at = (lang: Lang) => SITE.url + withLang(path, lang);
+	const links = (['en', 'ne'] as const)
+		.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${at(l)}"/>`)
+		.join('');
+	return (['en', 'ne'] as const).map((l) =>
+		entry.replace(/<loc>[^<]*<\/loc>/, `<loc>${at(l)}</loc>`).replace('</url>', `${links}</url>`)
+	);
+}
 
 export const GET: RequestHandler = async (event) => {
 	const launches = await board(event);
@@ -53,8 +67,8 @@ export const GET: RequestHandler = async (event) => {
 		})
 	];
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urls.join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.flatMap(inBoth).join('\n')}
 </urlset>
 `;
 	return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

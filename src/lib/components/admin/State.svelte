@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { tr } from '#lib/tr.ts';
+
 	let { state }: { state: 'pending' | 'live' | 'rejected' } = $props();
 	const looks = {
 		pending: { label: 'Waiting', dot: 'bg-marigold' },
@@ -11,5 +13,5 @@
 	class="inline-flex items-center gap-1.5 rounded-md border border-line px-2 py-0.5 text-sm whitespace-nowrap"
 >
 	<span class="size-2 rounded-full {looks[state].dot}" aria-hidden="true"></span>
-	{looks[state].label}
+	{tr(looks[state].label)}
 </span>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { to, tr } from '#lib/tr.ts';
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { platformLabels, statusLabels } from '#lib/games.ts';
@@ -6,7 +7,8 @@
 	import { COVER } from '#lib/guide.ts';
 	import { MAX_IMAGE, coverProblem } from '#lib/images.ts';
 	import type { Platform } from '#lib/types.ts';
-	import type { FormValues } from '#lib/submission.ts';
+	import { trailerId, type FormValues } from '#lib/submission.ts';
+	import PlayTrailer from '#lib/components/PlayTrailer.svelte';
 
 	let {
 		errors = {},
@@ -14,6 +16,9 @@
 		editing = false
 	}: { errors?: Record<string, string>; values?: FormValues; editing?: boolean } = $props();
 	let busy = $state(false);
+	let trailer = $state(untrack(() => values?.youtube ?? ''));
+	/** Lets makers try the video before they send it. */
+	const film = $derived(trailer.trim() ? trailerId(trailer) : undefined);
 	let preview = $state<{ src: string; advice: string; bad: boolean }>();
 	async function showCover(box: HTMLInputElement) {
 		const file = box.files?.[0];
@@ -28,7 +33,7 @@
 			await image.decode();
 		} catch {
 			URL.revokeObjectURL(src);
-			box.setCustomValidity('This image is damaged. Save it again.');
+			box.setCustomValidity(tr('This image is damaged. Save it again.'));
 			box.reportValidity();
 			return;
 		}
@@ -37,11 +42,15 @@
 		const { naturalWidth: width, naturalHeight: height } = image;
 		const problem =
 			file.size > MAX_IMAGE
-				? 'This file is over 4 MB. Save it as a JPG or WebP to make it smaller.'
+				? tr('This file is over 4 MB. Save it as a JPG or WebP to make it smaller.')
 				: coverProblem({ width, height });
 		// Stops the form here, before a slow upload that would be refused.
-		box.setCustomValidity(problem ?? '');
-		preview = { src, advice: problem ?? `${width} × ${height}. Looks good.`, bad: !!problem };
+		box.setCustomValidity(tr(problem ?? ''));
+		preview = {
+			src,
+			advice: problem ? tr(problem) : tr('{w} × {h}. Looks good.', { w: width, h: height }),
+			bad: !!problem
+		};
 	}
 
 	// One empty box to start with. What people type stays here if the form comes back with errors.
@@ -57,13 +66,13 @@
 		)
 	);
 	const examples: Record<Platform, string> = {
-		android: 'Google Play, itch.io or a download page',
-		ios: 'App Store',
-		windows: 'Steam, itch.io or a download page',
-		macos: 'Steam, App Store or a download page',
-		linux: 'Steam, itch.io or a download page',
-		web: 'The page where it can be played',
-		console: 'PlayStation, Xbox or Nintendo store',
+		android: tr('Google Play, itch.io or a download page'),
+		ios: tr('App Store'),
+		windows: tr('Steam, itch.io or a download page'),
+		macos: tr('Steam, App Store or a download page'),
+		linux: tr('Steam, itch.io or a download page'),
+		web: tr('The page where it can be played'),
+		console: tr('PlayStation, Xbox or Nintendo store'),
 		retro: ''
 	};
 	const input =
@@ -74,12 +83,12 @@
 
 {#snippet problem(key: string)}
 	{#if errors[key]}
-		<span id="{key}-error" class="mt-1 block font-medium text-crimson">{errors[key]}</span>
+		<span id="{key}-error" class="mt-1 block font-medium text-crimson">{tr(errors[key])}</span>
 	{/if}
 {/snippet}
 
 {#snippet field(
-	name: 'title' | 'developer' | 'developerUrl' | 'tagline' | 'youtube' | 'website',
+	name: 'title' | 'developer' | 'developerUrl' | 'tagline' | 'website',
 	label: string,
 	hint: string,
 	max: number,
@@ -140,24 +149,25 @@
 >
 	{#if Object.keys(errors).length}
 		<p role="alert" tabindex="-1" class="rounded-2xl border-2 border-crimson p-4 font-medium">
-			{errors.form ?? 'A few things need fixing below.'}
+			{errors.form ? tr(errors.form) : tr('A few things need fixing below.')}
 		</p>
 	{/if}
 
-	{@render field('title', 'Game title', '', 80, true)}
-	{@render field('tagline', 'Tagline', 'What is it, in one sentence?', 140, true)}
+	{@render field('title', tr('Game title'), '', 80, true)}
+	{@render field('tagline', tr('Tagline'), tr('What is it, in one sentence?'), 140, true)}
 	{@render area(
 		'description',
-		'Description',
-		'What do you do in the game, and what makes it good?',
+		tr('Description'),
+		tr('What do you do in the game, and what makes it good?'),
 		6,
 		4000
 	)}
 	<fieldset>
-		<legend class="font-medium">Where can people play it?</legend>
+		<legend class="font-medium">{tr('Where can people play it?')}</legend>
 		<p class="text-muted">
-			Tick each platform and paste its link. If one link covers several platforms, paste it under
-			each.
+			{tr(
+				'Tick each platform and paste its link. If one link covers several platforms, paste it under each.'
+			)}
 		</p>
 		<div class="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
 			{#each platformOptions as p (p)}
@@ -170,7 +180,7 @@
 							checked={values?.platforms.includes(p)}
 							class="size-5 accent-crimson"
 						/>
-						{platformLabels[p]}
+						{tr(platformLabels[p])}
 					</label>
 					<!-- Shown by the tick itself, so it also works before scripts load. -->
 					<div class="hidden pb-4 pl-8 group-has-checked:block">
@@ -181,7 +191,10 @@
 								inputmode="url"
 								maxlength="480"
 								placeholder={examples[p]}
-								aria-label="{platformLabels[p]} link{i ? ` ${i + 1}` : ''}"
+								aria-label={tr(i ? '{platform} link {n}' : '{platform} link', {
+									platform: platformLabels[p],
+									n: i + 1
+								})}
 								aria-invalid={!!errors[`link-${p}`]}
 								aria-describedby={errors[`link-${p}`] ? `link-${p}-error` : undefined}
 								class="{input} not-first:mt-2"
@@ -194,7 +207,7 @@
 								onclick={() => rows[p].push('')}
 								class="mt-2 text-sm font-medium text-crimson hover:underline"
 							>
-								Add another {platformLabels[p]} link
+								{tr('Add another {platform} link', { platform: platformLabels[p] })}
 							</button>
 						{/if}
 					</div>
@@ -203,16 +216,23 @@
 		</div>
 		{@render problem('platforms')}
 	</fieldset>
-	{@render field('website', 'Game website (optional)', 'A page about this game, not a store.', 480)}
+	{@render field(
+		'website',
+		tr('Game website (optional)'),
+		tr('A page about this game, not a store.'),
+		480
+	)}
 
 	<label class="block font-medium">
-		{editing ? 'New cover image (optional)' : 'Cover image'}
+		{editing ? tr('New cover image (optional)') : tr('Cover image')}
 		<span class="block font-normal text-muted">
-			{COVER.width} × {COVER.height} pixels, wide 16:9. JPG, PNG or WebP, under 4 MB. Other shapes are
-			not accepted.
-			<a href="/covers" target="_blank" class="font-medium text-crimson hover:underline">
-				See examples and a prompt for AI
-			</a>.
+			{tr(
+				'{w} × {h} pixels, wide 16:9. JPG, PNG or WebP, under 4 MB. Other shapes are not accepted.',
+				{ w: COVER.width, h: COVER.height }
+			)}
+			<a href={to('/covers')} target="_blank" class="font-medium text-crimson hover:underline">
+				{tr('See examples and a prompt for AI')}
+			</a>{tr('.')}
 		</span>
 		<input
 			type="file"
@@ -228,12 +248,12 @@
 			<span class="mt-3 flex flex-wrap items-end gap-4">
 				<img
 					src={preview.src}
-					alt="Your cover as cards show it"
+					alt={tr('Your cover as cards show it')}
 					class="aspect-video w-56 rounded-xl object-cover"
 				/>
 				<img
 					src={preview.src}
-					alt="Your cover as lists show it"
+					alt={tr('Your cover as lists show it')}
 					class="size-20 rounded-2xl object-cover"
 				/>
 				<span
@@ -251,7 +271,7 @@
 
 	<fieldset>
 		<legend class="font-medium">
-			Genres <span class="font-normal text-muted">(up to three)</span>
+			{tr('Genres')} <span class="font-normal text-muted">{tr('(up to three)')}</span>
 		</legend>
 		<div class="mt-2 flex flex-wrap gap-2">
 			{#each genreOptions as g (g)}
@@ -263,7 +283,7 @@
 						checked={values?.genres.includes(g)}
 						class="sr-only"
 					/>
-					{g}
+					{tr(g)}
 				</label>
 			{/each}
 		</div>
@@ -272,36 +292,61 @@
 
 	<div class="grid gap-7 sm:grid-cols-2">
 		<label class="block font-medium">
-			Price
+			{tr('Price')}
 			<select name="price" value={values?.price ?? 'free'} class="{input} select">
-				<option value="free">Free</option>
-				<option value="paid">Paid</option>
+				<option value="free">{tr('Free')}</option>
+				<option value="paid">{tr('Paid')}</option>
 			</select>
 		</label>
 		<label class="block font-medium">
-			Status
+			{tr('Status')}
 			<select
 				name="releaseStatus"
 				value={values?.releaseStatus ?? 'released'}
 				class="{input} select"
 			>
-				{#each statusOptions as s (s)}<option value={s}>{statusLabels[s]}</option>{/each}
+				{#each statusOptions as s (s)}<option value={s}>{tr(statusLabels[s])}</option>{/each}
 			</select>
 		</label>
 	</div>
 
-	{@render field('youtube', 'Trailer (optional)', 'A YouTube link.', 200)}
-	{@render field('developer', 'Developer or studio', '', 80, true)}
+	<div>
+		<label class="block font-medium">
+			{tr('Trailer (optional)')}
+			<span class="block font-normal text-muted">
+				{tr('A public video on YouTube or Vimeo. It plays right on your game’s page.')}
+			</span>
+			<input
+				name="youtube"
+				bind:value={trailer}
+				inputmode="url"
+				maxlength="200"
+				placeholder="https://"
+				aria-invalid={!!errors.youtube}
+				aria-describedby={errors.youtube ? 'youtube-error' : undefined}
+				class={input}
+			/>
+			{@render problem('youtube')}
+		</label>
+		{#if film}
+			<PlayTrailer
+				look="button"
+				class="mt-2"
+				film={{ trailer: film, title: values?.title || tr('Trailer'), cover: preview?.src }}
+			/>
+		{/if}
+	</div>
+	{@render field('developer', tr('Developer or studio'), '', 80, true)}
 	{@render field(
 		'developerUrl',
-		'Developer website (optional)',
-		'The studio’s or your own site.',
+		tr('Developer website (optional)'),
+		tr('The studio’s or your own site.'),
 		480
 	)}
 	{@render area(
 		'nepalConnection',
-		'Who made it?',
-		'Tell us about the Nepali developer or team behind the game. This is shown on its page.',
+		tr('Who made it?'),
+		tr('Tell us about the Nepali developer or team behind the game. This is shown on its page.'),
 		2,
 		500
 	)}
@@ -312,7 +357,7 @@
 		<label class="flex items-start gap-3 font-medium">
 			<input type="checkbox" name="nepali" required class="mt-1.5 size-5 accent-crimson" />
 			<span>
-				This game was made by a Nepali developer or team, and I am allowed to submit it.
+				{tr('This game was made by a Nepali developer or team, and I am allowed to submit it.')}
 				{@render problem('nepali')}
 			</span>
 		</label>
@@ -322,6 +367,6 @@
 		disabled={busy}
 		class="rounded-xl bg-brand px-8 py-3 text-lg font-medium text-brand-ink hover:opacity-90 disabled:opacity-60"
 	>
-		{busy ? 'Sending…' : editing ? 'Save changes' : 'Send for review'}
+		{busy ? tr('Sending…') : editing ? tr('Save changes') : tr('Send for review')}
 	</button>
 </form>

@@ -54,7 +54,7 @@ export const entry = {
 	genres: z.array(z.enum(genreOptions)).min(1).max(3),
 	price: z.enum(['free', 'paid']),
 	status: z.enum(statusOptions).default('released'),
-	trailer: z.string().max(200).optional().describe('YouTube link'),
+	trailer: z.string().max(200).optional().describe('Link to a public video on YouTube or Vimeo'),
 	confirmed_by_user: z
 		.boolean()
 		.describe(

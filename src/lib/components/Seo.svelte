@@ -1,14 +1,16 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import { SITE } from '#lib/games.ts';
+	import { withLang, type Lang } from '#lib/lang.ts';
+	import { lang, path, tr } from '#lib/tr.ts';
 
 	let {
 		title,
-		description = SITE.description,
+		description = tr(SITE.description),
 		image = '/og/default.jpg',
 		markdown,
 		type = 'website',
-		noindex = false
+		noindex = false,
+		englishOnly = false
 	}: {
 		title: string;
 		description?: string;
@@ -17,12 +19,15 @@
 		type?: string;
 		/** For pages that are only useful to one person. */
 		noindex?: boolean;
+		/** The text is English at both addresses, so only one is for search engines. */
+		englishOnly?: boolean;
 	} = $props();
 
-	const canonical = $derived(`${SITE.url}${page.url.pathname === '/' ? '' : page.url.pathname}`);
+	const address = (l: Lang) => SITE.url + withLang(path(), l).replace(/^\/$/, '');
+	const canonical = $derived(address(englishOnly ? 'en' : lang()));
 	const fullTitle = $derived(
 		title === SITE.name
-			? `${SITE.name}: play and vote for games made by Nepalis`
+			? `${SITE.name}: ${tr('play and vote for games made by Nepalis')}`
 			: `${title} | ${SITE.name}`
 	);
 	const imageUrl = $derived(image.startsWith('http') ? image : `${SITE.url}${image}`);
@@ -35,8 +40,14 @@
 			rel="canonical"
 			href={canonical}
 		/>{/if}
+	{#if !noindex && !englishOnly}
+		<link rel="alternate" hreflang="en" href={address('en')} />
+		<link rel="alternate" hreflang="ne" href={address('ne')} />
+		<link rel="alternate" hreflang="x-default" href={address('en')} />
+	{/if}
 	{#if markdown}<link rel="alternate" type="text/markdown" href={markdown} />{/if}
 	<meta property="og:site_name" content={SITE.name} />
+	<meta property="og:locale" content={lang() === 'ne' ? 'ne_NP' : 'en_US'} />
 	<meta property="og:type" content={type} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />

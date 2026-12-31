@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { inLang } from '#lib/lang.ts';
 import { cleanHandle, handleProblem } from '#lib/handle.ts';
 import { handleOf, takeHandle } from '#lib/server/handles.ts';
 import { parseProfile, profileValues } from '#lib/profile.ts';
@@ -54,7 +55,7 @@ export const actions: Actions = {
 		if (value.name !== viewer.name || !viewer.named)
 			await accountFor(session).updateName({ name: value.name });
 		await saveProfile(event, viewer.id, value);
-		redirect(303, `/makers/${handle || viewer.id}`);
+		redirect(303, inLang(event, `/makers/${handle || viewer.id}`));
 	},
 	removePhoto: async (event) => {
 		requireViewer(event);
@@ -64,6 +65,6 @@ export const actions: Actions = {
 			// Nothing uploaded, so there is nothing to remove.
 			if (!hasCode(e, 404)) throw e;
 		}
-		redirect(303, '/account/profile');
+		redirect(303, inLang(event, '/account/profile'));
 	}
 };

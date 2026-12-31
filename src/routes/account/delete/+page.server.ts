@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { inLang } from '#lib/lang.ts';
 import { SESSION_COOKIE, cookieOptions, requireViewer } from '#lib/server/auth.ts';
 import { gameOf } from '#lib/server/launches.ts';
 import { belongings, deletePerson } from '#lib/server/people.ts';
@@ -20,6 +21,6 @@ export const actions: Actions = {
 			return fail(400, { error: 'This is not the email address of your account.' });
 		await deletePerson(event, viewer.id);
 		event.cookies.delete(SESSION_COOKIE, cookieOptions(event));
-		redirect(303, '/signin?deleted');
+		redirect(303, inLang(event, '/signin?deleted'));
 	}
 };

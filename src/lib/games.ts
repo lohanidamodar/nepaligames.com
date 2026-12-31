@@ -16,6 +16,14 @@ export const SITE = {
 
 const media = mediaData as Record<string, MediaEntry>;
 
+/** A game's trailer, as the player takes it. */
+export const filmOf = (game: Game, trailer: string) => ({
+	trailer,
+	title: game.title,
+	slug: game.slug,
+	cover: coverOf(game).coverSmall ?? coverOf(game).icon
+});
+
 /** Low-priority games go after the rest, everywhere a list keeps data order. */
 export const isLow = (g: Game) => g.priority === 'low';
 export const games: Game[] = (data.games as Game[])

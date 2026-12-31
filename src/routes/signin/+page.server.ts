@@ -1,5 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { AppwriteException, ID } from 'node-appwrite';
+import { inLang } from '#lib/lang.ts';
 import { SITE } from '#lib/games.ts';
 import { admin } from '#lib/server/appwrite.ts';
 import { safeNext, startSession } from '#lib/server/auth.ts';
@@ -16,14 +17,14 @@ const GOOGLE_ERRORS: Record<string, string> = {
 const isBlocked = (e: unknown) => e instanceof AppwriteException && e.type === 'user_blocked';
 
 export const load: PageServerLoad = ({ locals, url }) => {
-	const next = safeNext(url.searchParams.get('next'));
+	const next = inLang({ url }, safeNext(url.searchParams.get('next')));
 	if (locals.viewer) redirect(303, next);
 	return { next, googleError: GOOGLE_ERRORS[url.searchParams.get('google') ?? ''] };
 };
 
 export const actions: Actions = {
 	google: (event) =>
-		redirect(303, startGoogle(event, safeNext(event.url.searchParams.get('next'))), {
+		redirect(303, startGoogle(event, inLang(event, safeNext(event.url.searchParams.get('next')))), {
 			external: true
 		}),
 	send: async (event) => {
@@ -66,7 +67,7 @@ export const actions: Actions = {
 		if (!allowed) return fail(429, { email, error: 'Too many tries. Ask for a new code.' });
 		let to;
 		try {
-			const next = safeNext(event.url.searchParams.get('next'));
+			const next = inLang(event, safeNext(event.url.searchParams.get('next')));
 			to = await startSession(event, { tokenId, secret: code }, next);
 		} catch (e) {
 			if (isBlocked(e)) return fail(403, { email, error: BLOCKED });

@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { AppwriteException } from 'node-appwrite';
 import { safeNext, startSession } from '#lib/server/auth.ts';
+import { langOf, withLang } from '#lib/lang.ts';
 import { finishGoogle } from '#lib/server/google.ts';
 import type { RequestHandler } from './$types';
 
@@ -9,7 +10,7 @@ export const GET: RequestHandler = async (event) => {
 	const started = finishGoogle(event);
 	const next = safeNext(started);
 	const back = (why: string): never =>
-		redirect(303, `/signin?google=${why}&next=${encodeURIComponent(next)}`);
+		redirect(303, withLang(`/signin?google=${why}&next=${encodeURIComponent(next)}`, langOf(next)));
 
 	const query = event.url.searchParams;
 	const tokenId = query.get('tokenId');

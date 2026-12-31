@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import PlayTrailer from '#lib/components/PlayTrailer.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import ClaimReview from '#lib/components/admin/ClaimReview.svelte';
 	import EditReview from '#lib/components/admin/EditReview.svelte';
 	import ReportReview from '#lib/components/admin/ReportReview.svelte';
 	import State from '#lib/components/admin/State.svelte';
-	import { coverOf, platformLabels, priceLabels, statusLabels } from '#lib/games.ts';
+	import { coverOf, filmOf, platformLabels, priceLabels, statusLabels } from '#lib/games.ts';
 	import { formatDay } from '#lib/launches.ts';
 
 	let { data } = $props();
@@ -70,6 +71,12 @@
 						src={art.coverSmall ?? art.icon}
 						alt="Cover of {game.title}"
 						class="max-h-64 max-w-full rounded-lg"
+					/>
+				{/if}
+				{#if game.media?.youtube}
+					<PlayTrailer
+						look="button"
+						film={{ ...filmOf(game, game.media.youtube), slug: undefined }}
 					/>
 				{/if}
 				{#if game.tagline}<p class="font-medium">{game.tagline}</p>{/if}

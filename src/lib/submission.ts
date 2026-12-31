@@ -1,4 +1,5 @@
 import { genreOptions, platformOptions, statusOptions } from '#lib/options.ts';
+import { trailerKey, trailerOf } from '#lib/trailer.ts';
 import type { Game, GameLink, Platform, Price, Status } from '#lib/types.ts';
 
 export interface Submission {
@@ -84,18 +85,10 @@ export function linkPlatforms(
 	return left.length ? left : game.platforms;
 }
 
-export function youtubeId(value: string): string | undefined {
+/** What we keep for a trailer link, if it is one. */
+export function trailerId(value: string): string | undefined {
 	const url = webUrl(value);
-	if (!url) return undefined;
-	const host = url.hostname.replace(/^(www|m)\./, '');
-	const id =
-		host === 'youtu.be'
-			? url.pathname.slice(1)
-			: host === 'youtube.com'
-				? (url.searchParams.get('v') ??
-					url.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1])
-				: undefined;
-	return id && /^[\w-]{11}$/.test(id) ? id : undefined;
+	return url && trailerKey(url);
 }
 
 /** A game's current text, as the form shows it. */
@@ -118,7 +111,7 @@ export const toSubmission = (game: Game): Submission => ({
 /** What the form fields hold for a submission. */
 export const formValues = ({ links, ...s }: Submission) => ({
 	...s,
-	youtube: s.youtube ? `https://youtu.be/${s.youtube}` : '',
+	youtube: s.youtube ? trailerOf(s.youtube).watch : '',
 	website: links.find((l) => !linkPlatforms(l, { ...s, links }).length)?.url ?? '',
 	platformLinks: Object.fromEntries(
 		platformOptions.map((p) => [
@@ -273,8 +266,8 @@ export function parseSubmission(
 	if (site && (!siteUrl || site.length > 480)) errors.developerUrl = 'This is not a web address.';
 
 	const trailer = text(form, 'youtube');
-	const youtube = trailer ? youtubeId(trailer) : '';
-	if (youtube === undefined) errors.youtube = 'Paste a link to a YouTube video.';
+	const youtube = trailer ? trailerId(trailer) : '';
+	if (youtube === undefined) errors.youtube = 'Paste a link to a public video on YouTube or Vimeo.';
 
 	if (form.get('nepali') !== 'on')
 		errors.nepali = 'Only games made by Nepali developers can launch here.';

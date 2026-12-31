@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { num, to, tr } from '#lib/tr.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
@@ -18,7 +19,7 @@
 
 	async function toggle() {
 		if (!page.data.viewer) {
-			await goto(`/signin?next=${encodeURIComponent(page.url.pathname)}`);
+			await goto(to(`/signin?next=${encodeURIComponent(page.url.pathname)}`));
 			return;
 		}
 		if (busy) return;
@@ -34,11 +35,13 @@
 				body: JSON.stringify({ slug, on })
 			});
 			if (!res.ok)
-				throw new Error(res.status === 429 ? 'Slow down a little.' : 'Your vote was not saved.');
+				throw new Error(
+					res.status === 429 ? tr('Slow down a little.') : tr('Your vote was not saved.')
+				);
 			count = (await res.json()).votes;
 		} catch (e) {
 			({ count, on } = before);
-			failed = e instanceof TypeError ? 'You seem to be offline.' : (e as Error).message;
+			failed = e instanceof TypeError ? tr('You seem to be offline.') : (e as Error).message;
 		} finally {
 			busy = false;
 		}
@@ -50,7 +53,11 @@
 		type="button"
 		onclick={toggle}
 		aria-pressed={on}
-		aria-label="Vote for {title}, {count} {count === 1 ? 'vote' : 'votes'}"
+		aria-label={tr('Vote for {title}, {n} {votes}', {
+			title,
+			n: count,
+			votes: count === 1 ? tr('vote') : tr('votes')
+		})}
 		class={[
 			'flex items-center justify-center rounded-lg border text-sm font-medium transition-colors',
 			wide ? 'w-full gap-2.5 h-11 px-5' : 'h-12 w-12 flex-col leading-tight',
@@ -62,8 +69,8 @@
 		<svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true">
 			<path d="M12 5 3.5 17.5h17z" />
 		</svg>
-		{#if wide}<span>{on ? 'Voted' : 'Vote'}</span>{/if}
-		<span class="tabular-nums">{count}</span>
+		{#if wide}<span>{on ? tr('Voted') : tr('Vote')}</span>{/if}
+		<span class="tabular-nums">{num(count)}</span>
 	</button>
 	{#if failed}
 		<p

@@ -1,14 +1,14 @@
 <script lang="ts">
+	import { path, to, tr } from '#lib/tr.ts';
 	import { enhance } from '$app/forms';
-	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import { AGENTS_OPEN } from '#lib/guide.ts';
 
 	let { data, children } = $props();
 	const tabs = [
-		{ href: '/account', label: 'Dashboard' },
-		{ href: '/account/profile', label: 'Profile' },
-		...(AGENTS_OPEN ? [{ href: '/agents', label: 'AI agent' }] : [])
+		{ href: '/account', label: tr('Dashboard') },
+		{ href: '/account/profile', label: tr('Profile') },
+		...(AGENTS_OPEN ? [{ href: '/agents', label: tr('AI agent') }] : [])
 	];
 </script>
 
@@ -23,23 +23,23 @@
 				<p class="break-words text-muted">{data.viewer.email}</p>
 			</div>
 			<div class="flex flex-wrap gap-2">
-				{#if data.viewer.admin}<a href="/admin" class="adm-btn">Admin panel</a>{/if}
-				<a href="/makers/{data.viewer.id}" class="adm-btn">View my page</a>
-				<form method="post" action="/account?/signout" use:enhance>
-					<button class="adm-btn">Sign out</button>
+				{#if data.viewer.admin}<a href="/admin" class="adm-btn">{tr('Admin panel')}</a>{/if}
+				<a href={to(`/makers/${data.viewer.id}`)} class="adm-btn">{tr('View my page')}</a>
+				<form method="post" action={to('/account?/signout')} use:enhance>
+					<button class="adm-btn">{tr('Sign out')}</button>
 				</form>
 			</div>
 		</div>
 	{/if}
-	<nav aria-label="Account" class="mt-6 flex gap-1 border-b border-line pb-3">
-		{#each tabs as t (t.href)}
+	<nav aria-label={tr('Account')} class="mt-6 flex gap-1 border-b border-line pb-3">
+		{#each tabs as tab (tab.href)}
 			<!-- eslint-disable svelte/no-navigation-without-resolve -->
 			<a
-				href={t.href}
-				aria-current={page.url.pathname === t.href ? 'page' : undefined}
+				href={to(tab.href)}
+				aria-current={path() === tab.href ? 'page' : undefined}
 				class="adm-tab"
 			>
-				{t.label}
+				{tr(tab.label)}
 			</a>
 		{/each}
 	</nav>

@@ -1,4 +1,5 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
+import { inLang, langOf, withLang } from '#lib/lang.ts';
 import type { Viewer } from '#lib/types.ts';
 import { accountFor, admin, hasCode } from './appwrite.ts';
 
@@ -56,7 +57,7 @@ export async function startSession(
 		...cookieOptions(event),
 		expires: new Date(session.expire)
 	});
-	return user.name ? next : `/welcome?next=${encodeURIComponent(next)}`;
+	return user.name ? next : withLang(`/welcome?next=${encodeURIComponent(next)}`, langOf(next));
 }
 
 /** Only same-site paths, so a sign-in link cannot send people elsewhere. */
@@ -71,7 +72,7 @@ export function requireViewer(event: RequestEvent): Viewer {
 		const { pathname, search } = event.url;
 		// The query of a form post names its action, which is no page to come back to.
 		const back = event.request.method === 'GET' ? pathname + search : pathname;
-		redirect(303, `/signin?next=${encodeURIComponent(back)}`);
+		redirect(303, inLang(event, `/signin?next=${encodeURIComponent(back)}`));
 	}
 	return viewer;
 }

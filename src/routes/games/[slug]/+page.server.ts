@@ -1,4 +1,5 @@
 import { error, fail, redirect } from '@sveltejs/kit';
+import { inLang } from '#lib/lang.ts';
 import { games } from '#lib/games.ts';
 import { requireVerified, requireViewer } from '#lib/server/auth.ts';
 import {
@@ -78,7 +79,7 @@ export const actions: Actions = {
 		if (!(await allow(event, 'comment', viewer.id, 20)))
 			return fail(429, { body, error: 'You are commenting very fast. Try again later.' });
 		await addComment(event, event.params.slug, viewer, body);
-		redirect(303, `/games/${event.params.slug}#comments`);
+		redirect(303, inLang(event, `/games/${event.params.slug}#comments`));
 	},
 	claim: async (event) => {
 		const viewer = requireVerified(event);
@@ -93,7 +94,7 @@ export const actions: Actions = {
 				claimError: 'Too many requests today. Try again tomorrow.'
 			});
 		await claim(event, event.params.slug, viewer, claimMessage);
-		redirect(303, `/games/${event.params.slug}`);
+		redirect(303, inLang(event, `/games/${event.params.slug}`));
 	},
 	remove: async (event) => {
 		const viewer = requireViewer(event);

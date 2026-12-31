@@ -46,6 +46,7 @@ export interface Game {
 		iconSource?: string;
 		coverSource?: string;
 		screenshots?: string[];
+		/** The trailer, on YouTube or Vimeo: see trailer.ts. */
 		youtube?: string;
 	};
 	links: GameLink[];

@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { day, num, to, tr } from '#lib/tr.ts';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import Menu from '#lib/components/Menu.svelte';
 	import ReportLink from '#lib/components/ReportLink.svelte';
-	import { formatDay } from '#lib/launches.ts';
+
 	import type { Comment } from '#lib/types.ts';
 
 	let { comments, form }: { comments: Comment[]; form: { body?: string; error?: string } | null } =
@@ -14,35 +15,38 @@
 
 <section id="comments" class="mt-12 scroll-mt-24" aria-labelledby="comments-title">
 	<h2 id="comments-title" class="text-xl font-medium sm:text-2xl">
-		Comments{comments.length ? ` (${comments.length})` : ''}
+		{tr('Comments')}{comments.length ? ` (${num(comments.length)})` : ''}
 	</h2>
 	{#if viewer}
 		<form method="post" action="?/comment" use:enhance class="mt-4">
 			<label class="block">
-				<span class="sr-only">Your comment</span>
+				<span class="sr-only">{tr('Your comment')}</span>
 				<textarea
 					name="body"
 					rows="3"
 					required
 					maxlength="2000"
-					placeholder="Played it? Tell the maker what you think."
+					placeholder={tr('Played it? Tell the maker what you think.')}
 					value={form?.body ?? ''}
 					class="w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted"
 				></textarea>
 			</label>
-			{#if form?.error}<p role="alert" class="mt-1 font-medium text-crimson">{form.error}</p>{/if}
+			{#if form?.error}<p role="alert" class="mt-1 font-medium text-crimson">
+					{tr(form.error)}
+				</p>{/if}
 			<button class="mt-2 rounded-xl bg-ink px-6 py-2.5 font-medium text-bg hover:opacity-90">
-				Comment
+				{tr('Comment')}
 			</button>
 		</form>
 	{:else}
 		<p class="mt-3 text-muted">
 			<a
-				href="/signin?next={encodeURIComponent(page.url.pathname)}"
+				href={to(`/signin?next=${encodeURIComponent(page.url.pathname)}`)}
 				class="font-medium text-crimson hover:underline"
 			>
-				Sign in
-			</a> to comment.
+				{tr('Sign in')}
+			</a>
+			{tr('to comment.')}
 		</p>
 	{/if}
 	<ul class="mt-4 divide-y divide-line">
@@ -52,24 +56,26 @@
 				<div class="min-w-0 flex-1">
 					<div class="flex flex-wrap items-baseline gap-x-3">
 						{#if c.maker}
-							<a href="/makers/{c.userId}" class="font-semibold hover:text-crimson">{c.userName}</a>
+							<a href={to(`/makers/${c.userId}`)} class="font-semibold hover:text-crimson">
+								{c.userName}
+							</a>
 							<span class="rounded-full bg-brand px-2 text-sm font-medium text-brand-ink">
-								Maker
+								{tr('Maker')}
 							</span>
 						{:else}
 							<span class="font-semibold">{c.userName}</span>
 						{/if}
-						<time datetime={c.createdAt} class="text-sm text-muted">{formatDay(c.createdAt)}</time>
+						<time datetime={c.createdAt} class="text-sm text-muted">{day(c.createdAt)}</time>
 						{#if viewer?.id === c.userId}
 							<form method="post" action="?/remove" use:enhance class="ml-auto">
 								<input type="hidden" name="id" value={c.id} />
-								<button class="text-sm text-muted underline hover:text-ink">Delete</button>
+								<button class="text-sm text-muted underline hover:text-ink">{tr('Delete')}</button>
 							</form>
 						{:else if !viewer?.admin}
 							<ReportLink
 								slug={page.params.slug ?? ''}
 								comment={c.id}
-								label="Report the comment by {c.userName}"
+								label={tr('Report the comment by {name}', { name: c.userName })}
 								class="ml-auto text-sm text-muted underline hover:text-ink"
 							/>
 						{/if}
@@ -78,23 +84,26 @@
 				</div>
 				{#if viewer?.admin && viewer.id !== c.userId}
 					<Menu
-						label="Manage the comment by {c.userName}"
+						label={tr('Manage the comment by {name}', { name: c.userName })}
 						items={[
-							{ label: 'See this person', icon: 'person', href: `/admin/people/${c.userId}` },
+							{ label: tr('See this person'), icon: 'person', href: `/admin/people/${c.userId}` },
 							{
-								label: 'Delete comment',
+								label: tr('Delete comment'),
 								icon: 'trash',
 								danger: true,
 								action: '?/remove',
 								fields: { id: c.id }
 							},
 							{
-								label: 'Delete and block',
+								label: tr('Delete and block'),
 								icon: 'block',
 								danger: true,
 								action: '?/deleteAndBlock',
 								fields: { comment: c.id, slug: page.params.slug ?? '' },
-								confirm: `Delete this comment and block ${c.userName}? They will not be able to sign in.`
+								confirm: tr(
+									'Delete this comment and block {name}? They will not be able to sign in.',
+									{ name: c.userName }
+								)
 							}
 						]}
 					/>

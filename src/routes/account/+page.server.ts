@@ -1,4 +1,5 @@
 import { redirect, type RequestEvent } from '@sveltejs/kit';
+import { inLang } from '#lib/lang.ts';
 import { accountFor } from '#lib/server/appwrite.ts';
 import { SESSION_COOKIE, cookieOptions, requireViewer } from '#lib/server/auth.ts';
 import { getGame } from '#lib/games.ts';
@@ -68,6 +69,6 @@ export const actions: Actions = {
 				.deleteSession({ sessionId: 'current' })
 				.catch(() => {});
 		event.cookies.delete(SESSION_COOKIE, cookieOptions(event));
-		redirect(303, '/');
+		redirect(303, inLang(event, '/'));
 	}
 };

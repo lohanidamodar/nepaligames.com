@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tr } from '#lib/tr.ts';
 	import { untrack } from 'svelte';
 	import { page } from '$app/state';
 	import Icon from '#lib/components/admin/Icon.svelte';
@@ -28,9 +29,9 @@
 			class="pointer-events-auto flex items-center gap-2 rounded-xl bg-ink px-4 py-3 font-medium text-bg shadow-lg"
 		>
 			<Icon name="check" />
-			{shown}
+			{tr(shown)}
 			<button type="button" onclick={() => (shown = '')} class="ml-2 opacity-70 hover:opacity-100">
-				<span class="sr-only">Close message</span>
+				<span class="sr-only">{tr('Close message')}</span>
 				<Icon name="close" class="size-4" />
 			</button>
 		</p>

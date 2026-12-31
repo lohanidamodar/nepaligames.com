@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { inLang } from '#lib/lang.ts';
 import { requireVerified } from '#lib/server/auth.ts';
 import { chosen, toCover } from '#lib/server/images.ts';
 import { currentText, draftOf, editable, saveEdit } from '#lib/server/launches.ts';
@@ -42,6 +43,6 @@ export const actions: Actions = {
 				errors: { form: 'That is enough for today. Please come back tomorrow.' } as typeof errors
 			});
 		const result = await saveEdit(event, row, viewer, value, cover);
-		redirect(303, result === 'live' ? `/games/${row.slug}` : '/account?edited');
+		redirect(303, inLang(event, result === 'live' ? `/games/${row.slug}` : '/account?edited'));
 	}
 };

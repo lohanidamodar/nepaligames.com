@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import games from '../src/lib/data/games.json' with { type: 'json' };
+import { trailerOf } from '../src/lib/trailer.ts';
 import type { Game } from '../src/lib/types.ts';
 import {
 	changes,
@@ -12,7 +13,7 @@ import {
 	toLink,
 	toSubmission,
 	webUrl,
-	youtubeId,
+	trailerId,
 	type Submission
 } from '../src/lib/submission.ts';
 
@@ -93,14 +94,30 @@ test('labels links by store, not by lookalike hosts', () => {
 	assert.equal(type('https://notitch.io/'), 'official_website');
 });
 
-test('reads YouTube links', () => {
+test('reads YouTube and Vimeo links', () => {
 	for (const u of [
 		'https://www.youtube.com/watch?v=9Q19Zn_8pvs&t=3',
 		'https://youtu.be/9Q19Zn_8pvs?si=a',
 		'youtube.com/shorts/9Q19Zn_8pvs'
 	])
-		assert.equal(youtubeId(u), '9Q19Zn_8pvs');
-	assert.equal(youtubeId('https://vimeo.com/1'), undefined);
+		assert.equal(trailerId(u), '9Q19Zn_8pvs');
+	for (const u of [
+		'https://vimeo.com/1084537',
+		'vimeo.com/channels/staffpicks/1084537',
+		'https://player.vimeo.com/video/1084537?title=0'
+	])
+		assert.equal(trailerId(u), 'vimeo:1084537');
+	// Too short, unlisted, or somewhere else.
+	for (const u of [
+		'vimeo.com/1',
+		'vimeo.com/1084537/ab12cd34ef',
+		'https://evil.com/vimeo.com/1084537'
+	])
+		assert.equal(trailerId(u), undefined);
+	// It has to fit the database column.
+	assert.equal(trailerId('https://vimeo.com/1234567890')?.length, 16);
+	for (const key of ['9Q19Zn_8pvs', 'vimeo:1084537'])
+		assert.equal(trailerId(trailerOf(key).watch), key);
 	assert.deepEqual(errorsFor({ youtube: 'Amit Mahato' }), ['youtube']);
 });
 

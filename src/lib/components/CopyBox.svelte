@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tr } from '#lib/tr.ts';
 	let { text, label }: { text: string; label: string } = $props();
 	let state = $state<'idle' | 'done' | 'failed'>('idle');
 
@@ -18,7 +19,11 @@
 		<p class="font-medium">{label}</p>
 		<button type="button" onclick={copy} class="adm-btn">
 			<span aria-live="polite">
-				{state === 'done' ? 'Copied' : state === 'failed' ? 'Select and copy it' : 'Copy'}
+				{state === 'done'
+					? tr('Copied')
+					: state === 'failed'
+						? tr('Select and copy it')
+						: tr('Copy')}
 			</span>
 		</button>
 	</div>

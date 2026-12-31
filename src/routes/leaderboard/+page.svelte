@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { to, tr } from '#lib/tr.ts';
 	import LaunchItem from '#lib/components/LaunchItem.svelte';
 	import PageHead from '#lib/components/PageHead.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -15,25 +16,30 @@
 </script>
 
 <Seo
-	title="Leaderboard"
-	description="The most voted games made by Nepali developers, this week, this month, this year and of all time."
+	title={tr('Leaderboard')}
+	description={tr(
+		'The most voted games made by Nepali developers, this week, this month, this year and of all time.'
+	)}
 />
 <svelte:head>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html ld}
 </svelte:head>
 
-<PageHead title="Leaderboard" text="The most voted games, grouped by when they launched here." />
+<PageHead
+	title={tr('Leaderboard')}
+	text={tr('The most voted games, grouped by when they launched here.')}
+/>
 
 <div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
-	<nav aria-label="Period" class="no-scrollbar flex gap-1.5 overflow-x-auto">
+	<nav aria-label={tr('Period')} class="no-scrollbar flex gap-1.5 overflow-x-auto">
 		{#each data.periods as p (p.id)}
 			<a
-				href="/leaderboard?period={p.id}"
+				href={to(`/leaderboard?period=${p.id}`)}
 				aria-current={p.id === data.period ? 'page' : undefined}
 				class="pill"
 			>
-				{p.label}
+				{tr(p.label)}
 			</a>
 		{/each}
 	</nav>
@@ -51,8 +57,10 @@
 		</ol>
 	{:else}
 		<p class="mt-8 rounded-2xl border border-dashed border-line p-10 text-center text-muted">
-			Nothing has launched in this period yet.
-			<a href="/submit" class="font-medium text-crimson hover:underline">Launch your game</a>.
+			{tr('Nothing has launched in this period yet.')}
+			<a href={to('/submit')} class="font-medium text-crimson hover:underline">
+				{tr('Launch your game')}
+			</a>{tr('.')}
 		</p>
 	{/if}
 </div>
