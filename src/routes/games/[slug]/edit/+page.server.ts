@@ -9,6 +9,7 @@ export const load: PageServerLoad = async (event) => {
 	const row = await editable(event, event.params.slug, requireVerified(event));
 	const draft = draftOf(row);
 	return {
+		slug: row.slug,
 		title: currentText(row).title,
 		waiting: !!draft,
 		values: formValues(draft?.fields ?? currentText(row))
@@ -21,7 +22,7 @@ export const actions: Actions = {
 		const row = await editable(event, event.params.slug, viewer);
 		const form = await event.request.formData();
 		const current = currentText(row);
-		const { value, errors } = parseSubmission(form, current.links);
+		const { value, errors } = parseSubmission(form, current);
 		const cover = await readCover(form);
 		if (typeof cover === 'string') errors.cover = cover;
 		const values = typedValues(form, value);

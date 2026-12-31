@@ -6,12 +6,14 @@ import {
 	changes,
 	formValues,
 	imageType,
+	linkPlatforms,
 	parseSubmission,
 	slugify,
 	toLink,
 	toSubmission,
 	webUrl,
-	youtubeId
+	youtubeId,
+	type Submission
 } from '../src/lib/submission.ts';
 
 const good: Record<string, string | string[]> = {
@@ -22,7 +24,8 @@ const good: Record<string, string | string[]> = {
 	description:
 		'A multiplayer motorbike race on the real Ring Road. Kick rivals, burn nitro and outrun the police with your friends.',
 	nepalConnection: 'Built by Saurav Sharma, a developer from Nepal.',
-	links: 'ringrush.saurav.io',
+	'link-web': 'ringrush.saurav.io',
+	website: '',
 	platforms: ['web'],
 	genres: ['Racing'],
 	price: 'free',
@@ -53,8 +56,8 @@ test('accepts a description in Nepali', () => {
 });
 
 test('rejects what the old GitHub form let through', () => {
-	for (const links of ['Play store', 'Nawalpurey', 'VzbB', '...', '****', 'Plzz', '> [``](url)'])
-		assert.deepEqual(errorsFor({ links }), ['links'], links);
+	for (const link of ['Play store', 'Nawalpurey', 'VzbB', '...', '****', 'Plzz', '> [``](url)'])
+		assert.deepEqual(errorsFor({ 'link-web': link }), ['link-web'], link);
 	assert.deepEqual(errorsFor({ description: 'Vsbbzn' }), ['description']);
 	assert.deepEqual(errorsFor({ description: 'nice game '.repeat(20) }), ['description']);
 });
@@ -113,15 +116,69 @@ test('checks image bytes, not names', () => {
 	assert.equal(imageType(new TextEncoder().encode('<svg onload=alert(1)>')), undefined);
 });
 
+/** The form as it would be sent for a game, untouched. */
+const untouched = (s: Submission) => {
+	const { platformLinks, ...fields } = formValues(s);
+	const links = Object.entries(platformLinks).map(([p, urls]) => [`link-${p}`, urls]);
+	return form({ ...fields, ...Object.fromEntries(links), nepali: 'on' });
+};
+
 test('opening a catalogue game to edit and saving it changes nothing', () => {
 	for (const game of games.games as Game[]) {
 		if (!game.origin.includes('made-in-nepal')) continue;
 		const now = toSubmission(game);
-		const { nepali, ...fields } = { ...formValues(now), nepali: 'on' };
-		const { value } = parseSubmission(form({ ...fields, nepali }), now.links);
+		const { value, errors } = parseSubmission(untouched(now), now);
 		assert.deepEqual(changes(now, value), [], game.slug);
-		assert.deepEqual(value.links, now.links, game.slug);
+		const bare = (s: Submission) => s.links.map((l) => [l.type, l.label, l.url, l.price]);
+		assert.deepEqual(bare(value), bare(now), game.slug);
+		assert.deepEqual(
+			Object.keys(errors).filter((k) => k === 'website' || k.startsWith('link-')),
+			[],
+			game.slug
+		);
+		// And again, now that its links say what they are for.
+		assert.deepEqual(parseSubmission(untouched(value), value).value.links, value.links, game.slug);
 	}
+});
+
+test('matches each link to its platforms', () => {
+	const { value, errors } = parseSubmission(
+		form({
+			platforms: ['android', 'windows', 'macos', 'web'],
+			'link-android': 'play.google.com/store/apps/details?id=x',
+			'link-windows': ['store.steampowered.com/app/1', 'me.itch.io/game'],
+			'link-macos': 'store.steampowered.com/app/1',
+			website: 'mygame.com'
+		})
+	);
+	assert.deepEqual(errors, {});
+	assert.deepEqual(
+		value.links.map((l) => [l.type, linkPlatforms(l, value)]),
+		[
+			['google_play', ['android']],
+			['steam', ['windows', 'macos']],
+			['itch', ['windows']],
+			['web', ['web']],
+			['official_website', []]
+		]
+	);
+	assert.equal(
+		parseSubmission(form({ platforms: ['linux'], 'link-linux': 'a.com/x.zip' })).value.links[0]
+			.type,
+		'download'
+	);
+});
+
+test('every platform needs the right link once a game is out', () => {
+	const both = { platforms: ['android', 'ios'], 'link-android': 'play.google.com/x' };
+	assert.deepEqual(errorsFor(both), ['link-ios']);
+	assert.deepEqual(errorsFor({ ...both, 'link-ios': 'play.google.com/x' }), ['link-ios']);
+	assert.deepEqual(errorsFor({ ...both, releaseStatus: 'coming-soon' }), []);
+	const none = { platforms: ['ios'], releaseStatus: 'coming-soon' };
+	assert.deepEqual(errorsFor(none), ['website']);
+	assert.deepEqual(errorsFor({ ...none, website: 'mygame.com' }), []);
+	// A link left in the box of an unticked platform is ignored.
+	assert.equal(parseSubmission(form({ 'link-ios': 'nope' })).value.links.length, 1);
 });
 
 test('lists what an edit changes', () => {

@@ -10,6 +10,8 @@ export interface GameLink {
 	url: string;
 	/** Price on this store, when it differs between stores. */
 	price?: string;
+	/** What it is for. Links without this are placed by `linkPlatforms`. */
+	platforms?: Platform[];
 }
 
 export interface Game {

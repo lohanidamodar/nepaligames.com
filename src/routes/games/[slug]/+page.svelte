@@ -21,6 +21,8 @@
 		summary
 	} from '#lib/games.ts';
 	import { ldScript, videoGameLd } from '#lib/jsonld.ts';
+	import { linkPlatforms } from '#lib/submission.ts';
+	import type { GameLink } from '#lib/types.ts';
 	import { formatDay } from '#lib/launches.ts';
 
 	let { data, form } = $props();
@@ -41,6 +43,14 @@
 		playstation_store: 'PlayStation Store',
 		roblox: 'Play on Roblox',
 		web: 'Play in your browser'
+	};
+	const names = new Intl.ListFormat('en');
+	/** Names the platforms too, unless the store already says which it is. */
+	const storeText = (l: GameLink) => {
+		const on = names.format(linkPlatforms(l, game).map((p) => platformLabels[p]));
+		if (l.type === 'download') return `Download for ${on}`;
+		const text = storeIcon[l.type] ?? l.label;
+		return ['steam', 'itch'].includes(l.type) && on ? `${text} (${on})` : text;
 	};
 </script>
 
@@ -186,7 +196,7 @@
 								href={outbound(l.url, game.slug)}
 								class="flex items-center justify-between gap-3 rounded-full bg-ink px-5 py-3 font-semibold text-bg hover:opacity-90 sm:justify-start"
 							>
-								<span>{storeIcon[l.type] ?? l.label}</span>
+								<span>{storeText(l)}</span>
 								{#if l.price}<span class="rounded-full bg-bg/15 px-2 py-0.5 text-sm">
 										{l.price}
 									</span>{/if}

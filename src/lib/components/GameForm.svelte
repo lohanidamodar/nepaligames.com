@@ -1,7 +1,9 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { platformLabels, statusLabels } from '#lib/games.ts';
 	import { genreOptions, platformOptions, statusOptions } from '#lib/options.ts';
+	import type { Platform } from '#lib/types.ts';
 	import type { FormValues } from '#lib/submission.ts';
 
 	let {
@@ -10,6 +12,28 @@
 		editing = false
 	}: { errors?: Record<string, string>; values?: FormValues; editing?: boolean } = $props();
 	let busy = $state(false);
+	// One empty box to start with. What people type stays here if the form comes back with errors.
+	const rows = $state(
+		untrack(
+			() =>
+				Object.fromEntries(
+					platformOptions.map((p) => {
+						const links = values?.platformLinks[p] ?? [];
+						return [p, links.length ? [...links] : ['']];
+					})
+				) as Record<Platform, string[]>
+		)
+	);
+	const examples: Record<Platform, string> = {
+		android: 'Google Play, itch.io or a download page',
+		ios: 'App Store',
+		windows: 'Steam, itch.io or a download page',
+		macos: 'Steam, App Store or a download page',
+		linux: 'Steam, itch.io or a download page',
+		web: 'The page where it can be played',
+		console: 'PlayStation, Xbox or Nintendo store',
+		retro: ''
+	};
 	const input =
 		'mt-1 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal text-ink aria-[invalid=true]:border-crimson';
 	const chip =
@@ -23,7 +47,7 @@
 {/snippet}
 
 {#snippet field(
-	name: 'title' | 'developer' | 'developerUrl' | 'tagline' | 'youtube',
+	name: 'title' | 'developer' | 'developerUrl' | 'tagline' | 'youtube' | 'website',
 	label: string,
 	hint: string,
 	max: number,
@@ -46,7 +70,7 @@
 {/snippet}
 
 {#snippet area(
-	name: 'description' | 'nepalConnection' | 'links',
+	name: 'description' | 'nepalConnection',
 	label: string,
 	hint: string,
 	rows: number,
@@ -97,13 +121,57 @@
 		6,
 		4000
 	)}
-	{@render area(
-		'links',
-		'Links',
-		'Where people can get or play it: Google Play, App Store, Steam, itch.io or your site. One per line.',
-		3,
-		3000
-	)}
+	<fieldset>
+		<legend class="font-semibold">Where can people play it?</legend>
+		<p class="text-muted">
+			Tick each platform and paste its link. If one link covers several platforms, paste it under
+			each.
+		</p>
+		<div class="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
+			{#each platformOptions as p (p)}
+				<div class="group px-4">
+					<label class="flex cursor-pointer items-center gap-3 py-3 font-semibold">
+						<input
+							type="checkbox"
+							name="platforms"
+							value={p}
+							checked={values?.platforms.includes(p)}
+							class="size-5 accent-crimson"
+						/>
+						{platformLabels[p]}
+					</label>
+					<!-- Shown by the tick itself, so it also works before scripts load. -->
+					<div class="hidden pb-4 pl-8 group-has-checked:block">
+						{#each rows[p], i (i)}
+							<input
+								name="link-{p}"
+								bind:value={rows[p][i]}
+								inputmode="url"
+								maxlength="480"
+								placeholder={examples[p]}
+								aria-label="{platformLabels[p]} link{i ? ` ${i + 1}` : ''}"
+								aria-invalid={!!errors[`link-${p}`]}
+								aria-describedby={errors[`link-${p}`] ? `link-${p}-error` : undefined}
+								class="{input} not-first:mt-2"
+							/>
+						{/each}
+						{@render problem(`link-${p}`)}
+						{#if rows[p].length < 3}
+							<button
+								type="button"
+								onclick={() => rows[p].push('')}
+								class="mt-2 text-sm font-semibold text-crimson hover:underline"
+							>
+								Add another {platformLabels[p]} link
+							</button>
+						{/if}
+					</div>
+				</div>
+			{/each}
+		</div>
+		{@render problem('platforms')}
+	</fieldset>
+	{@render field('website', 'Game website (optional)', 'A page about this game, not a store.', 480)}
 
 	<label class="block font-semibold">
 		{editing ? 'New cover image (optional)' : 'Cover image'}
@@ -121,25 +189,6 @@
 		/>
 		{@render problem('cover')}
 	</label>
-
-	<fieldset>
-		<legend class="font-semibold">Platforms</legend>
-		<div class="mt-2 flex flex-wrap gap-2">
-			{#each platformOptions as p (p)}
-				<label class={chip}>
-					<input
-						type="checkbox"
-						name="platforms"
-						value={p}
-						checked={values?.platforms.includes(p)}
-						class="sr-only"
-					/>
-					{platformLabels[p]}
-				</label>
-			{/each}
-		</div>
-		{@render problem('platforms')}
-	</fieldset>
 
 	<fieldset>
 		<legend class="font-semibold">
@@ -184,7 +233,12 @@
 
 	{@render field('youtube', 'Trailer (optional)', 'A YouTube link.', 200)}
 	{@render field('developer', 'Developer or studio', '', 80, true)}
-	{@render field('developerUrl', 'Developer website (optional)', '', 480)}
+	{@render field(
+		'developerUrl',
+		'Developer website (optional)',
+		'The studio’s or your own site.',
+		480
+	)}
 	{@render area(
 		'nepalConnection',
 		'Who made it?',

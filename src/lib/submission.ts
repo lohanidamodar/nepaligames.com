@@ -49,6 +49,41 @@ export function toLink(url: URL): GameLink {
 	return link('official_website', host);
 }
 
+const desktop: Platform[] = ['windows', 'macos', 'linux'];
+/** Stores that only serve some platforms. */
+const storePlatforms: Record<string, Platform[]> = {
+	google_play: ['android'],
+	apple_app_store: ['ios', 'macos'],
+	steam: desktop,
+	playstation_store: ['console']
+};
+
+/** The link for a platform: a store, a page to play on, or a download. */
+function gameLink(url: URL, platforms: Platform[]): GameLink {
+	const link = toLink(url);
+	if (link.type !== 'official_website') return { ...link, platforms };
+	return platforms.every((p) => p === 'web')
+		? { ...link, type: 'web', label: 'Play in your browser', platforms }
+		: { ...link, type: 'download', platforms };
+}
+
+/** Which platforms a link is for. None means it is the game's website. */
+export function linkPlatforms(
+	link: GameLink,
+	game: { platforms: Platform[]; links: GameLink[] }
+): Platform[] {
+	if (link.platforms) return link.platforms;
+	if (link.type === 'official_website') return [];
+	const only = (l: GameLink) =>
+		l.type === 'web' ? (['web'] as Platform[]) : storePlatforms[l.type];
+	const own = only(link)?.filter((p) => game.platforms.includes(p));
+	if (own?.length) return own;
+	// A store for anything, such as itch.io, is for what the other links leave over.
+	const taken = game.links.filter((l) => l !== link).flatMap((l) => only(l) ?? []);
+	const left = game.platforms.filter((p) => !taken.includes(p));
+	return left.length ? left : game.platforms;
+}
+
 export function youtubeId(value: string): string | undefined {
 	const url = webUrl(value);
 	if (!url) return undefined;
@@ -81,22 +116,38 @@ export const toSubmission = (game: Game): Submission => ({
 });
 
 /** What the form fields hold for a submission. */
-export const formValues = (s: Submission) => ({
+export const formValues = ({ links, ...s }: Submission) => ({
 	...s,
-	links: s.links.map((l) => l.url).join('\n'),
-	youtube: s.youtube ? `https://youtu.be/${s.youtube}` : ''
+	youtube: s.youtube ? `https://youtu.be/${s.youtube}` : '',
+	website: links.find((l) => !linkPlatforms(l, { ...s, links }).length)?.url ?? '',
+	platformLinks: Object.fromEntries(
+		platformOptions.map((p) => [
+			p,
+			links.filter((l) => linkPlatforms(l, { ...s, links }).includes(p)).map((l) => l.url)
+		])
+	) as Record<Platform, string[]>
 });
 export type FormValues = ReturnType<typeof formValues>;
 
+const typedLinks = (form: FormData, p: Platform) =>
+	form
+		.getAll(`link-${p}`)
+		.map((v) => String(v).trim())
+		.filter(Boolean);
+
 /** The same, but with addresses exactly as they were typed, to show next to an error. */
 export const typedValues = (form: FormData, s: Submission): FormValues => ({
-	...s,
-	links: String(form.get('links') ?? ''),
+	...formValues(s),
+	platformLinks: Object.fromEntries(platformOptions.map((p) => [p, typedLinks(form, p)])) as Record<
+		Platform,
+		string[]
+	>,
+	website: String(form.get('website') ?? ''),
 	youtube: String(form.get('youtube') ?? ''),
 	developerUrl: String(form.get('developerUrl') ?? '')
 });
 
-const fieldLabels: Record<keyof Submission, string> = {
+const fieldLabels: Record<keyof FormValues, string> = {
 	title: 'Title',
 	developer: 'Developer',
 	developerUrl: 'Developer website',
@@ -104,20 +155,25 @@ const fieldLabels: Record<keyof Submission, string> = {
 	description: 'Description',
 	nepalConnection: 'Who made it',
 	platforms: 'Platforms',
+	platformLinks: 'Links',
+	website: 'Game website',
 	genres: 'Genres',
 	price: 'Price',
 	releaseStatus: 'Status',
-	links: 'Links',
 	youtube: 'Trailer'
 };
 
 /** The fields that differ, for a reviewer to compare. */
 export function changes(before: Submission, after: Submission) {
+	const show = (v: FormValues[keyof FormValues]) => {
+		if (typeof v === 'string') return v;
+		// Order means nothing in a list of platforms or genres.
+		if (Array.isArray(v)) return [...v].sort().join(', ');
+		return platformOptions.flatMap((p) => v[p].map((url) => `${p}: ${url}`)).join('\n');
+	};
 	const a = formValues(before);
 	const b = formValues(after);
-	// Order means nothing in a list of platforms or genres.
-	const show = (v: string | string[]) => (Array.isArray(v) ? [...v].sort().join(', ') : v);
-	return (Object.keys(fieldLabels) as (keyof Submission)[])
+	return (Object.keys(fieldLabels) as (keyof FormValues)[])
 		.map((key) => ({ label: fieldLabels[key], before: show(a[key]), after: show(b[key]) }))
 		.filter((c) => c.before !== c.after);
 }
@@ -127,8 +183,8 @@ const words = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{M}\p{N}]{2,
 
 export function parseSubmission(
 	form: FormData,
-	/** The game's current links, whose labels and prices are kept. */
-	known: GameLink[] = []
+	/** The game before this edit. Its links keep their labels, prices and order. */
+	current?: Submission
 ): {
 	value: Submission;
 	errors: Record<string, string>;
@@ -161,16 +217,56 @@ export function parseSubmission(
 	const status = text(form, 'releaseStatus') as Status;
 	const releaseStatus = statusOptions.includes(status) ? status : 'released';
 
-	const lines = text(form, 'links').split(/\s+/).filter(Boolean);
-	const urls = lines.map(webUrl);
-	const links = urls
-		.filter((u) => !!u)
-		.map((u) => known.find((l) => webUrl(l.url)?.href === u.href) ?? toLink(u));
-	if (!lines.length) errors.links = 'Add at least one link where people can get the game.';
-	else if (urls.some((u) => !u))
-		errors.links = `“${lines[urls.findIndex((u) => !u)].slice(0, 60)}” is not a web address.`;
-	else if (links.length > 6) errors.links = 'Add up to six links.';
-	else if (links.some((l) => l.url.length > 500)) errors.links = 'One of these links is too long.';
+	const known = current?.links ?? [];
+	const had = current && formValues(current);
+	const places = new Map<string, Platform[]>();
+	for (const p of platforms) {
+		const typed = typedLinks(form, p);
+		const urls = typed.map(webUrl);
+		const key = `link-${p}`;
+		// A game listed earlier without this link can still be edited.
+		const excused = had?.platforms.includes(p) && !had.platformLinks[p].length;
+		if (urls.some((u) => !u))
+			errors[key] = `“${typed[urls.findIndex((u) => !u)].slice(0, 60)}” is not a web address.`;
+		else if (typed.some((t) => t.length > 480)) errors[key] = 'This link is too long.';
+		else if (typed.length > 3) errors[key] = 'Add up to three links for each platform.';
+		else if (!typed.length && !excused && ['released', 'early-access'].includes(releaseStatus))
+			errors[key] = 'Add a link for this platform, or untick it.';
+		for (const url of urls) {
+			if (!url) continue;
+			const { type, label } = toLink(url);
+			if (storePlatforms[type] && !storePlatforms[type].includes(p))
+				errors[key] = `This is a link to ${label}, which is for another platform.`;
+			const at = places.get(url.href) ?? [];
+			if (!at.includes(p)) places.set(url.href, [...at, p]);
+		}
+	}
+	const rank = (l: GameLink) => {
+		const i = known.findIndex((k) => webUrl(k.url)?.href === webUrl(l.url)?.href);
+		return i < 0 ? known.length : i;
+	};
+	const links = [...places].map(([href, at]): GameLink => {
+		const old = known.find((l) => webUrl(l.url)?.href === href && l.type !== 'official_website');
+		return old ? { ...old, platforms: at } : gameLink(new URL(href), at);
+	});
+	const website = text(form, 'website');
+	const home = website ? webUrl(website) : undefined;
+	if (website && (!home || website.length > 480)) errors.website = 'This is not a web address.';
+	if (home) {
+		const old = known.find(
+			(l) => webUrl(l.url)?.href === home.href && l.type === 'official_website' && !l.platforms
+		);
+		links.push(
+			old ?? {
+				type: 'official_website',
+				label: home.hostname.replace(/^www\./, ''),
+				url: home.href
+			}
+		);
+	}
+	links.sort((a, b) => rank(a) - rank(b));
+	if (platforms.length && !links.length && !Object.keys(errors).some((k) => k.startsWith('link-')))
+		errors.website ??= 'Add a website or a link, so we can check the game.';
 
 	const site = text(form, 'developerUrl');
 	const siteUrl = site ? webUrl(site) : undefined;

@@ -18,5 +18,7 @@
 			We check changes before they show on the site.
 		{/if}
 	</p>
-	<GameForm editing errors={form?.errors} values={form?.values ?? data.values} />
+	{#key data.slug}
+		<GameForm editing errors={form?.errors} values={form?.values ?? data.values} />
+	{/key}
 </div>

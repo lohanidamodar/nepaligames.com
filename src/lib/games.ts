@@ -126,7 +126,8 @@ export function storeLinks(game: Game) {
 			'itch',
 			'playstation_store',
 			'roblox',
-			'web'
+			'web',
+			'download'
 		].includes(l.type)
 	);
 }
