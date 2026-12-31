@@ -23,10 +23,7 @@
 <li class="relative flex items-center gap-4 py-3 pr-3 pl-5 hover:bg-surface-2" data-row>
 	<Avatar id={p.id} name={who} />
 	<span class="min-w-0 flex-1">
-		<a
-			href="/admin/people/{p.id}"
-			class="block truncate font-semibold after:absolute after:inset-0"
-		>
+		<a href="/admin/people/{p.id}" class="block truncate font-medium after:absolute after:inset-0">
 			{p.name || 'No name yet'}{p.superadmin ? ' (superadmin)' : ''}
 		</a>
 		<span class="block truncate text-sm text-muted">{p.email}</span>

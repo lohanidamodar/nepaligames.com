@@ -31,7 +31,7 @@
 	]}
 >
 	<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-		{#if d.location}<span class="font-semibold">📍 {d.location}</span>{/if}
+		{#if d.location}<span class="font-medium">📍 {d.location}</span>{/if}
 		<ul class="flex flex-wrap gap-3 text-muted">
 			{#each d.platforms as p (p)}
 				<li class="flex items-center gap-1.5"><PlatformIcon platform={p} />{platformLabels[p]}</li>

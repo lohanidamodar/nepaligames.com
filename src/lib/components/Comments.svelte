@@ -13,7 +13,7 @@
 </script>
 
 <section id="comments" class="mt-12 scroll-mt-24" aria-labelledby="comments-title">
-	<h2 id="comments-title" class="text-xl font-bold sm:text-2xl">
+	<h2 id="comments-title" class="text-xl font-medium sm:text-2xl">
 		Comments{comments.length ? ` (${comments.length})` : ''}
 	</h2>
 	{#if viewer}
@@ -30,8 +30,8 @@
 					class="w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted"
 				></textarea>
 			</label>
-			{#if form?.error}<p role="alert" class="mt-1 font-semibold text-crimson">{form.error}</p>{/if}
-			<button class="mt-2 rounded-xl bg-ink px-6 py-2.5 font-semibold text-bg hover:opacity-90">
+			{#if form?.error}<p role="alert" class="mt-1 font-medium text-crimson">{form.error}</p>{/if}
+			<button class="mt-2 rounded-xl bg-ink px-6 py-2.5 font-medium text-bg hover:opacity-90">
 				Comment
 			</button>
 		</form>
@@ -39,7 +39,7 @@
 		<p class="mt-3 text-muted">
 			<a
 				href="/signin?next={encodeURIComponent(page.url.pathname)}"
-				class="font-semibold text-crimson hover:underline"
+				class="font-medium text-crimson hover:underline"
 			>
 				Sign in
 			</a> to comment.
@@ -52,12 +52,12 @@
 				<div class="min-w-0 flex-1">
 					<div class="flex flex-wrap items-baseline gap-x-3">
 						{#if c.maker}
-							<a href="/makers/{c.userId}" class="font-bold hover:text-crimson">{c.userName}</a>
-							<span class="rounded-full bg-crimson px-2 text-sm font-semibold text-crimson-ink">
+							<a href="/makers/{c.userId}" class="font-semibold hover:text-crimson">{c.userName}</a>
+							<span class="rounded-full bg-brand px-2 text-sm font-medium text-brand-ink">
 								Maker
 							</span>
 						{:else}
-							<span class="font-bold">{c.userName}</span>
+							<span class="font-semibold">{c.userName}</span>
 						{/if}
 						<time datetime={c.createdAt} class="text-sm text-muted">{formatDay(c.createdAt)}</time>
 						{#if viewer?.id === c.userId}

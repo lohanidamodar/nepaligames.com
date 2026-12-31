@@ -34,7 +34,7 @@
 <section class="adm-card" data-row>
 	<div class="flex items-start gap-3 px-5 pt-4">
 		<div class="min-w-0 flex-1">
-			<h3 class="text-lg font-bold">
+			<h3 class="text-lg font-medium">
 				{comment ? 'Comment on' : 'Game:'}
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 				<a
@@ -82,7 +82,7 @@
 			{#if comment.body && comment.userId}
 				<Avatar id={comment.userId} name={comment.userName ?? ''} size={32} />
 				<div class="min-w-0">
-					<p class="text-sm font-semibold">{comment.userName}</p>
+					<p class="text-sm font-medium">{comment.userName}</p>
 					<p class="break-words whitespace-pre-line">{comment.body}</p>
 				</div>
 			{:else}

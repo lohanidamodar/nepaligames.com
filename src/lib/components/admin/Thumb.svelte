@@ -15,7 +15,7 @@
 	/>
 {:else}
 	<span
-		class="grid size-10 shrink-0 place-items-center rounded-lg bg-surface-2 text-sm font-bold text-muted"
+		class="grid size-10 shrink-0 place-items-center rounded-lg bg-surface-2 text-sm font-semibold text-muted"
 		aria-hidden="true"
 	>
 		{initials(title)}

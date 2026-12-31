@@ -7,7 +7,7 @@
 
 <Seo noindex title="Reports, admin" />
 
-<h1 class="text-3xl font-bold">Reports</h1>
+<h1 class="text-2xl font-medium">Reports</h1>
 <p class="mt-1 text-muted">One decision closes every report about the same thing.</p>
 <nav aria-label="Filter by state" class="mt-6 flex gap-1">
 	<a href="/admin/reports" aria-current={data.closed ? undefined : 'page'} class="adm-tab">Open</a>

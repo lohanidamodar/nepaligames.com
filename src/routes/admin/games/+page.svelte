@@ -46,7 +46,7 @@
 <Seo noindex title="Games, admin" />
 
 <div class="flex flex-wrap items-center gap-4">
-	<h1 class="text-3xl font-bold">Games</h1>
+	<h1 class="text-2xl font-medium">Games</h1>
 	<a href="/submit" class="adm-btn adm-btn-main ml-auto">Add a game</a>
 </div>
 
@@ -78,12 +78,12 @@
 		<table class="w-full text-left">
 			<thead class="border-b border-line text-sm text-muted">
 				<tr>
-					<th class="px-5 py-2.5 font-semibold">Game</th>
-					<th class="px-3 py-2.5 font-semibold">State</th>
-					<th class="hidden px-3 py-2.5 font-semibold md:table-cell">Maker</th>
-					<th class="hidden px-3 py-2.5 text-right font-semibold sm:table-cell">Votes</th>
-					<th class="hidden px-3 py-2.5 text-right font-semibold lg:table-cell">Comments</th>
-					<th class="hidden px-5 py-2.5 text-right font-semibold lg:table-cell">Date</th>
+					<th class="px-5 py-2.5 font-medium">Game</th>
+					<th class="px-3 py-2.5 font-medium">State</th>
+					<th class="hidden px-3 py-2.5 font-medium md:table-cell">Maker</th>
+					<th class="hidden px-3 py-2.5 text-right font-medium sm:table-cell">Votes</th>
+					<th class="hidden px-3 py-2.5 text-right font-medium lg:table-cell">Comments</th>
+					<th class="hidden px-5 py-2.5 text-right font-medium lg:table-cell">Date</th>
 					<th class="px-2 py-2.5"><span class="sr-only">Actions</span></th>
 				</tr>
 			</thead>
@@ -95,7 +95,7 @@
 								<Thumb src={g.image} title={g.title} />
 								<div class="min-w-0">
 									<!-- The link covers its row, so the whole row can be clicked. -->
-									<a href="/admin/games/{g.id}" class="font-semibold after:absolute after:inset-0">
+									<a href="/admin/games/{g.id}" class="font-medium after:absolute after:inset-0">
 										{g.title}
 									</a>
 									<p class="text-sm text-muted">{g.developer}</p>

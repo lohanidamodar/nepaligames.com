@@ -3,6 +3,8 @@
 	import { page } from '$app/state';
 	import GameCard from '#lib/components/GameCard.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
+	import Icon from '#lib/components/admin/Icon.svelte';
+	import PageHead from '#lib/components/PageHead.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { SITE, allGenres, allPlatforms, isLow, platformLabels, priceLabels } from '#lib/games.ts';
 	import { ldScript } from '#lib/jsonld.ts';
@@ -71,9 +73,7 @@
 	});
 
 	const active = $derived(!!(q || platforms.length || genre || price));
-	const filterCount = $derived(
-		[genre, price, sort !== 'featured'].filter(Boolean).length + platforms.length
-	);
+	const filterCount = $derived([genre, price].filter(Boolean).length + platforms.length);
 	// On phones the filters fold away behind a button; from sm up they are always shown.
 	let showFilters = $state(false);
 
@@ -91,9 +91,6 @@
 			}))
 		})
 	);
-
-	const chip =
-		'rounded-full border px-3.5 py-1.5 text-sm font-semibold transition border-line bg-surface text-muted hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg';
 </script>
 
 <Seo
@@ -106,153 +103,136 @@
 	{@html ld}
 </svelte:head>
 
-<div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
-	<h1 class="text-3xl font-bold sm:text-4xl">All games</h1>
-	<p class="mt-2 text-muted">Every game made by a Nepali developer, on every platform.</p>
+<PageHead title="All games" text="Every game made by a Nepali developer, on every platform." />
 
-	<div
-		class="mt-6 flex flex-col gap-4 sm:rounded-2xl sm:border sm:border-line sm:bg-surface sm:p-4"
-	>
-		<div class="flex flex-col gap-3 sm:flex-row">
-			<div class="flex min-w-0 flex-1 gap-2">
-				<label class="relative flex-1">
-					<span class="sr-only">Search games</span>
-					<svg
-						viewBox="0 0 24 24"
-						class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						aria-hidden="true"
-					>
-						<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-					</svg>
-					<input
-						type="search"
-						placeholder="Search by title, studio or genre"
-						bind:value={query}
-						oninput={() => update({ q: query })}
-						class="w-full rounded-xl border border-line bg-bg py-2.5 pr-4 pl-11 text-ink placeholder:text-muted"
-					/>
-				</label>
-				<button
-					type="button"
-					class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-line bg-bg px-4 py-2.5 font-semibold text-ink sm:hidden"
-					aria-expanded={showFilters}
-					aria-controls="game-sorts game-filters"
-					onclick={() => (showFilters = !showFilters)}
-				>
-					<svg
-						viewBox="0 0 24 24"
-						class="size-5"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						aria-hidden="true"
-					>
-						<path d="M4 6h16M7 12h10M10 18h4" />
-					</svg>
-					Filters{#if filterCount}<span
-							class="rounded-full bg-crimson px-1.5 text-xs text-crimson-ink"
-						>
-							{filterCount}
-						</span>{/if}
+{#snippet group(
+	label: string,
+	items: { key: string; label: string; on: boolean; pick: () => void; platform?: Platform }[]
+)}
+	<div role="group" aria-label={label}>
+		<p class="eyebrow" aria-hidden="true">{label}</p>
+		<div class="mt-3 flex flex-wrap gap-1.5">
+			{#each items as item (item.key)}
+				<button type="button" class="pill" aria-pressed={item.on} onclick={item.pick}>
+					{#if item.platform}<PlatformIcon platform={item.platform} class="size-3.5" />{/if}
+					{item.label}
 				</button>
-			</div>
-			<div id="game-sorts" class={['gap-2 sm:flex', showFilters ? 'flex' : 'hidden']}>
-				<label class="flex-1 sm:flex-none">
-					<span class="sr-only">Genre</span>
-					<select
-						value={genre}
-						onchange={(e) => update({ genre: e.currentTarget.value })}
-						class="select w-full rounded-xl border border-line bg-bg py-2.5 pr-10 pl-4 font-semibold text-ink sm:w-44"
-					>
-						<option value="">All genres</option>
-						{#each allGenres as g (g)}<option value={g}>{g}</option>{/each}
-					</select>
-				</label>
-				<label class="flex-1 sm:flex-none">
-					<span class="sr-only">Sort</span>
-					<select
-						value={sort}
-						onchange={(e) =>
-							update({ sort: e.currentTarget.value === 'featured' ? null : e.currentTarget.value })}
-						class="select w-full rounded-xl border border-line bg-bg py-2.5 pr-10 pl-4 font-semibold text-ink sm:w-44"
-					>
-						<option value="featured">Featured first</option>
-						<option value="votes">Most votes</option>
-						<option value="new">Newest</option>
-						<option value="az">A–Z</option>
-					</select>
-				</label>
-			</div>
-		</div>
-
-		<div
-			id="game-filters"
-			class={['flex-wrap gap-x-6 gap-y-3 sm:flex', showFilters ? 'flex' : 'hidden']}
-		>
-			<div class="flex flex-wrap items-center gap-2" role="group" aria-label="Price">
-				{#each ['free', 'paid'] as const as p (p)}
-					<button
-						type="button"
-						class={chip}
-						aria-pressed={price === p}
-						onclick={() => update({ price: price === p ? null : p })}
-					>
-						{priceLabels[p]}
-					</button>
-				{/each}
-			</div>
-
-			<div class="flex flex-wrap gap-2" role="group" aria-label="Platforms">
-				{#each allPlatforms as p (p)}
-					<button
-						type="button"
-						class={[chip, 'inline-flex items-center gap-1.5']}
-						aria-pressed={platforms.includes(p)}
-						onclick={() => togglePlatform(p)}
-					>
-						<PlatformIcon platform={p} />{platformLabels[p]}
-					</button>
-				{/each}
-			</div>
+			{/each}
 		</div>
 	</div>
+{/snippet}
 
-	<div class="mt-6 flex items-center justify-between gap-4" aria-live="polite">
-		<p class="text-muted">
-			<strong class="text-ink">{filtered.length}</strong>
-			{filtered.length === 1 ? 'game' : 'games'}
-		</p>
-		{#if active}
+<div
+	class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-10 lg:pt-12"
+>
+	<div class="lg:sticky lg:top-24 lg:self-start">
+		<div class="flex gap-2">
+			<label class="relative min-w-0 flex-1">
+				<span class="sr-only">Search games</span>
+				<span class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted">
+					<Icon name="search" class="size-4" />
+				</span>
+				<input
+					type="search"
+					placeholder="Search games"
+					bind:value={query}
+					oninput={() => update({ q: query })}
+					class="h-10 w-full rounded-lg border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-muted"
+				/>
+			</label>
 			<button
 				type="button"
-				class="font-semibold text-crimson hover:underline"
-				onclick={() => goto('/games', { replace: true, reset: false })}
+				class="btn px-3 lg:hidden"
+				aria-expanded={showFilters}
+				aria-controls="game-filters"
+				onclick={() => (showFilters = !showFilters)}
 			>
-				Clear filters
+				Filters{#if filterCount}<span class="rounded-full bg-brand px-1.5 text-xs text-brand-ink">
+						{filterCount}
+					</span>{/if}
 			</button>
-		{/if}
+		</div>
+		<div id="game-filters" class={['mt-7 space-y-7 lg:block', showFilters ? 'block' : 'hidden']}>
+			{@render group(
+				'Platform',
+				allPlatforms.map((p) => ({
+					key: p,
+					label: platformLabels[p],
+					platform: p,
+					on: platforms.includes(p),
+					pick: () => togglePlatform(p)
+				}))
+			)}
+			{@render group(
+				'Price',
+				(['free', 'paid'] as const).map((p) => ({
+					key: p,
+					label: priceLabels[p],
+					on: price === p,
+					pick: () => update({ price: price === p ? null : p })
+				}))
+			)}
+			{@render group(
+				'Genre',
+				allGenres.map((g) => ({
+					key: g,
+					label: g,
+					on: genre === g,
+					pick: () => update({ genre: genre === g ? null : g })
+				}))
+			)}
+		</div>
 	</div>
 
-	{#if filtered.length}
-		<ul class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-			{#each filtered as game, i (game.slug)}
-				<li><GameCard {game} eager={i < 4} votes={votes.get(game.slug)} /></li>
-			{/each}
-		</ul>
-	{:else}
-		<div class="mt-6 rounded-2xl border border-dashed border-line p-10 text-center">
-			<p class="text-lg font-semibold">No games match those filters.</p>
-			<p class="mt-1 text-muted">
-				Know one we're missing? <a
-					class="font-semibold text-crimson hover:underline"
-					href="/submit"
-				>
-					Submit it
-				</a>.
+	<div class="mt-7 min-w-0 lg:mt-0">
+		<div class="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2">
+			<p class="text-sm text-muted" aria-live="polite">
+				<span class="font-medium text-ink">{filtered.length}</span>
+				{filtered.length === 1 ? 'game' : 'games'}
 			</p>
+			{#if active}
+				<button
+					type="button"
+					class="text-sm font-medium text-crimson hover:underline"
+					onclick={() => goto('/games', { replace: true, reset: false })}
+				>
+					Clear filters
+				</button>
+			{/if}
+			<label class="ml-auto">
+				<span class="sr-only">Sort</span>
+				<select
+					value={sort}
+					onchange={(e) =>
+						update({ sort: e.currentTarget.value === 'featured' ? null : e.currentTarget.value })}
+					class="select h-10 rounded-lg border border-line bg-surface pr-9 pl-3 text-sm font-medium text-ink"
+				>
+					<option value="featured">Featured first</option>
+					<option value="votes">Most votes</option>
+					<option value="new">Newest</option>
+					<option value="az">A–Z</option>
+				</select>
+			</label>
 		</div>
-	{/if}
+
+		{#if filtered.length}
+			<ul class="mt-4 grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+				{#each filtered as game, i (game.slug)}
+					<li><GameCard {game} eager={i < 4} votes={votes.get(game.slug)} /></li>
+				{/each}
+			</ul>
+		{:else}
+			<div class="mt-6 rounded-2xl border border-dashed border-line p-10 text-center">
+				<p class="text-lg font-medium">No games match those filters.</p>
+				<p class="mt-1 text-muted">
+					Know one we're missing? <a
+						class="font-medium text-crimson hover:underline"
+						href="/submit"
+					>
+						Submit it
+					</a>.
+				</p>
+			</div>
+		{/if}
+	</div>
 </div>

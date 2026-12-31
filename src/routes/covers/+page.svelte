@@ -17,7 +17,7 @@
 />
 
 <div class="mx-auto max-w-3xl px-4 pt-10 sm:px-6">
-	<h1 class="text-3xl font-bold sm:text-4xl">Make a good cover</h1>
+	<h1 class="text-3xl font-normal sm:text-4xl">Make a good cover</h1>
 	<p class="mt-3 text-lg text-muted">
 		The cover is the first thing players see. Show the game itself, with its name large enough to
 		read on a phone.
@@ -27,12 +27,12 @@
 		{#each [['Size', `${COVER.width} × ${COVER.height} px`], ['Shape', '16:9, wide'], ['File', 'JPG, PNG or WebP'], ['Weight', 'Under 4 MB']] as [name, value] (name)}
 			<div class="px-5 py-4">
 				<dt class="text-sm text-muted">{name}</dt>
-				<dd class="font-semibold">{value}</dd>
+				<dd class="font-medium">{value}</dd>
 			</div>
 		{/each}
 	</dl>
 
-	<h2 class="mt-12 text-2xl font-bold">Keep the middle for what matters</h2>
+	<h2 class="mt-12 text-2xl font-normal">Keep the middle for what matters</h2>
 	<p class="mt-2 text-muted">
 		Put the title and main character in the middle {COVER.safe} × {COVER.safe} pixels. Leave the outer
 		{COVER.edge} pixels free of anything important.
@@ -63,11 +63,11 @@
 		</g>
 	</svg>
 
-	<h2 class="mt-12 text-2xl font-bold">How one cover is used</h2>
+	<h2 class="mt-12 text-2xl font-normal">How one cover is used</h2>
 	<p class="mt-2 text-muted">
 		An example we made from the art of <a
 			href="/games/gaun"
-			class="font-semibold text-crimson hover:underline"
+			class="font-medium text-crimson hover:underline"
 		>
 			Gaun
 		</a>, a village-building game.
@@ -81,20 +81,20 @@
 					loading="lazy"
 					class="{u.shape} w-full rounded-xl object-cover"
 				/>
-				<p class="mt-2 font-semibold">{u.name}</p>
+				<p class="mt-2 font-medium">{u.name}</p>
 				<p class="text-sm text-muted">{u.note}</p>
 			</li>
 		{/each}
 	</ul>
 	<p class="mt-4">
-		<a href="/cover-example.webp" download class="font-semibold text-crimson hover:underline">
+		<a href="/cover-example.webp" download class="font-medium text-crimson hover:underline">
 			Download the full-size example
 		</a>
 	</p>
 
 	<div class="mt-12 grid gap-8 sm:grid-cols-2">
 		<section>
-			<h2 class="text-2xl font-bold">Do</h2>
+			<h2 class="text-2xl font-normal">Do</h2>
 			<ul class="mt-3 list-disc space-y-1.5 pl-5">
 				<li>Use art or a screenshot from the real game.</li>
 				<li>Show one clear scene.</li>
@@ -102,7 +102,7 @@
 			</ul>
 		</section>
 		<section>
-			<h2 class="text-2xl font-bold">Avoid</h2>
+			<h2 class="text-2xl font-normal">Avoid</h2>
 			<ul class="mt-3 list-disc space-y-1.5 pl-5">
 				<li>Store badges, prices and awards.</li>
 				<li>Small text and borders.</li>
@@ -111,7 +111,7 @@
 		</section>
 	</div>
 
-	<h2 class="mt-12 text-2xl font-bold">Let an AI agent make it</h2>
+	<h2 class="mt-12 text-2xl font-normal">Let an AI agent make it</h2>
 	<p class="mt-2 mb-4 text-muted">
 		Fill in the last three lines. An agent that can open your game’s project gives the best result,
 		as it can use your real art.

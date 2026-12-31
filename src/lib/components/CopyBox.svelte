@@ -15,7 +15,7 @@
 
 <div class="overflow-hidden rounded-xl border border-line bg-surface">
 	<div class="flex items-center justify-between gap-4 border-b border-line px-4 py-2">
-		<p class="font-semibold">{label}</p>
+		<p class="font-medium">{label}</p>
 		<button type="button" onclick={copy} class="adm-btn">
 			<span aria-live="polite">
 				{state === 'done' ? 'Copied' : state === 'failed' ? 'Select and copy it' : 'Copy'}

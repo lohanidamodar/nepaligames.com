@@ -7,7 +7,7 @@
 
 <Seo noindex title="Ownership, admin" />
 
-<h1 class="text-3xl font-bold">Ownership</h1>
+<h1 class="text-2xl font-medium">Ownership</h1>
 <p class="mt-1 text-muted">People who pressed “This is my game”.</p>
 <div class="mt-6 space-y-6">
 	{#each data.claims as claim (claim.id)}

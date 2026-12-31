@@ -46,7 +46,7 @@
 	<div class="flex flex-col gap-6 sm:flex-row sm:items-start">
 		<Avatar id={data.id} name={data.name} size={112} />
 		<div class="min-w-0 flex-1">
-			<h1 class="text-3xl font-bold break-words sm:text-4xl">{data.name}</h1>
+			<h1 class="text-3xl font-normal break-words sm:text-4xl">{data.name}</h1>
 			{#if data.headline}<p class="mt-2 text-xl text-muted">{data.headline}</p>{/if}
 			{#if data.bio}
 				<p class="mt-4 max-w-2xl break-words whitespace-pre-line">{data.bio}</p>
@@ -60,7 +60,7 @@
 								href={l.url}
 								target="_blank"
 								rel="noopener nofollow me"
-								class="font-semibold text-crimson hover:underline"
+								class="font-medium text-crimson hover:underline"
 							>
 								{l.label}
 							</a>
@@ -72,27 +72,27 @@
 		{#if data.mine}
 			<a
 				href="/account/profile"
-				class="self-start rounded-xl border-2 border-ink px-5 py-2 font-semibold hover:bg-surface-2"
+				class="self-start rounded-xl border-2 border-ink px-5 py-2 font-medium hover:bg-surface-2"
 			>
 				Edit profile
 			</a>
 		{/if}
 	</div>
 
-	<h2 class="mt-12 text-xl font-bold sm:text-2xl">Games</h2>
+	<h2 class="mt-12 text-xl font-medium sm:text-2xl">Games</h2>
 	{#if data.games.length}
 		<p class="mt-1 text-muted">
 			{data.games.length}
 			{data.games.length === 1 ? 'game' : 'games'}, {data.votes}
 			{data.votes === 1 ? 'vote' : 'votes'}
 		</p>
-		<ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+		<ul class="mt-5 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
 			{#each data.games as g (g.slug)}<li><GameCard game={g} /></li>{/each}
 		</ul>
 	{:else}
 		<p class="mt-3 text-muted">
 			Only you can see this page until you have a live game.
-			<a href="/submit" class="font-semibold text-crimson hover:underline">Launch one</a>.
+			<a href="/submit" class="font-medium text-crimson hover:underline">Launch one</a>.
 		</p>
 	{/if}
 </div>

@@ -10,7 +10,7 @@
 
 <Seo noindex title="Comments, admin" />
 
-<h1 class="text-3xl font-bold">Comments</h1>
+<h1 class="text-2xl font-medium">Comments</h1>
 <p class="mt-1 text-muted">Newest first, from every game.</p>
 {#if data.comments.length}
 	<ul class="adm-card mt-6 divide-y divide-line">
@@ -20,7 +20,7 @@
 				<div class="min-w-0 flex-1">
 					<p>
 						<strong>{c.userName}</strong>{c.maker ? ' (maker)' : ''} on
-						<a href="/games/{c.slug}#comments" class="font-semibold hover:text-crimson">
+						<a href="/games/{c.slug}#comments" class="font-medium hover:text-crimson">
 							{c.title}
 						</a>
 						<span class="text-sm text-muted">{formatDay(c.date)}</span>

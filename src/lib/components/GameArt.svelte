@@ -74,7 +74,7 @@
 			<svg viewBox="0 0 400 225" class="absolute inset-0 size-full opacity-20" aria-hidden="true">
 				<path d="M0 225 L70 150 L120 185 L190 95 L260 170 L310 130 L400 200 V225 Z" fill="#fff" />
 			</svg>
-			<span class="relative font-display text-5xl font-bold tracking-tight text-white/90">
+			<span class="relative font-display text-5xl font-normal tracking-tight text-white/90">
 				{initials(game.title)}
 			</span>
 		</div>

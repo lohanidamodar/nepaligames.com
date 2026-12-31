@@ -52,14 +52,14 @@
 		aria-pressed={on}
 		aria-label="Vote for {title}, {count} {count === 1 ? 'vote' : 'votes'}"
 		class={[
-			'flex items-center justify-center rounded-xl border font-bold transition-colors',
-			wide ? 'w-full gap-2.5 px-5 py-3' : 'h-14 w-13 flex-col',
+			'flex items-center justify-center rounded-lg border text-sm font-medium transition-colors',
+			wide ? 'w-full gap-2.5 h-11 px-5' : 'h-12 w-12 flex-col leading-tight',
 			on
-				? 'border-crimson bg-crimson text-crimson-ink'
+				? 'border-crimson bg-brand text-brand-ink'
 				: 'border-line bg-surface text-ink hover:border-crimson hover:text-crimson'
 		]}
 	>
-		<svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">
+		<svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true">
 			<path d="M12 5 3.5 17.5h17z" />
 		</svg>
 		{#if wide}<span>{on ? 'Voted' : 'Vote'}</span>{/if}

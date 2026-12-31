@@ -23,24 +23,24 @@
 />
 
 <div class="mx-auto max-w-3xl px-4 pt-10 sm:px-6">
-	<h1 class="text-3xl font-bold sm:text-4xl">Let your agent launch it</h1>
+	<h1 class="text-3xl font-normal sm:text-4xl">Let your agent launch it</h1>
 	<p class="mt-3 text-lg text-muted">
 		Connect a coding agent such as Claude Code or Cursor. It can read your project, write the entry,
 		make a cover and send your game for review. You see everything before it goes.
 	</p>
 
-	<h2 class="mt-10 mb-3 text-2xl font-bold">1. Connect your agent</h2>
+	<h2 class="mt-10 mb-3 text-2xl font-normal">1. Connect your agent</h2>
 	<AgentSetup connected={data.connected} />
 
-	<h2 class="mt-12 text-2xl font-bold">2. Ask it</h2>
+	<h2 class="mt-12 text-2xl font-normal">2. Ask it</h2>
 	<p class="mt-2 mb-4 text-muted">Open your game’s project with the agent and paste this.</p>
 	<CopyBox text={submitPrompt} label="Prompt to submit a game" />
 
-	<h2 class="mt-14 text-2xl font-bold">What it can do</h2>
+	<h2 class="mt-14 text-2xl font-normal">What it can do</h2>
 	<ul class="adm-card mt-4 divide-y divide-line">
 		{#each tools as [name, text] (name)}
 			<li class="flex flex-wrap items-baseline gap-x-4 px-5 py-3">
-				<code class="font-mono text-sm font-semibold">{name}</code>
+				<code class="font-mono text-sm font-medium">{name}</code>
 				<span class="text-muted">{text}</span>
 			</li>
 		{/each}

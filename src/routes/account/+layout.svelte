@@ -17,7 +17,9 @@
 		<div class="flex flex-wrap items-center gap-x-5 gap-y-4">
 			<Avatar id={data.viewer.id} name={data.viewer.name} size={72} />
 			<div class="min-w-48 flex-1">
-				<p class="font-display text-2xl leading-tight font-bold break-words">{data.viewer.name}</p>
+				<p class="font-display text-2xl leading-tight font-normal break-words">
+					{data.viewer.name}
+				</p>
 				<p class="break-words text-muted">{data.viewer.email}</p>
 			</div>
 			<div class="flex flex-wrap gap-2">

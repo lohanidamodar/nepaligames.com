@@ -19,14 +19,14 @@
 {#if data.deleted}
 	<p
 		role="status"
-		class="mb-6 flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 font-semibold"
+		class="mb-6 flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 font-medium"
 	>
 		<Icon name="check" /> The account and its data are deleted.
 	</p>
 {/if}
 
 <div class="flex flex-wrap items-center gap-4">
-	<h1 class="text-3xl font-bold">
+	<h1 class="text-2xl font-medium">
 		People <span class="text-muted tabular-nums">{data.total}</span>
 	</h1>
 	<form role="search" class="relative w-full sm:ml-auto sm:w-72">

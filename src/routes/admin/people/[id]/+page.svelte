@@ -20,7 +20,7 @@
 <div class="mt-2 flex items-center gap-4">
 	<Avatar id={who.id} name={who.name || who.email} size={56} />
 	<div class="min-w-0">
-		<h1 class="text-3xl font-bold break-words">{who.name || 'No name yet'}</h1>
+		<h1 class="text-2xl font-medium break-words">{who.name || 'No name yet'}</h1>
 		<p class="break-words text-muted">{who.email}</p>
 	</div>
 	{#if data.games.some((g) => g.state === 'live')}
@@ -32,7 +32,7 @@
 	{#each [['Joined', formatDay(who.joined)], ['Last seen', who.seen ? formatDay(who.seen) : 'Unknown'], ['Account', who.blocked ? 'Blocked' : who.verified ? 'Member' : 'Never signed in'], ['Games', data.games.length], ['Votes given', data.votes], ['Comments', data.comments]] as [label, value] (label)}
 		<div class="px-5 py-4">
 			<dt class="text-sm text-muted">{label}</dt>
-			<dd class="font-semibold">{value}</dd>
+			<dd class="font-medium">{value}</dd>
 		</div>
 	{/each}
 </dl>
@@ -44,7 +44,7 @@
 			<li>
 				<a href="/admin/games/{g.id}" class="flex items-center gap-4 px-5 py-3 hover:bg-surface-2">
 					<Thumb src={g.image} title={g.title} />
-					<span class="min-w-0 flex-1 truncate font-semibold">{g.title}</span>
+					<span class="min-w-0 flex-1 truncate font-medium">{g.title}</span>
 					<State state={g.state} />
 				</a>
 			</li>
@@ -61,7 +61,7 @@
 			{#each data.latestComments as c (c.id)}
 				<li class="px-5 py-3">
 					<p class="text-sm text-muted">
-						<a href="/games/{c.slug}#comments" class="font-semibold hover:text-crimson">
+						<a href="/games/{c.slug}#comments" class="font-medium hover:text-crimson">
 							{c.title}
 						</a>, {formatDay(c.date)}
 					</p>
@@ -93,7 +93,7 @@
 		<ul class="divide-y divide-line">
 			{#each data.latestVotes as v (v.id)}
 				<li class="flex justify-between gap-4 px-5 py-3">
-					<a href="/games/{v.slug}" class="font-semibold hover:text-crimson">{v.title}</a>
+					<a href="/games/{v.slug}" class="font-medium hover:text-crimson">{v.title}</a>
 					<span class="shrink-0 text-sm text-muted">{formatDay(v.date)}</span>
 				</li>
 			{:else}
@@ -115,7 +115,7 @@
 			}}
 		>
 			<p class="min-w-48 flex-1">
-				<span class="font-semibold break-all">/makers/{data.handle}</span>
+				<span class="font-medium break-all">/makers/{data.handle}</span>
 				<span class="block text-sm text-muted">
 					Remove it if it is rude or pretends to be someone else. They can choose another.
 				</span>
@@ -174,7 +174,7 @@
 				};
 			}}
 		>
-			<label class="min-w-48 flex-1 text-sm font-semibold">
+			<label class="min-w-48 flex-1 text-sm font-medium">
 				Type {who.email} to confirm
 				<input name="email" type="email" required autocomplete="off" class="adm-input mt-1" />
 			</label>
@@ -182,7 +182,7 @@
 				{busy ? 'Deleting…' : 'Delete account and data'}
 			</button>
 			{#if form && 'error' in form}
-				<p role="alert" class="w-full font-semibold text-crimson">{form.error}</p>
+				<p role="alert" class="w-full font-medium text-crimson">{form.error}</p>
 			{/if}
 		</form>
 	{/if}

@@ -16,7 +16,7 @@
 	};
 	const input = 'mt-1 w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink';
 	const button =
-		'w-full rounded-xl bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90 disabled:opacity-60';
+		'w-full rounded-xl bg-brand px-6 py-3 font-medium text-brand-ink hover:opacity-90 disabled:opacity-60';
 </script>
 
 <Seo noindex title="Sign in" description="Sign in to vote, comment and launch your game." />
@@ -27,7 +27,7 @@
 			Your account and its data are deleted.
 		</p>
 	{/if}
-	<h1 class="text-4xl font-bold">Sign in</h1>
+	<h1 class="text-4xl font-normal">Sign in</h1>
 	{#if form?.tokenId}
 		<p class="mt-3 text-muted">
 			We sent a code to <strong class="text-ink">{form.email}</strong>. It works for 15 minutes.
@@ -35,7 +35,7 @@
 		<form method="post" action="?/verify{next}" use:enhance={wait} class="mt-6 space-y-5">
 			<input type="hidden" name="email" value={form.email} />
 			<input type="hidden" name="tokenId" value={form.tokenId} />
-			<label class="block font-semibold">
+			<label class="block font-medium">
 				Code
 				<!-- svelte-ignore a11y_autofocus -->
 				<input
@@ -47,7 +47,7 @@
 					class="{input} text-2xl tracking-[0.3em]"
 				/>
 			</label>
-			{#if form.error}<p role="alert" class="font-semibold text-crimson">{form.error}</p>{/if}
+			{#if form.error}<p role="alert" class="font-medium text-crimson">{form.error}</p>{/if}
 			<button class={button} disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
 		</form>
 		<p class="mt-5 text-muted">
@@ -66,10 +66,10 @@
 		<!-- No scripted submit: this one leaves for Google. -->
 		<form method="post" action="?/google{next}" class="mt-6">
 			{#if data.googleError && !form?.error}
-				<p role="alert" class="mb-4 font-semibold text-crimson">{data.googleError}</p>
+				<p role="alert" class="mb-4 font-medium text-crimson">{data.googleError}</p>
 			{/if}
 			<button
-				class="flex w-full items-center justify-center gap-3 rounded-xl border border-line bg-surface px-6 py-3 font-semibold text-ink hover:border-ink"
+				class="flex w-full items-center justify-center gap-3 rounded-xl border border-line bg-surface px-6 py-3 font-medium text-ink hover:border-ink"
 			>
 				<svg viewBox="0 0 48 48" class="size-5 shrink-0" aria-hidden="true">
 					<path
@@ -94,7 +94,7 @@
 		</form>
 		<p class="mt-6 text-center text-muted">or get a code by email</p>
 		<form method="post" action="?/send{next}" use:enhance={wait} class="mt-4 space-y-5">
-			<label class="block font-semibold">
+			<label class="block font-medium">
 				Email
 				<input
 					type="email"
@@ -105,7 +105,7 @@
 					class={input}
 				/>
 			</label>
-			{#if form?.error}<p role="alert" class="font-semibold text-crimson">{form.error}</p>{/if}
+			{#if form?.error}<p role="alert" class="font-medium text-crimson">{form.error}</p>{/if}
 			<button class={button} disabled={busy}>{busy ? 'Sending…' : 'Email me a code'}</button>
 		</form>
 	{/if}

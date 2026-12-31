@@ -19,17 +19,17 @@
 <Seo noindex title="AI agent, admin" />
 
 <div class="max-w-3xl">
-	<h1 class="text-3xl font-bold">Admin by AI agent</h1>
+	<h1 class="text-2xl font-medium">Admin by AI agent</h1>
 	<p class="mt-1 text-muted">
 		Your agent can check and correct games, decide reports, games, edits and ownership requests,
 		manage comments and people, and submit or edit your own games. It cannot delete accounts. Only a
 		superadmin can connect one.
 	</p>
 
-	<h2 class="mt-8 mb-3 text-xl font-bold">1. Connect your agent</h2>
+	<h2 class="mt-8 mb-3 text-xl font-medium">1. Connect your agent</h2>
 	<AgentSetup connected={data.connected} />
 
-	<h2 class="mt-8 text-xl font-bold">2. Ask it</h2>
+	<h2 class="mt-8 text-xl font-medium">2. Ask it</h2>
 	<div class="mt-3 space-y-4">
 		<CopyBox text={ask} label="Prompt to go through the queue" />
 		<CopyBox text={submitPrompt} label="Prompt to submit a game" />

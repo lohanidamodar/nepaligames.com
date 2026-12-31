@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import Danda from '#lib/components/Danda.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { SITE } from '#lib/games.ts';
@@ -82,35 +83,40 @@
 	{@html ld}
 </svelte:head>
 
-<div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
-	<nav aria-label="Breadcrumb" class="text-sm text-muted">
-		<ol class="flex flex-wrap gap-1">
-			{#each trail.slice(0, -1) as c (c.href)}
-				<li>
-					<a href={c.href} class="hover:text-ink">{c.name === SITE.name ? 'Home' : c.name}</a> /
-				</li>
-			{/each}
-			<li aria-current="page" class="text-ink">{heading}</li>
-		</ol>
-	</nav>
+<div class="glow border-b border-line">
+	<div class="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 sm:pb-14">
+		<nav aria-label="Breadcrumb" class="text-xs text-muted">
+			<ol class="flex flex-wrap gap-1.5">
+				{#each trail.slice(0, -1) as c (c.href)}
+					<li>
+						<a href={c.href} class="hover:text-ink">{c.name === SITE.name ? 'Home' : c.name}</a> /
+					</li>
+				{/each}
+				<li aria-current="page" class="text-ink">{heading}</li>
+			</ol>
+		</nav>
+		{#if eyebrow}<p class="eyebrow mt-8">{eyebrow}</p>{/if}
+		<h1 class={['text-3xl font-normal sm:text-4xl', eyebrow ? 'mt-4' : 'mt-8']}>
+			{heading}<Danda />
+		</h1>
+		<p class="mt-3 max-w-2xl text-muted">{description}</p>
+		{@render children?.()}
+	</div>
+</div>
 
-	{#if eyebrow}<p class="mt-6 font-semibold tracking-wide text-crimson uppercase">{eyebrow}</p>{/if}
-	<h1 class={['text-3xl font-bold sm:text-4xl', eyebrow ? 'mt-2' : 'mt-6']}>{heading}</h1>
-	<p class="mt-3 max-w-3xl text-lg text-muted">{description}</p>
-	{@render children?.()}
-
+<div class="mx-auto max-w-7xl px-4 sm:px-6">
 	<div class="mt-8 flex items-center justify-between gap-4">
 		<p class="text-muted">
 			<strong class="text-ink">{games.length}</strong>
 			{games.length === 1 ? 'game' : 'games'}
 		</p>
 		{#if filterHref}
-			<a href={filterHref} class="font-semibold text-crimson hover:underline">
+			<a href={filterHref} class="font-medium text-crimson hover:underline">
 				Search and filter →
 			</a>
 		{/if}
 	</div>
-	<ul class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+	<ul class="mt-4 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 		{#each games as game, i (game.slug)}
 			<li><GameCard {game} eager={i < 4} /></li>
 		{/each}

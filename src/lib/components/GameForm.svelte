@@ -69,12 +69,12 @@
 	const input =
 		'mt-1 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal text-ink aria-[invalid=true]:border-crimson';
 	const chip =
-		'inline-flex cursor-pointer items-center rounded-xl border border-line bg-surface px-4 py-2 font-semibold text-muted has-checked:border-ink has-checked:bg-ink has-checked:text-bg has-focus-visible:outline-3 has-focus-visible:outline-focus';
+		'inline-flex cursor-pointer items-center rounded-xl border border-line bg-surface px-4 py-2 font-medium text-muted has-checked:border-ink has-checked:bg-ink has-checked:text-bg has-focus-visible:outline-3 has-focus-visible:outline-focus';
 </script>
 
 {#snippet problem(key: string)}
 	{#if errors[key]}
-		<span id="{key}-error" class="mt-1 block font-semibold text-crimson">{errors[key]}</span>
+		<span id="{key}-error" class="mt-1 block font-medium text-crimson">{errors[key]}</span>
 	{/if}
 {/snippet}
 
@@ -85,7 +85,7 @@
 	max: number,
 	required = false
 )}
-	<label class="block font-semibold">
+	<label class="block font-medium">
 		{label}
 		{#if hint}<span class="block font-normal text-muted">{hint}</span>{/if}
 		<input
@@ -108,7 +108,7 @@
 	rows: number,
 	max: number
 )}
-	<label class="block font-semibold">
+	<label class="block font-medium">
 		{label}
 		<span class="block font-normal text-muted">{hint}</span>
 		<textarea
@@ -139,7 +139,7 @@
 	}}
 >
 	{#if Object.keys(errors).length}
-		<p role="alert" tabindex="-1" class="rounded-2xl border-2 border-crimson p-4 font-semibold">
+		<p role="alert" tabindex="-1" class="rounded-2xl border-2 border-crimson p-4 font-medium">
 			{errors.form ?? 'A few things need fixing below.'}
 		</p>
 	{/if}
@@ -154,7 +154,7 @@
 		4000
 	)}
 	<fieldset>
-		<legend class="font-semibold">Where can people play it?</legend>
+		<legend class="font-medium">Where can people play it?</legend>
 		<p class="text-muted">
 			Tick each platform and paste its link. If one link covers several platforms, paste it under
 			each.
@@ -162,7 +162,7 @@
 		<div class="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
 			{#each platformOptions as p (p)}
 				<div class="group px-4">
-					<label class="flex cursor-pointer items-center gap-3 py-3 font-semibold">
+					<label class="flex cursor-pointer items-center gap-3 py-3 font-medium">
 						<input
 							type="checkbox"
 							name="platforms"
@@ -192,7 +192,7 @@
 							<button
 								type="button"
 								onclick={() => rows[p].push('')}
-								class="mt-2 text-sm font-semibold text-crimson hover:underline"
+								class="mt-2 text-sm font-medium text-crimson hover:underline"
 							>
 								Add another {platformLabels[p]} link
 							</button>
@@ -205,12 +205,12 @@
 	</fieldset>
 	{@render field('website', 'Game website (optional)', 'A page about this game, not a store.', 480)}
 
-	<label class="block font-semibold">
+	<label class="block font-medium">
 		{editing ? 'New cover image (optional)' : 'Cover image'}
 		<span class="block font-normal text-muted">
 			{COVER.width} × {COVER.height} pixels, wide 16:9. JPG, PNG or WebP, under 4 MB. Other shapes are
 			not accepted.
-			<a href="/covers" target="_blank" class="font-semibold text-crimson hover:underline">
+			<a href="/covers" target="_blank" class="font-medium text-crimson hover:underline">
 				See examples and a prompt for AI
 			</a>.
 		</span>
@@ -238,7 +238,7 @@
 				/>
 				<span
 					class="min-w-48 flex-1 {preview.bad
-						? 'font-semibold text-crimson'
+						? 'font-medium text-crimson'
 						: 'font-normal text-muted'}"
 					aria-live="polite"
 				>
@@ -250,7 +250,7 @@
 	</label>
 
 	<fieldset>
-		<legend class="font-semibold">
+		<legend class="font-medium">
 			Genres <span class="font-normal text-muted">(up to three)</span>
 		</legend>
 		<div class="mt-2 flex flex-wrap gap-2">
@@ -271,14 +271,14 @@
 	</fieldset>
 
 	<div class="grid gap-7 sm:grid-cols-2">
-		<label class="block font-semibold">
+		<label class="block font-medium">
 			Price
 			<select name="price" value={values?.price ?? 'free'} class="{input} select">
 				<option value="free">Free</option>
 				<option value="paid">Paid</option>
 			</select>
 		</label>
-		<label class="block font-semibold">
+		<label class="block font-medium">
 			Status
 			<select
 				name="releaseStatus"
@@ -309,7 +309,7 @@
 	{#if editing}
 		<input type="hidden" name="nepali" value="on" />
 	{:else}
-		<label class="flex items-start gap-3 font-semibold">
+		<label class="flex items-start gap-3 font-medium">
 			<input type="checkbox" name="nepali" required class="mt-1.5 size-5 accent-crimson" />
 			<span>
 				This game was made by a Nepali developer or team, and I am allowed to submit it.
@@ -320,7 +320,7 @@
 
 	<button
 		disabled={busy}
-		class="rounded-xl bg-crimson px-8 py-3 text-lg font-semibold text-crimson-ink hover:opacity-90 disabled:opacity-60"
+		class="rounded-xl bg-brand px-8 py-3 text-lg font-medium text-brand-ink hover:opacity-90 disabled:opacity-60"
 	>
 		{busy ? 'Sending…' : editing ? 'Save changes' : 'Send for review'}
 	</button>

@@ -67,8 +67,9 @@
 	{@html ldScript(videoGameLd(game, data.launch))}
 </svelte:head>
 
+<div class="glow absolute inset-x-0 top-0 -z-10 h-96" aria-hidden="true"></div>
 <article class="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
-	<nav aria-label="Breadcrumb" class="text-sm text-muted">
+	<nav aria-label="Breadcrumb" class="text-xs text-muted">
 		<ol class="flex flex-wrap gap-1.5">
 			<li><a href="/" class="hover:text-ink">Home</a> /</li>
 			<li><a href="/games" class="hover:text-ink">Games</a> /</li>
@@ -102,7 +103,7 @@
 						class="absolute inset-0 grid place-items-center bg-black/20 group-hover:bg-black/30"
 					>
 						<span
-							class="grid size-18 place-items-center rounded-full bg-crimson text-crimson-ink shadow-xl"
+							class="grid size-18 place-items-center rounded-full bg-brand text-brand-ink shadow-xl"
 						>
 							<svg viewBox="0 0 24 24" class="ml-1 size-8" fill="currentColor" aria-hidden="true">
 								<path d="M8 5v14l11-7z" />
@@ -110,7 +111,7 @@
 						</span>
 					</span>
 					<span
-						class="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-sm font-semibold text-white"
+						class="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-sm font-medium text-white"
 					>
 						Watch trailer
 					</span>
@@ -121,7 +122,7 @@
 		</div>
 
 		<div class="lg:row-span-2">
-			<div class="flex flex-wrap gap-2 text-sm font-semibold">
+			<div class="flex flex-wrap gap-2 text-sm font-medium">
 				{#each game.origin as o (o)}
 					<a
 						href="/{o}"
@@ -130,7 +131,7 @@
 						{originLabels[o]}
 					</a>
 				{/each}
-				<span class="rounded-full bg-surface-2 px-3 py-1 text-ink">
+				<span class="pill">
 					{statusLabels[game.status]}
 				</span>
 			</div>
@@ -145,13 +146,13 @@
 					/>
 				{/if}
 				<div>
-					<h1 class="text-3xl font-bold sm:text-4xl">{game.title}</h1>
+					<h1 class="text-3xl font-normal sm:text-4xl">{game.title}</h1>
 					{#if game.titleNe}<p class="mt-1 font-display text-2xl text-muted" lang="ne">
 							{game.titleNe}
 						</p>{/if}
 				</div>
 			</div>
-			{#if game.tagline}<p class="mt-4 text-xl text-muted">{game.tagline}</p>{/if}
+			{#if game.tagline}<p class="mt-3 text-lg text-muted">{game.tagline}</p>{/if}
 
 			{#if storeLinks(game).length}
 				<ul class="mt-6 flex flex-col gap-2">
@@ -183,7 +184,7 @@
 									target="_blank"
 									rel="noopener"
 									href={outbound(l.url, game.slug)}
-									class="flex items-center justify-between gap-3 rounded-xl border-2 border-ink px-5 py-2.5 font-semibold text-ink hover:bg-ink hover:text-bg"
+									class="flex items-center justify-between gap-3 rounded-xl border-2 border-ink px-5 py-2.5 font-medium text-ink hover:bg-ink hover:text-bg"
 								>
 									{l.label} <span aria-hidden="true">↗</span>
 								</a>
@@ -208,7 +209,7 @@
 					{#if data.launch.makerId && data.launch.makerName}
 						<a
 							href="/makers/{data.launch.makerId}"
-							class="mt-2 flex w-fit items-center gap-2 font-semibold hover:text-crimson"
+							class="mt-2 flex w-fit items-center gap-2 font-medium hover:text-crimson"
 						>
 							<Avatar id={data.launch.makerId} name={data.launch.makerName} size={32} />
 							Made by {data.launch.makerName}
@@ -217,7 +218,7 @@
 					{#if data.launch.editable}
 						<a
 							href="/games/{game.slug}/edit"
-							class="mt-2 inline-block text-sm font-semibold text-crimson hover:underline"
+							class="mt-2 inline-block text-sm font-medium text-crimson hover:underline"
 						>
 							Edit this game
 						</a>
@@ -226,11 +227,11 @@
 				</div>
 			{/if}
 
-			<dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6 text-sm">
+			<dl class="panel mt-8 divide-y divide-line px-4 text-sm">
 				{#if game.developer}
-					<div class="col-span-2">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
 						<dt class="text-muted">Developer</dt>
-						<dd class="font-semibold">
+						<dd class="text-right font-medium">
 							{#if getDeveloper(devSlug(game.developer))}
 								<a
 									href="/developers/{devSlug(game.developer)}"
@@ -251,51 +252,48 @@
 					</div>
 				{/if}
 				{#if game.publisher}
-					<div>
+					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
 						<dt class="text-muted">Publisher</dt>
-						<dd class="font-semibold">{game.publisher}</dd>
+						<dd class="text-right font-medium">{game.publisher}</dd>
 					</div>
 				{/if}
 				{#if game.releaseDate}
-					<div>
+					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
 						<dt class="text-muted">Released</dt>
-						<dd class="font-semibold">{game.releaseDate}</dd>
+						<dd class="text-right font-medium">{game.releaseDate}</dd>
 					</div>
 				{/if}
-				<div>
+				<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
 					<dt class="text-muted">Price</dt>
-					<dd class="font-semibold">{game.priceLabel ?? priceLabels[game.price]}</dd>
+					<dd class="text-right font-medium">{game.priceLabel ?? priceLabels[game.price]}</dd>
 				</div>
 				{#if game.popularity}
-					<div>
+					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
 						<dt class="text-muted">Popularity</dt>
-						<dd class="font-semibold">{game.popularity}</dd>
+						<dd class="text-right font-medium">{game.popularity}</dd>
 					</div>
 				{/if}
-				<div class="col-span-2">
+				<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
 					<dt class="text-muted">Platforms</dt>
-					<dd class="mt-1 flex flex-wrap gap-2">
+					<dd class="flex flex-wrap justify-end gap-2">
 						{#each game.platforms as p (p)}
 							<a
 								href="/games?platform={p}"
-								class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-semibold hover:border-ink"
+								class="inline-flex items-center gap-1.5 font-medium hover:text-crimson"
 							>
 								<PlatformIcon platform={p} />{platformLabels[p]}
 							</a>
 						{/each}
 					</dd>
 					{#if game.platformNotes?.length}
-						<dd class="mt-1 text-muted">{game.platformNotes.join(', ')}</dd>
+						<dd class="w-full text-right text-muted">{game.platformNotes.join(', ')}</dd>
 					{/if}
 				</div>
-				<div class="col-span-2">
+				<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
 					<dt class="text-muted">Genres</dt>
-					<dd class="mt-1 flex flex-wrap gap-1.5">
+					<dd class="flex flex-wrap justify-end gap-1.5">
 						{#each game.genres as g (g)}
-							<a
-								href="/games?genre={encodeURIComponent(g)}"
-								class="rounded-md bg-surface-2 px-2 py-0.5 hover:text-crimson"
-							>
+							<a href="/games?genre={encodeURIComponent(g)}" class="pill py-1">
 								{g}
 							</a>
 						{/each}
@@ -306,7 +304,7 @@
 		<div class="min-w-0">
 			{#if shots.length}
 				<section aria-labelledby="media">
-					<h2 id="media" class="text-xl font-bold sm:text-2xl">Screenshots</h2>
+					<h2 id="media" class="text-xl font-medium sm:text-2xl">Screenshots</h2>
 					<ul
 						class="no-scrollbar -mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
 					>
@@ -335,20 +333,20 @@
 
 			<div class="mt-10 space-y-10 first:mt-0">
 				<section aria-labelledby="about">
-					<h2 id="about" class="text-xl font-bold sm:text-2xl">About the game</h2>
-					<p class="mt-3 text-lg leading-relaxed whitespace-pre-line">{game.description}</p>
+					<h2 id="about" class="text-xl font-medium sm:text-2xl">About the game</h2>
+					<p class="mt-3 text-base leading-relaxed whitespace-pre-line">{game.description}</p>
 					{#if game.notes}<p class="mt-4 text-muted">{game.notes}</p>{/if}
 				</section>
 				<aside class="space-y-6">
 					{#if game.nepalConnection}
 						<section class="rounded-2xl border border-line bg-surface p-5" aria-labelledby="nepal">
-							<h2 id="nepal" class="text-xl font-bold">Connection to Nepal</h2>
+							<h2 id="nepal" class="text-xl font-medium">Connection to Nepal</h2>
 							<p class="mt-2 text-muted">{game.nepalConnection}</p>
 						</section>
 					{/if}
 					{#if otherLinks(game).length}
 						<section aria-labelledby="links">
-							<h2 id="links" class="text-xl font-bold">Links</h2>
+							<h2 id="links" class="text-xl font-medium">Links</h2>
 							<ul class="mt-2 space-y-1">
 								{#each otherLinks(game) as l (l.url)}
 									<li>
@@ -356,7 +354,7 @@
 											target="_blank"
 											rel="noopener"
 											href={outbound(l.url, game.slug)}
-											class="font-semibold text-crimson hover:underline"
+											class="font-medium text-crimson hover:underline"
 										>
 											{l.label} ↗
 										</a>
@@ -383,8 +381,8 @@
 
 	{#if data.related.length}
 		<section class="mt-16" aria-labelledby="related">
-			<h2 id="related" class="text-xl font-bold sm:text-2xl">You might also like</h2>
-			<ul class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+			<h2 id="related" class="text-xl font-medium sm:text-2xl">You might also like</h2>
+			<ul class="mt-5 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
 				{#each data.related as g (g.slug)}
 					<li><GameCard game={g} /></li>
 				{/each}

@@ -6,7 +6,7 @@
 
 <!-- The letter shows until the picture arrives, or if it never does. -->
 <span
-	class="relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full bg-blue font-bold text-bg"
+	class="relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full bg-blue font-semibold text-bg"
 	style:width="{size}px"
 	style:height="{size}px"
 	style:font-size="{size * 0.42}px"

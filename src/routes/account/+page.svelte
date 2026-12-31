@@ -72,7 +72,7 @@
 {/if}
 
 <div class="flex flex-wrap items-center gap-4">
-	<h1 class="text-3xl font-bold">Your games</h1>
+	<h1 class="text-3xl font-normal">Your games</h1>
 	{#if games.length}
 		<div class="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto">
 			{#if games.length > 5}
@@ -94,7 +94,7 @@
 		{#each totals as t (t.label)}
 			<div class="flex flex-col-reverse px-5 py-4">
 				<dt class="text-muted">{t.label}</dt>
-				<dd class="font-display text-3xl font-bold tabular-nums">{t.value}</dd>
+				<dd class="font-display text-3xl font-normal tabular-nums">{t.value}</dd>
 			</div>
 		{/each}
 	</dl>
@@ -114,7 +114,7 @@
 							/>
 						{:else}
 							<span
-								class="grid aspect-video w-full shrink-0 place-items-center rounded-lg bg-surface-2 font-display text-2xl font-bold text-muted sm:w-44"
+								class="grid aspect-video w-full shrink-0 place-items-center rounded-lg bg-surface-2 font-display text-2xl font-normal text-muted sm:w-44"
 								aria-hidden="true"
 							>
 								{initials(g.title)}
@@ -122,14 +122,14 @@
 						{/if}
 						<div class="min-w-0 flex-1">
 							<div class="flex items-start gap-3">
-								<h2 class="min-w-0 flex-1 text-xl font-bold break-words">
+								<h2 class="min-w-0 flex-1 text-xl font-medium break-words">
 									{#if g.state === 'live'}
 										<a href="/games/{g.slug}" class="hover:text-crimson">{g.title}</a>
 									{:else}{g.title}{/if}
 								</h2>
 								{#if g.state === 'live'}
 									<p
-										class="shrink-0 rounded-lg border border-line px-2.5 py-1 font-bold tabular-nums"
+										class="shrink-0 rounded-lg border border-line px-2.5 py-1 font-semibold tabular-nums"
 										title={count(g.votes, 'vote')}
 									>
 										<span class="text-crimson" aria-hidden="true">▲</span>
@@ -162,7 +162,7 @@
 							{#if g.edit}<p>Your changes are being checked.</p>{/if}
 							{#if g.note}
 								<p class="break-words">
-									<span class="font-semibold">From the reviewer:</span>
+									<span class="font-medium">From the reviewer:</span>
 									{g.note}
 								</p>
 							{/if}
@@ -197,7 +197,7 @@
 
 		<aside class="space-y-8">
 			<section aria-labelledby="talk">
-				<h2 id="talk" class="text-xl font-bold">Latest comments</h2>
+				<h2 id="talk" class="text-xl font-medium">Latest comments</h2>
 				{#if data.comments.length}
 					<ul class="mt-3 space-y-4">
 						{#each data.comments as c (c.id)}
@@ -206,7 +206,7 @@
 								<div class="min-w-0 flex-1">
 									<p class="text-sm">
 										<strong>{c.userName}</strong> on
-										<a href="/games/{c.slug}#comments" class="font-semibold hover:text-crimson">
+										<a href="/games/{c.slug}#comments" class="font-medium hover:text-crimson">
 											{c.title}
 										</a>
 									</p>
@@ -214,7 +214,7 @@
 									<p class="mt-1 flex gap-4 text-sm">
 										<a
 											href="/games/{c.slug}#comments"
-											class="font-semibold text-crimson hover:underline"
+											class="font-medium text-crimson hover:underline"
 											aria-label="Reply to {c.userName}"
 										>
 											Reply
@@ -239,14 +239,14 @@
 			</section>
 			{#if !data.hasProfile}
 				<section aria-labelledby="about-you">
-					<h2 id="about-you" class="text-xl font-bold">Tell players who you are</h2>
+					<h2 id="about-you" class="text-xl font-medium">Tell players who you are</h2>
 					<p class="mt-2 text-muted">Your maker page has no headline or bio yet.</p>
 					<a href="/account/profile" class="adm-btn mt-3">Complete your profile</a>
 				</section>
 			{/if}
 			{#if AGENTS_OPEN}
 				<section aria-labelledby="agent">
-					<h2 id="agent" class="text-xl font-bold">Launch with an AI agent</h2>
+					<h2 id="agent" class="text-xl font-medium">Launch with an AI agent</h2>
 					<p class="mt-2 text-muted">
 						It can write the entry and make the cover from your project.
 					</p>
@@ -258,14 +258,14 @@
 {:else}
 	<div class="adm-card mt-5 grid gap-6 p-6 sm:grid-cols-2">
 		<div>
-			<h2 class="text-xl font-bold">Made a game?</h2>
+			<h2 class="text-xl font-medium">Made a game?</h2>
 			<p class="mt-2 text-muted">
 				Launch it here, so players in Nepal can find it and vote for it.
 			</p>
 			<a href="/submit" class="adm-btn adm-btn-main mt-4">Launch a game</a>
 		</div>
 		<div>
-			<h2 class="text-xl font-bold">Already listed?</h2>
+			<h2 class="text-xl font-medium">Already listed?</h2>
 			<p class="mt-2 text-muted">
 				Open your game’s page and press “This is my game”. You can edit it once we confirm.
 			</p>
@@ -275,11 +275,11 @@
 {/if}
 
 {#if data.claims.length}
-	<h2 class="mt-12 text-2xl font-bold">Games you asked for</h2>
+	<h2 class="mt-12 text-2xl font-normal">Games you asked for</h2>
 	<ul class="adm-card mt-4 divide-y divide-line">
 		{#each data.claims as c (c.slug)}
 			<li class="flex flex-wrap items-center gap-x-4 px-5 py-4">
-				<a href="/games/{c.slug}" class="font-semibold hover:text-crimson">{c.title}</a>
+				<a href="/games/{c.slug}" class="font-medium hover:text-crimson">{c.title}</a>
 				<span class="ml-auto text-muted">
 					{c.state === 'pending' ? 'Being checked' : 'Not confirmed'}
 				</span>
@@ -294,14 +294,14 @@
 	</ul>
 {/if}
 
-<h2 class="mt-12 text-2xl font-bold">Games you voted for</h2>
+<h2 class="mt-12 text-2xl font-normal">Games you voted for</h2>
 {#if data.voted.length}
-	<ul class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+	<ul class="mt-4 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
 		{#each data.voted as g (g.slug)}<li><GameCard game={g} /></li>{/each}
 	</ul>
 {:else}
 	<p class="adm-empty mt-4">
 		You have not voted yet.
-		<a href="/" class="font-semibold text-crimson hover:underline">See the latest launches</a>
+		<a href="/" class="font-medium text-crimson hover:underline">See the latest launches</a>
 	</p>
 {/if}

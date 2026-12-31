@@ -22,12 +22,12 @@
 	<code class="font-mono text-sm">/mcp</code> to start that.
 </p>
 {#if connected.length}
-	<h3 class="mt-6 text-lg font-bold">Connected agents</h3>
+	<h3 class="mt-6 text-lg font-medium">Connected agents</h3>
 	<ul class="adm-card mt-3 divide-y divide-line">
 		{#each connected as c (c.id)}
 			<li class="flex items-center gap-4 px-5 py-3">
 				<span class="min-w-0 flex-1">
-					<span class="block truncate font-semibold">{c.name}</span>
+					<span class="block truncate font-medium">{c.name}</span>
 					<span class="block text-sm text-muted">
 						{c.admin ? 'Games and moderation' : 'Games only'}, since {formatDay(c.since)}
 					</span>

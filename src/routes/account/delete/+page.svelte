@@ -10,7 +10,7 @@
 <Seo noindex title="Delete your account" />
 
 <div class="max-w-xl">
-	<h1 class="text-3xl font-bold">Delete your account</h1>
+	<h1 class="text-3xl font-normal">Delete your account</h1>
 	{#if data.viewer?.admin}
 		<p class="mt-3">
 			You are the superadmin, so this account cannot be deleted here. Remove the label in the
@@ -30,12 +30,12 @@
 				};
 			}}
 		>
-			<label class="block font-semibold">
+			<label class="block font-medium">
 				Type {data.viewer?.email} to confirm
 				<input name="email" type="email" required autocomplete="off" class="adm-input mt-1" />
 			</label>
 			{#if form?.error}
-				<p role="alert" class="mt-2 font-semibold text-crimson">{form.error}</p>
+				<p role="alert" class="mt-2 font-medium text-crimson">{form.error}</p>
 			{/if}
 			<div class="mt-4 flex flex-wrap gap-2">
 				<button disabled={busy} class="adm-btn adm-btn-main disabled:opacity-60">

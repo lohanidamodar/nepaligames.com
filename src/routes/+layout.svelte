@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import Toast from '#lib/components/Toast.svelte';
+	import GameSearch from '#lib/components/GameSearch.svelte';
 	import Icon from '#lib/components/admin/Icon.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { SITE } from '#lib/games.ts';
@@ -38,21 +39,21 @@
 	{@render children()}
 {:else}
 	<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
-		<div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+		<div class="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
 			<a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="{SITE.name} home">
-				<img src="/favicon.svg" alt="" width="32" height="32" class="size-8" />
-				<span class="font-display text-lg font-bold tracking-tight whitespace-nowrap">
+				<img src="/favicon.svg" alt="" width="28" height="28" class="size-7" />
+				<span class="font-display text-lg font-medium tracking-tight whitespace-nowrap">
 					{SITE.name}
 				</span>
 			</a>
-			<nav aria-label="Main" class="ml-3 hidden md:block">
+			<nav aria-label="Main" class="ml-4 hidden md:block">
 				<ul class="flex items-center">
 					{#each nav as item (item.href)}
 						<li>
 							<!-- eslint-disable svelte/no-navigation-without-resolve -->
 							<a
 								href={item.href}
-								class="block rounded-lg px-3 py-2 font-semibold text-muted hover:text-ink aria-[current=page]:text-ink"
+								class="block rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted hover:text-ink aria-[current=page]:bg-surface-2 aria-[current=page]:text-ink"
 								aria-current={here(item.href) ? 'page' : undefined}
 							>
 								{item.label}
@@ -61,19 +62,15 @@
 					{/each}
 				</ul>
 			</nav>
-			<form action="/games" role="search" class="relative ml-auto hidden w-full max-w-56 lg:block">
-				<span class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted">
-					<Icon name="search" />
-				</span>
-				<input
-					type="search"
-					name="q"
-					placeholder="Search games"
-					aria-label="Search games"
-					class="h-10 w-full rounded-xl border border-transparent bg-surface-2 pr-3 pl-10 text-ink placeholder:text-muted"
-				/>
-			</form>
-			<div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 lg:ml-0">
+			<!-- The home page has its own, larger one. -->
+			{#if page.url.pathname !== '/'}
+				<div class="ml-auto hidden w-60 lg:block"><GameSearch /></div>
+			{/if}
+			<div
+				class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 {page.url.pathname === '/'
+					? ''
+					: 'lg:ml-0'}"
+			>
 				<a
 					href="/games"
 					aria-label="Search games"
@@ -88,31 +85,26 @@
 						aria-label="Your account, {data.viewer.name}"
 						class="shrink-0 rounded-full"
 					>
-						<Avatar id={data.viewer.id} name={data.viewer.name} size={36} />
+						<Avatar id={data.viewer.id} name={data.viewer.name} size={32} />
 					</a>
 				{:else}
-					<a
-						href="/signin"
-						class="rounded-xl px-2 py-2 font-semibold whitespace-nowrap hover:bg-surface-2 sm:px-3"
-					>
-						Sign in
-					</a>
+					<a href="/signin" class="btn h-9 bg-transparent px-3"> Sign in </a>
 				{/if}
-				<a href="/submit" class="btn btn-main ml-1 h-10 px-3.5">
+				<a href="/submit" class="btn btn-main h-9 px-3">
 					<span>Launch<span class="hidden sm:inline">&nbsp;a game</span></span>
 				</a>
 			</div>
 		</div>
 	</header>
 
-	<main id="main" class="min-h-[70dvh]">
+	<main id="main" class="relative isolate min-h-[70dvh]">
 		{@render children()}
 	</main>
 
-	<footer class="mt-20 border-t border-line pb-20 md:pb-0">
+	<footer class="mt-24 border-t border-line pb-20 md:pb-0">
 		<div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
 			<div>
-				<p class="font-display text-lg font-bold">
+				<p class="font-display text-lg font-medium">
 					{SITE.name} <span class="font-normal text-muted" lang="ne">{SITE.nameNe}</span>
 				</p>
 				<p class="mt-2 max-w-sm text-muted">
@@ -120,8 +112,8 @@
 				</p>
 			</div>
 			<div>
-				<p class="font-semibold">Browse</p>
-				<ul class="mt-2 space-y-1 text-muted">
+				<p class="eyebrow">Browse</p>
+				<ul class="mt-4 space-y-2 text-sm text-muted">
 					<li><a class="hover:text-ink" href="/games">All games</a></li>
 					<li><a class="hover:text-ink" href="/leaderboard">Leaderboard</a></li>
 					<li><a class="hover:text-ink" href="/about-nepal">Games set in Nepal</a></li>
@@ -132,8 +124,8 @@
 				</ul>
 			</div>
 			<div>
-				<p class="font-semibold">Contribute</p>
-				<ul class="mt-2 space-y-1 text-muted">
+				<p class="eyebrow">Contribute</p>
+				<ul class="mt-4 space-y-2 text-sm text-muted">
 					<li>
 						<a class="hover:text-ink" href="/submit">Launch your game</a>
 					</li>
@@ -167,7 +159,7 @@
 					<a
 						href={item.href}
 						aria-current={here(item.href) ? 'page' : undefined}
-						class="flex flex-col items-center gap-0.5 py-2 text-xs font-semibold text-muted aria-[current=page]:text-crimson"
+						class="flex flex-col items-center gap-0.5 py-2 text-[0.6875rem] font-medium text-muted aria-[current=page]:text-ink"
 					>
 						<svg
 							viewBox="0 0 24 24"

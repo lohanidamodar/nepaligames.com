@@ -25,7 +25,7 @@
 >
 	{#if shown}
 		<p
-			class="pointer-events-auto flex items-center gap-2 rounded-xl bg-ink px-4 py-3 font-semibold text-bg shadow-lg"
+			class="pointer-events-auto flex items-center gap-2 rounded-xl bg-ink px-4 py-3 font-medium text-bg shadow-lg"
 		>
 			<Icon name="check" />
 			{shown}

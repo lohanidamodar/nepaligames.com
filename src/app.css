@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/anek-devanagari';
-@import '@fontsource/mukta/400.css';
-@import '@fontsource/mukta/600.css';
-@import '@fontsource/mukta/700.css';
+@import '@fontsource-variable/geist';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -11,14 +9,18 @@
  * national flag is kept for the main action, votes and links.
  */
 :root {
-	--bg: #fafafa;
+	--bg: #ffffff;
 	--surface: #ffffff;
-	--surface-2: #f1f1f4;
-	--ink: #17171c;
-	--muted: #5b5b67;
-	--line: #e4e4e9;
-	--crimson: #c3102f;
-	--crimson-ink: #ffffff;
+	--surface-2: #f4f4f6;
+	--ink: #19191c;
+	--muted: #62616b;
+	--line: #e9e9ed;
+	--crimson: #c8102e;
+	--brand: #c8102e;
+	--brand-ink: #ffffff;
+	--rail: #fafafb;
+	--glow-a: rgb(200 16 46 / 0.09);
+	--glow-b: rgb(29 78 216 / 0.08);
 	--blue: #1d4ed8;
 	--marigold: #a16207;
 	--marigold-soft: #fdecc0;
@@ -28,14 +30,18 @@
 }
 
 .dark {
-	--bg: #0e0e11;
-	--surface: #17171b;
-	--surface-2: #232329;
-	--ink: #f3f3f6;
-	--muted: #a5a5b1;
-	--line: #2c2c34;
-	--crimson: #ff5d72;
-	--crimson-ink: #1b0a10;
+	--bg: #19191c;
+	--surface: #1d1d21;
+	--surface-2: #2a2a2f;
+	--ink: #fafafb;
+	--muted: #9d9ca7;
+	--line: #2a2a2f;
+	--crimson: #ff6b80;
+	--brand: #dc1a3c;
+	--brand-ink: #ffffff;
+	--rail: #141416;
+	--glow-a: rgb(220 26 60 / 0.22);
+	--glow-b: rgb(72 84 200 / 0.2);
 	--blue: #8eaaff;
 	--marigold: #f3b445;
 	--marigold-soft: #4a3710;
@@ -52,13 +58,29 @@
 	--color-muted: var(--muted);
 	--color-line: var(--line);
 	--color-crimson: var(--crimson);
-	--color-crimson-ink: var(--crimson-ink);
+	--color-brand: var(--brand);
+	--color-brand-ink: var(--brand-ink);
+	--color-rail: var(--rail);
 	--color-blue: var(--blue);
 	--color-marigold: var(--marigold);
 	--color-marigold-soft: var(--marigold-soft);
 	--color-brick: var(--brick);
-	--font-display: 'Anek Devanagari Variable', 'Mukta', system-ui, sans-serif;
-	--font-sans: 'Mukta', 'Anek Devanagari Variable', system-ui, sans-serif;
+	--font-display: 'Geist Variable', 'Anek Devanagari Variable', system-ui, sans-serif;
+	--font-sans: 'Geist Variable', 'Anek Devanagari Variable', system-ui, sans-serif;
+	/* Small text for the interface, large text for headings, little in between. */
+	--text-xs: 0.75rem;
+	--text-sm: 0.8125rem;
+	--text-base: 0.9375rem;
+	--text-lg: 1rem;
+	--text-xl: 1.125rem;
+	--text-2xl: 1.375rem;
+	--text-3xl: 2.125rem;
+	--text-4xl: 2.75rem;
+	--text-5xl: 3.75rem;
+	--text-6xl: 4.5rem;
+	--radius-lg: 0.5rem;
+	--radius-xl: 0.5rem;
+	--radius-2xl: 0.875rem;
 }
 
 @layer base {
@@ -71,7 +93,7 @@
 		@apply font-sans antialiased;
 		background: var(--bg);
 		color: var(--ink);
-		font-size: 1rem;
+		font-size: 0.9375rem;
 		line-height: 1.6;
 	}
 	h1,
@@ -79,7 +101,7 @@
 	h3 {
 		@apply font-display;
 		line-height: 1.1;
-		letter-spacing: -0.01em;
+		letter-spacing: -0.025em;
 		text-wrap: balance;
 	}
 	:focus-visible {
@@ -118,26 +140,47 @@
 	background-size: 1rem;
 }
 
+/* iOS zooms into any field with text smaller than this. */
+@media (max-width: 40rem) {
+	input:not([type='checkbox']),
+	select,
+	textarea {
+		font-size: 1rem !important;
+	}
+}
+
 /* Shared by the whole site. */
 @layer components {
 	.btn {
-		@apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 py-2.5 font-semibold whitespace-nowrap text-ink transition-colors hover:bg-surface-2;
+		@apply inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:bg-surface-2;
 	}
 	.btn-main {
-		@apply border-transparent bg-crimson text-crimson-ink hover:bg-crimson hover:opacity-90;
+		@apply border-transparent bg-brand text-brand-ink hover:bg-brand hover:opacity-90;
 	}
 	.panel {
 		@apply rounded-2xl border border-line bg-surface;
+	}
+	.eyebrow {
+		@apply font-sans text-[0.6875rem] font-medium tracking-[0.16em] text-muted uppercase;
+	}
+	.pill {
+		@apply inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-muted transition-colors hover:text-ink aria-pressed:bg-ink aria-pressed:text-bg aria-[current=page]:bg-ink aria-[current=page]:text-bg;
+	}
+	/* The two colours of the flag, as light behind the top of a page. */
+	.glow {
+		background:
+			radial-gradient(48rem 24rem at 8% 0%, var(--glow-a), transparent 70%),
+			radial-gradient(48rem 24rem at 92% 0%, var(--glow-b), transparent 70%);
 	}
 }
 
 /* The admin panel: denser than the site, with the same colours. */
 @layer components {
 	.adm-card {
-		@apply rounded-xl border border-line bg-surface;
+		@apply rounded-2xl border border-line bg-surface;
 	}
 	.adm-head {
-		@apply flex flex-wrap items-baseline gap-x-2 border-b border-line px-5 py-3 text-lg font-bold;
+		@apply flex flex-wrap items-baseline gap-x-2 border-b border-line px-5 py-3 text-base font-medium;
 	}
 	.adm-foot {
 		@apply flex flex-wrap items-end gap-2 border-t border-line px-5 py-4;
@@ -149,23 +192,23 @@
 		@apply block w-full rounded-lg border border-line bg-bg px-3 py-2 font-normal text-ink placeholder:text-muted;
 	}
 	.adm-btn {
-		@apply inline-flex items-center justify-center rounded-lg border border-line bg-surface px-3.5 py-2 text-base leading-snug font-semibold whitespace-nowrap hover:bg-surface-2;
+		@apply inline-flex items-center justify-center rounded-lg border border-line bg-surface px-3 py-1.5 text-sm leading-snug font-medium whitespace-nowrap hover:bg-surface-2;
 	}
 	.adm-btn-main {
-		@apply border-transparent bg-crimson text-crimson-ink hover:bg-crimson hover:opacity-90;
+		@apply border-transparent bg-brand text-brand-ink hover:bg-brand hover:opacity-90;
 	}
 	.adm-btn-danger {
 		@apply border-crimson text-crimson;
 	}
 	.adm-tab {
-		@apply rounded-lg px-3 py-1.5 font-semibold whitespace-nowrap text-muted hover:bg-surface-2 hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-bg;
+		@apply rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted hover:text-ink aria-[current=page]:bg-surface-2 aria-[current=page]:text-ink;
 	}
 }
 
 /* Long plain text: the terms and the privacy policy. */
 .legal {
 	h2 {
-		@apply mt-10 text-2xl font-bold;
+		@apply mt-10 text-2xl font-normal;
 	}
 	p {
 		@apply mt-3;
@@ -174,6 +217,6 @@
 		@apply mt-3 list-disc space-y-2 pl-5;
 	}
 	a {
-		@apply font-semibold text-crimson underline;
+		@apply font-medium text-crimson underline;
 	}
 }

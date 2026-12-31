@@ -98,7 +98,7 @@
 		}
 	}
 	const look =
-		'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-semibold whitespace-nowrap hover:bg-surface-2 focus-visible:bg-surface-2';
+		'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-medium whitespace-nowrap hover:bg-surface-2 focus-visible:bg-surface-2';
 </script>
 
 <svelte:window onscroll={open ? () => menu.hidePopover() : undefined} />

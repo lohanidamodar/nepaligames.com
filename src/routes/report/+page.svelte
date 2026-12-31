@@ -11,22 +11,19 @@
 <div class="mx-auto max-w-xl px-4 pt-10 sm:px-6">
 	{#if form && 'sent' in form}
 		<div role="status">
-			<h1 class="text-4xl font-bold">Thank you</h1>
+			<h1 class="text-4xl font-normal">Thank you</h1>
 			<p class="mt-3 text-lg text-muted">A reviewer will look at your report.</p>
 		</div>
-		<a
-			href="/games/{data.slug}"
-			class="mt-6 inline-block font-semibold text-crimson hover:underline"
-		>
+		<a href="/games/{data.slug}" class="mt-6 inline-block font-medium text-crimson hover:underline">
 			Back to {data.title}
 		</a>
 	{:else}
-		<h1 class="text-4xl font-bold">
+		<h1 class="text-4xl font-normal">
 			Report {data.comment ? 'a comment' : data.title}
 		</h1>
 		{#if data.comment}
 			<blockquote class="mt-4 rounded-xl bg-surface-2 p-4">
-				<p class="font-semibold">{data.comment.userName}</p>
+				<p class="font-medium">{data.comment.userName}</p>
 				<p class="break-words whitespace-pre-line">{data.comment.body}</p>
 			</blockquote>
 		{/if}
@@ -35,7 +32,7 @@
 		</p>
 		<form method="post" use:enhance class="mt-6 space-y-6">
 			<fieldset>
-				<legend class="font-semibold">What is wrong?</legend>
+				<legend class="font-medium">What is wrong?</legend>
 				<div class="mt-2 space-y-2">
 					{#each data.reasons as [key, label] (key)}
 						<label
@@ -54,7 +51,7 @@
 					{/each}
 				</div>
 			</fieldset>
-			<label class="block font-semibold">
+			<label class="block font-medium">
 				Tell us more
 				<span class="block font-normal text-muted">
 					A link that shows the problem helps us most.
@@ -67,10 +64,8 @@
 					class="mt-1 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal text-ink"
 				></textarea>
 			</label>
-			{#if typed?.error}<p role="alert" class="font-semibold text-crimson">{typed.error}</p>{/if}
-			<button
-				class="rounded-xl bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90"
-			>
+			{#if typed?.error}<p role="alert" class="font-medium text-crimson">{typed.error}</p>{/if}
+			<button class="rounded-xl bg-brand px-6 py-3 font-medium text-brand-ink hover:opacity-90">
 				Send report
 			</button>
 		</form>

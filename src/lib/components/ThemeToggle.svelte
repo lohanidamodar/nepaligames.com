@@ -35,13 +35,13 @@
 <button
 	type="button"
 	onclick={toggle}
-	class="grid size-10 shrink-0 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-ink"
+	class="grid size-9 shrink-0 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-ink"
 	aria-label="Switch between light and dark"
 	title="Switch between light and dark"
 >
 	<svg
 		viewBox="0 0 24 24"
-		class="size-5"
+		class="size-4.5"
 		fill="none"
 		stroke="currentColor"
 		stroke-width="2"

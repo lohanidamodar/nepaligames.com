@@ -14,7 +14,7 @@
 
 {#snippet problem(key: string)}
 	{#if errors[key]}
-		<span id="{key}-error" class="mt-1 block font-semibold text-crimson">{errors[key]}</span>
+		<span id="{key}-error" class="mt-1 block font-medium text-crimson">{errors[key]}</span>
 	{/if}
 {/snippet}
 
@@ -25,7 +25,7 @@
 	max: number,
 	required = false
 )}
-	<label class="block font-semibold">
+	<label class="block font-medium">
 		{label}
 		{#if hint}<span class="block font-normal text-muted">{hint}</span>{/if}
 		<input
@@ -42,7 +42,7 @@
 {/snippet}
 
 {#snippet area(name: 'bio' | 'links', label: string, hint: string, rows: number, max: number)}
-	<label class="block font-semibold">
+	<label class="block font-medium">
 		{label}
 		<span class="block font-normal text-muted">{hint}</span>
 		<textarea
@@ -58,7 +58,7 @@
 {/snippet}
 
 <div class="max-w-xl">
-	<h1 class="text-3xl font-bold">Edit your profile</h1>
+	<h1 class="text-3xl font-normal">Edit your profile</h1>
 	<p class="mt-3 text-muted">
 		Your name and photo show on your comments and games. Your maker page is public once you have a
 		live game.
@@ -67,20 +67,20 @@
 	<form method="post" action="?/save" enctype="multipart/form-data" class="mt-8 space-y-6">
 		<div class="flex items-center gap-5">
 			{#if data.viewer}<Avatar id={data.viewer.id} name={data.viewer.name} size={80} />{/if}
-			<label class="block min-w-0 font-semibold">
+			<label class="block min-w-0 font-medium">
 				Photo
 				<span class="block font-normal text-muted">JPG, PNG or WebP, under 4 MB.</span>
 				<input
 					type="file"
 					name="cover"
 					accept="image/jpeg,image/png,image/webp"
-					class="mt-1 block w-full text-sm font-normal file:mr-3 file:rounded-xl file:border-0 file:bg-surface-2 file:px-4 file:py-2 file:font-semibold file:text-ink"
+					class="mt-1 block w-full text-sm font-normal file:mr-3 file:rounded-xl file:border-0 file:bg-surface-2 file:px-4 file:py-2 file:font-medium file:text-ink"
 				/>
 				{@render problem('cover')}
 			</label>
 		</div>
 		{@render field('name', 'Name', '', 60, true)}
-		<label class="block font-semibold">
+		<label class="block font-medium">
 			Page address (optional)
 			<span class="block font-normal text-muted">
 				Letters, numbers and hyphens. If you change it later, the old one still leads to you.
@@ -116,8 +116,8 @@
 			3,
 			2000
 		)}
-		{#if errors.form}<p role="alert" class="font-semibold text-crimson">{errors.form}</p>{/if}
-		<button class="rounded-xl bg-crimson px-6 py-3 font-semibold text-crimson-ink hover:opacity-90">
+		{#if errors.form}<p role="alert" class="font-medium text-crimson">{errors.form}</p>{/if}
+		<button class="rounded-xl bg-brand px-6 py-3 font-medium text-brand-ink hover:opacity-90">
 			Save profile
 		</button>
 	</form>
@@ -131,6 +131,6 @@
 	</p>
 	<p class="mt-8 text-muted">
 		To change a game’s title, publisher, website or store links, use Edit next to it on
-		<a href="/account" class="font-semibold text-crimson hover:underline">your account page</a>.
+		<a href="/account" class="font-medium text-crimson hover:underline">your account page</a>.
 	</p>
 </div>

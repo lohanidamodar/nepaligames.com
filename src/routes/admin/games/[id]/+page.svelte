@@ -31,7 +31,7 @@
 	<a href="/admin/games" class="text-muted hover:text-ink">Games</a>
 </nav>
 <div class="mt-1 flex flex-wrap items-center gap-3">
-	<h1 class="text-3xl font-bold">{game.title}</h1>
+	<h1 class="text-2xl font-medium">{game.title}</h1>
 	<State state={data.brief.state} />
 	<div class="ml-auto flex gap-2">
 		{#if live}<a href="/games/{game.slug}" class="adm-btn">View page</a>{/if}
@@ -72,7 +72,7 @@
 						class="max-h-64 max-w-full rounded-lg"
 					/>
 				{/if}
-				{#if game.tagline}<p class="font-semibold">{game.tagline}</p>{/if}
+				{#if game.tagline}<p class="font-medium">{game.tagline}</p>{/if}
 				<p class="break-words whitespace-pre-line">{game.description}</p>
 				<div>
 					<h3 class="text-sm text-muted">Who made it</h3>
@@ -117,7 +117,7 @@
 			<form method="post" use:enhance class="adm-foot border-t-0">
 				<input type="hidden" name="id" value={data.brief.id} />
 				<input type="hidden" name="slug" value={data.brief.slug} />
-				<label class="min-w-48 flex-1 text-sm font-semibold">
+				<label class="min-w-48 flex-1 text-sm font-medium">
 					Note to the maker (optional)
 					<input name="note" maxlength="500" value={data.note} class="adm-input mt-1" />
 				</label>

@@ -45,11 +45,11 @@
 	>
 		<div class="p-6">
 			{#if sent}
-				<h2 class="text-2xl font-bold">Thank you</h2>
+				<h2 class="text-2xl font-normal">Thank you</h2>
 				<p class="mt-2 text-muted">A reviewer will look at your report.</p>
 				<button type="button" class="adm-btn mt-5" onclick={() => dialog?.close()}>Close</button>
 			{:else}
-				<h2 class="text-2xl font-bold">What is wrong?</h2>
+				<h2 class="text-2xl font-normal">What is wrong?</h2>
 				<p class="mt-1 text-muted">Only our reviewers see your report.</p>
 				<form
 					method="post"
@@ -83,7 +83,7 @@
 						</label>
 					{/each}
 					{#if reason}
-						<label class="mt-3 block font-semibold">
+						<label class="mt-3 block font-medium">
 							{reason === 'other' ? 'Tell us what is wrong' : 'Anything to add? (optional)'}
 							<textarea
 								name="details"
@@ -93,7 +93,7 @@
 								class="adm-input mt-1"></textarea>
 						</label>
 					{/if}
-					{#if error}<p role="alert" class="mt-3 font-semibold text-crimson">{error}</p>{/if}
+					{#if error}<p role="alert" class="mt-3 font-medium text-crimson">{error}</p>{/if}
 					<div class="mt-5 flex justify-end gap-2">
 						<button type="button" class="adm-btn" onclick={() => dialog?.close()}>Cancel</button>
 						<button class="adm-btn adm-btn-main disabled:opacity-60" disabled={!reason || busy}>

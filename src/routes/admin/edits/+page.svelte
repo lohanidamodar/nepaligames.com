@@ -7,7 +7,7 @@
 
 <Seo noindex title="Edits, admin" />
 
-<h1 class="text-3xl font-bold">Edits</h1>
+<h1 class="text-2xl font-medium">Edits</h1>
 <p class="mt-1 text-muted">Changes makers want on games that are already live.</p>
 <div class="mt-6 space-y-6">
 	{#each data.edits as { game, edit } (game.id)}
