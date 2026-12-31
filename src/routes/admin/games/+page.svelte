@@ -14,6 +14,11 @@
 		return [
 			{ label: 'Open in a new tab', icon: 'out', href: `/admin/games/${g.id}`, newTab: true },
 			g.state === 'live' && { label: 'View page', icon: 'games', href: `/games/${g.slug}` },
+			g.state === 'live' && {
+				label: 'Insights',
+				icon: 'home',
+				href: `/admin?game=${g.slug}#stats`
+			},
 			{ label: 'Edit details', icon: 'edit', href: `/games/${g.slug}/edit` },
 			!!g.maker && { label: 'See the maker', icon: 'person', href: `/admin/people/${g.maker.id}` },
 			{ label: 'Copy link', icon: 'link', copy: `${SITE.url}/games/${g.slug}` },

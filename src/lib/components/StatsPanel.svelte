@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { navigating, page } from '$app/state';
+	import Audience from '#lib/components/Audience.svelte';
 	import AreaChart from '#lib/components/AreaChart.svelte';
 	import { RANGES, change } from '#lib/stats.ts';
 	import { day, many, num, tr } from '#lib/tr.ts';
@@ -163,4 +164,5 @@
 			</div>
 		</details>
 	</div>
+	{#if stats.audience}<Audience audience={stats.audience} />{/if}
 </section>

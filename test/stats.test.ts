@@ -6,6 +6,8 @@ import {
 	lastDays,
 	metric,
 	rangeOf,
+	shares,
+	siteName,
 	slugOfPage,
 	ticks
 } from '../src/lib/stats.ts';
@@ -56,4 +58,20 @@ test('only offers the ranges we have', () => {
 	assert.equal(rangeOf('90'), 90);
 	assert.equal(rangeOf('365'), 30);
 	assert.equal(rangeOf(null), 30);
+});
+
+test('sites and apps of the same company count as one source', () => {
+	const rows = [
+		{ name: 'google.com', n: 5 },
+		{ name: 'www.google.com.np', n: 2 },
+		{ name: 'com.google.android.googlequicksearchbox', n: 1 },
+		{ name: '', n: 3 },
+		{ name: 'accounts.google.com', n: 1 }
+	].map((r) => ({ ...r, name: siteName(r.name) }));
+	assert.deepEqual(shares(rows), [
+		{ name: 'google.com', n: 8 },
+		{ name: '', n: 3 },
+		{ name: 'accounts.google.com', n: 1 }
+	]);
+	assert.equal(shares(rows, 1).length, 1);
 });

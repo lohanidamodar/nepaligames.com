@@ -194,6 +194,13 @@
 							{tr('Edit')}
 						</a>
 						{#if g.state === 'live'}
+							<a
+								href={to(`/account?game=${g.slug}#stats`)}
+								class="adm-btn"
+								aria-label={tr('Insights for {title}', { title: g.title })}
+							>
+								{tr('Insights')}
+							</a>
 							<a href={to(`/games/${g.slug}#comments`)} class="adm-btn">{tr('Comments')}</a>
 							<details class="group contents">
 								<summary

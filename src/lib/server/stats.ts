@@ -2,7 +2,7 @@ import { AnalyticsDimension, AnalyticsInterval, Query } from 'node-appwrite';
 import type { RequestEvent } from '@sveltejs/kit';
 import { coverOf } from '#lib/games.ts';
 import { nepalDay } from '#lib/launches.ts';
-import { dayStart, lastDays, metric, slugOfPage, type Hit } from '#lib/stats.ts';
+import { dayStart, lastDays, metric, shares, siteName, slugOfPage, type Hit } from '#lib/stats.ts';
 import { admin } from './appwrite.ts';
 import {
 	COMMENTS,
@@ -88,6 +88,41 @@ async function visits(event: RequestEvent, span: string[], days: number, slugs?:
 	};
 }
 
+/** Who visits one game: where they come from, on what, and the links they follow. */
+async function audience(event: RequestEvent, from: string, slug: string) {
+	const { analytics } = admin(event);
+	const rows = async (dimension: AnalyticsDimension, only: string[], propKey?: string) => {
+		const { metrics } = await analytics.listMetrics({
+			propertyId,
+			queries: [people, Query.equal('page', pagesOf(slug)), ...only],
+			dimensions: [dimension],
+			propKey,
+			startAt: `${from}T00:00:00.000Z`,
+			limit: 50
+		});
+		// Visits count people. Links count presses, as on the chart.
+		return metrics.map((m) => ({
+			name: String(m.value ?? ''),
+			n: Number((propKey ? m.events : m.visitors) ?? 0)
+		}));
+	};
+	const viewed = [Query.equal('eventName', 'pageview')];
+	const [sources, countries, devices, links] = await Promise.all([
+		rows(AnalyticsDimension.ReferrerSource, viewed),
+		rows(AnalyticsDimension.Country, viewed),
+		rows(AnalyticsDimension.Device, viewed),
+		rows(AnalyticsDimension.Props, clicked, 'hostname')
+	]);
+	const sites = (list: typeof sources) =>
+		shares(list.map((r) => ({ ...r, name: siteName(r.name) })));
+	return {
+		sources: sites(sources),
+		countries: shares(countries),
+		devices: shares(devices),
+		links: sites(links)
+	};
+}
+
 const CAP = 20_000;
 const dated = (rows: VoteRow[]): Hit[] =>
 	rows.map((r) => ({ day: nepalDay(r.$createdAt), slug: r.slug, n: 1 }));
@@ -123,7 +158,7 @@ export async function stats(event: RequestEvent, days: number, slugs?: string[])
 	const mine = slugs ? [Query.equal('slug', slugs.slice(0, 100))] : [];
 	const recent = [...mine, Query.greaterThanEqual('$createdAt', since)];
 	try {
-		const [seen, votes, comments, members, launches] = await Promise.all([
+		const [seen, votes, comments, members, launches, who] = await Promise.all([
 			visits(event, span, days, slugs).catch((e) => {
 				console.error('Could not load page views:', e);
 				return null;
@@ -131,7 +166,13 @@ export async function stats(event: RequestEvent, days: number, slugs?: string[])
 			all<VoteRow>(event, VOTES, recent, CAP),
 			all<CommentRow>(event, COMMENTS, recent, CAP),
 			slugs ? [] : joined(event, since),
-			board(event)
+			board(event),
+			slugs?.length === 1
+				? audience(event, span[days], slugs[0]).catch((e) => {
+						console.error('Could not load who visits:', e);
+						return null;
+					})
+				: null
 		]);
 		// Only compare when counting had already begun back then.
 		const known = !!seen?.views.some((v) => v.day === span[0]);
@@ -182,7 +223,8 @@ export async function stats(event: RequestEvent, days: number, slugs?: string[])
 		return {
 			dates: span.slice(days),
 			metrics: sources.map((s) => metric(s.key, s.label, s.hits, span, s.comparable)),
-			top
+			top,
+			audience: who
 		};
 	} catch (e) {
 		console.error('Could not load the charts:', e);

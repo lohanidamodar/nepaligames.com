@@ -27,6 +27,32 @@ export interface Metric {
 	before?: number;
 }
 
+export interface Share {
+	/** Empty for people who came without a link. */
+	name: string;
+	n: number;
+}
+
+const APPS: Record<string, string> = {
+	'com.google.android.googlequicksearchbox': 'google.com',
+	'com.google.android.gm': 'mail.google.com'
+};
+/** One name for each site: www.google.com, google.com.np and the Google app are all Google. */
+export function siteName(host: string) {
+	const name = (APPS[host] ?? host).toLowerCase().replace(/^(www|m|l|lm|out)\./, '');
+	return /^google\.[a-z.]+$/.test(name) ? 'google.com' : name;
+}
+
+/** Adds up rows of the same name, largest first. */
+export function shares(rows: Share[], limit = 6): Share[] {
+	const sums = new Map<string, number>();
+	for (const r of rows) if (r.n) sums.set(r.name, (sums.get(r.name) ?? 0) + r.n);
+	return [...sums]
+		.map(([name, n]) => ({ name, n }))
+		.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name))
+		.slice(0, limit);
+}
+
 export interface Hit {
 	day: string;
 	slug?: string;

@@ -4948,16 +4948,17 @@
 			"title": "Yatra: Kathmandu",
 			"titleNe": "यात्रा",
 			"origin": [
+				"made-in-nepal",
 				"about-nepal"
 			],
 			"platforms": [
 				"web"
 			],
 			"genres": [
-				"Simulation",
-				"Open world"
+				"Simulation"
 			],
 			"tags": [
+				"Open world",
 				"Motorcycle",
 				"Kathmandu",
 				"3D"
