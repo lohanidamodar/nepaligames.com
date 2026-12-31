@@ -2,6 +2,7 @@
 	import { tr } from '#lib/tr.ts';
 	import { blocks, type Block } from '#lib/devlog.ts';
 	import { trailerOf } from '#lib/trailer.ts';
+	import PictureViewer, { opens } from './PictureViewer.svelte';
 	import PlayTrailer from './PlayTrailer.svelte';
 
 	/** What a maker wrote. It is plain text, so nothing in it can run on the page. */
@@ -16,6 +17,9 @@
 		video?: string | null;
 		title: string;
 	} = $props();
+
+	let at = $state<number | null>(null);
+	const alt = (i: number) => tr('Picture {n} in {title}', { n: i + 1, title });
 </script>
 
 {#snippet line(parts: Block['lines'][number])}
@@ -60,12 +64,13 @@
 	<ul class="mt-8 space-y-4">
 		{#each pictures as p, i (p.large)}
 			<li>
-				<a href={p.large} target="_blank" rel="noopener">
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+				<a href={p.large} onclick={(e) => opens(e, () => (at = i))} class="block cursor-zoom-in">
 					<img
 						src={p.small}
 						srcset="{p.small} 960w, {p.large} 1600w"
 						sizes="(min-width: 768px) 720px, 100vw"
-						alt={tr('Picture {n} in {title}', { n: i + 1, title })}
+						alt={alt(i)}
 						loading="lazy"
 						decoding="async"
 						class="w-full rounded-2xl border border-line bg-surface-2"
@@ -74,4 +79,9 @@
 			</li>
 		{/each}
 	</ul>
+	<PictureViewer
+		pictures={pictures.map((p, i) => ({ src: p.large, alt: alt(i) }))}
+		{title}
+		bind:at
+	/>
 {/if}

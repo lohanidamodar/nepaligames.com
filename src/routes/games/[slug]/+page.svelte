@@ -9,6 +9,7 @@
 	import GameCard from '#lib/components/GameCard.svelte';
 	import PlayTrailer from '#lib/components/PlayTrailer.svelte';
 	import PlatformIcon from '#lib/components/PlatformIcon.svelte';
+	import Screenshots from '#lib/components/Screenshots.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import VoteButton from '#lib/components/VoteButton.svelte';
 	import {
@@ -324,29 +325,7 @@
 			{#if shots.length}
 				<section aria-labelledby="media">
 					<h2 id="media" class="text-xl font-medium sm:text-2xl">{tr('Screenshots')}</h2>
-					<ul
-						class="no-scrollbar -mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
-					>
-						{#each shots as src, i (src)}
-							<li class="shrink-0 snap-start">
-								<a
-									href={src}
-									target="_blank"
-									rel="noopener"
-									class="block overflow-hidden rounded-2xl border border-line bg-surface-2"
-								>
-									<img
-										{src}
-										alt={tr('{title} screenshot {n}', { title: game.title, n: i + 1 })}
-										loading="lazy"
-										decoding="async"
-										referrerpolicy="no-referrer"
-										class="h-64 w-auto max-w-none sm:h-80"
-									/>
-								</a>
-							</li>
-						{/each}
-					</ul>
+					<Screenshots {shots} title={game.title} />
 				</section>
 			{/if}
 

@@ -89,7 +89,7 @@ Makers use `/submit`. To add one to the catalogue by hand:
 2. Run `npm run media` to download its cover and icon as WebP and render its
    Open Graph card (`static/media/<slug>/`, `static/og/<slug>.jpg`).
 3. Run `npm run seed` to add it to Appwrite.
-4. Open a pull request.
+4. Commit and push to `main`, which publishes the site.
 
 ## Signing in with Google
 
