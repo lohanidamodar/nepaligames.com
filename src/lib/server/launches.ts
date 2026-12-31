@@ -276,6 +276,12 @@ async function recount(event: Event, launch: LaunchRow, column: 'votes' | 'comme
 	return total;
 }
 
+/** The same, for a game known only by its slug. */
+export async function recountGame(event: Event, slug: string, column: 'votes' | 'comments') {
+	const launch = await rowBySlug(event, slug);
+	if (launch) await recount(event, launch, column);
+}
+
 /** Sets whether this person has voted for a game. Returns the new total. */
 export async function setVote(event: Event, slug: string, userId: string, on: boolean) {
 	const { tables } = admin(event);

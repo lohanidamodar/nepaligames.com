@@ -100,9 +100,13 @@
 		<li>Change your name, photo and profile on <a href="/account/profile">your profile</a>.</li>
 		<li>Take back a vote or delete a comment on the game’s page.</li>
 		<li>
-			To get a copy of your data, or to delete your account, write to
-			<a href="mailto:{SITE.email}">{SITE.email}</a> from the email address you sign in with. We will
-			do it within 30 days.
+			<a href="/account/delete">Delete your account</a> and its data at any time. Games you launched here
+			go too. Games we had listed before you took them over stay, without your name.
+		</li>
+		<li>
+			To get a copy of your data, or if you cannot sign in, write to
+			<a href="mailto:{SITE.email}">{SITE.email}</a> from the email address you use here. We will answer
+			within 30 days.
 		</li>
 	</ul>
 

@@ -76,11 +76,28 @@ export const closedReports = (event: Event) =>
 		100
 	);
 
-/** Closes every open report about the same thing, since one decision answers them all. */
-export async function closeReports(event: Event, target: string, state: 'resolved' | 'dismissed') {
-	await admin(event).tables.updateRows({
-		...REPORTS,
-		data: { state },
-		queries: [Query.equal('target', target), Query.equal('state', 'open')]
-	});
+/** Closes every open report about these things, since one decision answers them all. */
+export async function closeReports(
+	event: Event,
+	targets: string | string[],
+	state: 'resolved' | 'dismissed'
+) {
+	const list = [targets].flat();
+	for (let i = 0; i < list.length; i += 100)
+		await admin(event).tables.updateRows({
+			...REPORTS,
+			data: { state },
+			queries: [Query.equal('target', list.slice(i, i + 100)), Query.equal('state', 'open')]
+		});
+}
+
+/** Deletes what a person reported, and reports about things that are going with them. */
+export async function dropReports(event: Event, userId: string, targets: string[]) {
+	const { tables } = admin(event);
+	await tables.deleteRows({ ...REPORTS, queries: [Query.equal('userId', userId)] });
+	for (let i = 0; i < targets.length; i += 100)
+		await tables.deleteRows({
+			...REPORTS,
+			queries: [Query.equal('target', targets.slice(i, i + 100))]
+		});
 }

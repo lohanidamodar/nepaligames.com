@@ -73,8 +73,9 @@
 
 	<h2>Closing accounts</h2>
 	<p>
-		You can stop using the site at any time and ask us to delete your account. We may limit or close
-		an account that breaks these terms.
+		You can stop using the site at any time and
+		<a href="/account/delete">delete your account</a>. We may limit or close an account that breaks
+		these terms.
 	</p>
 
 	<h2>What we do not promise</h2>

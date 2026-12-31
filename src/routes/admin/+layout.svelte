@@ -12,7 +12,8 @@
 		{ href: '/admin/edits', label: 'Edits', icon: 'edit', count: data.counts.edits },
 		{ href: '/admin/requests', label: 'Ownership', icon: 'person', count: data.counts.requests },
 		{ href: '/admin/reports', label: 'Reports', icon: 'flag', count: data.counts.reports },
-		{ href: '/admin/comments', label: 'Comments', icon: 'comment' }
+		{ href: '/admin/comments', label: 'Comments', icon: 'comment' },
+		{ href: '/admin/people', label: 'People', icon: 'people' }
 	]);
 	const path = $derived(page.url.pathname);
 	const here = (href: string) =>

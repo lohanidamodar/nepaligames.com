@@ -56,3 +56,11 @@ export async function saveProfile(event: Event, userId: string, profile: Profile
 	]);
 	changed();
 }
+
+export async function dropProfile(event: Event, userId: string) {
+	try {
+		await admin(event).tables.deleteRow({ ...PROFILES, rowId: userId });
+	} catch (e) {
+		if (!hasCode(e, 404)) throw e;
+	}
+}

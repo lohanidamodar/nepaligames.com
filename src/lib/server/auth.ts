@@ -18,7 +18,12 @@ export async function viewerFrom(event: RequestEvent): Promise<Viewer | null> {
 	const session = event.cookies.get(SESSION_COOKIE);
 	if (!session) return null;
 	try {
-		const user = await accountFor(session).get();
+		const account = accountFor(session);
+		// One more try, so a brief hiccup does not lose the form someone is sending.
+		const user = await account.get().catch((e) => {
+			if (hasCode(e, 401)) throw e;
+			return account.get();
+		});
 		return {
 			id: user.$id,
 			name: user.name || 'Player',
@@ -30,6 +35,7 @@ export async function viewerFrom(event: RequestEvent): Promise<Viewer | null> {
 	} catch (e) {
 		// A revoked or expired session is signed out; an outage is not.
 		if (hasCode(e, 401)) event.cookies.delete(SESSION_COOKIE, cookieOptions(event));
+		else console.error('Could not look up a session:', e);
 		return null;
 	}
 }

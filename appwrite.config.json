@@ -685,7 +685,15 @@
 			"buildRuntime": "node-26",
 			"fallbackFile": "",
 			"path": ".",
-			"scopes": ["sessions.write", "rows.read", "rows.write", "files.read", "files.write"]
+			"scopes": [
+				"sessions.write",
+				"rows.read",
+				"rows.write",
+				"files.read",
+				"files.write",
+				"users.read",
+				"users.write"
+			]
 		}
 	]
 }

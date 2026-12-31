@@ -1,9 +1,14 @@
 import { brief, desk } from '#lib/server/moderation.ts';
+import { headcount, people } from '#lib/server/people.ts';
 import { reasonLabels } from '#lib/reports.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
-	const { launches, claims, reports } = await desk(event);
+	const [{ launches, claims, reports }, count, newest] = await Promise.all([
+		desk(event),
+		headcount(event),
+		people(event, '', undefined, 1, 5)
+	]);
 	const live = launches.filter((l) => l.state === 'live');
 	const games = new Map(launches.map((l) => [l.slug, brief(l)]));
 	const named = (slug: string) => games.get(slug)?.title ?? slug;
@@ -55,11 +60,16 @@ export const load: PageServerLoad = async (event) => {
 	].sort((a, b) => a.date.localeCompare(b.date));
 	return {
 		tasks,
+		newest: newest.people,
 		totals: [
 			{ label: 'Live games', value: live.length },
 			{ label: 'Votes', value: sum('votes') },
-			{ label: 'Comments', value: sum('comments') },
-			{ label: 'Games with a maker', value: live.filter((l) => l.submittedBy).length }
+			{ label: 'Reports open', value: seen.size },
+			{ label: 'Games with a maker', value: live.filter((l) => l.submittedBy).length },
+			{ label: 'Members', value: count.members },
+			{ label: 'Sign-ups this week', value: count.joined },
+			{ label: 'Votes this week', value: count.votes },
+			{ label: 'Comments', value: sum('comments') }
 		]
 	};
 };

@@ -1,4 +1,12 @@
-import { Account, AppwriteException, Avatars, Client, Storage, TablesDB } from 'node-appwrite';
+import {
+	Account,
+	AppwriteException,
+	Avatars,
+	Client,
+	Storage,
+	TablesDB,
+	Users
+} from 'node-appwrite';
 import type { RequestEvent } from '@sveltejs/kit';
 import { APPWRITE_API_KEY } from '$app/env/private';
 import { ENDPOINT, PROJECT } from '#lib/appwrite.ts';
@@ -22,7 +30,8 @@ export function admin(event: Pick<RequestEvent, 'request'>) {
 	return {
 		account: new Account(client),
 		tables: new TablesDB(client),
-		storage: new Storage(client)
+		storage: new Storage(client),
+		users: new Users(client)
 	};
 }
 

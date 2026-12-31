@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { page } from '$app/state';
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data, form: result } = $props();
@@ -21,6 +22,11 @@
 <Seo noindex title="Sign in" description="Sign in to vote, comment and launch your game." />
 
 <div class="mx-auto max-w-md px-4 pt-14">
+	{#if page.url.searchParams.has('deleted')}
+		<p role="status" class="mb-8 rounded-xl bg-marigold-soft px-5 py-4 text-ink">
+			Your account and its data are deleted.
+		</p>
+	{/if}
 	<h1 class="text-4xl font-bold">Sign in</h1>
 	{#if form?.tokenId}
 		<p class="mt-3 text-muted">

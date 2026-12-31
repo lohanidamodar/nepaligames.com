@@ -94,7 +94,8 @@ appwrite push bucket
 
 Appwrite Sites gives the server a short-lived key with each request, limited to
 the site's scopes: `sessions.write`, `rows.read`, `rows.write`, `files.read`,
-`files.write`. The site has one variable: `BODY_SIZE_LIMIT=6M`, for cover
+`files.write`, and `users.read` and `users.write` for deleting accounts. `push`
+does not change them; use `appwrite sites update --scopes`. The site has one variable: `BODY_SIZE_LIMIT=6M`, for cover
 uploads.
 
 The admin panel opens only for accounts with the `superadmin` label:

@@ -99,6 +99,11 @@
 	<form method="post" action="?/removePhoto" class="mt-6">
 		<button class="text-sm text-muted underline hover:text-ink">Remove my uploaded photo</button>
 	</form>
+	<p class="mt-6">
+		<a href="/account/delete" class="text-sm text-muted underline hover:text-ink">
+			Delete my account
+		</a>
+	</p>
 	<p class="mt-8 text-muted">
 		To change a game’s title, publisher, website or store links, use Edit next to it on
 		<a href="/account" class="font-semibold text-crimson hover:underline">your account page</a>.
