@@ -5071,53 +5071,6 @@
 					"price": "Free"
 				}
 			]
-		},
-		{
-			"added": "2026-12-30",
-			"slug": "nepal-reverie",
-			"title": "Nepal Reverie",
-			"developer": "DS Studios",
-			"developerUrl": "https://nepal-reverie.vercel.app/",
-			"origin": [
-				"about-nepal"
-			],
-			"platforms": [
-				"web",
-				"windows",
-				"macos"
-			],
-			"genres": [
-				"Adventure",
-				"Simulation"
-			],
-			"tags": [
-				"Exploration",
-				"Driving",
-				"Mustang",
-				"3D"
-			],
-			"price": "unknown",
-			"priceLabel": "Not announced; the browser playtest is free",
-			"status": "in-development",
-			"tagline": "A quiet road trip from Phewa Lake to Lo Manthang.",
-			"description": "A 3D exploration game in development. Paddle across Phewa Lake in Pokhara, drive the gravel roads through the Kali Gandaki gorge to Upper Mustang, and stop when a view catches you. It is not playable by the public yet: you can watch the gameplay film and join the waitlist for a free browser playtest. Mac and Windows downloads are planned.",
-			"nepalConnection": "Set on the road from Pokhara to Lo Manthang, through Kagbeni, Chele and Muktinath.",
-			"notes": "Submitted via GitHub (issue #17).",
-			"media": {
-				"coverSource": "https://nepal-reverie.vercel.app/phewa-share.jpg"
-			},
-			"links": [
-				{
-					"type": "official_website",
-					"label": "Trailer and playtest waitlist",
-					"url": "https://nepal-reverie.vercel.app/"
-				},
-				{
-					"type": "devlog",
-					"label": "Devlog on itch.io",
-					"url": "https://nepalreverie.itch.io/nepal-reverie"
-				}
-			]
 		}
 	]
 }
