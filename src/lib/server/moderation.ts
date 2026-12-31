@@ -77,6 +77,8 @@ export function brief(row: LaunchRow) {
 		votes: row.votes,
 		comments: row.comments,
 		maker: row.submittedBy && { id: row.submittedBy, name: row.makerName ?? 'Maker' },
+		/** Its sender says someone else made it. */
+		onBehalf: !!row.onBehalf,
 		date: row.launchedAt ?? row.$createdAt,
 		edit: !!row.draft
 	};
@@ -191,7 +193,14 @@ const dropComment = async (event: RequestEvent, field: Field) => {
 /** Everything a superadmin can decide. The panel and the admin agent both come here. */
 export const decisions = {
 	approve: async (event, field) => {
-		await review(event, field('id'), 'live', note(field));
+		const maker = field('maker');
+		await review(
+			event,
+			field('id'),
+			'live',
+			note(field),
+			maker === 'sender' || maker === 'none' ? maker : undefined
+		);
 		return 'The game is live.';
 	},
 	reject: async (event, field) => {

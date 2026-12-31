@@ -268,15 +268,22 @@ export function mcpServer(event: RequestEvent, person: Agent) {
 			title: 'Submit a game',
 			description:
 				'Send a game made by Nepalis for review. Read submission_guide first, and show the user the entry before you send it.',
-			inputSchema: entry,
+			inputSchema: {
+				...entry,
+				made_by_user: z
+					.boolean()
+					.describe(
+						'True if the user or their team made the game. False if someone else did: ask them. Then it is not tied to the user once live, and its maker can claim it'
+					)
+			},
 			annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
 		},
-		async (args) => {
+		async ({ made_by_user, ...args }) => {
 			const { value, problems } = check(args);
 			if (problems) return refuse(problems);
 			// The name on their profile is the one the board shows.
 			const name = (await profileOf(event, person.id))?.name ?? person.name;
-			const sent = await sendGame(event, { id: person.id, name }, value);
+			const sent = await sendGame(event, { id: person.id, name }, value, undefined, !made_by_user);
 			if ('stop' in sent) return refuse(sent.stop);
 			return say({
 				slug: sent.slug,

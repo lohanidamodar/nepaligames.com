@@ -16,6 +16,19 @@ export interface Change {
 /** What is new on the site, for players and makers. Newest first. */
 export const changelog: Change[] = [
 	{
+		id: 'for-someone-else',
+		date: '2026-12-31',
+		href: '/submit',
+		en: {
+			title: 'Send in a game someone else made',
+			text: 'You can now say that a game is not yours when you send it in. We credit its real maker, who can claim the page later.'
+		},
+		ne: {
+			title: 'अरूले बनाएको खेल पठाउनुहोस्',
+			text: 'खेल पठाउँदा त्यो तपाईंको होइन भनेर अब भन्न सकिन्छ। हामी साँचो निर्माताको नाम राख्छौँ, र उनले पछि पृष्ठ दाबी गर्न सक्छन्।'
+		}
+	},
+	{
 		id: 'devlogs',
 		date: '2026-12-31',
 		href: '/devlogs',

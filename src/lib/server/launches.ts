@@ -35,6 +35,8 @@ export interface LaunchRow extends Models.Row {
 	coverId: string | null;
 	submittedBy: string | null;
 	makerName: string | null;
+	/** Its sender did not make it, so they stop being its maker when it launches. */
+	onBehalf: boolean | null;
 	reviewNote: string | null;
 	/** Its maker has changed a games.json game, so the row's text wins. */
 	edited: boolean;
@@ -397,7 +399,8 @@ export async function submit(
 	event: Event,
 	user: { id: string; name: string },
 	s: Submission,
-	cover?: Picture
+	cover: Picture | undefined,
+	onBehalf: boolean
 ) {
 	const { tables } = admin(event);
 	const coverId = cover && (await saveCover(event, cover));
@@ -419,7 +422,8 @@ export async function submit(
 						links: JSON.stringify(links),
 						coverId,
 						submittedBy: user.id,
-						makerName: user.name.slice(0, 60)
+						makerName: user.name.slice(0, 60),
+						onBehalf
 					}
 				});
 				return slug;
@@ -439,17 +443,30 @@ export const submissionsBy = (event: Event, userId: string) =>
 		Query.orderDesc('$createdAt')
 	]);
 
-/** Launches or turns down a submission. A game keeps its first launch date. */
-export async function review(event: Event, id: string, state: 'live' | 'rejected', note: string) {
+/**
+ * Launches or turns down a submission. A game keeps its first launch date.
+ * One sent for someone else launches without a maker, so the real one can claim
+ * it. `maker` is the reviewer's own choice, when they make one.
+ */
+export async function review(
+	event: Event,
+	id: string,
+	state: 'live' | 'rejected',
+	note: string,
+	maker?: 'sender' | 'none'
+) {
 	const { tables } = admin(event);
 	const row = await tables.getRow<LaunchRow>({ ...LAUNCHES, rowId: id });
+	const nobody = maker ? maker === 'none' : !!row.onBehalf;
 	await tables.updateRow({
 		...LAUNCHES,
 		rowId: id,
 		data: {
 			state,
 			reviewNote: note || null,
-			...(state === 'live' && !row.launchedAt ? { launchedAt: new Date().toISOString() } : {})
+			...(state === 'live' && !row.launchedAt ? { launchedAt: new Date().toISOString() } : {}),
+			...(state === 'live' ? { onBehalf: false } : {}),
+			...(state === 'live' && nobody ? { submittedBy: null, makerName: null } : {})
 		}
 	});
 	changed();

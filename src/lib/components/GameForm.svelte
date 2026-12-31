@@ -14,8 +14,13 @@
 		errors = {},
 		values,
 		editing = false
-	}: { errors?: Record<string, string>; values?: FormValues; editing?: boolean } = $props();
+	}: {
+		errors?: Record<string, string>;
+		values?: FormValues & { made?: string };
+		editing?: boolean;
+	} = $props();
 	let busy = $state(false);
+	let made = $state(untrack(() => values?.made ?? ''));
 	let trailer = $state(untrack(() => values?.youtube ?? ''));
 	/** Lets makers try the video before they send it. */
 	const film = $derived(trailer.trim() ? trailerId(trailer) : undefined);
@@ -153,6 +158,36 @@
 		<p role="alert" tabindex="-1" class="rounded-2xl border-2 border-crimson p-4 font-medium">
 			{errors.form ? tr(errors.form) : tr('A few things need fixing below.')}
 		</p>
+	{/if}
+
+	{#if !editing}
+		<fieldset>
+			<legend class="font-medium">{tr('Did you make this game?')}</legend>
+			<div class="mt-2 flex flex-wrap gap-2">
+				{#each [['me', tr('Yes, me or my team')], ['other', tr('No, someone else did')]] as [value, label] (value)}
+					<label class={chip}>
+						<input
+							type="radio"
+							name="made"
+							{value}
+							required
+							bind:group={made}
+							aria-describedby={errors.made ? 'made-error' : undefined}
+							class="sr-only"
+						/>
+						{label}
+					</label>
+				{/each}
+			</div>
+			{#if made === 'other'}
+				<p class="mt-2 text-muted">
+					{tr(
+						'Write their name below, not yours. You can edit the game until it is live. After that it is not tied to your account, and its maker can claim it.'
+					)}
+				</p>
+			{/if}
+			{@render problem('made')}
+		</fieldset>
 	{/if}
 
 	{@render field('title', tr('Game title'), '', 80, true)}

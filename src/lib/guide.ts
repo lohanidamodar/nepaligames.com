@@ -51,6 +51,7 @@ A person checks every game by hand. Untrue or made-up details get a game turned 
 - tagline: 10 to 140 characters. What it is, in one plain sentence.
 - description: 60 to 4,000 characters. What you do in the game and what makes it good. English or Nepali.
 - who_made_it: 10 to 500 characters. The Nepali developer or team, and where they are from.
+- made_by_user: false if someone else made the game. Name them in developer and who_made_it, not your user.
 - developer: the developer or studio name. developer_website is optional.
 - platforms: each platform with its own links. A released game needs a link for every platform. If one link serves several platforms, give it under each. Links that open a demo also go in demo_links. A web link must open the game itself, ready to play: the site shows a Play button for it.
 - game_website: optional, a page about this game that is not a store.

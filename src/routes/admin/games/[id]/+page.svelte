@@ -118,6 +118,7 @@
 					{/if}
 				{:else if data.brief.state === 'pending'}
 					Launch it only if Nepalis made it and its links work.
+					{#if data.brief.onBehalf}Its sender says someone else made it.{/if}
 				{:else}
 					This game is not on the site. Launching puts its page back.
 				{/if}
@@ -129,6 +130,19 @@
 					Note to the maker (optional)
 					<input name="note" maxlength="500" value={data.note} class="adm-input mt-1" />
 				</label>
+				{#if !live && data.brief.maker}
+					<label class="text-sm font-medium">
+						Launch it as
+						<select
+							name="maker"
+							value={data.brief.onBehalf ? 'none' : 'sender'}
+							class="adm-input mt-1"
+						>
+							<option value="sender">Made by {data.brief.maker.name}, who sent it</option>
+							<option value="none">Made by someone else, open to claim</option>
+						</select>
+					</label>
+				{/if}
 				{#if data.brief.state !== 'rejected'}
 					<button formaction="?/reject" class="adm-btn" class:adm-btn-danger={live}>
 						{live ? 'Take down' : 'Turn down'}

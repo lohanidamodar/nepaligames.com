@@ -209,15 +209,26 @@ export function addAdminTools(server: McpServer, event: RequestEvent) {
 			inputSchema: {
 				slug: z.string().max(80),
 				decision: z.enum(['launch', 'take_down']),
+				maker: z
+					.enum(['sender', 'none'])
+					.optional()
+					.describe(
+						'When launching: "none" if the person who sent it did not make it, so its real maker can claim it. Left out, it follows what the sender said (onBehalf in whats_waiting)'
+					),
 				note: z.string().max(500).optional().describe('The maker sees this'),
 				confirmed
 			},
 			annotations: decide
 		},
-		async ({ slug, decision, note }) => {
+		async ({ slug, decision, maker, note }) => {
 			const row = await gameRow(slug);
 			if (!row) return refuse('There is no game with this slug.');
-			return apply(decision === 'launch' ? 'approve' : 'reject', { id: row.$id, slug, note });
+			return apply(decision === 'launch' ? 'approve' : 'reject', {
+				id: row.$id,
+				slug,
+				maker,
+				note
+			});
 		}
 	);
 

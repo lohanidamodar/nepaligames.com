@@ -161,6 +161,11 @@
 										.join(', ')}
 								{:else if g.state === 'pending'}
 									{tr('We are checking this game.')}
+									{#if g.onBehalf}
+										{tr(
+											'You sent this for someone else. Once it is live, it leaves this list and its maker can claim it.'
+										)}
+									{/if}
 								{:else}
 									{tr('Edit it to send it for review again.')}
 								{/if}

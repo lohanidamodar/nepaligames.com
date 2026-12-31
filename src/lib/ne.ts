@@ -583,6 +583,14 @@ export const words: Words['words'] = {
 	'Developer website (optional)': 'निर्माताको वेबसाइट (ऐच्छिक)',
 	'The studio’s or your own site.': 'स्टुडियोको वा तपाईंको आफ्नै साइट।',
 	'Who made it?': 'कसले बनायो?',
+	'Did you make this game?': 'यो खेल तपाईंले बनाउनुभएको हो?',
+	'Yes, me or my team': 'हो, मैले वा मेरो टोलीले',
+	'No, someone else did': 'होइन, अरू कसैले',
+	'Write their name below, not yours. You can edit the game until it is live. After that it is not tied to your account, and its maker can claim it.':
+		'तल तपाईंको होइन, उहाँको नाम लेख्नुहोस्। खेल सार्वजनिक नहुँदासम्म तपाईं यसलाई सम्पादन गर्न सक्नुहुन्छ। त्यसपछि यो तपाईंको खातासँग जोडिँदैन, र यसको निर्माताले आफ्नो भनी दाबी गर्न सक्छन्।',
+	'Tell us if you made this game.': 'यो खेल तपाईंले बनाउनुभएको हो कि होइन, भन्नुहोस्।',
+	'You sent this for someone else. Once it is live, it leaves this list and its maker can claim it.':
+		'यो तपाईंले अरूका लागि पठाउनुभएको हो। सार्वजनिक भएपछि यो यस सूचीबाट हट्छ, र यसको निर्माताले दाबी गर्न सक्छन्।',
 	'Tell us about the Nepali developer or team behind the game. This is shown on its page.':
 		'यो खेल बनाउने नेपाली निर्माता वा टोलीबारे बताउनुहोस्। यो खेलको पृष्ठमा देखिन्छ।',
 	'This game was made by a Nepali developer or team, and I am allowed to submit it.':

@@ -19,11 +19,14 @@ export const actions: Actions = {
 		if (!cover) errors.cover = 'Add a cover image.';
 		else if (typeof cover === 'string') errors.cover = cover;
 
-		const values = typedValues(form, value);
+		const made = form.get('made');
+		if (made !== 'me' && made !== 'other') errors.made = 'Tell us if you made this game.';
+
+		const values = { ...typedValues(form, value), made: String(made ?? '') };
 		if (!cover || typeof cover === 'string' || Object.keys(errors).length)
 			return fail(400, { values, errors });
 
-		const sent = await sendGame(event, viewer, value, cover);
+		const sent = await sendGame(event, viewer, value, cover, made === 'other');
 		if ('stop' in sent) return fail(429, { values, errors: { form: sent.stop } as typeof errors });
 		redirect(303, inLang(event, '/account?submitted'));
 	}

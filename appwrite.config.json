@@ -194,6 +194,13 @@
 					"default": null
 				},
 				{
+					"key": "onBehalf",
+					"type": "boolean",
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
 					"key": "edited",
 					"type": "boolean",
 					"required": false,
