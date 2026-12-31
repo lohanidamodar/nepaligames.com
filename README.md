@@ -48,7 +48,8 @@ only the server talks to the database.
   to true to let makers in and show the pages about it.
 - Covers must be 16:9 and at least 960 × 540. `src/lib/server/images.ts` shrinks each
   one to at most 1920 × 1080 and saves it as WebP; profile photos fit in 800 × 800.
-- `devlogs` holds makers' posts about their games. A maker's first post waits for a
+- `devlogs` holds makers' posts about their games. `kind` is `update` for what changed
+  in a version, which can carry a `version`; anything else is a devlog. A maker's first post waits for a
   reviewer (`/admin/devlogs`); after one is approved, the next go live at once,
   unless a reviewer has taken one down. Their pictures are in the `covers` bucket.
 - `uploads` holds single-use tickets for agents to upload a cover with.

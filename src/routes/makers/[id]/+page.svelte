@@ -101,7 +101,7 @@
 	{/if}
 
 	{#if data.posts.length}
-		<h2 class="mt-12 text-xl font-medium sm:text-2xl">{tr('Devlogs')}</h2>
+		<h2 class="mt-12 text-xl font-medium sm:text-2xl">{tr('Updates and devlogs')}</h2>
 		<ul class="mt-2 max-w-3xl divide-y divide-line">
 			{#each data.posts as post (post.id)}<li><PostCard {post} /></li>{/each}
 		</ul>

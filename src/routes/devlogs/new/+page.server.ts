@@ -1,5 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { LIMITS, parsePost } from '#lib/devlog.ts';
+import { LIMITS, kindOf, parsePost } from '#lib/devlog.ts';
 import { inLang } from '#lib/lang.ts';
 import { requireVerified } from '#lib/server/auth.ts';
 import { writableGames, writePost } from '#lib/server/devlogs.ts';
@@ -9,7 +9,8 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => ({
 	games: await writableGames(event, requireVerified(event).id),
-	game: event.url.searchParams.get('game') ?? ''
+	game: event.url.searchParams.get('game') ?? '',
+	kind: kindOf(event.url.searchParams.get('kind'))
 });
 
 export const actions: Actions = {

@@ -717,6 +717,22 @@
 					"default": null
 				},
 				{
+					"key": "kind",
+					"type": "varchar",
+					"size": 16,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "version",
+					"type": "varchar",
+					"size": 20,
+					"required": false,
+					"array": false,
+					"default": null
+				},
+				{
 					"key": "title",
 					"type": "varchar",
 					"size": 120,

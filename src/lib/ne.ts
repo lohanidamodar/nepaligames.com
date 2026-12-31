@@ -181,20 +181,37 @@ export const words: Words['words'] = {
 	'PlayStation Store': 'PlayStation Store',
 	'Play on Roblox': 'Roblox मा खेल्नुहोस्',
 	'Play in your browser': 'ब्राउजरमै खेल्नुहोस्',
-	Devlogs: 'डेभलग',
+	'Updates and devlogs': 'अपडेट र डेभलग',
+	'Updates and devlog': 'अपडेट र डेभलग',
+	Update: 'अपडेट',
+	'Version {v}': 'संस्करण {v}',
+	'Latest update': 'पछिल्लो अपडेट',
+	'Latest update: version {v}': 'पछिल्लो अपडेट: संस्करण {v}',
+	'Recently updated': 'भर्खरै अपडेट भएका',
+	'Post an update': 'अपडेट राख्नुहोस्',
+	'Post an update about {title}': '{title} को अपडेट राख्नुहोस्',
+	'Write a post': 'पोस्ट लेख्नुहोस्',
+	'What are you posting?': 'के राख्दै हुनुहुन्छ?',
+	'What is new in a version players can get.': 'खेलाडीले पाउने संस्करणमा के नयाँ छ।',
+	'How you are making the game.': 'खेल कसरी बनाउँदै हुनुहुन्छ।',
+	'Version (optional)': 'संस्करण (ऐच्छिक)',
+	'Keep the version under 20 characters.': 'संस्करण २० अक्षरभन्दा छोटो राख्नुहोस्।',
+	'What changed': 'के बदलियो',
+	'The biggest change, in a few words': 'सबैभन्दा ठूलो परिवर्तन, थोरै शब्दमा',
+	'- One change on each line': '- हरेक लाइनमा एउटा परिवर्तन',
 	Devlog: 'डेभलग',
+	'{title}: updates and devlog': '{title}: अपडेट र डेभलग',
 	'{title} devlog': '{title} को डेभलग',
-	'News from the making of {title}.': '{title} बनाउँदाका खबरहरू।',
-	'Nepali makers write about the games they are building.':
-		'नेपाली निर्माताहरू आफूले बनाउँदै गरेका खेलबारे लेख्छन्।',
+	'What is new in {title}, and how it is made.': '{title} मा के नयाँ छ, र यो कसरी बन्दै छ।',
+	'What is new in Nepali games, and how their makers build them.':
+		'नेपाली खेलमा के नयाँ छ, र निर्माताहरू ती कसरी बनाउँछन्।',
 	'Write a devlog': 'डेभलग लेख्नुहोस्',
-	'Write a devlog about {title}': '{title} बारे डेभलग लेख्नुहोस्',
 	'Open the game': 'खेल खोल्नुहोस्',
 	Pages: 'पृष्ठहरू',
 	Newer: 'नयाँ',
 	Older: 'पुराना',
-	'No devlogs yet. If you make a game, yours can be the first.':
-		'अहिलेसम्म कुनै डेभलग छैन। तपाईं खेल बनाउनुहुन्छ भने पहिलो डेभलग तपाईंकै हुन सक्छ।',
+	'No posts yet. If you make a game, yours can be the first.':
+		'अहिलेसम्म कुनै पोस्ट छैन। तपाईं खेल बनाउनुहुन्छ भने पहिलो पोस्ट तपाईंकै हुन सक्छ।',
 	'by {name}': '{name} द्वारा',
 	'Watch the video': 'भिडियो हेर्नुहोस्',
 	'Video on {site}': '{site} मा भएको भिडियो',
@@ -205,7 +222,7 @@ export const words: Words['words'] = {
 	'Add pictures': 'तस्बिर थप्नुहोस्',
 	Game: 'खेल',
 	Title: 'शीर्षक',
-	'What changed, or what you learned': 'के बदलियो, वा तपाईंले के सिक्नुभयो',
+	'What you made or learned': 'तपाईंले के बनाउनुभयो वा सिक्नुभयो',
 	'Your post': 'तपाईंको पोस्ट',
 	'Start a line with “-” for a list, or “##” for a heading. Links work by themselves.':
 		'सूचीका लागि लाइनको सुरुमा “-” र शीर्षकका लागि “##” लेख्नुहोस्। लिंक आफैँ बन्छ।',
@@ -223,11 +240,11 @@ export const words: Words['words'] = {
 	'Keep the title under 120 characters.': 'शीर्षक १२० अक्षरभन्दा छोटो राख्नुहोस्।',
 	'Write a little more: at least 20 characters.': 'अलि थप लेख्नुहोस्: कम्तीमा २० अक्षर।',
 	'Keep the post under 10,000 characters.': 'पोस्ट १०,००० अक्षरभन्दा छोटो राख्नुहोस्।',
-	'Show what you are working on. We read your first post before it goes live.':
-		'तपाईं के बनाउँदै हुनुहुन्छ देखाउनुहोस्। पहिलो पोस्ट हामी पढेर मात्र सार्वजनिक गर्छौँ।',
+	'Tell players what is new, or show what you are working on. We read your first post before it goes live.':
+		'के नयाँ छ खेलाडीलाई भन्नुहोस्, वा तपाईं के बनाउँदै हुनुहुन्छ देखाउनुहोस्। पहिलो पोस्ट हामी पढेर मात्र सार्वजनिक गर्छौँ।',
 	Publish: 'प्रकाशित गर्नुहोस्',
-	'Devlogs are for makers with a game on Nepali Games. Launch yours, or open its page and press “This is my game”. A game that is still in the making can be listed too.':
-		'डेभलग Nepali Games मा खेल भएका निर्माताका लागि हो। आफ्नो खेल ल्याउनुहोस्, वा खेलको पृष्ठ खोलेर “यो मेरो खेल हो” थिच्नुहोस्। बन्दै गरेको खेल पनि सूचीमा राख्न सकिन्छ।',
+	'Updates and devlogs are for makers with a game on Nepali Games. Launch yours, or open its page and press “This is my game”. A game that is still in the making can be listed too.':
+		'अपडेट र डेभलग Nepali Games मा खेल भएका निर्माताका लागि हो। आफ्नो खेल ल्याउनुहोस्, वा खेलको पृष्ठ खोलेर “यो मेरो खेल हो” थिच्नुहोस्। बन्दै गरेको खेल पनि सूचीमा राख्न सकिन्छ।',
 	'Only you can see this for now. We read a maker’s first post before it goes live; after that, your posts go live at once.':
 		'अहिले यो तपाईंले मात्र देख्नुहुन्छ। निर्माताको पहिलो पोस्ट हामी पढेर मात्र सार्वजनिक गर्छौँ; त्यसपछिका पोस्ट तुरुन्तै देखिन्छन्।',
 	'This post is off the site. Edit it to send it for review again.':
@@ -237,9 +254,9 @@ export const words: Words['words'] = {
 	'More about {title}': '{title} बारे थप',
 	'Edit your post': 'आफ्नो पोस्ट सम्पादन गर्नुहोस्',
 	'See every post': 'सबै पोस्ट हेर्नुहोस्',
-	'Tell players what you are working on. Only you see this until you post.':
-		'के बनाउँदै हुनुहुन्छ, खेलाडीलाई भन्नुहोस्। पोस्ट नगरेसम्म यो तपाईंले मात्र देख्नुहुन्छ।',
-	'Your devlogs': 'तपाईंका डेभलग',
+	'Tell players what is new. Only you see this until you post.':
+		'के नयाँ छ, खेलाडीलाई भन्नुहोस्। पोस्ट नगरेसम्म यो तपाईंले मात्र देख्नुहुन्छ।',
+	'Your updates and devlogs': 'तपाईंका अपडेट र डेभलग',
 	Save: 'सेभ गर्नुहोस्',
 	Changelog: 'नयाँ के छ',
 	'New features and changes on Nepali Games.': 'Nepali Games मा थपिएका नयाँ सुविधा र परिवर्तनहरू।',

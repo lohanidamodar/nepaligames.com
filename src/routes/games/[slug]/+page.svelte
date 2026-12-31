@@ -174,6 +174,20 @@
 				</div>
 			</div>
 			{#if game.tagline}<p class="mt-3 text-lg text-muted">{game.tagline}</p>{/if}
+			{#if data.update}
+				<p class="mt-3 text-sm text-muted">
+					<a
+						href={to(`/devlogs/${data.update.id}`)}
+						class="font-medium break-words text-ink hover:text-crimson"
+					>
+						{data.update.version
+							? tr('Latest update: version {v}', { v: data.update.version })
+							: tr('Latest update')}
+					</a>
+					<span aria-hidden="true">·</span>
+					<time datetime={data.update.date}>{day(data.update.date)}</time>
+				</p>
+			{/if}
 
 			{#if play}
 				<a
@@ -351,11 +365,18 @@
 				{#if data.posts.length || data.launch?.mine}
 					<section aria-labelledby="devlog">
 						<div class="flex flex-wrap items-center justify-between gap-3">
-							<h2 id="devlog" class="text-xl font-medium sm:text-2xl">{tr('Devlog')}</h2>
+							<h2 id="devlog" class="text-xl font-medium sm:text-2xl">
+								{tr('Updates and devlog')}
+							</h2>
 							{#if data.launch?.mine}
-								<a href={to(`/devlogs/new?game=${game.slug}`)} class="btn">
-									{tr('Write a devlog')}
-								</a>
+								<div class="flex flex-wrap gap-2">
+									<a href={to(`/devlogs/new?game=${game.slug}&kind=update`)} class="btn">
+										{tr('Post an update')}
+									</a>
+									<a href={to(`/devlogs/new?game=${game.slug}`)} class="btn">
+										{tr('Write a devlog')}
+									</a>
+								</div>
 							{/if}
 						</div>
 						{#if data.posts.length}
@@ -374,7 +395,7 @@
 							{/if}
 						{:else}
 							<p class="mt-2 text-muted">
-								{tr('Tell players what you are working on. Only you see this until you post.')}
+								{tr('Tell players what is new. Only you see this until you post.')}
 							</p>
 						{/if}
 					</section>

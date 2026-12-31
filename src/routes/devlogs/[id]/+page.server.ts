@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { excerpt } from '#lib/devlog.ts';
+import { excerpt, kindOf } from '#lib/devlog.ts';
 import { coverOf } from '#lib/games.ts';
 import { inLang } from '#lib/lang.ts';
 import { requireViewer } from '#lib/server/auth.ts';
@@ -14,6 +14,8 @@ export const load: PageServerLoad = async (event) => {
 	return {
 		post: {
 			id: row.$id,
+			kind: kindOf(row.kind),
+			version: row.version || undefined,
 			title: row.title,
 			body: row.body,
 			excerpt: excerpt(row.body, 160),

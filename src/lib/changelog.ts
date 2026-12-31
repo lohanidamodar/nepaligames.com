@@ -16,6 +16,24 @@ export interface Change {
 /** What is new on the site, for players and makers. Newest first. */
 export const changelog: Change[] = [
 	{
+		id: 'updates',
+		date: '2026-12-31',
+		href: '/devlogs',
+		en: {
+			title: 'Game updates',
+			text: 'Makers can now tell players what changed in their game, with a version number and pictures.',
+			points: [
+				'The latest update shows near the top of the game’s page.',
+				'Games with news also show on the home page.'
+			]
+		},
+		ne: {
+			title: 'खेलका अपडेट',
+			text: 'खेलमा के बदलियो, निर्माताले अब संस्करण नम्बर र तस्बिरसहित खेलाडीलाई भन्न सक्छन्।',
+			points: ['पछिल्लो अपडेट खेलको पृष्ठको माथितिर देखिन्छ।', 'नयाँ अपडेट आएका खेल गृहपृष्ठमा पनि देखिन्छन्।']
+		}
+	},
+	{
 		id: 'for-someone-else',
 		date: '2026-12-31',
 		href: '/submit',

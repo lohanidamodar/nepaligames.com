@@ -1,6 +1,6 @@
 import { ID, Query, type Models } from 'node-appwrite';
 import { error } from '@sveltejs/kit';
-import { excerpt, type PostBrief, type PostFields } from '#lib/devlog.ts';
+import { excerpt, kindOf, type PostBrief, type PostFields } from '#lib/devlog.ts';
 import { coverOf } from '#lib/games.ts';
 import { slugify } from '#lib/submission.ts';
 import type { Viewer } from '#lib/types.ts';
@@ -14,6 +14,8 @@ export interface PostRow extends Models.Row {
 	slug: string;
 	userId: string;
 	userName: string;
+	kind: string | null;
+	version: string | null;
 	title: string;
 	body: string;
 	pictures: string[] | null;
@@ -80,6 +82,8 @@ function brief(r: PostRow, game: Parameters<typeof coverOf>[0]): PostBrief {
 		id: r.$id,
 		slug: r.slug,
 		game: game.title,
+		kind: kindOf(r.kind),
+		version: r.version || undefined,
 		title: r.title,
 		excerpt: excerpt(r.body),
 		picture: r.pictures?.[0] ? shot(r.pictures[0], 480) : coverOf(game).coverSmall,

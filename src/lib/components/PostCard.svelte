@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { day, to, tr } from '#lib/tr.ts';
+	import PostKind from './PostKind.svelte';
 	import type { PostBrief } from '#lib/devlog.ts';
 
 	/** A devlog in a list. */
@@ -17,6 +18,7 @@
 		/>
 	{/if}
 	<div class="min-w-0 flex-1">
+		<PostKind {post} />
 		<h3 class="font-medium break-words sm:text-lg">
 			<a
 				href={to(`/devlogs/${post.id}`)}

@@ -208,11 +208,11 @@
 							</a>
 							<a href={to(`/games/${g.slug}#comments`)} class="adm-btn">{tr('Comments')}</a>
 							<a
-								href={to(`/devlogs/new?game=${g.slug}`)}
+								href={to(`/devlogs/new?game=${g.slug}&kind=update`)}
 								class="adm-btn"
-								aria-label={tr('Write a devlog about {title}', { title: g.title })}
+								aria-label={tr('Post an update about {title}', { title: g.title })}
 							>
-								{tr('Write a devlog')}
+								{tr('Post an update')}
 							</a>
 							<details class="group contents">
 								<summary
@@ -320,7 +320,7 @@
 {/if}
 
 {#if data.posts.length}
-	<h2 class="mt-12 text-2xl font-normal">{tr('Your devlogs')}</h2>
+	<h2 class="mt-12 text-2xl font-normal">{tr('Your updates and devlogs')}</h2>
 	<ul class="adm-card mt-4 divide-y divide-line">
 		{#each data.posts as p (p.id)}
 			<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4">

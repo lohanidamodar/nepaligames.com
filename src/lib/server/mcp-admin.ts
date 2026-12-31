@@ -17,6 +17,7 @@ import {
 	reportGroups,
 	requireAdmin
 } from './moderation.ts';
+import { kindOf } from '#lib/devlog.ts';
 import { shot } from './devlogs.ts';
 import { uploadLink } from './uploads.ts';
 import { belongings, filters, people, person, type Filter } from './people.ts';
@@ -60,6 +61,8 @@ export function addAdminTools(server: McpServer, event: RequestEvent) {
 						version: p.$updatedAt,
 						game: p.slug,
 						by: p.userName,
+						kind: kindOf(p.kind),
+						game_version: p.version,
 						title: p.title,
 						body: p.body,
 						pictures: (p.pictures ?? []).map((id) => shot(id, 960)),

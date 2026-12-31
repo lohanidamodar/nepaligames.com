@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import PostBody from '#lib/components/PostBody.svelte';
+	import PostKind from '#lib/components/PostKind.svelte';
 	import PostCard from '#lib/components/PostCard.svelte';
 	import ReportLink from '#lib/components/ReportLink.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -70,6 +71,7 @@
 		</a>
 	{/if}
 	<h1 class="mt-2 text-3xl font-normal break-words sm:text-4xl">{post.title}</h1>
+	{#if post.kind === 'update'}<p class="mt-3"><PostKind {post} /></p>{/if}
 	<div class="mt-5 flex items-center gap-3">
 		<Avatar id={post.userId} name={post.userName} size={40} />
 		<p class="text-sm">

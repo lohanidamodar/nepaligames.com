@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import PostKind from '#lib/components/PostKind.svelte';
 	import PostBody from '#lib/components/PostBody.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { formatDay } from '#lib/launches.ts';
@@ -7,9 +8,9 @@
 	let { data } = $props();
 </script>
 
-<Seo noindex title="Devlogs, admin" />
+<Seo noindex title="Updates and devlogs, admin" />
 
-<h1 class="text-2xl font-medium">Devlogs</h1>
+<h1 class="text-2xl font-medium">Updates and devlogs</h1>
 <p class="mt-1 text-muted">
 	A maker’s first post waits here. Once you approve one, their next posts go live at once, unless
 	you have taken one down.
@@ -19,6 +20,9 @@
 		<section class="adm-card" data-row>
 			<h2 class="adm-head">
 				{p.title}
+				{#if p.kind === 'update'}<PostKind
+						post={{ kind: p.kind, version: p.gameVersion ?? '' }}
+					/>{/if}
 				<span class="font-sans text-base font-normal text-muted">
 					<a href="/admin/people/{p.userId}" class="hover:text-ink">{p.userName}</a> on
 					<a href="/games/{p.slug}" class="hover:text-ink">{p.game}</a>, {formatDay(p.date)}
@@ -39,7 +43,7 @@
 			</form>
 		</section>
 	{:else}
-		<p class="adm-empty">No devlogs are waiting.</p>
+		<p class="adm-empty">No posts are waiting.</p>
 	{/each}
 </div>
 

@@ -134,7 +134,7 @@
 						<a class="hover:text-ink" href={to('/about-nepal')}>{tr('Games set in Nepal')}</a>
 					</li>
 					<li><a class="hover:text-ink" href={to('/developers')}>{tr('Studios')}</a></li>
-					<li><a class="hover:text-ink" href={to('/devlogs')}>{tr('Devlogs')}</a></li>
+					<li><a class="hover:text-ink" href={to('/devlogs')}>{tr('Updates and devlogs')}</a></li>
 					<li>
 						<a class="hover:text-ink" href={to('/platforms/android')}>{tr('Android games')}</a>
 					</li>

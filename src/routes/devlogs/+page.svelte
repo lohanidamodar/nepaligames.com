@@ -6,12 +6,14 @@
 
 	let { data } = $props();
 	const title = $derived(
-		data.game ? tr('{title} devlog', { title: data.game.title }) : tr('Devlogs')
+		data.game
+			? tr('{title}: updates and devlog', { title: data.game.title })
+			: tr('Updates and devlogs')
 	);
 	const about = $derived(
 		data.game
-			? tr('News from the making of {title}.', { title: data.game.title })
-			: tr('Nepali makers write about the games they are building.')
+			? tr('What is new in {title}, and how it is made.', { title: data.game.title })
+			: tr('What is new in Nepali games, and how their makers build them.')
 	);
 	const at = (page: number) =>
 		to(`/devlogs?${data.game ? `game=${data.game.slug}&` : ''}page=${page}`);
@@ -23,7 +25,7 @@
 <PageHead {title} text={about}>
 	<div class="mt-5 flex flex-wrap gap-2">
 		<!-- eslint-disable svelte/no-navigation-without-resolve -->
-		<a href={write} class="btn btn-main px-5">{tr('Write a devlog')}</a>
+		<a href={write} class="btn btn-main px-5">{tr('Write a post')}</a>
 		{#if data.game}
 			<a href={to(`/games/${data.game.slug}`)} class="btn px-5">{tr('Open the game')}</a>
 		{/if}
@@ -45,7 +47,7 @@
 		{/if}
 	{:else}
 		<p class="py-10 text-muted">
-			{tr('No devlogs yet. If you make a game, yours can be the first.')}
+			{tr('No posts yet. If you make a game, yours can be the first.')}
 		</p>
 	{/if}
 </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { num, to, tr } from '#lib/tr.ts';
+	import { day, num, to, tr } from '#lib/tr.ts';
 	import Danda from '#lib/components/Danda.svelte';
 	import GameArt from '#lib/components/GameArt.svelte';
 	import GameSearch from '#lib/components/GameSearch.svelte';
@@ -135,6 +135,29 @@
 							</li>
 						{/each}
 					</ol>
+				</section>
+			{/if}
+			{#if data.updated.length}
+				<section aria-labelledby="updated">
+					<h2 id="updated" class="eyebrow">{tr('Recently updated')}</h2>
+					<ul class="mt-3 space-y-3">
+						{#each data.updated as p (p.id)}
+							<li class="group relative">
+								<a
+									href={to(`/devlogs/${p.id}`)}
+									class="font-medium group-hover:text-crimson after:absolute after:inset-0"
+								>
+									{p.game}
+								</a>
+								<p class="line-clamp-2 text-sm break-words text-muted">{p.title}</p>
+								<p class="text-xs text-muted">
+									{#if p.version}{tr('Version {v}', { v: p.version })}
+										<span aria-hidden="true">·</span>{/if}
+									<time datetime={p.date}>{day(p.date)}</time>
+								</p>
+							</li>
+						{/each}
+					</ul>
 				</section>
 			{/if}
 			<section aria-labelledby="makers">

@@ -1,5 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { LIMITS, parsePost } from '#lib/devlog.ts';
+import { LIMITS, kindOf, parsePost } from '#lib/devlog.ts';
 import { inLang } from '#lib/lang.ts';
 import { requireVerified } from '#lib/server/auth.ts';
 import { changePost, ownPost, shot } from '#lib/server/devlogs.ts';
@@ -12,6 +12,8 @@ export const load: PageServerLoad = async (event) => {
 	const row = await ownPost(event, event.params.id, requireVerified(event));
 	return {
 		values: {
+			kind: kindOf(row.kind),
+			version: row.version ?? '',
 			title: row.title,
 			body: row.body,
 			youtube: row.youtube ? trailerOf(row.youtube).watch : ''

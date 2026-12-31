@@ -1,3 +1,4 @@
+import { kindOf } from '#lib/devlog.ts';
 import { published, shot } from '#lib/server/devlogs.ts';
 import { desk, deskActions } from '#lib/server/moderation.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -11,6 +12,8 @@ export const load: PageServerLoad = async (event) => {
 			.map((p) => ({
 				id: p.$id,
 				version: p.$updatedAt,
+				kind: kindOf(p.kind),
+				gameVersion: p.version,
 				title: p.title,
 				body: p.body,
 				video: p.youtube,

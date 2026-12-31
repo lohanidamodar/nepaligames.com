@@ -2,19 +2,22 @@
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { num, tr } from '#lib/tr.ts';
-	import { LIMITS } from '#lib/devlog.ts';
+	import { LIMITS, type Kind } from '#lib/devlog.ts';
 	import { MAX_IMAGE } from '#lib/images.ts';
 	import { shrink } from '#lib/shrink.ts';
 
 	let {
-		values = { title: '', body: '', youtube: '' },
+		kind: first = 'devlog',
+		values = { kind: first, version: '', title: '', body: '', youtube: '' },
 		errors = {},
 		games = [],
 		game = '',
 		pictures = [],
 		button
 	}: {
-		values?: { title: string; body: string; youtube: string };
+		/** What a new post starts as. */
+		kind?: Kind;
+		values?: { kind: Kind; version: string; title: string; body: string; youtube: string };
 		errors?: Record<string, string>;
 		games?: { slug: string; title: string }[];
 		game?: string;
@@ -29,6 +32,12 @@
 	const input =
 		'mt-1 w-full rounded-xl border border-line bg-surface px-4 py-3 font-normal text-ink aria-invalid:border-crimson';
 	const start = untrack(() => values);
+	let kind = $state(start.kind);
+
+	const kinds: { id: Kind; name: string; text: string }[] = [
+		{ id: 'update', name: 'Update', text: 'What is new in a version players can get.' },
+		{ id: 'devlog', name: 'Devlog', text: 'How you are making the game.' }
+	];
 
 	async function choose(box: HTMLInputElement) {
 		const files = [...(box.files ?? [])];
@@ -91,6 +100,43 @@
 			</select>
 		</label>
 	{/if}
+	<fieldset>
+		<legend class="font-medium">{tr('What are you posting?')}</legend>
+		<div class="mt-1 grid gap-2 sm:grid-cols-2">
+			{#each kinds as k (k.id)}
+				<label
+					class="flex cursor-pointer gap-3 rounded-xl border border-line bg-surface px-4 py-3 has-checked:border-ink"
+				>
+					<input
+						type="radio"
+						name="kind"
+						value={k.id}
+						bind:group={kind}
+						class="mt-1 size-4 shrink-0 accent-crimson"
+					/>
+					<span>
+						<span class="block font-medium">{tr(k.name)}</span>
+						<span class="block text-sm text-muted">{tr(k.text)}</span>
+					</span>
+				</label>
+			{/each}
+		</div>
+	</fieldset>
+	{#if kind === 'update'}
+		<label class="block font-medium">
+			{tr('Version (optional)')}
+			<input
+				name="version"
+				maxlength={LIMITS.version + 8}
+				value={start.version}
+				placeholder="1.2.0"
+				aria-invalid={!!errors.version}
+				aria-describedby={errors.version ? 'version-error' : undefined}
+				class={input}
+			/>
+			{@render problem('version')}
+		</label>
+	{/if}
 	<label class="block font-medium">
 		{tr('Title')}
 		<input
@@ -99,7 +145,9 @@
 			minlength="3"
 			maxlength={LIMITS.title}
 			value={start.title}
-			placeholder={tr('What changed, or what you learned')}
+			placeholder={kind === 'update'
+				? tr('The biggest change, in a few words')
+				: tr('What you made or learned')}
 			aria-invalid={!!errors.title}
 			aria-describedby={errors.title ? 'title-error' : undefined}
 			class={input}
@@ -107,14 +155,15 @@
 		{@render problem('title')}
 	</label>
 	<label class="block font-medium">
-		{tr('Your post')}
+		{kind === 'update' ? tr('What changed') : tr('Your post')}
 		<span class="block text-sm font-normal text-muted">
 			{tr('Start a line with “-” for a list, or “##” for a heading. Links work by themselves.')}
 		</span>
 		<textarea
 			name="body"
 			required
-			rows="14"
+			rows={kind === 'update' ? 9 : 14}
+			placeholder={kind === 'update' ? tr('- One change on each line') : undefined}
 			maxlength={LIMITS.body}
 			value={start.body}
 			aria-invalid={!!errors.body}

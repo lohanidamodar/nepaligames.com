@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { blocks, excerpt, parsePost } from '../src/lib/devlog.ts';
+import { blocks, excerpt, parsePost, recentUpdates, type PostBrief } from '../src/lib/devlog.ts';
 
 const form = (o: Record<string, string>) => {
 	const f = new FormData();
@@ -45,10 +45,48 @@ test('a post is checked before it is kept', () => {
 	);
 	assert.deepEqual(good.errors, {});
 	assert.deepEqual(good.fields, {
+		kind: 'devlog',
+		version: '',
 		title: 'My first week',
 		body: 'A long enough text.\n\nYes.',
 		youtube: 'dQw4w9WgXcQ'
 	});
 	assert.equal(excerpt('## Hi\n- one two three', 9), 'one two…');
 	assert.equal(excerpt('## Hi'), 'Hi');
+	assert.equal(excerpt('- More maps\n- Less lag'), 'More maps · Less lag');
+});
+
+test('an update keeps its version without the word, and a devlog has none', () => {
+	const post = (kind: string, version: string) =>
+		parsePost(form({ kind, version, title: 'More maps', body: 'Three new maps to play on.' }));
+	assert.equal(post('update', 'v1.2').fields.version, '1.2');
+	assert.equal(post('update', ' Version 1.2  beta').fields.version, '1.2 beta');
+	assert.equal(post('update', 'Vasanta').fields.version, 'Vasanta');
+	assert.equal(post('update', '').errors.version, undefined);
+	assert.ok(post('update', '1'.repeat(21)).errors.version);
+	assert.equal(post('devlog', '1.2').fields.version, '');
+	assert.equal(post('other', '1.2').fields.kind, 'devlog');
+});
+
+test('a game shows once among updated games, and moves up at most once a week', () => {
+	const post = (slug: string, day: string, kind = 'update') =>
+		({ id: slug + day, slug, kind, date: `2027-01-${day}T00:00:00Z` }) as PostBrief;
+	const now = Date.parse('2027-01-20T00:00:00Z');
+	const list = [
+		post('a', '10'),
+		post('b', '12'),
+		post('a', '14'),
+		post('c', '19', 'devlog'),
+		post('d', '01')
+	];
+	// a moved on the 10th; its update of the 14th shows but does not lift it over b.
+	assert.deepEqual(
+		recentUpdates(list, now).map((p) => p.id),
+		['b12', 'a14', 'd01']
+	);
+	assert.equal(recentUpdates([...list, post('a', '17')], now)[0].id, 'a17');
+	assert.deepEqual(
+		recentUpdates(list, now, 10).map((p) => p.id),
+		['b12', 'a14']
+	);
 });
