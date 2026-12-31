@@ -1,13 +1,13 @@
+import { linkPlatforms, playLink } from '../src/lib/play.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import games from '../src/lib/data/games.json' with { type: 'json' };
 import { trailerOf } from '../src/lib/trailer.ts';
-import type { Game } from '../src/lib/types.ts';
+import type { Game, Platform } from '../src/lib/types.ts';
 import {
 	changes,
 	formValues,
 	imageType,
-	linkPlatforms,
 	parseSubmission,
 	slugify,
 	toLink,
@@ -135,8 +135,11 @@ test('checks image bytes, not names', () => {
 
 /** The form as it would be sent for a game, untouched. */
 const untouched = (s: Submission) => {
-	const { platformLinks, ...fields } = formValues(s);
-	const links = Object.entries(platformLinks).map(([p, urls]) => [`link-${p}`, urls]);
+	const { platformLinks, demoLinks, ...fields } = formValues(s);
+	const links = Object.entries(platformLinks).flatMap(([p, urls]) => [
+		[`link-${p}`, urls],
+		[`demo-${p}`, urls.flatMap((u, i) => (demoLinks[p as Platform].includes(u) ? [String(i)] : []))]
+	]);
 	return form({ ...fields, ...Object.fromEntries(links), nepali: 'on' });
 };
 
@@ -146,7 +149,7 @@ test('opening a catalogue game to edit and saving it changes nothing', () => {
 		const now = toSubmission(game);
 		const { value, errors } = parseSubmission(untouched(now), now);
 		assert.deepEqual(changes(now, value), [], game.slug);
-		const bare = (s: Submission) => s.links.map((l) => [l.type, l.label, l.url, l.price]);
+		const bare = (s: Submission) => s.links.map((l) => [l.type, l.label, l.url, l.price, l.demo]);
 		assert.deepEqual(bare(value), bare(now), game.slug);
 		assert.deepEqual(
 			Object.keys(errors).filter((k) => k === 'website' || k.startsWith('link-')),
@@ -205,4 +208,39 @@ test('lists what an edit changes', () => {
 		{ label: 'Title', before: 'Ring Rush', after: 'Ring Rush 2' },
 		{ label: 'Genres', before: 'Racing', after: 'Action, Racing' }
 	]);
+});
+
+test('a demo keeps to its own link, and the full game is played first', () => {
+	const { value, errors } = parseSubmission(
+		form({
+			platforms: ['windows', 'web'],
+			'link-windows': ['', 'me.itch.io/game', 'store.steampowered.com/app/1'],
+			'demo-windows': '2',
+			'link-web': 'me.itch.io/game',
+			'demo-web': '0'
+		})
+	);
+	assert.deepEqual(errors, {});
+	assert.deepEqual(
+		value.links.map((l) => [l.type, l.platforms, l.demo]),
+		[
+			['itch', ['windows'], undefined],
+			['steam', ['windows'], true],
+			['itch', ['web'], true]
+		]
+	);
+	const game = { ...value, status: 'released' as const };
+	assert.equal(playLink(game)?.demo, true);
+	const full = { type: 'web', label: '', url: 'https://a.com/', platforms: ['web' as const] };
+	assert.equal(playLink({ ...game, links: [...value.links, full] }), full);
+	assert.equal(playLink({ ...game, status: 'unavailable' }), undefined);
+	assert.equal(playLink({ ...game, platforms: ['windows'], links: [value.links[0]] }), undefined);
+	// Taking the tick away makes it the full game again.
+	const again = parseSubmission(
+		form({ platforms: ['web'], 'link-web': 'me.itch.io/game' }),
+		value
+	).value;
+	assert.equal('demo' in again.links[0], false);
+	assert.deepEqual(changes(value, value), []);
+	assert.ok(changes(value, again).some((c) => c.label === 'Demos'));
 });

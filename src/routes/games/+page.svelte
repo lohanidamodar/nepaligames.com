@@ -9,6 +9,7 @@
 	import PageHead from '#lib/components/PageHead.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { SITE, isLow, platformLabels, priceLabels } from '#lib/games.ts';
+	import { playLink } from '#lib/play.ts';
 	import { ldScript } from '#lib/jsonld.ts';
 	import type { Game, Platform } from '#lib/types.ts';
 
@@ -21,6 +22,8 @@
 	const platforms = $derived(params.getAll('platform') as Platform[]);
 	const genre = $derived(params.get('genre') ?? '');
 	const price = $derived(params.get('price') ?? '');
+	/** Only games, or demos, that open right in the browser. */
+	const instant = $derived(params.get('play') === 'browser');
 	const sort = $derived(params.get('sort') ?? 'featured');
 
 	// Follows the URL, but can be typed into ahead of it.
@@ -78,7 +81,8 @@
 					).includes(needle)) &&
 				(!platforms.length || platforms.some((p) => g.platforms.includes(p))) &&
 				(!genre || g.genres.includes(genre)) &&
-				(!price || g.price === price)
+				(!price || g.price === price) &&
+				(!instant || !!playLink(g))
 		);
 		const low = (a: Game, b: Game) => Number(isLow(a)) - Number(isLow(b));
 		const v = (g: Game) => votes.get(g.slug) ?? 0;
@@ -88,8 +92,8 @@
 		return list.sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || low(a, b));
 	});
 
-	const active = $derived(!!(q || platforms.length || genre || price));
-	const filterCount = $derived([genre, price].filter(Boolean).length + platforms.length);
+	const active = $derived(!!(q || platforms.length || genre || price || instant));
+	const filterCount = $derived([genre, price, instant].filter(Boolean).length + platforms.length);
 	// On phones the filters fold away behind a button; from sm up they are always shown.
 	let showFilters = $state(false);
 
@@ -177,6 +181,14 @@
 			</button>
 		</div>
 		<div id="game-filters" class={['mt-7 space-y-7 lg:block', showFilters ? 'block' : 'hidden']}>
+			{@render group(tr('Play now'), [
+				{
+					key: 'browser',
+					label: tr('Play in browser'),
+					on: instant,
+					pick: () => update({ play: instant ? null : 'browser' })
+				}
+			])}
 			{@render group(
 				tr('Platform'),
 				data.platforms.map((p) => ({

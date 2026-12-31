@@ -3,6 +3,7 @@
 	import { coverOf, initials, platformLabels, summary } from '#lib/games.ts';
 	import type { Launch } from '#lib/types.ts';
 	import Icon from './admin/Icon.svelte';
+	import PlayButton from './PlayButton.svelte';
 	import PlatformIcon from './PlatformIcon.svelte';
 	import VoteButton from './VoteButton.svelte';
 
@@ -69,8 +70,10 @@
 				{/each}
 			</ul>
 			{#each game.genres.slice(0, 2) as g (g)}<span class="hidden sm:inline">{tr(g)}</span>{/each}
+			<PlayButton {game} class="h-7! px-2.5! sm:hidden!" />
 		</div>
 	</div>
+	<PlayButton {game} class="hidden! sm:inline-flex!" />
 	<a
 		href={to(`/games/${game.slug}#comments`)}
 		aria-label={tr('{n} {comments} on {title}', {

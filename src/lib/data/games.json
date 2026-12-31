@@ -107,7 +107,7 @@
 					"type": "web",
 					"label": "Play in your browser",
 					"url": "https://gaun.dlohani.com.np/",
-					"price": "Free demo"
+					"demo": true
 				}
 			],
 			"developerUrl": "https://www.popupbits.com/games/gaun",

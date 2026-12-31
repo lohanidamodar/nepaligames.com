@@ -45,7 +45,12 @@ export const entry = {
 		.array(
 			z.object({
 				platform: z.enum(platformOptions),
-				links: z.array(z.string().max(500)).max(3).describe('Where to get it on this platform')
+				links: z.array(z.string().max(500)).max(3).describe('Where to get it on this platform'),
+				demo_links: z
+					.array(z.string().max(500))
+					.max(3)
+					.optional()
+					.describe('Those of the links that open a demo, not the full game')
 			})
 		)
 		.min(1)
@@ -90,9 +95,13 @@ function check(args: Entry, current?: Submission) {
 	};
 	for (const [key, value] of Object.entries(plain)) form.set(key, value ?? '');
 	for (const genre of args.genres) form.append('genres', genre);
-	for (const { platform, links } of args.platforms) {
+	for (const { platform, links, demo_links = [] } of args.platforms) {
 		form.append('platforms', platform);
-		for (const link of links) form.append(`link-${platform}`, link);
+		const all = [...new Set([...links, ...demo_links])];
+		for (const [i, link] of all.entries()) {
+			form.append(`link-${platform}`, link);
+			if (demo_links.includes(link)) form.append(`demo-${platform}`, String(i));
+		}
 	}
 	const { value, errors } = parseSubmission(form, current);
 	const problems = Object.entries(errors).map(
@@ -116,7 +125,11 @@ function asEntry(s: Submission): Omit<Entry, 'confirmed_by_user'> {
 		developer_website: v.developerUrl,
 		platforms: platformOptions
 			.filter((p) => v.platforms.includes(p))
-			.map((platform) => ({ platform, links: v.platformLinks[platform] })),
+			.map((platform) => ({
+				platform,
+				links: v.platformLinks[platform],
+				...(v.demoLinks[platform].length && { demo_links: v.demoLinks[platform] })
+			})),
 		game_website: v.website,
 		genres: v.genres as Entry['genres'],
 		price: v.price === 'paid' ? 'paid' : 'free',

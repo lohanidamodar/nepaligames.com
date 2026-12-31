@@ -1,4 +1,5 @@
 import mediaData from '#lib/data/media.json';
+import { playLink } from '#lib/play.ts';
 import type { Game, MediaEntry, Origin, Platform, Price, Status } from '#lib/types.ts';
 
 export const SITE = {
@@ -85,6 +86,11 @@ export function initials(title: string) {
 		.toUpperCase();
 }
 
+const playable = (g: Game) => {
+	const link = playLink(g);
+	return link ? [{ ...link, platforms: ['web' as const] }] : [];
+};
+
 /** What a card, a list and a search need of a game. The rest stays on the server. */
 export const lean = (g: Game): Game => ({
 	slug: g.slug,
@@ -96,7 +102,7 @@ export const lean = (g: Game): Game => ({
 	status: g.status,
 	added: g.added,
 	description: g.tagline ? '' : summary(g),
-	links: [],
+	links: playable(g),
 	...(g.titleNe && { titleNe: g.titleNe }),
 	...(g.developer && { developer: g.developer }),
 	...(g.publisher && { publisher: g.publisher }),

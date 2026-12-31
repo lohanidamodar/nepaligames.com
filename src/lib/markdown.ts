@@ -63,7 +63,9 @@ export function gameMarkdown(game: Game): string {
 	if (game.links.length) {
 		lines.push('', '## Links', '');
 		for (const l of game.links)
-			lines.push(`- [${l.label}](${l.url})${l.price ? `: ${l.price}` : ''}`);
+			lines.push(
+				`- [${l.label}](${l.url})${l.demo ? ' (demo)' : ''}${l.price ? `: ${l.price}` : ''}`
+			);
 	}
 	if (game.media?.youtube) lines.push('', `Trailer: ${trailerOf(game.media.youtube).watch}`);
 	lines.push(

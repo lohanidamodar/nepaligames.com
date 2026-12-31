@@ -24,7 +24,7 @@
 		summary
 	} from '#lib/games.ts';
 	import { ldScript, videoGameLd } from '#lib/jsonld.ts';
-	import { linkPlatforms } from '#lib/submission.ts';
+	import { linkPlatforms, playLink } from '#lib/play.ts';
 	import type { GameLink } from '#lib/types.ts';
 
 	let { data, form } = $props();
@@ -42,9 +42,31 @@
 		web: tr('Play in your browser')
 	};
 
+	const play = $derived(playLink(game));
+	const playText = $derived(play?.demo ? tr('Play the demo') : tr('Play now'));
+	const stores = $derived(storeLinks(game).filter((l) => l !== play));
+
+	// On phones the button stays in reach once it has scrolled away.
+	let playBox = $state<HTMLElement>();
+	let passed = $state(false);
+	$effect(() => {
+		passed = false;
+		if (!playBox) return;
+		const watch = new IntersectionObserver(([e]) => {
+			passed = !e.isIntersecting && e.boundingClientRect.top < 0;
+		});
+		watch.observe(playBox);
+		return () => watch.disconnect();
+	});
+
 	/** Names the platforms too, unless the store already says which it is. */
 	const storeText = (l: GameLink) => {
 		const on = list(linkPlatforms(l, game).map((p) => tr(platformLabels[p])));
+		if (l.demo) {
+			if (on === tr(platformLabels.web)) return tr('Play the demo in your browser');
+			const text = tr('Get the demo for {platforms}', { platforms: on });
+			return l.type === 'download' ? text : `${text} (${tr(l.label)})`;
+		}
 		if (l.type === 'download') return tr('Download for {platforms}', { platforms: on });
 		const text = storeIcon[l.type] ?? tr(l.label);
 		return ['steam', 'itch'].includes(l.type) && on ? `${text} (${on})` : text;
@@ -62,6 +84,27 @@
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html ldScript(videoGameLd(game, data.launch))}
 </svelte:head>
+
+{#snippet triangle()}
+	<svg viewBox="0 0 10 10" class="size-3.5 fill-current" aria-hidden="true">
+		<path d="M1.5 0.8v8.4a.5.5 0 0 0 .76.43l6.9-4.2a.5.5 0 0 0 0-.86l-6.9-4.2a.5.5 0 0 0-.76.43z" />
+	</svg>
+{/snippet}
+
+{#if play && passed}
+	<div
+		class="fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-30 px-4 pb-3 md:hidden"
+	>
+		<a
+			target="_blank"
+			rel="noopener"
+			href={outbound(play.url, game.slug)}
+			class="btn btn-main h-12 w-full gap-2.5 text-base shadow-lg"
+		>
+			{@render triangle()}{playText}
+		</a>
+	</div>
+{/if}
 
 <div class="glow absolute inset-x-0 top-0 -z-10 h-96" aria-hidden="true"></div>
 <article class="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
@@ -117,31 +160,45 @@
 			</div>
 			{#if game.tagline}<p class="mt-3 text-lg text-muted">{game.tagline}</p>{/if}
 
-			{#if storeLinks(game).length}
-				<ul class="mt-6 flex flex-col gap-2">
-					{#each storeLinks(game) as l (l.url)}
+			{#if play}
+				<a
+					bind:this={playBox}
+					target="_blank"
+					rel="noopener"
+					href={outbound(play.url, game.slug)}
+					class="btn btn-main mt-6 h-auto w-full flex-col gap-0.5 px-5 py-3"
+				>
+					<span class="flex items-center gap-2.5 text-lg">{@render triangle()}{playText}</span>
+					<span class="text-sm font-normal opacity-85">
+						{tr('In your browser, nothing to install')}
+					</span>
+				</a>
+			{/if}
+			{#if stores.length}
+				<ul class={['flex flex-col gap-2', play ? 'mt-2' : 'mt-6']}>
+					{#each stores as l (`${l.demo} ${l.url}`)}
 						<li>
 							<a
 								target="_blank"
 								rel="noopener"
 								href={outbound(l.url, game.slug)}
-								class="btn w-full btn-main px-5 py-3"
+								class={['btn w-full px-5 py-3', !play && 'btn-main']}
 							>
 								<span>{storeText(l)}</span>
-								{#if l.price}<span class="rounded-full bg-bg/15 px-2 py-0.5 text-sm">
+								{#if l.price}<span class="rounded-full bg-current/10 px-2 py-0.5 text-sm">
 										{l.price}
 									</span>{/if}
 							</a>
 						</li>
 					{/each}
 				</ul>
-			{:else}
+			{:else if !play}
 				{#if game.status === 'unavailable' || game.status === 'released'}
 					<p class="mt-6 text-sm text-muted">{tr('Not in any store we know of. More about it:')}</p>
 				{/if}
 				{#if otherLinks(game).length}
 					<ul class="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-						{#each otherLinks(game) as l (l.url)}
+						{#each otherLinks(game) as l (`${l.demo} ${l.url}`)}
 							<li>
 								<a
 									target="_blank"
@@ -309,7 +366,7 @@
 						<section aria-labelledby="links">
 							<h2 id="links" class="text-xl font-medium">{tr('Links')}</h2>
 							<ul class="mt-2 space-y-1">
-								{#each otherLinks(game) as l (l.url)}
+								{#each otherLinks(game) as l (`${l.demo} ${l.url}`)}
 									<li>
 										<a
 											target="_blank"

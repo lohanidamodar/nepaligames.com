@@ -99,6 +99,7 @@
 								>
 									{l.url}
 								</a>
+								{#if 'demo' in l && l.demo}<span class="pill">Demo</span>{/if}
 							</li>
 						{/each}
 					</ul>

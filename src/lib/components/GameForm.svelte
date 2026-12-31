@@ -60,9 +60,11 @@
 				Object.fromEntries(
 					platformOptions.map((p) => {
 						const links = values?.platformLinks[p] ?? [];
-						return [p, links.length ? [...links] : ['']];
+						const demos = values?.demoLinks[p] ?? [];
+						const boxes = links.map((url) => ({ url, demo: demos.includes(url) }));
+						return [p, boxes.length ? boxes : [{ url: '', demo: false }]];
 					})
-				) as Record<Platform, string[]>
+				) as Record<Platform, { url: string; demo: boolean }[]>
 		)
 	);
 	const examples: Record<Platform, string> = {
@@ -187,7 +189,7 @@
 						{#each rows[p], i (i)}
 							<input
 								name="link-{p}"
-								bind:value={rows[p][i]}
+								bind:value={rows[p][i].url}
 								inputmode="url"
 								maxlength="480"
 								placeholder={examples[p]}
@@ -197,14 +199,26 @@
 								})}
 								aria-invalid={!!errors[`link-${p}`]}
 								aria-describedby={errors[`link-${p}`] ? `link-${p}-error` : undefined}
-								class="{input} not-first:mt-2"
+								class="{input} not-first:mt-4"
 							/>
+							<label class="mt-2 flex w-fit cursor-pointer items-center gap-2 text-sm text-muted">
+								<input
+									type="checkbox"
+									name="demo-{p}"
+									value={String(i)}
+									bind:checked={rows[p][i].demo}
+									class="size-4 accent-crimson"
+								/>
+								{p === 'web'
+									? tr('This is a demo that plays in the browser')
+									: tr('This is a demo, not the full game')}
+							</label>
 						{/each}
 						{@render problem(`link-${p}`)}
 						{#if rows[p].length < 3}
 							<button
 								type="button"
-								onclick={() => rows[p].push('')}
+								onclick={() => rows[p].push({ url: '', demo: false })}
 								class="mt-2 text-sm font-medium text-crimson hover:underline"
 							>
 								{tr('Add another {platform} link', { platform: platformLabels[p] })}

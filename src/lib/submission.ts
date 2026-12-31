@@ -1,4 +1,5 @@
 import { genreOptions, platformOptions, statusOptions } from '#lib/options.ts';
+import { linkPlatforms, storePlatforms } from '#lib/play.ts';
 import { trailerKey, trailerOf } from '#lib/trailer.ts';
 import type { Game, GameLink, Platform, Price, Status } from '#lib/types.ts';
 
@@ -50,15 +51,6 @@ export function toLink(url: URL): GameLink {
 	return link('official_website', host);
 }
 
-const desktop: Platform[] = ['windows', 'macos', 'linux'];
-/** Stores that only serve some platforms. */
-const storePlatforms: Record<string, Platform[]> = {
-	google_play: ['android'],
-	apple_app_store: ['ios', 'macos'],
-	steam: desktop,
-	playstation_store: ['console']
-};
-
 /** The link for a platform: a store, a page to play on, or a download. */
 function gameLink(url: URL, platforms: Platform[]): GameLink {
 	const link = toLink(url);
@@ -66,23 +58,6 @@ function gameLink(url: URL, platforms: Platform[]): GameLink {
 	return platforms.every((p) => p === 'web')
 		? { ...link, type: 'web', label: 'Play in your browser', platforms }
 		: { ...link, type: 'download', platforms };
-}
-
-/** Which platforms a link is for. None means it is the game's website. */
-export function linkPlatforms(
-	link: GameLink,
-	game: { platforms: Platform[]; links: GameLink[] }
-): Platform[] {
-	if (link.platforms) return link.platforms;
-	if (link.type === 'official_website') return [];
-	const only = (l: GameLink) =>
-		l.type === 'web' ? (['web'] as Platform[]) : storePlatforms[l.type];
-	const own = only(link)?.filter((p) => game.platforms.includes(p));
-	if (own?.length) return own;
-	// A store for anything, such as itch.io, is for what the other links leave over.
-	const taken = game.links.filter((l) => l !== link).flatMap((l) => only(l) ?? []);
-	const left = game.platforms.filter((p) => !taken.includes(p));
-	return left.length ? left : game.platforms;
 }
 
 /** What we keep for a trailer link, if it is one. */
@@ -118,23 +93,37 @@ export const formValues = ({ links, ...s }: Submission) => ({
 			p,
 			links.filter((l) => linkPlatforms(l, { ...s, links }).includes(p)).map((l) => l.url)
 		])
+	) as Record<Platform, string[]>,
+	/** Those of the links that open a demo. */
+	demoLinks: Object.fromEntries(
+		platformOptions.map((p) => [
+			p,
+			links.filter((l) => l.demo && linkPlatforms(l, { ...s, links }).includes(p)).map((l) => l.url)
+		])
 	) as Record<Platform, string[]>
 });
 export type FormValues = ReturnType<typeof formValues>;
 
-const typedLinks = (form: FormData, p: Platform) =>
-	form
+const typedLinks = (form: FormData, p: Platform) => {
+	// The ticks say which of the boxes, counted from the top, holds a demo.
+	const demos = form.getAll(`demo-${p}`);
+	return form
 		.getAll(`link-${p}`)
-		.map((v) => String(v).trim())
-		.filter(Boolean);
+		.map((v, i) => ({ text: String(v).trim(), demo: demos.includes(String(i)) }))
+		.filter((l) => l.text);
+};
+const byPlatform = (list: (p: Platform) => string[]) =>
+	Object.fromEntries(platformOptions.map((p) => [p, list(p)])) as Record<Platform, string[]>;
 
 /** The same, but with addresses exactly as they were typed, to show next to an error. */
 export const typedValues = (form: FormData, s: Submission): FormValues => ({
 	...formValues(s),
-	platformLinks: Object.fromEntries(platformOptions.map((p) => [p, typedLinks(form, p)])) as Record<
-		Platform,
-		string[]
-	>,
+	platformLinks: byPlatform((p) => typedLinks(form, p).map((l) => l.text)),
+	demoLinks: byPlatform((p) =>
+		typedLinks(form, p)
+			.filter((l) => l.demo)
+			.map((l) => l.text)
+	),
 	website: String(form.get('website') ?? ''),
 	youtube: String(form.get('youtube') ?? ''),
 	developerUrl: String(form.get('developerUrl') ?? '')
@@ -149,6 +138,7 @@ const fieldLabels: Record<keyof FormValues, string> = {
 	nepalConnection: 'Who made it',
 	platforms: 'Platforms',
 	platformLinks: 'Links',
+	demoLinks: 'Demos',
 	website: 'Game website',
 	genres: 'Genres',
 	price: 'Price',
@@ -212,35 +202,42 @@ export function parseSubmission(
 
 	const known = current?.links ?? [];
 	const had = current && formValues(current);
-	const places = new Map<string, Platform[]>();
+	// One page can hold the full game for one platform and a demo for another.
+	const places = new Map<string, { href: string; demo: boolean; at: Platform[] }>();
 	for (const p of platforms) {
 		const typed = typedLinks(form, p);
-		const urls = typed.map(webUrl);
+		const urls = typed.map((l) => webUrl(l.text));
 		const key = `link-${p}`;
 		// A game listed earlier without this link can still be edited.
 		const excused = had?.platforms.includes(p) && !had.platformLinks[p].length;
 		if (urls.some((u) => !u))
-			errors[key] = `“${typed[urls.findIndex((u) => !u)].slice(0, 60)}” is not a web address.`;
-		else if (typed.some((t) => t.length > 480)) errors[key] = 'This link is too long.';
+			errors[key] = `“${typed[urls.findIndex((u) => !u)].text.slice(0, 60)}” is not a web address.`;
+		else if (typed.some((l) => l.text.length > 480)) errors[key] = 'This link is too long.';
 		else if (typed.length > 3) errors[key] = 'Add up to three links for each platform.';
 		else if (!typed.length && !excused && ['released', 'early-access'].includes(releaseStatus))
 			errors[key] = 'Add a link for this platform, or untick it.';
-		for (const url of urls) {
+		for (const [i, url] of urls.entries()) {
 			if (!url) continue;
 			const { type, label } = toLink(url);
 			if (storePlatforms[type] && !storePlatforms[type].includes(p))
 				errors[key] = `This is a link to ${label}, which is for another platform.`;
-			const at = places.get(url.href) ?? [];
-			if (!at.includes(p)) places.set(url.href, [...at, p]);
+			const { demo } = typed[i];
+			const id = `${demo} ${url.href}`;
+			const place = places.get(id) ?? { href: url.href, demo, at: [] };
+			if (!place.at.includes(p)) place.at.push(p);
+			places.set(id, place);
 		}
 	}
 	const rank = (l: GameLink) => {
 		const i = known.findIndex((k) => webUrl(k.url)?.href === webUrl(l.url)?.href);
 		return i < 0 ? known.length : i;
 	};
-	const links = [...places].map(([href, at]): GameLink => {
-		const old = known.find((l) => webUrl(l.url)?.href === href && l.type !== 'official_website');
-		return old ? { ...old, platforms: at } : gameLink(new URL(href), at);
+	const links = [...places.values()].map(({ href, demo, at }): GameLink => {
+		const same = known.filter((l) => webUrl(l.url)?.href === href && l.type !== 'official_website');
+		const old = same.find((l) => !!l.demo === demo) ?? same[0];
+		const link = old ? { ...old, platforms: at } : gameLink(new URL(href), at);
+		delete link.demo;
+		return demo ? { ...link, demo } : link;
 	});
 	const website = text(form, 'website');
 	const home = website ? webUrl(website) : undefined;

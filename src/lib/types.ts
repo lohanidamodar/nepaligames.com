@@ -12,6 +12,8 @@ export interface GameLink {
 	price?: string;
 	/** What it is for. Links without this are placed by `linkPlatforms`. */
 	platforms?: Platform[];
+	/** It opens a demo, not the full game. */
+	demo?: true;
 }
 
 export interface Game {

@@ -4,6 +4,7 @@
 	import { filmOf, platformLabels, priceLabels, statusLabels, summary } from '#lib/games.ts';
 	import type { Game } from '#lib/types.ts';
 	import GameArt from './GameArt.svelte';
+	import PlayButton from './PlayButton.svelte';
 	import PlayTrailer from './PlayTrailer.svelte';
 	import PlatformIcon from './PlatformIcon.svelte';
 	import VoteButton from './VoteButton.svelte';
@@ -48,8 +49,9 @@
 						? tr(priceLabels[game.price])
 						: ''}
 			</span>
-			{#if votes !== undefined}
-				<div class="ml-auto">
+			<div class="ml-auto flex shrink-0 items-center gap-1.5">
+				<PlayButton {game} />
+				{#if votes !== undefined}
 					<VoteButton
 						look="pill"
 						slug={game.slug}
@@ -57,8 +59,8 @@
 						{votes}
 						voted={!!page.data.ballot?.voted.includes(game.slug)}
 					/>
-				</div>
-			{/if}
+				{/if}
+			</div>
 		</div>
 	</div>
 </article>
