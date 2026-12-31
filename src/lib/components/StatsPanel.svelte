@@ -20,7 +20,7 @@
 		games: { slug: string; title: string }[];
 	} = $props();
 
-	let picked = $state('views');
+	let picked = $state('');
 	const shown = $derived(stats.metrics.find((m) => m.key === picked) ?? stats.metrics[0]);
 	const top = $derived(stats.top[shown.key] ?? []);
 	const most = $derived(top[0]?.n ?? 1);

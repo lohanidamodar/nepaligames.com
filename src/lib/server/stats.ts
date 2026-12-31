@@ -1,64 +1,83 @@
-import { createHash, randomBytes } from 'node:crypto';
-import { Query, type Models } from 'node-appwrite';
+import { AnalyticsDimension, AnalyticsInterval, Query } from 'node-appwrite';
 import type { RequestEvent } from '@sveltejs/kit';
 import { coverOf } from '#lib/games.ts';
 import { nepalDay } from '#lib/launches.ts';
-import { dayStart, lastDays, metric, type Hit } from '#lib/stats.ts';
-import { DB, admin, hasCode } from './appwrite.ts';
+import { dayStart, lastDays, metric, slugOfPage, type Hit } from '#lib/stats.ts';
+import { admin } from './appwrite.ts';
 import { COMMENTS, VOTES, all, board, type CommentRow, type VoteRow } from './launches.ts';
 import { filters } from './people.ts';
-import { ipOf } from './throttle.ts';
 
-/** One row for each game and day. It says how many, never who. */
-export const STATS = { databaseId: DB, tableId: 'stats' };
-interface StatRow extends Models.Row {
-	slug: string;
-	day: string;
-	views: number;
-	clicks: number;
-}
-export type Seen = 'views' | 'clicks';
+/** Appwrite Analytics counts visits; it is turned on in the settings of the site. */
+const propertyId = '6b35b3814e6f83b03ffd';
+/** Playing a trailer, opening a picture or sharing is not a click through to the game. */
+const NOT_STORES = [
+	'www.youtube.com',
+	'youtu.be',
+	'vimeo.com',
+	'img.itch.zone',
+	'www.facebook.com'
+];
+const people = Query.equal('trafficType', 'human');
+const clicked = [
+	Query.equal('eventName', 'outbound_link'),
+	...NOT_STORES.map((host) => Query.notEqual('props.hostname', host))
+];
+/** One filter holds up to 4,096 characters, so many games take several requests. */
+const AT_ONCE = 20;
 
-// Counts each visitor once a day per game. This lives in memory only, mixed
-// with a random key, so nothing about a visitor is ever stored.
-const PER_ADDRESS = 400;
-const secret = randomBytes(16);
-let memory = { day: '', seen: new Set<string>(), addresses: new Map<string, number>() };
-const scramble = (text: string) =>
-	createHash('sha256').update(secret).update(text).digest('base64').slice(0, 16);
+const pagesOf = (slug: string) => [`/games/${slug}`, `/ne/games/${slug}`];
 
-function isNew(event: RequestEvent, day: string, slug: string, what: Seen) {
-	if (memory.day !== day || memory.seen.size > 200_000)
-		memory = { day, seen: new Set(), addresses: new Map() };
-	const address = scramble(ipOf(event));
-	const used = memory.addresses.get(address) ?? 0;
-	// Many people can share an address on a phone network; a browser tells them apart.
-	const who = scramble(`${ipOf(event)}|${event.request.headers.get('user-agent')}|${slug}|${what}`);
-	if (memory.seen.has(who) || used >= PER_ADDRESS) return false;
-	memory.seen.add(who);
-	memory.addresses.set(address, used + 1);
-	return true;
-}
-
-export async function countSeen(event: RequestEvent, slug: string, what: Seen) {
-	const day = nepalDay(Date.now());
-	if (!isNew(event, day, slug, what)) return;
-	const { tables } = admin(event);
-	const rowId = createHash('sha256').update(`${day}:${slug}`).digest('hex').slice(0, 36);
-	const add = () => tables.incrementRowColumn({ ...STATS, rowId, column: what, value: 1 });
-	try {
-		await add();
-	} catch (e) {
-		if (!hasCode(e, 404)) throw e;
-		try {
-			const data = { slug, day, views: 0, clicks: 0, [what]: 1 };
-			await tables.createRow({ ...STATS, rowId, data });
-		} catch (e) {
-			// Another visitor started the row first.
-			if (!hasCode(e, 409)) throw e;
-			await add();
-		}
-	}
+/** Views and clicks by day, and by game over the days shown. Its days are in UTC. */
+async function visits(event: RequestEvent, span: string[], days: number, slugs?: string[]) {
+	const { analytics } = admin(event);
+	const groups: string[][] = [];
+	for (let i = 0; i < (slugs?.length ?? 0); i += AT_ONCE) groups.push(slugs!.slice(i, i + AT_ONCE));
+	const filtersOf = (group?: string[]) =>
+		group ? [Query.equal('page', group.flatMap(pagesOf))] : [Query.contains('page', '/games/')];
+	const daily = (queries: string[]) =>
+		analytics.listMetrics({
+			propertyId,
+			queries: [people, ...queries],
+			interval: AnalyticsInterval.OneDay,
+			startAt: `${span[0]}T00:00:00.000Z`
+		});
+	const byPage = (queries: string[]) =>
+		analytics.listMetrics({
+			propertyId,
+			queries: [people, ...queries],
+			dimensions: [AnalyticsDimension.Page],
+			startAt: `${span[days]}T00:00:00.000Z`,
+			limit: 100
+		});
+	const parts = await Promise.all(
+		(slugs ? groups : [undefined]).map(async (group) => {
+			const [views, clicks, topViews, topClicks] = await Promise.all([
+				// For the whole site every page counts, not only those of games.
+				daily(group ? filtersOf(group) : []),
+				daily([...clicked, ...filtersOf(group)]),
+				byPage([Query.equal('eventName', 'pageview'), ...filtersOf(group)]),
+				byPage([...clicked, ...filtersOf(group)])
+			]);
+			return { views, clicks, topViews, topClicks };
+		})
+	);
+	const list = (key: 'views' | 'clicks', count: 'pageviews' | 'events'): Hit[] =>
+		parts.flatMap((p) =>
+			p[key].metrics.map((m) => ({ day: String(m.date).slice(0, 10), n: Number(m[count] ?? 0) }))
+		);
+	const tops = (key: 'topViews' | 'topClicks'): Hit[] =>
+		parts.flatMap((p) =>
+			p[key].metrics.flatMap((m) => {
+				const slug = slugOfPage(String(m.value));
+				return slug ? [{ day: span[days], slug, n: Number(m.events ?? 0) }] : [];
+			})
+		);
+	return {
+		views: list('views', 'pageviews'),
+		clicks: list('clicks', 'events'),
+		topViews: tops('topViews'),
+		topClicks: tops('topClicks')
+	};
 }
 
 const CAP = 20_000;
@@ -97,32 +116,42 @@ export async function stats(event: RequestEvent, days: number, slugs?: string[])
 	const recent = [...mine, Query.greaterThanEqual('$createdAt', since)];
 	try {
 		const [seen, votes, comments, members, launches] = await Promise.all([
-			all<StatRow>(event, STATS, [...mine, Query.greaterThanEqual('day', span[0])], CAP).catch(
-				(e) => {
-					console.error('Could not load page views:', e);
-					return [];
-				}
-			),
+			visits(event, span, days, slugs).catch((e) => {
+				console.error('Could not load page views:', e);
+				return null;
+			}),
 			all<VoteRow>(event, VOTES, recent, CAP),
 			all<CommentRow>(event, COMMENTS, recent, CAP),
 			slugs ? [] : joined(event, since),
 			board(event)
 		]);
-		const pick = (what: Seen): Hit[] =>
-			seen.map((r) => ({ day: r.day, slug: r.slug, n: Number(r[what]) }));
-		const known = seen.some((r) => r.day === span[0]);
-		const sources: [string, string, Hit[], boolean?][] = [
-			['views', 'Page views', pick('views'), known],
-			['clicks', 'Link clicks', pick('clicks'), known],
-			['votes', 'Votes', dated(votes)],
-			['comments', 'Comments', dated(comments)]
+		// Only compare when counting had already begun back then.
+		const known = !!seen?.views.some((v) => v.day === span[0]);
+		interface Source {
+			key: string;
+			label: string;
+			hits: Hit[];
+			/** Hits by game, when they come apart from those by day. */
+			games?: Hit[];
+			comparable?: boolean;
+		}
+		const visited: Source[] = seen
+			? [
+					{ key: 'views', label: 'Page views', hits: seen.views, games: seen.topViews },
+					{ key: 'clicks', label: 'Link clicks', hits: seen.clicks, games: seen.topClicks }
+				].map((s) => ({ ...s, comparable: known }))
+			: [];
+		const sources: Source[] = [
+			...visited,
+			{ key: 'votes', label: 'Votes', hits: dated(votes) },
+			{ key: 'comments', label: 'Comments', hits: dated(comments) }
 		];
 		const shown = new Set(span.slice(days));
 		const games = new Map(launches.map((l) => [l.game.slug, l.game]));
 		const top = Object.fromEntries(
-			sources.map(([key, , hits]) => {
+			sources.map(({ key, hits, games: own }) => {
 				const sums = new Map<string, number>();
-				for (const h of hits)
+				for (const h of own ?? hits)
 					if (h.slug && h.n && shown.has(h.day)) sums.set(h.slug, (sums.get(h.slug) ?? 0) + h.n);
 				const list = [...sums]
 					.flatMap(([slug, n]) => {
@@ -137,13 +166,13 @@ export async function stats(event: RequestEvent, days: number, slugs?: string[])
 			})
 		);
 		if (!slugs) {
-			sources.push(['members', 'New members', members]);
+			sources.push({ key: 'members', label: 'New members', hits: members });
 			const started = launches.map((l) => ({ day: nepalDay(l.launchedAt), n: 1 }));
-			sources.push(['launches', 'Launches', started]);
+			sources.push({ key: 'launches', label: 'Launches', hits: started });
 		}
 		return {
 			dates: span.slice(days),
-			metrics: sources.map(([key, label, hits, ok]) => metric(key, label, hits, span, ok)),
+			metrics: sources.map((s) => metric(s.key, s.label, s.hits, span, s.comparable)),
 			top
 		};
 	} catch (e) {

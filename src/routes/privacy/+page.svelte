@@ -42,8 +42,10 @@
 			</li>
 		{/if}
 		<li>
-			<strong>Daily totals for each game:</strong> how many times its page was opened and its links were
-			clicked, so makers can see how it is doing. We do not store who did it.
+			<strong>Visits:</strong> which pages are opened and which links are clicked, with the country, browser,
+			device and the site a visitor came from. Appwrite, our host, counts this without cookies and does
+			not keep IP addresses, so it does not tell us who you are. Makers see only the totals for their
+			own games.
 		</li>
 		<li>
 			<strong>Limits against abuse:</strong> short-lived counters made from a scrambled form of your account

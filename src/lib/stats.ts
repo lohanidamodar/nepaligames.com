@@ -14,6 +14,9 @@ export function lastDays(n: number, now = Date.now()): string[] {
 /** When a day begins in Nepal. */
 export const dayStart = (day: string) => new Date(`${day}T00:00:00+05:45`).toISOString();
 
+/** The game a page belongs to, in either language. */
+export const slugOfPage = (path: string) => /^(?:\/ne)?\/games\/([^/?#]+)\/?$/.exec(path)?.[1];
+
 export interface Metric {
 	key: string;
 	label: string;

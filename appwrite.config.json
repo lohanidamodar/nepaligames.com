@@ -676,64 +676,6 @@
 					"orders": ["ASC"]
 				}
 			]
-		},
-		{
-			"$id": "stats",
-			"$permissions": [],
-			"databaseId": "main",
-			"name": "Stats",
-			"enabled": true,
-			"rowSecurity": false,
-			"columns": [
-				{
-					"key": "slug",
-					"type": "varchar",
-					"size": 80,
-					"required": true,
-					"array": false,
-					"default": null
-				},
-				{
-					"key": "day",
-					"type": "varchar",
-					"size": 10,
-					"required": true,
-					"array": false,
-					"default": null
-				},
-				{
-					"key": "views",
-					"type": "integer",
-					"required": false,
-					"array": false,
-					"min": 0,
-					"max": 1000000000,
-					"default": 0
-				},
-				{
-					"key": "clicks",
-					"type": "integer",
-					"required": false,
-					"array": false,
-					"min": 0,
-					"max": 1000000000,
-					"default": 0
-				}
-			],
-			"indexes": [
-				{
-					"key": "day",
-					"type": "key",
-					"columns": ["day"],
-					"orders": ["ASC"]
-				},
-				{
-					"key": "slug_day",
-					"type": "key",
-					"columns": ["slug", "day"],
-					"orders": ["ASC", "ASC"]
-				}
-			]
 		}
 	],
 	"buckets": [
@@ -773,7 +715,8 @@
 				"files.read",
 				"files.write",
 				"users.read",
-				"users.write"
+				"users.write",
+				"analytics.read"
 			]
 		}
 	]

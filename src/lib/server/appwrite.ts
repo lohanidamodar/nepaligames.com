@@ -1,5 +1,6 @@
 import {
 	Account,
+	Analytics,
 	AppwriteException,
 	Avatars,
 	Client,
@@ -29,6 +30,7 @@ export function admin(event: Pick<RequestEvent, 'request'>) {
 		.setRequest({ headers: Object.fromEntries(event.request.headers) });
 	return {
 		account: new Account(client),
+		analytics: new Analytics(client),
 		tables: new TablesDB(client),
 		storage: new Storage(client),
 		users: new Users(client)

@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { change, dayStart, lastDays, metric, rangeOf, ticks } from '../src/lib/stats.ts';
+import {
+	change,
+	dayStart,
+	lastDays,
+	metric,
+	rangeOf,
+	slugOfPage,
+	ticks
+} from '../src/lib/stats.ts';
 
 test('days follow the calendar in Nepal', () => {
 	// 18:30 in London on the 30th is already the 31st in Kathmandu.
@@ -35,6 +43,13 @@ test('axes have round whole steps that cover the data', () => {
 		assert.ok(t.at(-1)! >= max && t.length >= 2 && t.length <= 6, `${max}: ${t}`);
 		assert.ok(t.every(Number.isInteger), `${max}: ${t}`);
 	}
+});
+
+test('knows which game a page belongs to', () => {
+	assert.equal(slugOfPage('/games/gaun'), 'gaun');
+	assert.equal(slugOfPage('/ne/games/gaun/'), 'gaun');
+	for (const other of ['/games', '/games/gaun/edit', '/ne', '/developers/gaun'])
+		assert.equal(slugOfPage(other), undefined);
 });
 
 test('only offers the ranges we have', () => {
