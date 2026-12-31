@@ -4,7 +4,15 @@ import { coverOf } from '#lib/games.ts';
 import { nepalDay } from '#lib/launches.ts';
 import { dayStart, lastDays, metric, slugOfPage, type Hit } from '#lib/stats.ts';
 import { admin } from './appwrite.ts';
-import { COMMENTS, VOTES, all, board, type CommentRow, type VoteRow } from './launches.ts';
+import {
+	COMMENTS,
+	VOTES,
+	all,
+	board,
+	everyGame,
+	type CommentRow,
+	type VoteRow
+} from './launches.ts';
 import { filters } from './people.ts';
 
 /** Appwrite Analytics counts visits; it is turned on in the settings of the site. */
@@ -147,7 +155,8 @@ export async function stats(event: RequestEvent, days: number, slugs?: string[])
 			{ key: 'comments', label: 'Comments', hits: dated(comments) }
 		];
 		const shown = new Set(span.slice(days));
-		const games = new Map(launches.map((l) => [l.game.slug, l.game]));
+		// Games about Nepal made elsewhere have pages too, and visitors.
+		const games = new Map((await everyGame(event)).map((g) => [g.slug, g]));
 		const top = Object.fromEntries(
 			sources.map(({ key, hits, games: own }) => {
 				const sums = new Map<string, number>();

@@ -1,5 +1,6 @@
 import { brief, desk, deskActions, reportGroups } from '#lib/server/moderation.ts';
 import { headcount, people } from '#lib/server/people.ts';
+import { everyGame } from '#lib/server/launches.ts';
 import { stats } from '#lib/server/stats.ts';
 import { rangeOf } from '#lib/stats.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -62,8 +63,8 @@ export const load: PageServerLoad = async (event) => {
 		charts,
 		days,
 		game,
-		games: live
-			.map((l) => ({ slug: l.slug, title: named(l.slug) }))
+		games: (await everyGame(event))
+			.map((g) => ({ slug: g.slug, title: g.title }))
 			.sort((a, b) => a.title.localeCompare(b.title)),
 		totals: [
 			{ label: 'Live games', value: live.length },
