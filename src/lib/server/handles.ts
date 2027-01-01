@@ -41,6 +41,13 @@ export async function handleOwner(event: Event, handle: string) {
 	return row && row.userId !== NOBODY ? row.userId : undefined;
 }
 
+/** The first of these that nobody has or had. */
+export async function firstFree(event: Event, handles: string[]) {
+	if (!handles.length) return undefined;
+	const taken = new Set((await list(event, [Query.equal('$id', handles)])).map((r) => r.$id));
+	return handles.find((h) => !taken.has(h));
+}
+
 /** The current handle of each of these people. */
 export async function handlesOf(event: Event, userIds: string[]) {
 	const found = new Map<string, string>();

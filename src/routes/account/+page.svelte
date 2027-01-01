@@ -7,6 +7,7 @@
 	import { AGENTS_OPEN } from '#lib/guide.ts';
 
 	import GameCard from '#lib/components/GameCard.svelte';
+	import MakerNotice from '#lib/components/MakerNotice.svelte';
 	import Menu, { type MenuItem } from '#lib/components/Menu.svelte';
 	import ReportLink from '#lib/components/ReportLink.svelte';
 	import StatsPanel from '#lib/components/StatsPanel.svelte';
@@ -65,6 +66,8 @@
 </script>
 
 <Seo noindex title={tr('Your dashboard')} />
+
+<MakerNotice />
 
 {#if data.submitted || data.edited}
 	<p role="status" class="mb-8 rounded-xl bg-marigold-soft px-5 py-4 text-ink">

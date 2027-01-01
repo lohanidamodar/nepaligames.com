@@ -74,6 +74,8 @@ export interface Viewer {
 	admin: boolean;
 	/** They agreed to emails about new games. */
 	news?: boolean;
+	/** When they last put a maker's notice away. */
+	noticeSeen?: string;
 }
 
 /** A game on the launch board, with its community numbers. */

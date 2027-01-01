@@ -16,6 +16,19 @@ export interface Change {
 /** What is new on the site, for players and makers. Newest first. */
 export const changelog: Change[] = [
 	{
+		id: 'maker-notice',
+		date: '2027-01-01',
+		href: '/account',
+		en: {
+			title: 'Know when your game is live',
+			text: 'Your account now tells you when your game goes live. If your maker page has no short address yet, you can choose one there.'
+		},
+		ne: {
+			title: 'खेल सार्वजनिक भएको थाहा पाउनुहोस्',
+			text: 'तपाईंको खेल सार्वजनिक भएपछि अब खातामै देखिन्छ। निर्माता पृष्ठको छोटो ठेगाना छैन भने त्यहीँ छान्न सकिन्छ।'
+		}
+	},
+	{
 		id: 'store-link',
 		date: '2027-01-01',
 		href: '/submit',

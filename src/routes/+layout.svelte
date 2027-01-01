@@ -91,10 +91,16 @@
 				{#if data.viewer}
 					<a
 						href={to('/account')}
-						aria-label={tr('Your account, {name}', { name: data.viewer.name })}
-						class="shrink-0 rounded-full"
+						aria-label={tr('Your account, {name}', { name: data.viewer.name }) +
+							(data.notice ? `. ${tr('There is something new for you')}` : '')}
+						class="relative shrink-0 rounded-full"
 					>
 						<Avatar id={data.viewer.id} name={data.viewer.name} size={32} />
+						{#if data.notice}
+							<span
+								class="absolute -top-0.5 -right-0.5 size-3 rounded-full border-2 border-bg bg-crimson"
+							></span>
+						{/if}
 					</a>
 				{:else}
 					<a href={to('/signin')} class="btn h-9 bg-transparent px-3"> {tr('Sign in')} </a>

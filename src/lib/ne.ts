@@ -517,6 +517,17 @@ export const words: Words['words'] = {
 	Photo: 'फोटो',
 	'JPG, PNG or WebP, under 4 MB.': 'JPG, PNG वा WebP, ४ MB भन्दा सानो।',
 	Name: 'नाम',
+	'{title} is live!': '{title} सार्वजनिक भयो!',
+	'Your games are live: {titles}': 'तपाईंका खेलहरू सार्वजनिक भए: {titles}',
+	'Give your maker page a short address': 'आफ्नो निर्माता पृष्ठलाई छोटो ठेगाना दिनुहोस्',
+	'Choose an address, so your maker page has a short link to share.':
+		'ठेगाना छान्नुहोस्, अनि तपाईंको निर्माता पृष्ठको छोटो लिङ्क सबैलाई पठाउन सकिन्छ।',
+	'Save address': 'ठेगाना सेभ गर्नुहोस्',
+	'Your page has a new address': 'तपाईंको पृष्ठको नयाँ ठेगाना',
+	'There is something new for you': 'तपाईंका लागि नयाँ कुरा छ',
+	'Your browser did not copy it': 'ब्राउजरले कपी गरेन',
+	'Not now': 'अहिले होइन',
+	'Got it': 'बुझेँ',
 	'Page address (optional)': 'पृष्ठको ठेगाना (ऐच्छिक)',
 	'Letters, numbers and hyphens. If you change it later, the old one still leads to you.':
 		'अंग्रेजी अक्षर, अङ्क र हाइफन। पछि बदले पनि पुरानो ठेगानाबाट तपाईंकै पृष्ठ खुल्छ।',

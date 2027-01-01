@@ -1,5 +1,6 @@
 import { lean } from '#lib/games.ts';
-import { redirect, type RequestEvent } from '@sveltejs/kit';
+import { fail, redirect, type RequestEvent } from '@sveltejs/kit';
+import { cleanHandle, handleProblem } from '#lib/handle.ts';
 import { inLang } from '#lib/lang.ts';
 import { accountFor } from '#lib/server/appwrite.ts';
 import { SESSION_COOKIE, cookieOptions, requireViewer } from '#lib/server/auth.ts';
@@ -17,6 +18,9 @@ import { rangeOf } from '#lib/stats.ts';
 import { dateOf, postsBy } from '#lib/server/devlogs.ts';
 import { activity, makerCard } from '#lib/server/dashboard.ts';
 import { withdrawGame } from '#lib/server/people.ts';
+import { takeHandle } from '#lib/server/handles.ts';
+import { seeNotice } from '#lib/server/notices.ts';
+import { allow } from '#lib/server/throttle.ts';
 import { profileOf } from '#lib/server/profiles.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -73,6 +77,22 @@ const slugOf = async (event: RequestEvent) =>
 	String((await event.request.formData()).get('slug') ?? '');
 
 export const actions: Actions = {
+	address: async (event) => {
+		const { id } = requireViewer(event);
+		const address = cleanHandle(String((await event.request.formData()).get('address') ?? ''));
+		const wrong = handleProblem(address);
+		if (wrong) return fail(400, { addressError: wrong });
+		if (!(await allow(event, 'profile', id, 30)))
+			return fail(429, { addressError: 'You are saving very often. Try again later.' });
+		const refused = await takeHandle(event, id, address);
+		if (refused) return fail(400, { addressError: refused });
+		await seeNotice(event);
+		return { address };
+	},
+	seen: async (event) => {
+		requireViewer(event);
+		await seeNotice(event);
+	},
 	withdraw: async (event) => {
 		await withdrawGame(event, await slugOf(event), requireViewer(event).id);
 		return { done: 'Game deleted.' };

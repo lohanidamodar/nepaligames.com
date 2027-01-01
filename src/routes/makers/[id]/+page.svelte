@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { num, to, tr } from '#lib/tr.ts';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import MakerNotice from '#lib/components/MakerNotice.svelte';
 	import GameCard from '#lib/components/GameCard.svelte';
 	import PostCard from '#lib/components/PostCard.svelte';
 	import { SITE } from '#lib/games.ts';
@@ -45,6 +46,7 @@
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
+	{#if data.mine}<MakerNotice />{/if}
 	<div class="flex flex-col gap-6 sm:flex-row sm:items-start">
 		<Avatar id={data.id} name={data.name} size={112} />
 		<div class="min-w-0 flex-1">
