@@ -1,12 +1,27 @@
 <script lang="ts">
 	import { tr } from '#lib/tr.ts';
-	import type { Listing } from '#lib/listing.ts';
+	import { fromItchData, sourceOf, type Listing } from '#lib/listing.ts';
 
 	let { onfill }: { onfill: (listing: Listing) => void } = $props();
 	let link = $state('');
 	let busy = $state(false);
 	let said = $state('');
 	let bad = $state(false);
+
+	/** itch.io may turn our server away, but it lets any page read the basics. */
+	async function askItch(): Promise<Listing | undefined> {
+		const at = sourceOf(link);
+		if (at?.store !== 'itch') return undefined;
+		try {
+			const answer = await fetch(`https://${at.maker}.itch.io/${at.game}/data.json`, {
+				credentials: 'omit',
+				referrerPolicy: 'no-referrer'
+			});
+			return answer.ok ? fromItchData(await answer.json(), at.maker, at.game) : undefined;
+		} catch {
+			return undefined;
+		}
+	}
 
 	async function go() {
 		if (busy || !link.trim()) return;
@@ -19,7 +34,9 @@
 		}).catch(() => undefined);
 		const listing: Listing | undefined = answer?.ok
 			? await answer.json().catch(() => undefined)
-			: undefined;
+			: answer?.status === 502
+				? await askItch()
+				: undefined;
 		busy = false;
 		bad = !listing;
 		if (listing) {
@@ -28,6 +45,8 @@
 				'Filled in from {store}. Check every part, and add what is missing. What you had written is still there.',
 				{ store: listing.store }
 			);
+			if (!listing.platforms.length)
+				said += ` ${tr('It did not say where the game runs, so tick its platforms. The link is already there.')}`;
 		} else if (answer?.status === 400)
 			said = tr(
 				'This is not a link to a game on Google Play, the App Store, Steam or itch.io. You can still fill in the form yourself.'

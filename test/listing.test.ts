@@ -4,6 +4,7 @@ import {
 	cut,
 	fromApple,
 	fromItch,
+	fromItchData,
 	fromPlay,
 	fromSteam,
 	genresFrom,
@@ -150,4 +151,15 @@ test('App Store, Steam and itch.io', () => {
 	);
 	assert.equal(itch.youtube, 'https://www.youtube.com/watch?v=DMYY6KS2kmQ');
 	assert.equal(itch.pictures.length, 1);
+
+	const short = fromItchData(
+		{ title: 'Didi', price: '$4.00', tags: ['horror', 'rpg'], authors: [{ name: 'Ashim' }] },
+		'a',
+		'didi'
+	)!;
+	assert.deepEqual(
+		[short.title, short.developer, short.price, short.genres.sort(), short.platforms],
+		['Didi', 'Ashim', 'paid', ['Horror', 'RPG'], []]
+	);
+	assert.equal(fromItchData({ errors: ['x'] }, 'a', 'b'), undefined);
 });

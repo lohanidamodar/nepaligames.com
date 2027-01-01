@@ -266,6 +266,27 @@ export function fromSteam(data: any, id: string): Listing | undefined {
 		}))
 	});
 }
+/** The short version itch.io gives to any website. It has no platforms and no long text. */
+export function fromItchData(data: any, maker: string, game: string): Listing | undefined {
+	if (!data?.title) return undefined;
+	return tidy({
+		store: 'itch.io',
+		url: `https://${maker}.itch.io/${game}`,
+		title: data.title,
+		developer: data.authors?.[0]?.name ?? '',
+		developerUrl: site(data.authors?.[0]?.url),
+		tagline: '',
+		description: '',
+		website: '',
+		platforms: [],
+		demo: false,
+		genres: genresFrom(data.tags ?? []),
+		price: /[1-9]/.test(String(data.price ?? '')) ? 'paid' : 'free',
+		releaseStatus: 'released',
+		youtube: '',
+		pictures: []
+	});
+}
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
 const itchPlatforms: Record<string, Platform> = {

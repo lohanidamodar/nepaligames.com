@@ -608,6 +608,8 @@ export const words: Words['words'] = {
 		'धेरै पटक प्रयास भयो। एक घण्टा पर्खनुहोस्, वा फारम आफैँ भर्नुहोस्।',
 	'We could not read this page. Check the link, or fill in the form yourself.':
 		'यो पृष्ठ पढ्न सकिएन। लिङ्क जाँच्नुहोस्, वा फारम आफैँ भर्नुहोस्।',
+	'It did not say where the game runs, so tick its platforms. The link is already there.':
+		'खेल केमा चल्छ भन्ने त्यहाँ थिएन, त्यसैले प्लेटफर्ममा चिन्ह लगाउनुहोस्। लिङ्क पहिले नै राखिएको छ।',
 	'Or use a screenshot from the store': 'वा स्टोरको स्क्रिनसट प्रयोग गर्नुहोस्',
 	'Use screenshot {n} as the cover': 'स्क्रिनसट {n} लाई कभर बनाउनुहोस्',
 	'Getting the picture…': 'तस्बिर ल्याउँदै…',

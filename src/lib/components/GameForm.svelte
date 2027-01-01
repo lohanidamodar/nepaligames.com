@@ -109,6 +109,10 @@
 			if (price.value === 'free') price.value = l.price;
 			if (status.value === 'released') status.value = l.releaseStatus;
 		}
+		// Without platforms, the link waits under the likely ones. Unticked ones are never sent.
+		if (!l.platforms.length)
+			for (const p of ['windows', 'macos', 'linux', 'web'] as const)
+				if (rows[p].length === 1 && !rows[p][0].url.trim()) rows[p][0].url = l.url;
 		for (const p of l.platforms) {
 			for (const b of ticks('platforms')) if (b.value === p) b.checked = true;
 			if (rows[p].some((r) => r.url.trim() === l.url)) continue;
