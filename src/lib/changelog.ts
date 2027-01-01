@@ -16,6 +16,27 @@ export interface Change {
 /** What is new on the site, for players and makers. Newest first. */
 export const changelog: Change[] = [
 	{
+		id: 'store-link',
+		date: '2027-01-01',
+		href: '/submit',
+		en: {
+			title: 'Fill in the form from a store link',
+			text: 'Is your game on Google Play, the App Store, Steam or itch.io? Paste the link when you launch it, and we fill in what we can.',
+			points: [
+				'You can use a wide screenshot from the store as the cover.',
+				'Check everything before you send it. You can change any part.'
+			]
+		},
+		ne: {
+			title: 'स्टोरको लिङ्कबाट फारम भर्नुहोस्',
+			text: 'तपाईंको खेल Google Play, App Store, Steam वा itch.io मा छ? खेल पठाउँदा लिङ्क टाँस्नुहोस्, सकेसम्म हामी भरिदिन्छौँ।',
+			points: [
+				'स्टोरको चौडा स्क्रिनसटलाई कभर बनाउन सकिन्छ।',
+				'पठाउनुअघि सबै जाँच्नुहोस्। जुनसुकै कुरा बदल्न सकिन्छ।'
+			]
+		}
+	},
+	{
 		id: 'updates',
 		date: '2026-12-31',
 		href: '/devlogs',

@@ -595,6 +595,24 @@ export const words: Words['words'] = {
 	'A page about this game, not a store.': 'यो खेलबारेको पृष्ठ, स्टोर होइन।',
 	'New cover image (optional)': 'नयाँ कभर तस्बिर (ऐच्छिक)',
 	'Cover image': 'कभर तस्बिर',
+	'Already on a store?': 'खेल कुनै स्टोरमा पहिले नै छ?',
+	'Paste a link from Google Play, the App Store, Steam or itch.io, and we fill in what we can.':
+		'Google Play, App Store, Steam वा itch.io को लिङ्क टाँस्नुहोस्, सकेसम्म हामी भरिदिन्छौँ।',
+	'Reading…': 'पढ्दै…',
+	'Fill in': 'भर्नुहोस्',
+	'Filled in from {store}. Check every part, and add what is missing. What you had written is still there.':
+		'{store} बाट भरियो। सबै कुरा जाँच्नुहोस् र नपुगेको थप्नुहोस्। तपाईंले लेखिसकेको कुरा जस्ताको तस्तै छ।',
+	'This is not a link to a game on Google Play, the App Store, Steam or itch.io. You can still fill in the form yourself.':
+		'यो Google Play, App Store, Steam वा itch.io मा भएको खेलको लिङ्क होइन। फारम आफैँ भर्न पनि सक्नुहुन्छ।',
+	'That was a lot of tries. Wait an hour, or fill in the form yourself.':
+		'धेरै पटक प्रयास भयो। एक घण्टा पर्खनुहोस्, वा फारम आफैँ भर्नुहोस्।',
+	'We could not read this page. Check the link, or fill in the form yourself.':
+		'यो पृष्ठ पढ्न सकिएन। लिङ्क जाँच्नुहोस्, वा फारम आफैँ भर्नुहोस्।',
+	'Or use a screenshot from the store': 'वा स्टोरको स्क्रिनसट प्रयोग गर्नुहोस्',
+	'Use screenshot {n} as the cover': 'स्क्रिनसट {n} लाई कभर बनाउनुहोस्',
+	'Getting the picture…': 'तस्बिर ल्याउँदै…',
+	'We could not get this picture. Try another, or choose a file.':
+		'यो तस्बिर ल्याउन सकिएन। अर्को छान्नुहोस्, वा फाइल छान्नुहोस्।',
 	'{w} × {h} pixels, wide 16:9. JPG, PNG or WebP, under 4 MB. Other shapes are not accepted.':
 		'{w} × {h} पिक्सेल, १६:९ आकार। JPG, PNG वा WebP, ४ MB भन्दा सानो। अरू आकार स्वीकार हुँदैन।',
 	'See examples and a prompt for AI': 'नमुना र एआईका लागि निर्देशन हेर्नुहोस्',

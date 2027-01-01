@@ -9,6 +9,8 @@
 	import type { Platform } from '#lib/types.ts';
 	import { trailerId, type FormValues } from '#lib/submission.ts';
 	import PlayTrailer from '#lib/components/PlayTrailer.svelte';
+	import StoreFill from '#lib/components/StoreFill.svelte';
+	import type { Listing } from '#lib/listing.ts';
 
 	let {
 		errors = {},
@@ -72,6 +74,71 @@
 				) as Record<Platform, { url: string; demo: boolean }[]>
 		)
 	);
+	let page = $state<HTMLFormElement>();
+	let coverBox = $state<HTMLInputElement>();
+	/** The store's screenshots that are wide enough to be a cover. */
+	let shots = $state<Listing['pictures']>([]);
+	let wide = $state<Record<string, boolean>>({});
+	let picking = $state('');
+	let pickFailed = $state(false);
+
+	/** Starts the form with what a store says. Never replaces what someone wrote or chose. */
+	function fillFrom(l: Listing) {
+		if (!page) return;
+		const boxes = [...page.elements] as (HTMLInputElement | HTMLSelectElement)[];
+		const all = (name: string) => boxes.filter((b) => b.name === name);
+		for (const name of [
+			'title',
+			'tagline',
+			'description',
+			'website',
+			'developer',
+			'developerUrl'
+		] as const) {
+			const [box] = all(name);
+			if (box && !box.value.trim()) box.value = l[name];
+		}
+		if (!trailer.trim()) trailer = l.youtube;
+		const ticks = (name: string) => all(name) as HTMLInputElement[];
+		if (!ticks('genres').some((b) => b.checked))
+			for (const b of ticks('genres')) b.checked = l.genres.includes(b.value);
+		// Only the first store sets these, unless someone already did.
+		if (!ticks('platforms').some((b) => b.checked)) {
+			const [price] = all('price');
+			const [status] = all('releaseStatus');
+			if (price.value === 'free') price.value = l.price;
+			if (status.value === 'released') status.value = l.releaseStatus;
+		}
+		for (const p of l.platforms) {
+			for (const b of ticks('platforms')) if (b.value === p) b.checked = true;
+			if (rows[p].some((r) => r.url.trim() === l.url)) continue;
+			const free = rows[p].find((r) => !r.url.trim());
+			if (free) Object.assign(free, { url: l.url, demo: l.demo });
+			else if (rows[p].length < 3) rows[p].push({ url: l.url, demo: l.demo });
+		}
+		const known = new Set(shots.map((s) => s.full));
+		shots = [...shots, ...l.pictures.filter((s) => !known.has(s.full))];
+	}
+
+	/** Puts a store's screenshot in the cover box, as if it had been chosen from the computer. */
+	async function pick(shot: Listing['pictures'][number]) {
+		if (picking || !coverBox) return;
+		picking = shot.full;
+		pickFailed = false;
+		try {
+			const answer = await fetch(`/api/listing/picture?from=${encodeURIComponent(shot.full)}`);
+			if (!answer.ok) throw new Error(String(answer.status));
+			const files = new DataTransfer();
+			files.items.add(new File([await answer.blob()], 'cover.webp', { type: 'image/webp' }));
+			coverBox.files = files.files;
+			await showCover(coverBox);
+		} catch {
+			pickFailed = true;
+		} finally {
+			picking = '';
+		}
+	}
+
 	const examples: Record<Platform, string> = {
 		android: tr('Google Play, itch.io or a download page'),
 		ios: tr('App Store'),
@@ -141,6 +208,7 @@
 {/snippet}
 
 <form
+	bind:this={page}
 	method="post"
 	enctype="multipart/form-data"
 	class="mt-8 space-y-7"
@@ -161,6 +229,7 @@
 	{/if}
 
 	{#if !editing}
+		<StoreFill onfill={fillFrom} />
 		<fieldset>
 			<legend class="font-medium">{tr('Did you make this game?')}</legend>
 			<div class="mt-2 flex flex-wrap gap-2">
@@ -286,6 +355,7 @@
 		<input
 			type="file"
 			name="cover"
+			bind:this={coverBox}
 			required={!editing}
 			accept="image/jpeg,image/png,image/webp"
 			aria-invalid={!!errors.cover}
@@ -317,6 +387,44 @@
 		{/if}
 		{@render problem('cover')}
 	</label>
+	{#if shots.length}
+		<div class={shots.some((s) => wide[s.full]) ? '' : 'hidden'}>
+			<p class="font-medium">{tr('Or use a screenshot from the store')}</p>
+			<div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
+				{#each shots as shot, i (shot.full)}
+					<button
+						type="button"
+						onclick={() => pick(shot)}
+						disabled={!!picking}
+						class="overflow-hidden rounded-xl border border-line hover:border-ink disabled:opacity-60 {wide[
+							shot.full
+						]
+							? ''
+							: 'hidden'}"
+					>
+						<img
+							src={shot.small}
+							alt={tr('Use screenshot {n} as the cover', { n: i + 1 })}
+							referrerpolicy="no-referrer"
+							class="aspect-video w-full object-cover"
+							onload={(e) => {
+								const { naturalWidth: w, naturalHeight: h } = e.currentTarget as HTMLImageElement;
+								// Close enough to 16:9 to lose only a little at the edges.
+								wide[shot.full] = w / h >= 1.5 && w / h <= 2.25;
+							}}
+						/>
+					</button>
+				{/each}
+			</div>
+			<p aria-live="polite" class="mt-2 text-muted empty:hidden">
+				{picking
+					? tr('Getting the picture…')
+					: pickFailed
+						? tr('We could not get this picture. Try another, or choose a file.')
+						: ''}
+			</p>
+		</div>
+	{/if}
 
 	<fieldset>
 		<legend class="font-medium">
