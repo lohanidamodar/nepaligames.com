@@ -1,9 +1,9 @@
 import { coverOf } from '#lib/games.ts';
-import { developers } from '#lib/server/catalogue.ts';
+import { studios } from '#lib/server/launches.ts';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = () => ({
-	developers: developers.map((d) => {
+export const load: PageServerLoad = async (event) => ({
+	developers: (await studios(event)).map((d) => {
 		const art = d.games.map(coverOf).find((a) => a.icon || a.coverSmall);
 		return {
 			slug: d.slug,

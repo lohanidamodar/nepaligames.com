@@ -1,4 +1,4 @@
-import mediaData from '#lib/data/media.json';
+import mediaData from '#lib/data/media.json' with { type: 'json' };
 import { playLink } from '#lib/play.ts';
 import type { Game, MediaEntry, Origin, Platform, Price, Status } from '#lib/types.ts';
 
@@ -179,9 +179,10 @@ export const originPages: Record<Origin, { path: string; title: string; descript
 
 export function developerDescription(d: Developer) {
 	const n = `${d.games.length} ${d.games.length === 1 ? 'game' : 'games'}`;
-	const where = d.location ? ` from ${d.location}` : d.nepali ? ' from Nepal' : '';
+	const who = d.nepali && !d.location ? 'Nepali developer ' : '';
+	const where = d.location ? ` from ${d.location}` : '';
 	const lead = d.about ? `${d.about} ` : '';
-	return `${lead}${n} by ${d.name}${where} on ${d.platforms.map((p) => platformLabels[p]).join(', ')}.`;
+	return `${lead}${n} by ${who}${d.name}${where} on ${d.platforms.map((p) => platformLabels[p]).join(', ')}.`;
 }
 
 // Reference sites gain nothing from campaign tags, so their links stay clean.

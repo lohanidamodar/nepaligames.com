@@ -158,11 +158,11 @@ export const words: Words['words'] = {
 	'{n} games by Nepali developers on {platform}, with store links, screenshots and trailers.':
 		'{platform} मा खेल्न मिल्ने नेपाली निर्माताका {n} खेल, स्टोर लिङ्क, तस्बिर र ट्रेलरसहित।',
 	'Game studios': 'खेल स्टुडियो',
-	'{n} studios and developers in Nepal, and {m} studios abroad that made games about Nepal.':
-		'नेपालका {n} स्टुडियो र निर्माता, र नेपालबारे खेल बनाउने विदेशका {m} स्टुडियो।',
-	'Studios in Nepal': 'नेपालका स्टुडियो',
+	'{n} Nepali studios and developers, and {m} studios abroad that made games about Nepal.':
+		'{n} नेपाली स्टुडियो र निर्माता, र नेपालबारे खेल बनाउने विदेशका {m} स्टुडियो।',
+	'Nepali studios and developers': 'नेपाली स्टुडियो र निर्माता',
 	'Studios abroad with games about Nepal': 'नेपालबारे खेल बनाउने विदेशी स्टुडियो',
-	'Studio in Nepal': 'नेपालको स्टुडियो',
+	'Nepali developer': 'नेपाली निर्माता',
 	Studio: 'स्टुडियो',
 	'{name}: games': '{name}: खेलहरू',
 	'{name} has {n} games here, on {platforms}.': '{name} का {n} खेल यहाँ छन्: {platforms}।',

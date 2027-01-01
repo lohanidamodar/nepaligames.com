@@ -281,7 +281,7 @@
 					<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
 						<dt class="text-muted">{tr('Developer')}</dt>
 						<dd class="text-right font-medium">
-							{#if data.studio !== undefined}
+							{#if data.studio}
 								<a
 									href={to(`/developers/${devSlug(game.developer)}`)}
 									class="text-crimson hover:underline"

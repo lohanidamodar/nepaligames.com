@@ -13,7 +13,7 @@
 <Collection
 	title={tr('{name}: games', { name: d.name })}
 	heading={d.name}
-	eyebrow={d.nepali ? tr('Studio in Nepal') : tr('Studio')}
+	eyebrow={d.nepali ? tr('Nepali developer') : tr('Studio')}
 	description={lang() === 'ne'
 		? tr('{name} has {n} games here, on {platforms}.', {
 				name: d.name,

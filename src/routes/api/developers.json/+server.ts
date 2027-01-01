@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import { SITE } from '#lib/games.ts';
-import { developers } from '#lib/server/catalogue.ts';
+import { studios } from '#lib/server/launches.ts';
+import type { RequestHandler } from './$types';
 
-export const prerender = true;
-
-export function GET() {
+export const GET: RequestHandler = async (event) => {
+	const developers = await studios(event);
 	return json({
 		source: SITE.url,
 		count: developers.length,
@@ -19,4 +19,4 @@ export function GET() {
 			}))
 		}))
 	});
-}
+};

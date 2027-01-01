@@ -1,7 +1,7 @@
 // llms.txt (https://llmstxt.org): a Markdown map of the site for LLM tools.
 import { AGENTS_OPEN } from '#lib/guide.ts';
 import { textResponse } from '#lib/markdown.ts';
-import { everyGame } from '#lib/server/launches.ts';
+import { everyGame, studios } from '#lib/server/launches.ts';
 import type { Game } from '#lib/types.ts';
 import type { RequestHandler } from './$types';
 import {
@@ -12,10 +12,11 @@ import {
 	platformLabels,
 	summary
 } from '#lib/games.ts';
-import { allPlatforms, developers } from '#lib/server/catalogue.ts';
+import { allPlatforms } from '#lib/server/catalogue.ts';
 
 export const GET: RequestHandler = async (event) => {
 	const games = await everyGame(event);
+	const developers = await studios(event);
 	const made = games.filter(isNepaliMade).length;
 	const line = (g: Game) =>
 		`- [${g.title}](${SITE.url}/games/${g.slug}.md): ${summary(g, 140)} ${g.platforms.map((p) => platformLabels[p]).join(', ')}; ${g.origin.map((o) => originLabels[o]).join(' + ')}.`;

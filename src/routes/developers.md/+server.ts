@@ -1,11 +1,11 @@
-import { SITE } from '#lib/games.ts';
-import { developers } from '#lib/server/catalogue.ts';
+import { SITE, type Developer } from '#lib/games.ts';
+import { studios } from '#lib/server/launches.ts';
 import { markdownResponse } from '#lib/markdown.ts';
+import type { RequestHandler } from './$types';
 
-export const prerender = true;
-
-export function GET() {
-	const line = (d: (typeof developers)[number]) =>
+export const GET: RequestHandler = async (event) => {
+	const developers = await studios(event);
+	const line = (d: Developer) =>
 		`- [${d.name}](${SITE.url}/developers/${d.slug}.md): ${d.games.length} ${d.games.length === 1 ? 'game' : 'games'}${d.location ? `, ${d.location}` : ''}`;
 	return markdownResponse(
 		[
@@ -13,7 +13,7 @@ export function GET() {
 			'',
 			'> Studios and developers behind the games in the directory. Each link is the Markdown version of the studio page; drop .md for HTML.',
 			'',
-			'## Studios in Nepal',
+			'## Nepali studios and developers',
 			'',
 			...developers.filter((d) => d.nepali).map(line),
 			'',
@@ -23,4 +23,4 @@ export function GET() {
 			''
 		].join('\n')
 	);
-}
+};

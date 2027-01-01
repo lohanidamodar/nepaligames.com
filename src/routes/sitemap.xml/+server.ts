@@ -1,10 +1,10 @@
 import { AGENTS_OPEN } from '#lib/guide.ts';
 import { SITE, coverOf, isNepaliMade, originPages } from '#lib/games.ts';
-import { allPlatforms, developers, games as catalogue } from '#lib/server/catalogue.ts';
+import { allPlatforms, games as catalogue } from '#lib/server/catalogue.ts';
 import { withLang, type Lang } from '#lib/lang.ts';
 import { handlesOf } from '#lib/server/handles.ts';
 import { published } from '#lib/server/devlogs.ts';
-import { board } from '#lib/server/launches.ts';
+import { board, studios } from '#lib/server/launches.ts';
 import type { RequestHandler } from './$types';
 
 const esc = (s: string) =>
@@ -27,6 +27,7 @@ export const GET: RequestHandler = async (event) => {
 	const launches = await board(event);
 	const makers = new Set(launches.flatMap((l) => l.submittedBy ?? []));
 	const [handles, posts] = await Promise.all([handlesOf(event, [...makers]), published(event)]);
+	const developers = await studios(event);
 	const games = [...launches.map((l) => l.game), ...catalogue.filter((g) => !isNepaliMade(g))];
 	const latest = games.reduce((m, g) => (g.added > m ? g.added : m), '2025-01-01');
 	const urls = [

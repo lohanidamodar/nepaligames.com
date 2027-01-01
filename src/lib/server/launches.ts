@@ -1,6 +1,8 @@
 import { ID, Query, type Models } from 'node-appwrite';
 import { error, type RequestEvent } from '@sveltejs/kit';
+import devData from '#lib/data/developers.json';
 import { isNepaliMade } from '#lib/games.ts';
+import { studiosOf } from '#lib/studios.ts';
 import { games, getGame, nepaliGames } from '#lib/server/catalogue.ts';
 import { slugify, toSubmission, type Submission } from '#lib/submission.ts';
 import type { Comment, Game, GameLink, Launch, Platform, Price, Status } from '#lib/types.ts';
@@ -219,6 +221,9 @@ export const everyGame = async (event: Event) => [
 	...(await board(event)).map((l) => l.game),
 	...games.filter((g) => !isNepaliMade(g))
 ];
+
+/** Everyone with a game here, with all their games. */
+export const studios = async (event: Event) => studiosOf(await everyGame(event), devData);
 
 export const findLaunch = async (event: Event, slug: string) =>
 	(await board(event)).find((l) => l.game.slug === slug);

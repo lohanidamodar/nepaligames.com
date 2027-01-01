@@ -26,9 +26,12 @@ export function videoGameLd(
 	const { cover, icon, og } = coverOf(game);
 	const url = `${SITE.url}/games/${game.slug}`;
 	const image = [cover, icon, og].filter(Boolean).map((p) => new URL(p!, SITE.url).href);
-	const stores = game.links.filter((l) =>
-		['google_play', 'apple_app_store', 'steam', 'itch'].includes(l.type)
+	const stores = game.links.filter(
+		(l) =>
+			['google_play', 'apple_app_store', 'steam', 'itch'].includes(l.type) ||
+			(l.type === 'web' && game.price === 'free')
 	);
+	const studio = game.developer && devSlug(game.developer);
 	return {
 		'@context': 'https://schema.org',
 		'@graph': [
@@ -47,9 +50,13 @@ export function videoGameLd(
 					? {
 							author: {
 								'@type': 'Organization',
-								'@id': `${SITE.url}/developers/${devSlug(game.developer)}#org`,
 								name: game.developer,
-								url: `${SITE.url}/developers/${devSlug(game.developer)}`,
+								...(studio
+									? {
+											'@id': `${SITE.url}/developers/${studio}#org`,
+											url: `${SITE.url}/developers/${studio}`
+										}
+									: {}),
 								...(game.developerUrl ? { sameAs: game.developerUrl } : {})
 							}
 						}
@@ -78,7 +85,7 @@ export function videoGameLd(
 							}
 						}
 					: {}),
-				sameAs: game.links.map((l) => l.url),
+				sameAs: [...new Set(game.links.map((l) => l.url))],
 				...(game.media?.youtube
 					? {
 							trailer: {

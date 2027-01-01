@@ -2,7 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { coverOf, devSlug, lean } from '#lib/games.ts';
 import { inLang } from '#lib/lang.ts';
 import { playLink } from '#lib/play.ts';
-import { games, getDeveloper } from '#lib/server/catalogue.ts';
+import { games } from '#lib/server/catalogue.ts';
 import { requireVerified, requireViewer } from '#lib/server/auth.ts';
 import {
 	addComment,
@@ -50,7 +50,8 @@ export const load: PageServerLoad = async (event) => {
 				.map((x) => lean(x.g))
 		: [];
 
-	const studio = game.developer ? getDeveloper(devSlug(game.developer))?.nepali : undefined;
+	// A name with no Latin letters makes no address, so it has no page.
+	const studio = !!game.developer && !!devSlug(game.developer);
 	const votes = await ballot(event);
 	if (!launch)
 		return {

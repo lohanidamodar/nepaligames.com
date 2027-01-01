@@ -1,6 +1,5 @@
 import data from '#lib/data/games.json';
-import devData from '#lib/data/developers.json';
-import { devSlug, isLow, isNepaliMade, platformLabels, type Developer } from '#lib/games.ts';
+import { isLow, isNepaliMade, platformLabels } from '#lib/games.ts';
 import type { Game, Origin, Platform } from '#lib/types.ts';
 
 // Every game we list, with all its text. It lives on the server, so that
@@ -39,45 +38,6 @@ export const stats = {
 	aboutNepal: games.filter((g) => g.origin.includes('about-nepal')).length,
 	developers: new Set(games.map((g) => g.developer).filter(Boolean)).size
 };
-
-const devInfo = devData as Record<string, { url?: string; location?: string; about?: string }>;
-
-function siteOf(list: Game[]) {
-	// Fall back to the site most of the developer's games link to.
-	const origins = list
-		.map((g) => g.developerUrl)
-		.filter((u): u is string => !!u)
-		.map((u) => new URL(u).origin + '/');
-	return origins.sort(
-		(a, b) => origins.filter((x) => x === b).length - origins.filter((x) => x === a).length
-	)[0];
-}
-
-export const developers: Developer[] = Object.values(
-	games.reduce<Record<string, Game[]>>((acc, g) => {
-		if (g.developer) (acc[g.developer] ??= []).push(g);
-		return acc;
-	}, {})
-)
-	.map((list) => {
-		const name = list[0].developer!;
-		const info = devInfo[name] ?? {};
-		return {
-			slug: devSlug(name),
-			name,
-			url: info.url ?? siteOf(list),
-			location: info.location,
-			about: info.about,
-			nepali: list.some((g) => g.origin.includes('made-in-nepal')),
-			games: list,
-			platforms: allPlatforms.filter((p) => list.some((g) => g.platforms.includes(p)))
-		};
-	})
-	.sort((a, b) => b.games.length - a.games.length || a.name.localeCompare(b.name));
-
-export function getDeveloper(slug: string) {
-	return developers.find((d) => d.slug === slug);
-}
 
 export const gamesFor = {
 	origin: (o: Origin) => games.filter((g) => g.origin.includes(o)),

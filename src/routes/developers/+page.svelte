@@ -10,7 +10,7 @@
 	const nepali = $derived(developers.filter((d) => d.nepali));
 	const elsewhere = $derived(developers.filter((d) => !d.nepali));
 	const description = $derived(
-		tr('{n} studios and developers in Nepal, and {m} studios abroad that made games about Nepal.', {
+		tr('{n} Nepali studios and developers, and {m} studios abroad that made games about Nepal.', {
 			n: nepali.length,
 			m: elsewhere.length
 		})
@@ -36,7 +36,7 @@
 		})
 	);
 	const groups = $derived([
-		{ id: 'nepal', title: tr('Studios in Nepal'), list: nepali },
+		{ id: 'nepal', title: tr('Nepali studios and developers'), list: nepali },
 		{ id: 'abroad', title: tr('Studios abroad with games about Nepal'), list: elsewhere }
 	]);
 </script>
