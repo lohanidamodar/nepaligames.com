@@ -20,6 +20,11 @@
 			{tr('This is my game')}
 		</summary>
 		<form method="post" action="?/claim" use:enhance class="mt-3">
+			<p class="mb-3 font-medium">
+				{tr(
+					'Only for the people who made this game. To play or download it, use the buttons on this page.'
+				)}
+			</p>
 			{#if state === 'rejected'}
 				<p class="mb-2">
 					{tr('We could not confirm your last request. You can add more detail and ask again.')}

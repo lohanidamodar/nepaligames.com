@@ -610,6 +610,8 @@ export const words: Words['words'] = {
 		'यो पृष्ठ पढ्न सकिएन। लिङ्क जाँच्नुहोस्, वा फारम आफैँ भर्नुहोस्।',
 	'It did not say where the game runs, so tick its platforms. The link is already there.':
 		'खेल केमा चल्छ भन्ने त्यहाँ थिएन, त्यसैले प्लेटफर्ममा चिन्ह लगाउनुहोस्। लिङ्क पहिले नै राखिएको छ।',
+	'Only for the people who made this game. To play or download it, use the buttons on this page.':
+		'यो खेल बनाउनेका लागि मात्र हो। खेल्न वा डाउनलोड गर्न यही पृष्ठका बटन थिच्नुहोस्।',
 	'Or use a screenshot from the store': 'वा स्टोरको स्क्रिनसट प्रयोग गर्नुहोस्',
 	'Use screenshot {n} as the cover': 'स्क्रिनसट {n} लाई कभर बनाउनुहोस्',
 	'Getting the picture…': 'तस्बिर ल्याउँदै…',
