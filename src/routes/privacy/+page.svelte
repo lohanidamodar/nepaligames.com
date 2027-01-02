@@ -8,7 +8,7 @@
 <Legal
 	title="Privacy policy"
 	description="What Nepali Games stores about you, who can see it, and how to have it deleted."
-	updated="31 December 2026"
+	updated="2 January 2027"
 >
 	<p>
 		Nepali Games (nepaligames.com) is run by PopupBits in Nepal. You can browse it without an
@@ -34,6 +34,10 @@
 		<li>
 			<strong>Emails about new games, if you tick the box:</strong> that you agreed, and when, and which
 			of these emails we sent you.
+		</li>
+		<li>
+			<strong>Notifications, if you turn them on:</strong> the address your browser gives us to send them
+			to, and its keys.
 		</li>
 		<li><strong>What you do here:</strong> your votes, comments, games, devlogs and edits.</li>
 		<li>
@@ -100,6 +104,10 @@
 			here.
 		</li>
 		<li>
+			<strong>Your browser’s maker</strong>, such as Google, Mozilla, Apple or Microsoft, carries
+			notifications if you turn them on. They are encrypted, so it cannot read them.
+		</li>
+		<li>
 			<strong>YouTube and Vimeo:</strong> trailers load from them only when you press play. They then
 			receive your IP address and may store data in your browser.
 		</li>
@@ -135,6 +143,7 @@
 			Turn emails about new games on or off on <a href={to('/account')}>your account page</a>, or
 			press Unsubscribe in any of them.
 		</li>
+		<li>Makers can turn notifications on or off there too, for each browser.</li>
 		<li>Take back a vote or delete a comment on the game’s page.</li>
 		<li>
 			<a href={to('/account/delete')}>Delete your account</a> and its data at any time. Games you launched

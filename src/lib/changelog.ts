@@ -16,6 +16,19 @@ export interface Change {
 /** What is new on the site, for players and makers. Newest first. */
 export const changelog: Change[] = [
 	{
+		id: 'notifications',
+		date: '2027-01-02',
+		href: '/account',
+		en: {
+			title: 'Notifications for makers',
+			text: 'Your browser can now tell you when your game goes live or gets a comment, even when the site is closed. Turn it on in your account.'
+		},
+		ne: {
+			title: 'निर्माताका लागि सूचना',
+			text: 'तपाईंको खेल सार्वजनिक हुँदा वा त्यसमा प्रतिक्रिया आउँदा अब साइट बन्द हुँदा पनि ब्राउजरले खबर गर्छ। आफ्नो खाताबाट सुरु गर्नुहोस्।'
+		}
+	},
+	{
 		id: 'maker-notice',
 		date: '2027-01-01',
 		href: '/account',

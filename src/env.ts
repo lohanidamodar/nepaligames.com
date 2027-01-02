@@ -11,5 +11,10 @@ export const variables = defineEnvVars({
 	RESEND_API_KEY: {
 		schema: optional,
 		description: 'Sends the emails about new games. Without it, nothing is sent.'
+	},
+	VAPID_PRIVATE_KEY: {
+		schema: optional,
+		description:
+			'Signs notifications to browsers: a P-256 private key in base64url. Without it, they are not offered. A new key ends every subscription.'
 	}
 });

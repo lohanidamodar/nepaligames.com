@@ -17,6 +17,8 @@ import {
 import { published } from '#lib/server/devlogs.ts';
 import { deskActions } from '#lib/server/moderation.ts';
 import { closeReports } from '#lib/server/reports.ts';
+import { getGame } from '#lib/server/catalogue.ts';
+import { notify } from '#lib/server/push.ts';
 import { allow } from '#lib/server/throttle.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -114,7 +116,18 @@ export const actions: Actions = {
 			return fail(400, { body, error: 'Keep comments under 2,000 characters.' });
 		if (!(await allow(event, 'comment', viewer.id, 20)))
 			return fail(429, { body, error: 'You are commenting very fast. Try again later.' });
-		await addComment(event, event.params.slug, viewer, body);
+		const { submittedBy, title } = await addComment(event, event.params.slug, viewer, body);
+		if (submittedBy !== viewer.id)
+			await notify(event, submittedBy, {
+				title: 'New comment on {title}',
+				text: '{name} wrote a comment.',
+				values: {
+					title: title ?? getGame(event.params.slug)?.title ?? event.params.slug,
+					name: viewer.name
+				},
+				href: `/games/${event.params.slug}#comments`,
+				tag: `comment-${event.params.slug}`
+			});
 		redirect(303, inLang(event, `/games/${event.params.slug}#comments`));
 	},
 	claim: async (event) => {

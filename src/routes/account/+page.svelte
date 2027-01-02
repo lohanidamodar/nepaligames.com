@@ -8,6 +8,7 @@
 
 	import GameCard from '#lib/components/GameCard.svelte';
 	import MakerNotice from '#lib/components/MakerNotice.svelte';
+	import PushBox from '#lib/components/PushBox.svelte';
 	import Menu, { type MenuItem } from '#lib/components/Menu.svelte';
 	import ReportLink from '#lib/components/ReportLink.svelte';
 	import StatsPanel from '#lib/components/StatsPanel.svelte';
@@ -78,6 +79,7 @@
 			: tr('Thank you. Your changes will show once we have checked them.')}
 	</p>
 {/if}
+{#if data.push}<PushBox push={data.push} />{/if}
 
 <div class="flex flex-wrap items-center gap-4">
 	<h1 class="text-3xl font-normal">{tr('Your games')}</h1>

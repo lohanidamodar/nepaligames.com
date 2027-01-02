@@ -19,6 +19,7 @@ import { dateOf, postsBy } from '#lib/server/devlogs.ts';
 import { activity, makerCard } from '#lib/server/dashboard.ts';
 import { withdrawGame } from '#lib/server/people.ts';
 import { takeHandle } from '#lib/server/handles.ts';
+import { pushState } from '#lib/server/push.ts';
 import { seeNotice } from '#lib/server/notices.ts';
 import { allow } from '#lib/server/throttle.ts';
 import { profileOf } from '#lib/server/profiles.ts';
@@ -44,6 +45,8 @@ export const load: PageServerLoad = async (event) => {
 	]);
 	const titles = new Map(launches.map((l) => [l.game.slug, l.game.title]));
 	return {
+		// Only makers have something to hear about.
+		push: rows.length ? await pushState(event, viewer.id) : null,
 		charts,
 		days,
 		game,

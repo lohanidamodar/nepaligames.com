@@ -359,6 +359,7 @@ export async function addComment(
 		}
 	});
 	await recount(event, launch, 'comments');
+	return launch;
 }
 
 export async function deleteComment(
@@ -451,7 +452,8 @@ export const submissionsBy = (event: Event, userId: string) =>
 /**
  * Launches or turns down a submission. A game keeps its first launch date.
  * One sent for someone else launches without a maker, so the real one can claim
- * it. `maker` is the reviewer's own choice, when they make one.
+ * it. `maker` is the reviewer's own choice, when they make one. Gives the maker
+ * to tell when this is the game's first launch.
  */
 export async function review(
 	event: Event,
@@ -475,6 +477,7 @@ export async function review(
 		}
 	});
 	changed();
+	if (state === 'live' && !row.launchedAt && !nobody) return row;
 }
 
 async function claimBy(event: Event, slug: string, userId: string) {

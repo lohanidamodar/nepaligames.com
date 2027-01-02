@@ -18,6 +18,7 @@ import {
 } from './launches.ts';
 import { dropHandles } from './handles.ts';
 import { dropMails } from './news.ts';
+import { dropPushes } from './push.ts';
 import { dropProfile } from './profiles.ts';
 import { closeReports, dropReports, dropReportsOn } from './reports.ts';
 import { UPLOADS } from './uploads.ts';
@@ -185,7 +186,8 @@ export async function deletePerson(event: RequestEvent, userId: string) {
 		dropReports(event, userId, [...comments.map((c) => c.$id), ...posts]),
 		dropProfile(event, userId),
 		dropHandles(event, userId),
-		dropMails(event, userId)
+		dropMails(event, userId),
+		dropPushes(event, userId)
 	]);
 
 	for (const game of games) {

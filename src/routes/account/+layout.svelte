@@ -3,6 +3,7 @@
 	import { enhance } from '$app/forms';
 	import NewsBox from '#lib/components/NewsBox.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
+	import { turnOff } from '#lib/push.ts';
 	import { AGENTS_OPEN } from '#lib/guide.ts';
 
 	let { data, children } = $props();
@@ -27,7 +28,14 @@
 			<div class="flex flex-wrap gap-2">
 				{#if data.viewer.admin}<a href="/admin" class="adm-btn">{tr('Admin panel')}</a>{/if}
 				<a href={to(`/makers/${data.viewer.id}`)} class="adm-btn">{tr('View my page')}</a>
-				<form method="post" action={to('/account?/signout')} use:enhance>
+				<form
+					method="post"
+					action={to('/account?/signout')}
+					use:enhance={async () => {
+						// Whoever uses this browser next must not get this person's notifications.
+						await Promise.race([turnOff(), new Promise((done) => setTimeout(done, 2000))]);
+					}}
+				>
 					<button class="adm-btn">{tr('Sign out')}</button>
 				</form>
 			</div>

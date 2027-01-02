@@ -531,6 +531,20 @@ export const words: Words['words'] = {
 	'Want an email when new Nepali games launch?': 'नयाँ नेपाली खेल आउँदा इमेल पाउन चाहनुहुन्छ?',
 	'Once a week at most. You can stop it with one click.':
 		'बढीमा हप्ताको एकपटक। एक क्लिकमै बन्द गर्न सकिन्छ।',
+	'Notify me on this device': 'यो उपकरणमा सूचना पठाउनुहोस्',
+	'When your game goes live or gets a comment.': 'तपाईंको खेल सार्वजनिक हुँदा वा त्यसमा प्रतिक्रिया आउँदा।',
+	'Want to know when your game goes live? Add this site to your Home Screen from the Share menu, open it there, and turn on notifications.':
+		'खेल सार्वजनिक भएको थाहा पाउन चाहनुहुन्छ? Share मेनुबाट यो साइट Home Screen मा थप्नुहोस्, त्यहीँबाट खोल्नुहोस्, अनि सूचना सुरु गर्नुहोस्।',
+	'Your browser blocks notifications from this site. Allow them in its settings.':
+		'तपाईंको ब्राउजरले यो साइटका सूचना रोकेको छ। ब्राउजरको सेटिङबाट अनुमति दिनुहोस्।',
+	'We could not turn on notifications. Try again.': 'सूचना सुरु गर्न सकिएन। फेरि प्रयास गर्नुहोस्।',
+	'Notifications are on': 'सूचना सुरु भयो',
+	'We will tell you here when your game goes live or gets a comment.':
+		'तपाईंको खेल सार्वजनिक हुँदा वा त्यसमा प्रतिक्रिया आउँदा यहीँ खबर गर्छौं।',
+	'See it on Nepali Games and share it with your friends.':
+		'Nepali Games मा हेर्नुहोस् र साथीहरूलाई पठाउनुहोस्।',
+	'New comment on {title}': '{title} मा नयाँ प्रतिक्रिया',
+	'{name} wrote a comment.': '{name} ले प्रतिक्रिया लेख्नुभयो।',
 	'Yes, email me': 'हुन्छ, इमेल पठाउनुहोस्',
 	'No, thanks': 'पर्दैन',
 	'Stop emails about new games': 'नयाँ खेलबारे इमेल बन्द गर्नुहोस्',

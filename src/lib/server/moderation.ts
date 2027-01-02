@@ -22,6 +22,7 @@ import {
 } from './launches.ts';
 import { admin } from './appwrite.ts';
 import { decidePost, postsById, waitingPosts, type PostRow } from './devlogs.ts';
+import { notify } from './push.ts';
 import { clearComments, setBlocked, signOutEverywhere } from './people.ts';
 import {
 	closeReports,
@@ -194,13 +195,21 @@ const dropComment = async (event: RequestEvent, field: Field) => {
 export const decisions = {
 	approve: async (event, field) => {
 		const maker = field('maker');
-		await review(
+		const fresh = await review(
 			event,
 			field('id'),
 			'live',
 			note(field),
 			maker === 'sender' || maker === 'none' ? maker : undefined
 		);
+		if (fresh)
+			await notify(event, fresh.submittedBy, {
+				title: '{title} is live!',
+				text: 'See it on Nepali Games and share it with your friends.',
+				values: { title: fresh.title ?? fresh.slug },
+				href: `/games/${fresh.slug}`,
+				tag: `live-${fresh.slug}`
+			});
 		return 'The game is live.';
 	},
 	reject: async (event, field) => {

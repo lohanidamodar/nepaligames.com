@@ -855,6 +855,64 @@
 					"orders": ["ASC"]
 				}
 			]
+		},
+		{
+			"$id": "pushes",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Browsers that get notifications",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "endpoint",
+					"type": "varchar",
+					"size": 1000,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "p256dh",
+					"type": "varchar",
+					"size": 100,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "auth",
+					"type": "varchar",
+					"size": 40,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "lang",
+					"type": "varchar",
+					"size": 2,
+					"required": true,
+					"array": false,
+					"default": null
+				}
+			],
+			"indexes": [
+				{
+					"key": "userId",
+					"type": "key",
+					"columns": ["userId"],
+					"orders": ["ASC"]
+				}
+			]
 		}
 	],
 	"buckets": [
