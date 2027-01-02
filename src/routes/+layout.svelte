@@ -5,6 +5,7 @@
 	import AfterSignIn from '#lib/components/AfterSignIn.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
 	import TrailerPlayer from '#lib/components/TrailerPlayer.svelte';
+	import NewsAsk from '#lib/components/NewsAsk.svelte';
 	import Toast from '#lib/components/Toast.svelte';
 	import GameSearch from '#lib/components/GameSearch.svelte';
 	import Icon from '#lib/components/admin/Icon.svelte';
@@ -209,5 +210,6 @@
 	</nav>
 {/if}
 
+{#if !bare}<NewsAsk />{/if}
 <Toast />
 <TrailerPlayer />

@@ -25,7 +25,8 @@ export async function viewerFrom(event: RequestEvent): Promise<Viewer | null> {
 			if (hasCode(e, 401)) throw e;
 			return account.get();
 		});
-		const prefs = user.prefs as { news?: string; noticeSeen?: string } | undefined;
+		const prefs = user.prefs as
+			{ news?: string; newsAsked?: string; noticeSeen?: string } | undefined;
 		return {
 			id: user.$id,
 			name: user.name || 'Player',
@@ -34,6 +35,7 @@ export async function viewerFrom(event: RequestEvent): Promise<Viewer | null> {
 			verified: user.emailVerification,
 			admin: user.labels.includes(ADMIN_LABEL),
 			news: !!prefs?.news,
+			newsAsked: !!prefs?.newsAsked,
 			noticeSeen: prefs?.noticeSeen
 		};
 	} catch (e) {

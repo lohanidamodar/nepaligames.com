@@ -28,7 +28,8 @@
 			label: 'Community',
 			items: [
 				{ href: '/admin/comments', label: 'Comments', icon: 'comment' },
-				{ href: '/admin/people', label: 'People', icon: 'people' }
+				{ href: '/admin/people', label: 'People', icon: 'people' },
+				{ href: '/admin/news', label: 'Newsletter', icon: 'mail' }
 			]
 		},
 		{ label: 'Connect', items: [{ href: '/admin/agent', label: 'AI agent', icon: 'agent' }] }

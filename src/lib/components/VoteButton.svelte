@@ -2,6 +2,7 @@
 	import { num, to, tr } from '#lib/tr.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { offerNews } from '#lib/news-ask.svelte.ts';
 	import { remember } from '#lib/pending.ts';
 
 	let {
@@ -51,6 +52,7 @@
 				);
 			count = (await res.json()).votes;
 			onsaved?.();
+			if (on) offerNews(page.data.viewer);
 		} catch (e) {
 			({ count, on } = before);
 			failed = e instanceof TypeError ? tr('You seem to be offline.') : (e as Error).message;

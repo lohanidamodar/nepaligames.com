@@ -38,6 +38,10 @@ const pictures = new Set(
 
 export const handler = (req, res, next) => {
 	if (pictures.has(req.url.split('?')[0])) res.setHeader('cache-control', 'public, max-age=86400');
+	// Mail apps unsubscribe people with a form post from outside, which SvelteKit
+	// refuses. That address reads no cookie and no body: see its +server.ts.
+	if (req.method === 'POST' && req.url.startsWith('/api/unsubscribe/'))
+		req.headers['content-type'] = 'application/octet-stream';
 	return serve(req, res, next);
 };
 `

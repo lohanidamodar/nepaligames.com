@@ -19,6 +19,7 @@ export const POST: RequestHandler = async (event) => {
 	const prefs: Record<string, unknown> = { ...(await account.getPrefs()) };
 	if (!body.on) delete prefs.news;
 	else prefs.news ??= new Date().toISOString();
+	prefs.newsAsked = new Date().toISOString();
 	await account.updatePrefs({ prefs });
 	return json({ on: body.on });
 };

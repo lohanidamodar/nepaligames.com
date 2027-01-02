@@ -74,6 +74,8 @@ export interface Viewer {
 	admin: boolean;
 	/** They agreed to emails about new games. */
 	news?: boolean;
+	/** They have answered the question about those emails, or unsubscribed. */
+	newsAsked?: boolean;
 	/** When they last put a maker's notice away. */
 	noticeSeen?: string;
 }

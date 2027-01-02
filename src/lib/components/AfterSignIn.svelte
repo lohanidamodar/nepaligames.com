@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
+	import { offerNews } from '#lib/news-ask.svelte.ts';
 	import { takePending } from '#lib/pending.ts';
 	import { say } from '#lib/toast.svelte.ts';
 	import { path } from '#lib/tr.ts';
@@ -29,6 +30,7 @@
 			say('We could not save your email choice. Set it on your account page.', true);
 		else if (voted) say('You are signed in and your vote is in.');
 		if (voted || listed) await invalidateAll();
+		if (voted && !wish.news) offerNews(page.data.viewer);
 	}
 	$effect(() => {
 		if (ready) finish();

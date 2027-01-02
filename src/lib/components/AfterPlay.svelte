@@ -5,6 +5,8 @@
 	import { coverOf } from '#lib/games.ts';
 	import { to, tr } from '#lib/tr.ts';
 	import type { Game } from '#lib/types.ts';
+	import { ask as news } from '#lib/news-ask.svelte.ts';
+	import NewsAsk from './NewsAsk.svelte';
 	import PlayButton from './PlayButton.svelte';
 	import VoteButton from './VoteButton.svelte';
 
@@ -65,6 +67,11 @@
 	}
 	// A phone may have closed this page meanwhile, and loads it again on return.
 	$effect(() => untrack(back));
+	// Two boxes would cover each other, so this one holds the question about emails.
+	$effect(() => {
+		news.hosted = open;
+		return () => (news.hosted = false);
+	});
 </script>
 
 <svelte:document onclickcapture={leave} onauxclickcapture={leave} onvisibilitychange={back} />
@@ -101,6 +108,7 @@
 				look="wide"
 				onsaved={() => invalidateAll()}
 			/>
+			<NewsAsk inside />
 		{/if}
 		{#if next.length}
 			{#if ask}<p class="mt-4 text-sm font-medium text-muted">

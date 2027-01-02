@@ -32,7 +32,8 @@
 			links.
 		</li>
 		<li>
-			<strong>Emails about new games, if you tick the box:</strong> that you agreed, and when.
+			<strong>Emails about new games, if you tick the box:</strong> that you agreed, and when, and which
+			of these emails we sent you.
 		</li>
 		<li><strong>What you do here:</strong> your votes, comments, games, devlogs and edits.</li>
 		<li>
@@ -83,8 +84,12 @@
 	<h2>Services we use</h2>
 	<ul>
 		<li>
-			<strong>Appwrite</strong> hosts the site and its data in Singapore, and sends our emails. So your
-			data is stored outside Nepal.
+			<strong>Appwrite</strong> hosts the site and its data in Singapore, and sends your sign-in codes.
+			So your data is stored outside Nepal.
+		</li>
+		<li>
+			<strong>Resend</strong> sends the emails about new games. If you ask for them, it gets your email
+			address.
 		</li>
 		<li>
 			<strong>Gravatar and Libravatar:</strong> if you have no photo here, Appwrite may look for one there.
@@ -127,7 +132,8 @@
 			Change your name, photo and profile on <a href={to('/account/profile')}>your profile</a>.
 		</li>
 		<li>
-			Turn emails about new games on or off on <a href={to('/account')}>your account page</a>.
+			Turn emails about new games on or off on <a href={to('/account')}>your account page</a>, or
+			press Unsubscribe in any of them.
 		</li>
 		<li>Take back a vote or delete a comment on the game’s page.</li>
 		<li>

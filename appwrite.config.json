@@ -808,6 +808,53 @@
 					"orders": ["ASC"]
 				}
 			]
+		},
+		{
+			"$id": "mails",
+			"$permissions": [],
+			"databaseId": "main",
+			"name": "Emails about new games",
+			"enabled": true,
+			"rowSecurity": false,
+			"columns": [
+				{
+					"key": "issue",
+					"type": "varchar",
+					"size": 40,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "userId",
+					"type": "varchar",
+					"size": 36,
+					"required": true,
+					"array": false,
+					"default": null
+				},
+				{
+					"key": "stopped",
+					"type": "boolean",
+					"required": false,
+					"array": false,
+					"default": false
+				}
+			],
+			"indexes": [
+				{
+					"key": "once",
+					"type": "unique",
+					"columns": ["issue", "userId"],
+					"orders": ["ASC", "ASC"]
+				},
+				{
+					"key": "userId",
+					"type": "key",
+					"columns": ["userId"],
+					"orders": ["ASC"]
+				}
+			]
 		}
 	],
 	"buckets": [

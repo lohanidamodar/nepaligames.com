@@ -527,6 +527,24 @@ export const words: Words['words'] = {
 	'There is something new for you': 'तपाईंका लागि नयाँ कुरा छ',
 	'Your browser did not copy it': 'ब्राउजरले कपी गरेन',
 	'Not now': 'अहिले होइन',
+	'Emails about new games': 'नयाँ खेलबारे इमेल',
+	'Want an email when new Nepali games launch?': 'नयाँ नेपाली खेल आउँदा इमेल पाउन चाहनुहुन्छ?',
+	'Once a week at most. You can stop it with one click.':
+		'बढीमा हप्ताको एकपटक। एक क्लिकमै बन्द गर्न सकिन्छ।',
+	'Yes, email me': 'हुन्छ, इमेल पठाउनुहोस्',
+	'No, thanks': 'पर्दैन',
+	'Stop emails about new games': 'नयाँ खेलबारे इमेल बन्द गर्नुहोस्',
+	'Stop emails about new games?': 'नयाँ खेलबारे इमेल बन्द गर्ने?',
+	'Your account, votes and comments stay as they are.':
+		'तपाईंको खाता, भोट र प्रतिक्रिया जस्ताको तस्तै रहन्छन्।',
+	Unsubscribe: 'इमेल बन्द गर्नुहोस्',
+	'You are unsubscribed': 'इमेल बन्द भयो',
+	'We will not email you about new games. You can turn it on again on your account page. Sign-in codes still reach you.':
+		'अब नयाँ खेलबारे इमेल आउँदैन। खाता पृष्ठबाट फेरि सुरु गर्न सकिन्छ। साइन इन कोड भने आइरहन्छ।',
+	'See the games': 'खेलहरू हेर्नुहोस्',
+	'This link does not work': 'यो लिङ्कले काम गरेन',
+	'You can turn the emails off on your account page instead.': 'खाता पृष्ठबाट इमेल बन्द गर्न सकिन्छ।',
+	'Your account': 'तपाईंको खाता',
 	'Got it': 'बुझेँ',
 	'Page address (optional)': 'पृष्ठको ठेगाना (ऐच्छिक)',
 	'Letters, numbers and hyphens. If you change it later, the old one still leads to you.':
